@@ -690,6 +690,11 @@ html[data-color-theme="cobalt"] .dark {
   box-shadow: 3px 3px 0px 0px #161514;
 }
 
+.neo-input:focus-visible {
+  outline: 2px solid #161514;
+  outline-offset: 2px;
+}
+
 .neo-input::placeholder {
   color: #94A3B8;
   font-weight: 400;
@@ -1173,6 +1178,15 @@ html.disable-transitions *::after {
   ::view-transition-new(root),
   ::view-transition-group(root) {
     animation: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }
 

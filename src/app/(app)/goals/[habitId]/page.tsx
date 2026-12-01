@@ -274,10 +274,12 @@ export default function HabitDetailPage({
           </div>
 
           {/* Interactive Check-in Banner for Today */}
-          <div
+          <button
+            type="button"
             onClick={handleToggleToday}
+            aria-pressed={isTodayCompleted}
             className={cn(
-              "rounded-2xl p-4 border-2 border-[#161514] dark:border-[#383531] flex items-center justify-between gap-4 cursor-pointer transition-all shadow-[3px_3px_0px_0px_#161514] dark:shadow-[3px_3px_0px_0px_#000000] hover:-translate-x-0.5 hover:-translate-y-0.5 active:translate-x-[1px] active:translate-y-[1px] active:shadow-none select-none",
+              "w-full text-left rounded-2xl p-4 border-2 border-[#161514] dark:border-[#383531] flex items-center justify-between gap-4 cursor-pointer transition-[transform,background-color,box-shadow] shadow-[3px_3px_0px_0px_#161514] dark:shadow-[3px_3px_0px_0px_#000000] hover:-translate-x-0.5 hover:-translate-y-0.5 active:translate-x-[1px] active:translate-y-[1px] active:shadow-none select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#161514] dark:focus-visible:ring-[#CEF431] focus-visible:ring-offset-2",
               isTodayCompleted
                 ? "bg-[#03D26F] text-[#161514]"
                 : isTodayRestDay
@@ -328,7 +330,7 @@ export default function HabitDetailPage({
             <span className="text-xs font-black px-2.5 py-1 rounded-xl border-2 border-[#161514] dark:border-[#383531] bg-white dark:bg-[#1C1A18] text-[#161514] dark:text-[#FAF8F5] shadow-[1.5px_1.5px_0px_0px_#161514] dark:shadow-[1.5px_1.5px_0px_0px_#000000] shrink-0">
               {isTodayCompleted ? "Done ✓" : "Log +"}
             </span>
-          </div>
+          </button>
 
           {/* Stats 4-Grid */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">

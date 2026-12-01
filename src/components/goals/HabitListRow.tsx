@@ -124,17 +124,21 @@ export function HabitListRow({
       >
         {/* Main Row Surface (56-64px height) */}
         <div
-          onClick={() => {
-            soundFX.playPop();
-            setIsExpanded((prev) => !prev);
-          }}
           className={cn(
-            "w-full min-h-[58px] py-2 px-3 flex items-center justify-between gap-3 cursor-pointer hover:bg-black/[0.02] dark:hover:bg-white/[0.02] active:bg-black/[0.04] transition-colors relative",
+            "w-full min-h-[58px] py-2 px-3 flex items-center justify-between gap-3 hover:bg-black/[0.02] dark:hover:bg-white/[0.02] active:bg-black/[0.04] transition-colors relative",
             isExpanded && "bg-black/[0.02] dark:bg-white/[0.02]"
           )}
         >
           {/* Left: Icon + Title + Meta Stack */}
-          <div className="flex items-center gap-2.5 min-w-0 flex-1">
+          <button
+            type="button"
+            onClick={() => {
+              soundFX.playPop();
+              setIsExpanded((prev) => !prev);
+            }}
+            aria-expanded={isExpanded}
+            className="flex items-center gap-2.5 min-w-0 flex-1 text-left cursor-pointer rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#161514] dark:focus-visible:ring-[#CEF431] focus-visible:ring-offset-1"
+          >
           {/* Compact 32px Icon Squircle */}
           <div
             className={cn(
@@ -179,7 +183,7 @@ export function HabitListRow({
               )}
             </div>
           </div>
-        </div>
+          </button>
 
         {/* Right: Expand Indicator + Primary 44px Hit Target Checkbox */}
         <div className="flex items-center gap-1 shrink-0">

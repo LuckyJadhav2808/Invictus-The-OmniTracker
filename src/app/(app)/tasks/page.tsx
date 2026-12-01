@@ -435,10 +435,11 @@ export default function TasksPage() {
           <form onSubmit={handleQuickTaskSubmit} className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
             <input
               type="text"
+              aria-label="New task title"
               value={quickTitle}
               onChange={(e) => setQuickTitle(e.target.value)}
               placeholder="What needs to get done next?"
-              className="flex-1 bg-[#FAF8F5] dark:bg-[#141312] rounded-xl px-3.5 py-2 text-xs font-bold text-[#161514] dark:text-[#FAF8F5] border-2 border-[#161514] dark:border-[#383531] placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-[#CEF431] shadow-2xs transition-all"
+              className="flex-1 bg-[#FAF8F5] dark:bg-[#141312] rounded-xl px-3.5 py-2 text-xs font-bold text-[#161514] dark:text-[#FAF8F5] border-2 border-[#161514] dark:border-[#383531] placeholder:text-muted-foreground focus:outline-none focus-visible:ring-2 focus-visible:ring-[#161514] dark:focus-visible:ring-[#CEF431] shadow-2xs transition-colors"
             />
 
             <div className="flex items-center justify-between sm:justify-start gap-1.5 shrink-0">
@@ -464,9 +465,10 @@ export default function TasksPage() {
               </div>
 
               <select
+                aria-label="Task tag"
                 value={quickTag}
                 onChange={(e) => setQuickTag(e.target.value)}
-                className="h-8 px-2 text-[10px] font-mono font-bold bg-[#FAF8F5] dark:bg-[#252220] border-2 border-[#161514] dark:border-[#383531] rounded-lg text-[#161514] dark:text-[#FAF8F5] focus:outline-none cursor-pointer"
+                className="h-8 px-2 text-[10px] font-mono font-bold bg-[#FAF8F5] dark:bg-[#252220] border-2 border-[#161514] dark:border-[#383531] rounded-lg text-[#161514] dark:text-[#FAF8F5] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#161514] dark:focus-visible:ring-[#CEF431] cursor-pointer"
               >
                 <option value="Dev">#Dev</option>
                 <option value="Study">#Study</option>

@@ -485,7 +485,7 @@ export default function SettingsPage() {
       showToast.success("All data deleted!", "Your cloud data has been permanently removed 🗑️");
     } catch (err: any) {
       console.error("Delete error:", err);
-      showToast.error("Failed to delete data", err?.message || "Something went wrong during deletion ❌");
+      showToast.error("Failed to delete data", err?.message || "Could not reach the cloud purge endpoint. Check your connection and try again.");
     } finally {
       setIsDeleting(false);
     }
@@ -566,7 +566,12 @@ export default function SettingsPage() {
       showToast.success("Encrypted Vault Exported!", "Your data snapshot is secured with AES-GCM-256 🛡️");
     } catch (err) {
       console.error("Export error:", err);
-      showToast.error("Export failed", "Something went wrong during encrypted export ❌");
+      showToast.error(
+        "Export failed",
+        err instanceof Error
+          ? `${err.message} — retry or check browser storage permissions.`
+          : "Could not encrypt or download the backup file. Check storage permissions and retry."
+      );
     } finally {
       setIsExporting(false);
     }

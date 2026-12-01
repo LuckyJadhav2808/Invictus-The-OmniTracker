@@ -164,13 +164,17 @@ export function Hero({
               stats.length >= 4 && "grid-cols-4"
             )}
           >
-            {stats.map((stat) => (
-              <div
+            {stats.map((stat) => {
+              const Comp = stat.onClick ? "button" : "div";
+              return (
+              <Comp
                 key={stat.id}
+                type={stat.onClick ? "button" : undefined}
                 onClick={stat.onClick}
                 className={cn(
-                  "flex flex-col justify-between gap-0.5 px-2 sm:px-3 min-w-0",
-                  stat.onClick && "cursor-pointer active:opacity-75 transition-opacity"
+                  "flex flex-col justify-between gap-0.5 px-2 sm:px-3 min-w-0 text-left",
+                  stat.onClick &&
+                    "cursor-pointer active:opacity-75 transition-opacity rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#161514] dark:focus-visible:ring-[#CEF431] focus-visible:ring-offset-1"
                 )}
               >
                 {/* Row 1: Icon + Label (Full width, zero truncation) */}
@@ -214,8 +218,9 @@ export function Hero({
                     />
                   </div>
                 )}
-              </div>
-            ))}
+              </Comp>
+              );
+            })}
           </div>
         </div>
       )}

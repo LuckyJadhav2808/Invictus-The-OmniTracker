@@ -338,50 +338,65 @@ function LoginForm() {
             <form onSubmit={handleEmailSubmit} className="space-y-2.5">
               {activeTab === "signup" && (
                 <div className="space-y-1">
-                  <label className="text-[10px] font-heading font-black uppercase tracking-wider text-[#161514] dark:text-[#FAF8F5] flex items-center gap-1">
+                  <label
+                    htmlFor="login-full-name"
+                    className="text-[10px] font-heading font-black uppercase tracking-wider text-[#161514] dark:text-[#FAF8F5] flex items-center gap-1"
+                  >
                     <User className="size-3 stroke-[2] text-[#6B6B6B] dark:text-[#A8A29E]" />
                     <span>Full Name</span>
                   </label>
                   <input
+                    id="login-full-name"
                     type="text"
+                    autoComplete="name"
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="e.g. Alex Morgan"
                     required
-                    className="w-full bg-[#FAF8F5] dark:bg-[#1C1A18] rounded-xl border border-[#161514] dark:border-[#2A2724] px-3 py-1.5 sm:py-2 text-xs font-mono font-medium text-[#161514] dark:text-[#FAF8F5] placeholder:text-[#A8A29E] focus:outline-none focus:border-[#CEF431] dark:focus:border-[#CEF431] transition-all"
+                    className="w-full bg-[#FAF8F5] dark:bg-[#1C1A18] rounded-xl border border-[#161514] dark:border-[#2A2724] px-3 py-1.5 sm:py-2 text-xs font-mono font-medium text-[#161514] dark:text-[#FAF8F5] placeholder:text-[#A8A29E] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#161514] dark:focus-visible:ring-[#CEF431] focus:border-[#CEF431] dark:focus:border-[#CEF431] transition-colors"
                   />
                 </div>
               )}
 
               <div className="space-y-1">
-                <label className="text-[10px] font-heading font-black uppercase tracking-wider text-[#161514] dark:text-[#FAF8F5] flex items-center gap-1">
+                <label
+                  htmlFor="login-email"
+                  className="text-[10px] font-heading font-black uppercase tracking-wider text-[#161514] dark:text-[#FAF8F5] flex items-center gap-1"
+                >
                   <Mail className="size-3 stroke-[2] text-[#6B6B6B] dark:text-[#A8A29E]" />
                   <span>Email Address</span>
                 </label>
                 <input
+                  id="login-email"
                   type="email"
                   inputMode="email"
+                  autoComplete="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="you@example.com"
                   required
-                  className="w-full bg-[#FAF8F5] dark:bg-[#1C1A18] rounded-xl border border-[#161514] dark:border-[#2A2724] px-3 py-1.5 sm:py-2 text-xs font-mono font-medium text-[#161514] dark:text-[#FAF8F5] placeholder:text-[#A8A29E] focus:outline-none focus:border-[#CEF431] dark:focus:border-[#CEF431] transition-all"
+                  className="w-full bg-[#FAF8F5] dark:bg-[#1C1A18] rounded-xl border border-[#161514] dark:border-[#2A2724] px-3 py-1.5 sm:py-2 text-xs font-mono font-medium text-[#161514] dark:text-[#FAF8F5] placeholder:text-[#A8A29E] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#161514] dark:focus-visible:ring-[#CEF431] focus:border-[#CEF431] dark:focus:border-[#CEF431] transition-colors"
                 />
               </div>
 
               <div className="space-y-1">
-                <label className="text-[10px] font-heading font-black uppercase tracking-wider text-[#161514] dark:text-[#FAF8F5] flex items-center gap-1">
+                <label
+                  htmlFor="login-password"
+                  className="text-[10px] font-heading font-black uppercase tracking-wider text-[#161514] dark:text-[#FAF8F5] flex items-center gap-1"
+                >
                   <Lock className="size-3 stroke-[2] text-[#6B6B6B] dark:text-[#A8A29E]" />
                   <span>Password</span>
                 </label>
                 <div className="relative">
                   <input
+                    id="login-password"
                     type={showPassword ? "text" : "password"}
+                    autoComplete={activeTab === "signup" ? "new-password" : "current-password"}
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder={activeTab === "signup" ? "Min 4 characters" : "Your password"}
                     required
-                    className="w-full bg-[#FAF8F5] dark:bg-[#1C1A18] rounded-xl border border-[#161514] dark:border-[#2A2724] px-3 py-1.5 sm:py-2 text-xs font-mono font-medium text-[#161514] dark:text-[#FAF8F5] placeholder:text-[#A8A29E] focus:outline-none focus:border-[#CEF431] dark:focus:border-[#CEF431] transition-all pr-9"
+                    className="w-full bg-[#FAF8F5] dark:bg-[#1C1A18] rounded-xl border border-[#161514] dark:border-[#2A2724] px-3 py-1.5 sm:py-2 text-xs font-mono font-medium text-[#161514] dark:text-[#FAF8F5] placeholder:text-[#A8A29E] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#161514] dark:focus-visible:ring-[#CEF431] focus:border-[#CEF431] dark:focus:border-[#CEF431] transition-colors pr-9"
                   />
                   <button
                     type="button"
