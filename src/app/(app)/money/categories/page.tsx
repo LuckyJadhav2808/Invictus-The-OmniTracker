@@ -1,23 +1,33 @@
 "use client";
 
 import { useState, useMemo } from "react";
+import dynamic from "next/dynamic";
 import { Tag, Plus, Layers, Trash2 } from "lucide-react";
 import { SubpageLayout } from "@/components/shared/SubpageLayout";
 import { SubpageTwoTabs } from "@/components/shared/SubpageTwoTabs";
 import { NeobrutalistEmptyCard } from "@/components/shared/NeobrutalistEmptyCard";
-import { useCategories, useTransactions, useDeleteCategory, useAddCategory } from "@/lib/queries/money";
+import { useCategories, useTransactions, useDeleteCategory, useAddCategory, useUpdateCategory } from "@/lib/queries/money";
 import { BUDGET_CATEGORY_TEMPLATE_PACKS } from "@/lib/templates-data";
 import { soundFX } from "@/components/shared/SoundFX";
 import { toast } from "sonner";
 import { format } from "date-fns";
 import { cn } from "@/lib/utils";
+import type { Category } from "@/types";
+
+const CategoryFormModal = dynamic(
+  () => import("@/components/money/modals/CategoryFormModal").then((m) => m.CategoryFormModal),
+  { ssr: false }
+);
 
 export default function CategoryEnvelopesPage() {
   const [activeTab, setActiveTab] = useState<"envelopes" | "packs">("envelopes");
+  const [isCatModalOpen, setIsCatModalOpen] = useState(false);
+  const [editingCategory, setEditingCategory] = useState<Category | null>(null);
   const { data: categories = [] } = useCategories();
   const { data: transactions = [] } = useTransactions();
   const deleteCatMutation = useDeleteCategory();
   const addCatMutation = useAddCategory();
+  const updateCatMutation = useUpdateCategory();
 
   const currentMonthStr = format(new Date(), "yyyy-MM");
 
@@ -69,9 +79,10 @@ export default function CategoryEnvelopesPage() {
           onClick={() => {
             soundFX.playPop();
             soundFX.vibrate(15);
-            toast.info("Select a preset envelope pack to install envelopes!");
+            setEditingCategory(null);
+            setIsCatModalOpen(true);
           }}
-          className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border-2 border-[#161514] bg-[#CEF431] text-[#161514] font-heading font-black text-xs shadow-[2px_2px_0px_0px_#161514] active:translate-x-0.5 active:translate-y-0.5 active:shadow-none cursor-pointer"
+          className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border-2 border-[#161514] bg-[#CEF431] text-[#161514] font-heading font-black text-xs shadow-[2px_2px_0px_0px_#161514] active:translate-x-0.5 active:translate-y-0.5 active:shadow-none cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#161514] dark:focus-visible:ring-[#CEF431] focus-visible:ring-offset-2"
         >
           <Plus className="size-3.5 stroke-[3]" />
           <span>Add Envelope</span>
@@ -81,12 +92,34 @@ export default function CategoryEnvelopesPage() {
       {/* 2-Tab Navigation */}
       <SubpageTwoTabs<"envelopes" | "packs">
         tabs={[
-          { id: "envelopes", label: "Active Envelopes", icon: "🏷️", count: categories.length },
-          { id: "packs", label: "Envelope Packs", icon: "📦" },
+          { id: "envelopes", label: "Active Envelopes", count: categories.length },
+          { id: "packs", label: "Envelope Packs" },
         ]}
         activeTab={activeTab}
         onChange={setActiveTab}
       />
+
+      {isCatModalOpen && (
+        <CategoryFormModal
+          open={isCatModalOpen}
+          onOpenChange={setIsCatModalOpen}
+          initialData={editingCategory}
+          currencySymbol="₹"
+          onSave={async (payload) => {
+            if (payload.id) {
+              await updateCatMutation.mutateAsync(payload as any);
+              toast.success("Envelope updated!");
+            } else {
+              await addCatMutation.mutateAsync(payload as any);
+              toast.success("Envelope created!");
+            }
+          }}
+          onDelete={async (id) => {
+            await deleteCatMutation.mutateAsync(id);
+            toast.success("Envelope removed");
+          }}
+        />
+      )}
 
       {/* TAB 1: Active Envelopes */}
       {activeTab === "envelopes" && (

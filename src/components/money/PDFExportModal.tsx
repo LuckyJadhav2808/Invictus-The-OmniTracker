@@ -340,14 +340,16 @@ export function PDFExportModal({
                           const isChecked = selectedCashTxIds.has(tx.id);
                           const cat = categories.find((c) => c.id === tx.categoryId);
                           return (
-                            <div
+                            <button
                               key={tx.id}
+                              type="button"
                               onClick={() => {
                                 soundFX.playPop();
                                 toggleCashTxId(tx.id);
                               }}
+                              aria-pressed={isChecked}
                               className={cn(
-                                "p-2 rounded-xl border-2 flex items-center justify-between gap-2 cursor-pointer transition-all text-xs font-bold",
+                                "w-full text-left p-2 rounded-xl border-2 flex items-center justify-between gap-2 cursor-pointer transition-colors text-xs font-bold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#161514] dark:focus-visible:ring-[#CEF431]",
                                 isChecked
                                   ? "bg-[#CEF431]/30 dark:bg-[#CEF431]/20 border-[#161514] shadow-[1.5px_1.5px_0px_0px_#161514]"
                                   : "bg-[#FAF8F5] dark:bg-[#252321] border-[#161514]/30 dark:border-[#38332E] opacity-70"
@@ -376,7 +378,7 @@ export function PDFExportModal({
                               <span className="text-xs font-mono font-black text-[#161514] dark:text-[#FAF8F5] shrink-0">
                                 {currencySymbol}{Math.round(Number(tx.amount || 0)).toLocaleString()}
                               </span>
-                            </div>
+                            </button>
                           );
                         })}
                       </div>

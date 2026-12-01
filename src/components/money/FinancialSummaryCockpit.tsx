@@ -67,9 +67,10 @@ export function FinancialSummaryCockpit({
 
       {/* 🧭 Ambient Strobi Financial Pace Telemetry (Neobrutalist, Unclipped, Tactile) */}
       <div className="flex items-center justify-between gap-2.5 px-3 py-2.5 rounded-xl bg-card border-2 border-[#161514] dark:border-[#383531] shadow-[2px_2px_0px_0px_#161514] select-none">
-        <div
+        <button
+          type="button"
           onClick={onAddTransaction}
-          className="flex items-center gap-2.5 cursor-pointer group flex-1 min-w-0"
+          className="flex items-center gap-2.5 cursor-pointer group flex-1 min-w-0 text-left rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#161514] dark:focus-visible:ring-[#CEF431]"
           title="Click to Log Expense"
         >
           <StrobiCompanion
@@ -97,7 +98,7 @@ export function FinancialSummaryCockpit({
               )}
             </p>
           </div>
-        </div>
+        </button>
 
         {onOpenEditAllowances && (
           <button

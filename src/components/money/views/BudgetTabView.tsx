@@ -595,14 +595,15 @@ export function BudgetTabView({
               const isSelected = selectedCategoryId === cat.id;
 
               return (
-                <div
+                <button
                   key={cat.id}
+                  type="button"
                   onClick={() => {
                     onSelectCategory?.(cat.id);
                     onEditCategory(cat);
                   }}
                   className={cn(
-                    "bg-white dark:bg-[#161514] rounded-xl border transition-all p-4 space-y-3 cursor-pointer group relative overflow-hidden shadow-xs",
+                    "w-full text-left bg-white dark:bg-[#161514] rounded-xl border transition-[transform,background-color,border-color,box-shadow] p-4 space-y-3 cursor-pointer group relative overflow-hidden shadow-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#161514] dark:focus-visible:ring-[#CEF431]",
                     isSelected
                       ? "border-2 border-[#161514] dark:border-[#CEF431] shadow-[3px_3px_0px_0px_#161514] dark:shadow-[3px_3px_0px_0px_#CEF431] ring-2 ring-[#CEF431]/20 -translate-y-0.5"
                       : "border-[#E8E5DF] dark:border-[#2A2724] hover:bg-[#FAF8F5] dark:hover:bg-[#1C1A18] hover:-translate-y-0.5"
@@ -692,7 +693,7 @@ export function BudgetTabView({
                       </span>
                     </div>
                   )}
-                </div>
+                </button>
               );
             })}
           </div>

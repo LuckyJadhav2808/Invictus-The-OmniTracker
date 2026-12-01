@@ -42,7 +42,6 @@ import { HorizonWeekStrip } from "@/components/today/HorizonWeekStrip";
 import { TodayDoorTileRow } from "@/components/today/TodayDoorTileRow";
 import { TodayChronologicalAgenda } from "@/components/today/TodayChronologicalAgenda";
 import { TodayTopHabitsMomentum } from "@/components/today/TodayTopHabitsMomentum";
-import { TelemetryMarquee } from "@/components/ui/telemetry-marquee";
 import { BottomSheet } from "@/components/mobile/BottomSheet";
 import { WaterTracker } from "@/components/goals/WaterTracker";
 import { computeDailyConquestScore } from "@/components/today/useTodayCockpitViewModel";
@@ -694,47 +693,7 @@ export default function TodayPage() {
           />
         </div>
 
-        {/* SLOT 4: ONE DOOR TILE ROW (Max 4 Doorway Cards to L2: Task, Habit, Money, Profile) */}
-        <div className="py-1">
-          <TodayDoorTileRow
-            taskCount={todayTasks.length}
-            completedTasksCount={completedTasksCount}
-            habitCount={totalHabitsCount}
-            completedHabitsCount={completedHabitsCount}
-            remainingSafeToSpend={budgetStats.dailySafeToSpend - spentToday}
-            dailySafeToSpend={budgetStats.dailySafeToSpend}
-            currencySymbol={currencySymbol}
-            onOpenTasks={() => router.push("/tasks")}
-            onOpenHabits={() => router.push("/goals")}
-            onOpenMoney={() => router.push("/money")}
-            onOpenProfile={() => router.push("/profile")}
-            waterAmount={waterAmount}
-            waterTarget={waterTarget}
-            onOpenScratchpad={() => setIsScratchpadDrawerOpen(true)}
-            onOpenCloseout={() => setIsCloseoutDrawerOpen(true)}
-            onOpenWater={() => setIsWaterSheetOpen(true)}
-            onOpenDailyLimit={() => setIsDailyLimitModalOpen(true)}
-            onQuickLogWater={() => handleQuickLogWater(250)}
-          />
-        </div>
-
-        {/* Real-time Gladiator Conquest Telemetry Marquee Tape */}
-        <div className="py-1">
-          <TelemetryMarquee
-            items={[
-              "⚔️ STOIC CONQUEST TELEMETRY",
-              "DISCIPLINE OVER MOTIVATION",
-              `${completedItemsCount}/${totalItemsCount} TARGETS CRUSHED (${completionPercent}%)`,
-              `HYDRATION: ${waterAmount}/${waterTarget}ML`,
-              `CRYO-SHIELDS: ${streakFreeze.tokensAvailable || 0}/2 READY`,
-              "SEAL DAY LEDGER BEFORE MIDNIGHT",
-            ]}
-            className="rounded-xl border-2 border-[#161514] dark:border-[#383531] shadow-2xs"
-            speed={26}
-          />
-        </div>
-
-        {/* SLOT 5: ONE UNIFIED CHRONOLOGICAL DAY AGENDA */}
+        {/* SLOT 4: ONE UNIFIED CHRONOLOGICAL DAY AGENDA (Directly above the fold) */}
         <div id="agenda-section">
           <TodayChronologicalAgenda
             habits={habits}
@@ -756,6 +715,30 @@ export default function TodayPage() {
                 updates: { status: completed ? "completed" : "todo" },
               });
             }}
+          />
+        </div>
+
+        {/* SLOT 5: ONE DOOR TILE ROW (Max 4 Doorway Cards to L2: Task, Habit, Money, Profile) */}
+        <div className="py-1">
+          <TodayDoorTileRow
+            taskCount={todayTasks.length}
+            completedTasksCount={completedTasksCount}
+            habitCount={totalHabitsCount}
+            completedHabitsCount={completedHabitsCount}
+            remainingSafeToSpend={budgetStats.dailySafeToSpend - spentToday}
+            dailySafeToSpend={budgetStats.dailySafeToSpend}
+            currencySymbol={currencySymbol}
+            onOpenTasks={() => router.push("/tasks")}
+            onOpenHabits={() => router.push("/goals")}
+            onOpenMoney={() => router.push("/money")}
+            onOpenProfile={() => router.push("/profile")}
+            waterAmount={waterAmount}
+            waterTarget={waterTarget}
+            onOpenScratchpad={() => setIsScratchpadDrawerOpen(true)}
+            onOpenCloseout={() => setIsCloseoutDrawerOpen(true)}
+            onOpenWater={() => setIsWaterSheetOpen(true)}
+            onOpenDailyLimit={() => setIsDailyLimitModalOpen(true)}
+            onQuickLogWater={() => handleQuickLogWater(250)}
           />
         </div>
       </div>

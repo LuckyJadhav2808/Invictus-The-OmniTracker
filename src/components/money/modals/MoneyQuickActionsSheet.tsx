@@ -47,10 +47,10 @@ export function MoneyQuickActionsSheet({
 
         <SheetHeader className="p-0 text-left">
           <SheetTitle className="text-lg sm:text-xl font-heading font-black tracking-tight text-[#161514] dark:text-[#FAF8F5]">
-            Quick Actions
+            Log Money
           </SheetTitle>
           <p className="text-xs text-[#6B6B6B] dark:text-[#A8A29E] font-medium">
-            Fast capture actions optimized for one-hand operation
+            Choose how to record this entry
           </p>
         </SheetHeader>
 

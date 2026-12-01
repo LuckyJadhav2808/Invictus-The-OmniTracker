@@ -1090,32 +1090,30 @@ function MoneyPageContent() {
             <section className="space-y-2.5 pt-1">
               <div className="flex items-center justify-between px-1">
                 <div className="flex items-center gap-2">
-                  <h3 className="text-xs font-heading font-black uppercase tracking-wider text-muted-foreground">
-                    Recent Activity
+                  <h3 className="text-sm font-heading font-black text-foreground">
+                    Latest Entries
                   </h3>
                   <span className="px-1.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-muted text-muted-foreground tabular-nums">
                     {currentMonthTransactions.length}
                   </span>
                 </div>
 
-                {currentMonthTransactions.length > 0 && (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      soundFX.playPop();
-                      setIsLedgerSheetOpen(true);
-                    }}
-                    className="text-xs font-heading font-bold text-muted-foreground hover:text-foreground flex items-center gap-0.5 cursor-pointer transition-colors active:scale-95"
-                  >
-                    <span>See All</span>
-                    <ChevronRight className="size-3.5" />
-                  </button>
-                )}
+                <button
+                  type="button"
+                  onClick={() => {
+                    soundFX.playPop();
+                    setIsAddTxOpen(true);
+                  }}
+                  className="px-2.5 py-1 text-[11px] font-heading font-black rounded-lg bg-[#CEF431] text-[#161514] border-2 border-[#161514] shadow-[1.5px_1.5px_0px_0px_#161514] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#161514] flex items-center gap-1"
+                >
+                  <Plus className="size-3 stroke-[3]" />
+                  <span>Expense</span>
+                </button>
               </div>
 
               {recentTransactions.length > 0 ? (
                 <div className="space-y-2.5">
-                  <div className="space-y-2">
+                  <div className="bg-card border border-border rounded-2xl overflow-hidden divide-y divide-border/60 shadow-xs">
                     {recentTransactions.map((tx) => (
                       <BelanjeTransactionRow
                         key={tx.id}
@@ -1128,6 +1126,7 @@ function MoneyPageContent() {
                         onDelete={handleDeleteTransaction}
                         showQuickActions={true}
                         compact={false}
+                        variant="row"
                       />
                     ))}
                   </div>

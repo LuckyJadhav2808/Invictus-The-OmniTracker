@@ -47,11 +47,11 @@ export function TodayHeroPager({
   const displayName = userName?.trim() ? userName.split(" ")[0] : "Friend";
   const pendingCount = Math.max(0, totalCount - completedCount);
 
-  // Top Left: Greeting + Compact Status
+  // Top Left: Today + User Identity
   const topLeft = (
     <div className="flex items-center gap-1.5">
       <span className="font-heading font-black text-sm text-foreground tracking-tight">
-        Hey, {displayName} 👋
+        Today · {displayName}
       </span>
     </div>
   );

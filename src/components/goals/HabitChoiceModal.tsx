@@ -567,13 +567,14 @@ export function HabitChoiceModal({
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
               {/* Card 1: Atomic Habits Vault */}
-            <div
+            <button
+              type="button"
               onClick={() => {
                 soundFX.playPop();
                 soundFX.vibrate(15);
                 setView("presets");
               }}
-              className="bg-[#ECFDF5] dark:bg-emerald-950/20 hover:bg-[#D1FAE5] dark:hover:bg-emerald-950/30 rounded-2xl p-4 sm:p-5 border border-emerald-200 dark:border-emerald-800/40 shadow-xs hover:-translate-y-0.5 cursor-pointer transition-all flex flex-col justify-between group"
+              className="w-full text-left bg-[#ECFDF5] dark:bg-emerald-950/20 hover:bg-[#D1FAE5] dark:hover:bg-emerald-950/30 rounded-2xl p-4 sm:p-5 border border-emerald-200 dark:border-emerald-800/40 shadow-xs hover:-translate-y-0.5 cursor-pointer transition-[transform,background-color] flex flex-col justify-between group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#161514] dark:focus-visible:ring-[#CEF431]"
             >
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
@@ -594,16 +595,17 @@ export function HabitChoiceModal({
                 <span>Browse Presets</span>
                 <span className="text-sm group-hover:translate-x-1 transition-transform">→</span>
               </div>
-            </div>
+            </button>
 
             {/* Card 2: Custom Habit Architect */}
-            <div
+            <button
+              type="button"
               onClick={() => {
                 soundFX.playPop();
                 soundFX.vibrate(15);
                 setView("custom");
               }}
-              className="bg-[#FFF9EA] dark:bg-amber-950/20 hover:bg-[#FEF08A]/40 dark:hover:bg-amber-950/30 rounded-2xl p-4 sm:p-5 border border-amber-200 dark:border-amber-800/40 shadow-xs hover:-translate-y-0.5 cursor-pointer transition-all flex flex-col justify-between group"
+              className="w-full text-left bg-[#FFF9EA] dark:bg-amber-950/20 hover:bg-[#FEF08A]/40 dark:hover:bg-amber-950/30 rounded-2xl p-4 sm:p-5 border border-amber-200 dark:border-amber-800/40 shadow-xs hover:-translate-y-0.5 cursor-pointer transition-[transform,background-color] flex flex-col justify-between group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#161514] dark:focus-visible:ring-[#CEF431]"
             >
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
@@ -624,16 +626,17 @@ export function HabitChoiceModal({
                 <span>Build From Scratch</span>
                 <span className="text-sm group-hover:translate-x-1 transition-transform">→</span>
               </div>
-            </div>
+            </button>
 
             {/* Card 3: Curated Protocol Splits */}
-            <div
+            <button
+              type="button"
               onClick={() => {
                 soundFX.playPop();
                 soundFX.vibrate(15);
                 setView("packs");
               }}
-              className="bg-[#FAF5FF] dark:bg-purple-950/20 hover:bg-[#F3E8FF]/40 dark:hover:bg-purple-950/30 rounded-2xl p-4 sm:p-5 border border-purple-200 dark:border-purple-800/40 shadow-xs hover:-translate-y-0.5 cursor-pointer transition-all flex flex-col justify-between group"
+              className="w-full text-left bg-[#FAF5FF] dark:bg-purple-950/20 hover:bg-[#F3E8FF]/40 dark:hover:bg-purple-950/30 rounded-2xl p-4 sm:p-5 border border-purple-200 dark:border-purple-800/40 shadow-xs hover:-translate-y-0.5 cursor-pointer transition-[transform,background-color] flex flex-col justify-between group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#161514] dark:focus-visible:ring-[#CEF431]"
             >
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
@@ -654,7 +657,7 @@ export function HabitChoiceModal({
                 <span>Explore Packs</span>
                 <span className="text-sm group-hover:translate-x-1 transition-transform">→</span>
               </div>
-            </div>
+            </button>
           </div>
         </div>
       )}
@@ -706,10 +709,11 @@ export function HabitChoiceModal({
               <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 size-4 text-[#161514]/50 dark:text-[#FAF8F5]/40" />
               <input
                 type="text"
+                aria-label="Search atomic habits"
                 placeholder="Search habits (e.g. water, sunlight, steps, code, sleep)..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full bg-[#FAF8F5] dark:bg-[#1C1A18] border border-[#E8E5DF] dark:border-[#2A2724] rounded-xl pl-10 pr-9 py-2.5 text-xs font-medium text-[#161514] dark:text-[#FAF8F5] placeholder:text-[#161514]/40 dark:placeholder:text-[#FAF8F5]/40 outline-none focus:border-[#161514] dark:focus:border-[#FAF8F5] shadow-xs"
+                className="w-full bg-[#FAF8F5] dark:bg-[#1C1A18] border border-[#E8E5DF] dark:border-[#2A2724] rounded-xl pl-10 pr-9 py-2.5 text-xs font-medium text-[#161514] dark:text-[#FAF8F5] placeholder:text-[#161514]/40 dark:placeholder:text-[#FAF8F5]/40 outline-none focus-visible:ring-2 focus-visible:ring-[#161514] dark:focus-visible:ring-[#CEF431] focus:border-[#161514] dark:focus:border-[#FAF8F5] shadow-xs"
               />
               {searchQuery && (
                 <button

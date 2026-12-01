@@ -20,6 +20,7 @@ interface BelanjeTransactionRowProps {
   onDelete?: (id: string) => void;
   showQuickActions?: boolean;
   compact?: boolean;
+  variant?: "card" | "row";
 }
 
 export function getCategorySquircleStyle(categoryName: string = "", isIncome: boolean = false): {
@@ -96,6 +97,7 @@ function BelanjeTransactionRowInner({
   onDelete,
   showQuickActions = true,
   compact = false,
+  variant = "card",
 }: BelanjeTransactionRowProps) {
   const isIncome = tx.type === "income";
   const squircle = getCategorySquircleStyle(category?.name || tx.note || "", isIncome);
@@ -153,11 +155,18 @@ function BelanjeTransactionRowInner({
       }
     >
       <div
-        onClick={handleRowClick}
         className={cn(
-          "group relative bg-white dark:bg-[#1C1A18] hover:bg-[#FAF8F5] dark:hover:bg-[#252321] border border-[#E8E5DF] dark:border-[#383531] rounded-2xl transition-all duration-150 cursor-pointer active:scale-[0.99] flex items-center justify-between gap-3 shadow-xs",
+          "group relative transition-colors duration-150 flex items-center justify-between gap-2",
+          variant === "row"
+            ? "bg-transparent hover:bg-[#FAF8F5] dark:hover:bg-[#252321]"
+            : "bg-white dark:bg-[#1C1A18] hover:bg-[#FAF8F5] dark:hover:bg-[#252321] border border-[#E8E5DF] dark:border-[#383531] rounded-2xl shadow-xs",
           compact ? "p-2.5 sm:p-3" : "p-3 sm:p-3.5"
         )}
+      >
+      <button
+        type="button"
+        onClick={handleRowClick}
+        className="flex items-center justify-between gap-3 min-w-0 flex-1 text-left cursor-pointer active:scale-[0.99] transition-transform rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#161514] dark:focus-visible:ring-[#CEF431]"
       >
       {/* Left: 40px Squircle Category Badge & Metadata */}
       <div className="flex items-center gap-3 min-w-0 flex-1">
@@ -196,24 +205,23 @@ function BelanjeTransactionRowInner({
         </div>
       </div>
 
-      {/* Right: Tabular Amount & Quick Action Buttons */}
-      <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
-        <span
-          className={cn(
-            "font-mono font-black tabular-nums tracking-tight text-right",
-            compact ? "text-xs sm:text-sm" : "text-sm sm:text-[15px]",
-            isIncome ? "text-[#047857] dark:text-[#03D26F]" : "text-rose-600 dark:text-rose-400"
-          )}
-        >
-          {isIncome ? "+" : "-"}{currencySymbol}{Math.abs(Number(tx.amount || 0)).toLocaleString()}
-        </span>
+      {/* Right: Tabular Amount */}
+      <span
+        className={cn(
+          "font-mono font-black tabular-nums tracking-tight text-right shrink-0",
+          compact ? "text-xs sm:text-sm" : "text-sm sm:text-[15px]",
+          isIncome ? "text-[#047857] dark:text-[#03D26F]" : "text-rose-600 dark:text-rose-400"
+        )}
+      >
+        {isIncome ? "+" : "-"}{currencySymbol}{Math.abs(Number(tx.amount || 0)).toLocaleString()}
+      </span>
+      </button>
 
-        {/* Quick Duplicate / Edit / Delete buttons on hover / desktop */}
-        {showQuickActions && (
-          <div
-            className="hidden sm:flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity"
-            onClick={(e) => e.stopPropagation()}
-          >
+      {/* Quick Duplicate / Edit / Delete buttons on hover / desktop */}
+      {showQuickActions && (
+        <div
+          className="hidden sm:flex items-center gap-1 opacity-0 group-hover:opacity-100 focus-within:opacity-100 transition-opacity shrink-0"
+        >
             {onDuplicate && (
               <button
                 type="button"
@@ -256,7 +264,6 @@ function BelanjeTransactionRowInner({
           </div>
         )}
       </div>
-    </div>
   </SwipeActionRow>
   );
 }

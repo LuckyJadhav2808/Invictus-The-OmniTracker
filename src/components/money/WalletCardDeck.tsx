@@ -300,6 +300,9 @@ export function WalletCardDeck({
       >
         {/* CARD 0: Main UPI / Bank Account */}
         <div
+          role="button"
+          tabIndex={0}
+          aria-label="Main Account — UPI and Digital Bank"
           onClick={(e) => {
             if (activeCardIndex !== 0) {
               e.stopPropagation();
@@ -308,8 +311,18 @@ export function WalletCardDeck({
               onSelectPaymentMethod?.("upi");
             }
           }}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              if (activeCardIndex !== 0) {
+                goToCard(0);
+              } else {
+                onSelectPaymentMethod?.("upi");
+              }
+            }
+          }}
           style={getCardStyle(0)}
-          className="absolute inset-y-0 left-0 w-[calc(100%-28px)] sm:w-[calc(100%-36px)] rounded-3xl p-5 sm:p-6 bg-gradient-to-br from-white via-[#F8FAFC] to-[#EEF2F6] dark:from-[#161514] dark:via-[#1E1C1A] dark:to-[#141E28] text-[#161514] dark:text-white border-2 border-[#161514] shadow-[3px_3px_0px_0px_#161514] flex flex-col justify-between overflow-hidden group cursor-pointer will-change-transform"
+          className="absolute inset-y-0 left-0 w-[calc(100%-28px)] sm:w-[calc(100%-36px)] rounded-3xl p-5 sm:p-6 bg-gradient-to-br from-white via-[#F8FAFC] to-[#EEF2F6] dark:from-[#161514] dark:via-[#1E1C1A] dark:to-[#141E28] text-[#161514] dark:text-white border-2 border-[#161514] shadow-[3px_3px_0px_0px_#161514] flex flex-col justify-between overflow-hidden group cursor-pointer will-change-transform focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#CEF431]"
         >
           {/* Subtle Ambient Radial Highlight */}
           <div className="absolute -right-12 -bottom-12 w-48 h-48 bg-blue-500/10 dark:bg-blue-500/15 rounded-full blur-2xl pointer-events-none" />
@@ -390,6 +403,9 @@ export function WalletCardDeck({
 
         {/* CARD 1: Cash Till (Physical Pocket Envelope) */}
         <div
+          role="button"
+          tabIndex={0}
+          aria-label="Cash Till — Physical Pocket Envelope"
           onClick={(e) => {
             if (activeCardIndex !== 1) {
               e.stopPropagation();
@@ -398,8 +414,18 @@ export function WalletCardDeck({
               onSelectPaymentMethod?.("cash");
             }
           }}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              if (activeCardIndex !== 1) {
+                goToCard(1);
+              } else {
+                onSelectPaymentMethod?.("cash");
+              }
+            }
+          }}
           style={getCardStyle(1)}
-          className="absolute inset-y-0 left-0 w-[calc(100%-28px)] sm:w-[calc(100%-36px)] rounded-3xl p-5 sm:p-6 bg-gradient-to-br from-white via-[#FFFDF5] to-[#FEF3C7] dark:from-[#1C1A18] dark:via-[#24211D] dark:to-[#2E2416] text-[#161514] dark:text-white border-2 border-[#161514] shadow-[3px_3px_0px_0px_#161514] flex flex-col justify-between overflow-hidden group cursor-pointer will-change-transform"
+          className="absolute inset-y-0 left-0 w-[calc(100%-28px)] sm:w-[calc(100%-36px)] rounded-3xl p-5 sm:p-6 bg-gradient-to-br from-white via-[#FFFDF5] to-[#FEF3C7] dark:from-[#1C1A18] dark:via-[#24211D] dark:to-[#2E2416] text-[#161514] dark:text-white border-2 border-[#161514] shadow-[3px_3px_0px_0px_#161514] flex flex-col justify-between overflow-hidden group cursor-pointer will-change-transform focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#CEF431]"
         >
           {/* Subtle Ambient Radial Highlight */}
           <div className="absolute -right-12 -bottom-12 w-48 h-48 bg-amber-400/10 dark:bg-amber-500/15 rounded-full blur-2xl pointer-events-none" />
@@ -486,6 +512,9 @@ export function WalletCardDeck({
 
         {/* CARD 2: Safe-To-Spend Budget Gauge */}
         <div
+          role="button"
+          tabIndex={0}
+          aria-label="Safe-To-Spend Budget Gauge"
           onClick={(e) => {
             if (activeCardIndex !== 2) {
               e.stopPropagation();
@@ -498,8 +527,20 @@ export function WalletCardDeck({
               }
             }
           }}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              if (activeCardIndex !== 2) {
+                goToCard(2);
+              } else if (onNavigateToTab) {
+                onNavigateToTab("budgets");
+              } else {
+                onOpenAllowances?.();
+              }
+            }
+          }}
           style={getCardStyle(2)}
-          className="absolute inset-y-0 left-0 w-[calc(100%-28px)] sm:w-[calc(100%-36px)] rounded-3xl p-5 sm:p-6 bg-gradient-to-br from-white via-[#F0FDF4] to-[#DCFCE7] dark:from-[#161514] dark:via-[#1A201C] dark:to-[#122B1E] text-[#161514] dark:text-white border-2 border-[#161514] shadow-[3px_3px_0px_0px_#161514] flex flex-col justify-between overflow-hidden group cursor-pointer will-change-transform"
+          className="absolute inset-y-0 left-0 w-[calc(100%-28px)] sm:w-[calc(100%-36px)] rounded-3xl p-5 sm:p-6 bg-gradient-to-br from-white via-[#F0FDF4] to-[#DCFCE7] dark:from-[#161514] dark:via-[#1A201C] dark:to-[#122B1E] text-[#161514] dark:text-white border-2 border-[#161514] shadow-[3px_3px_0px_0px_#161514] flex flex-col justify-between overflow-hidden group cursor-pointer will-change-transform focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#CEF431]"
         >
           {/* Subtle Ambient Radial Highlight */}
           <div className="absolute -right-12 -bottom-12 w-48 h-48 bg-emerald-400/10 dark:bg-emerald-500/15 rounded-full blur-2xl pointer-events-none" />
@@ -573,6 +614,9 @@ export function WalletCardDeck({
 
         {/* CARD 3: Manage Cards & Accounts */}
         <div
+          role="button"
+          tabIndex={0}
+          aria-label="Manage Cards and Accounts"
           onClick={(e) => {
             if (activeCardIndex !== 3) {
               e.stopPropagation();
@@ -581,8 +625,18 @@ export function WalletCardDeck({
               onOpenAllowances?.();
             }
           }}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              if (activeCardIndex !== 3) {
+                goToCard(3);
+              } else {
+                onOpenAllowances?.();
+              }
+            }
+          }}
           style={getCardStyle(3)}
-          className="absolute inset-y-0 left-0 w-[calc(100%-28px)] sm:w-[calc(100%-36px)] rounded-3xl p-5 sm:p-6 bg-white dark:bg-[#1C1A18] text-[#161514] dark:text-[#FAF8F5] border-2 border-dashed border-[#161514] dark:border-[#383531] shadow-[3px_3px_0px_0px_#161514] dark:shadow-[3px_3px_0px_0px_#383531] flex flex-col items-center justify-center text-center group cursor-pointer hover:bg-[#FAF8F5] dark:hover:bg-[#252321] will-change-transform"
+          className="absolute inset-y-0 left-0 w-[calc(100%-28px)] sm:w-[calc(100%-36px)] rounded-3xl p-5 sm:p-6 bg-white dark:bg-[#1C1A18] text-[#161514] dark:text-[#FAF8F5] border-2 border-dashed border-[#161514] dark:border-[#383531] shadow-[3px_3px_0px_0px_#161514] dark:shadow-[3px_3px_0px_0px_#383531] flex flex-col items-center justify-center text-center group cursor-pointer hover:bg-[#FAF8F5] dark:hover:bg-[#252321] will-change-transform focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#CEF431]"
         >
           <div className="size-12 rounded-full bg-[#161514] text-white dark:bg-[#FAF8F5] dark:text-[#161514] flex items-center justify-center shadow-xs mb-3 group-hover:scale-110 transition-transform">
             <Plus className="size-6 stroke-[2.5]" />

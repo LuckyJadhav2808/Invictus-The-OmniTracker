@@ -889,9 +889,11 @@ export function BulkExpenseModal({
 
                 {/* Collapsible SMS / Text Parser */}
                 <div className="bg-[#FAF8F5] dark:bg-[#1C1A18] rounded-xl p-3 border border-[#E8E5DF] dark:border-[#2A2724] space-y-2">
-                  <div
+                  <button
+                    type="button"
                     onClick={() => setIsSmsOpen(!isSmsOpen)}
-                    className="flex items-center justify-between cursor-pointer select-none"
+                    aria-expanded={isSmsOpen}
+                    className="w-full flex items-center justify-between cursor-pointer select-none rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#161514] dark:focus-visible:ring-[#CEF431]"
                   >
                     <div className="flex items-center gap-2">
                       <FileText className="h-4 w-4 text-[#161514]/70 dark:text-[#FAF8F5]/70" />
@@ -904,7 +906,7 @@ export function BulkExpenseModal({
                     ) : (
                       <ChevronDown className="h-3.5 w-3.5 text-[#161514]/60 dark:text-[#FAF8F5]/60" />
                     )}
-                  </div>
+                  </button>
 
                   {isSmsOpen && (
                     <div className="space-y-2 pt-1">

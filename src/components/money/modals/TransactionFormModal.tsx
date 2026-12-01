@@ -507,10 +507,11 @@ export function TransactionFormModal({
                 </div>
                 <input
                   type="text"
+                  aria-label="Note or Smart Entry"
                   value={note}
                   onChange={(e) => handleNoteChange(e.target.value)}
                   placeholder="e.g. Swiggy dinner 450, Coffee 120, Metro..."
-                  className="w-full bg-[#FAF8F5] dark:bg-[#1C1A18] border border-[#E8E5DF] dark:border-[#2A2724] rounded-xl px-3 py-2 text-xs font-bold text-[#161514] dark:text-[#FAF8F5] placeholder-[#161514]/40 dark:placeholder-white/40 focus:outline-none focus:border-[#161514] dark:focus:border-[#CEF431]"
+                  className="w-full bg-[#FAF8F5] dark:bg-[#1C1A18] border border-[#E8E5DF] dark:border-[#2A2724] rounded-xl px-3 py-2 text-xs font-bold text-[#161514] dark:text-[#FAF8F5] placeholder-[#161514]/40 dark:placeholder-white/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#161514] dark:focus-visible:ring-[#CEF431] focus:border-[#161514] dark:focus:border-[#CEF431]"
                 />
               </div>
 

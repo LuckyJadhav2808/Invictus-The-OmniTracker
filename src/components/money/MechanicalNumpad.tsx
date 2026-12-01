@@ -179,11 +179,12 @@ export function MechanicalNumpad({
         </div>
         <input
           type="text"
+          aria-label="Transaction note"
           value={note}
           onChange={(e) => handleNoteChange(e.target.value)}
           placeholder="Add note (e.g. Chai, Auto, Lunch)..."
           maxLength={40}
-          className="w-full h-10 pl-9 pr-8 text-xs font-bold rounded-xl bg-secondary text-secondary-foreground border border-border focus:border-[#161514] dark:focus:border-white focus:outline-none transition-colors placeholder:text-muted-foreground/60 shadow-2xs"
+          className="w-full h-10 pl-9 pr-8 text-xs font-bold rounded-xl bg-secondary text-secondary-foreground border border-border focus:border-[#161514] dark:focus:border-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#161514] dark:focus-visible:ring-[#CEF431] transition-colors placeholder:text-muted-foreground/60 shadow-2xs"
           data-testid="quick-log-note-input"
         />
         {note && (

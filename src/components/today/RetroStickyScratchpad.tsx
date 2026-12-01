@@ -538,12 +538,13 @@ export function RetroStickyScratchpad({
           <div className="flex-1 my-2 relative">
             <textarea
               ref={textareaRef}
+              aria-label="Desk scratchpad notes"
               value={content}
               onChange={handleChange}
               onSelect={handleSelect}
               placeholder="Jot down anything in plain English... (e.g. 'Drank 500ml water', 'Coffee 120', 'Finish assignment tomorrow p1', '50 pushups done')"
               className={cn(
-                "w-full h-full min-h-[120px] bg-transparent resize-none outline-none font-mono text-xs leading-6 text-[#161514]",
+                "w-full h-full min-h-[120px] bg-transparent resize-none outline-none focus-visible:ring-2 focus-visible:ring-[#161514] rounded-md font-mono text-xs leading-6 text-[#161514]",
                 "placeholder:text-[#161514]/40 font-medium"
               )}
               style={{

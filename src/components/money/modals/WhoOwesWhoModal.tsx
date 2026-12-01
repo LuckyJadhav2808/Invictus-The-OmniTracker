@@ -458,7 +458,7 @@ export function WhoOwesWhoModal({
           <div className="space-y-3.5 animate-in fade-in duration-150">
             {/* 3-Pillar Net Debt Metric Strip */}
             <div className="grid grid-cols-3 gap-2">
-              <div className="p-2.5 rounded-2xl bg-white dark:bg-[#1C1A18] border-2 border-[#161514] dark:border-[#383531] shadow-[2px_2px_0px_0px_#161514] text-center">
+              <div className="p-2.5 rounded-2xl bg-[#FAF8F5] dark:bg-[#1C1A18] border border-[#E8E5DF] dark:border-[#2A2724] text-center">
                 <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#6B6B6B] dark:text-[#A8A29E] block">
                   They Owe Me
                 </span>
@@ -467,7 +467,7 @@ export function WhoOwesWhoModal({
                 </span>
               </div>
 
-              <div className="p-2.5 rounded-2xl bg-white dark:bg-[#1C1A18] border-2 border-[#161514] dark:border-[#383531] shadow-[2px_2px_0px_0px_#161514] text-center">
+              <div className="p-2.5 rounded-2xl bg-[#FAF8F5] dark:bg-[#1C1A18] border border-[#E8E5DF] dark:border-[#2A2724] text-center">
                 <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#6B6B6B] dark:text-[#A8A29E] block">
                   I Owe Them
                 </span>
@@ -476,7 +476,7 @@ export function WhoOwesWhoModal({
                 </span>
               </div>
 
-              <div className="p-2.5 rounded-2xl bg-white dark:bg-[#1C1A18] border-2 border-[#161514] dark:border-[#383531] shadow-[2px_2px_0px_0px_#161514] text-center">
+              <div className="p-2.5 rounded-2xl bg-[#FAF8F5] dark:bg-[#1C1A18] border border-[#E8E5DF] dark:border-[#2A2724] text-center">
                 <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#6B6B6B] dark:text-[#A8A29E] block">
                   Net Balance
                 </span>

@@ -24,8 +24,8 @@ export default function SubscriptionsPage() {
       {/* 2-Tab Navigation */}
       <SubpageTwoTabs<"subscriptions" | "savings">
         tabs={[
-          { id: "subscriptions", label: "Active Subscriptions", icon: "🔄" },
-          { id: "savings", label: "Savings & Reserves", icon: "🏦" },
+          { id: "subscriptions", label: "Active Subscriptions" },
+          { id: "savings", label: "Savings & Reserves" },
         ]}
         activeTab={activeTab}
         onChange={setActiveTab}

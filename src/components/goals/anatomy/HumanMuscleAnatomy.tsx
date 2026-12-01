@@ -145,11 +145,23 @@ export function HumanMuscleAnatomy({
         strokeLinejoin="round"
         strokeLinecap="round"
         className={cn(
-          "transition-colors duration-200 outline-none",
+          "transition-colors duration-200 focus-visible:outline-none focus-visible:stroke-[#CEF431] focus-visible:stroke-[2.5]",
           isClickable ? "cursor-pointer" : "cursor-default",
           isTargeted && "opacity-100",
           !isTargeted && "opacity-90 hover:opacity-100"
         )}
+        tabIndex={isClickable ? 0 : undefined}
+        role={isClickable ? "button" : undefined}
+        onKeyDown={
+          isClickable
+            ? (e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                  e.preventDefault();
+                  handleMuscleInteraction(muscle);
+                }
+              }
+            : undefined
+        }
         onMouseEnter={() => interactive && setHoveredMuscle(muscle)}
         onMouseLeave={() => interactive && setHoveredMuscle(null)}
         onClick={() => handleMuscleInteraction(muscle)}

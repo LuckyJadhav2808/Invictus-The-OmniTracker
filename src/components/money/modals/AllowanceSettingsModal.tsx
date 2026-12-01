@@ -179,7 +179,7 @@ export function AllowanceSettingsModal({
             onChange={(e) => setUpiBudget(e.target.value)}
             placeholder="e.g. 8000"
             required
-            className="w-full rounded-xl border border-[#E8E5DF] dark:border-[#2A2724] bg-white dark:bg-[#161514] py-2 px-3 text-xs font-bold font-mono text-[#161514] dark:text-[#FAF8F5] outline-none shadow-xs"
+            className="w-full rounded-xl border border-[#E8E5DF] dark:border-[#2A2724] bg-white dark:bg-[#161514] py-2 px-3 text-xs font-bold font-mono text-[#161514] dark:text-[#FAF8F5] outline-none focus-visible:ring-2 focus-visible:ring-[#161514] dark:focus-visible:ring-[#CEF431] shadow-xs"
           />
           <div className="flex gap-1.5 pt-1 overflow-x-auto scrollbar-none">
             {[4000, 6000, 8000, 12000, 20000].map((val) => (
@@ -213,7 +213,7 @@ export function AllowanceSettingsModal({
             onChange={(e) => setCashBudget(e.target.value)}
             placeholder="e.g. 2000 (or 0 if cashless)"
             required
-            className="w-full rounded-xl border border-[#E8E5DF] dark:border-[#2A2724] bg-white dark:bg-[#161514] py-2 px-3 text-xs font-bold font-mono text-[#161514] dark:text-[#FAF8F5] outline-none shadow-xs"
+            className="w-full rounded-xl border border-[#E8E5DF] dark:border-[#2A2724] bg-white dark:bg-[#161514] py-2 px-3 text-xs font-bold font-mono text-[#161514] dark:text-[#FAF8F5] outline-none focus-visible:ring-2 focus-visible:ring-[#161514] dark:focus-visible:ring-[#CEF431] shadow-xs"
           />
           <div className="flex gap-1.5 pt-1 overflow-x-auto scrollbar-none">
             {[0, 1000, 2000, 3000, 5000].map((val) => (
@@ -246,7 +246,7 @@ export function AllowanceSettingsModal({
             value={customDailyBudget}
             onChange={(e) => setCustomDailyBudget(e.target.value)}
             placeholder={`Leave empty for auto pace (~${currencySymbol}${dailySafeToSpend.toFixed(0)}/day)`}
-            className="w-full rounded-xl border border-[#E8E5DF] dark:border-[#2A2724] bg-white dark:bg-[#161514] py-2 px-3 text-xs font-bold font-mono text-[#161514] dark:text-[#FAF8F5] outline-none shadow-xs"
+            className="w-full rounded-xl border border-[#E8E5DF] dark:border-[#2A2724] bg-white dark:bg-[#161514] py-2 px-3 text-xs font-bold font-mono text-[#161514] dark:text-[#FAF8F5] outline-none focus-visible:ring-2 focus-visible:ring-[#161514] dark:focus-visible:ring-[#CEF431] shadow-xs"
           />
           <div className="flex gap-1.5 pt-1 overflow-x-auto scrollbar-none">
             {[200, 300, 500, 1000].map((val) => (

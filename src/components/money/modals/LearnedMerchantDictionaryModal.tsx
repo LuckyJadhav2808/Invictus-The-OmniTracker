@@ -151,10 +151,11 @@ export function LearnedMerchantDictionaryModal({
           >
             <input
               type="text"
+              aria-label="Merchant name or keyword"
               placeholder="Merchant (e.g. Ramesh Chai, D-Mart)"
               value={newMerchant}
               onChange={(e) => setNewMerchant(e.target.value)}
-              className="flex-1 min-w-[160px] h-9 px-3 text-xs sm:text-sm font-medium bg-white dark:bg-[#252321] border border-[#E8E5DF] dark:border-[#2A2724] text-[#161514] dark:text-[#FAF8F5] placeholder:text-[#161514]/40 dark:placeholder:text-[#FAF8F5]/30 rounded-xl shadow-xs focus:outline-none focus:ring-1 focus:ring-[#CEF431]"
+              className="flex-1 min-w-[160px] h-9 px-3 text-xs sm:text-sm font-medium bg-white dark:bg-[#252321] border border-[#E8E5DF] dark:border-[#2A2724] text-[#161514] dark:text-[#FAF8F5] placeholder:text-[#161514]/40 dark:placeholder:text-[#FAF8F5]/30 rounded-xl shadow-xs focus:outline-none focus-visible:ring-2 focus-visible:ring-[#161514] dark:focus-visible:ring-[#CEF431]"
             />
             <div className="w-44">
               <NeobrutalistSelect
@@ -186,10 +187,11 @@ export function LearnedMerchantDictionaryModal({
             <Search className="w-4 h-4 absolute left-3 top-2.5 text-[#161514]/40 dark:text-[#FAF8F5]/40" />
             <input
               type="text"
+              aria-label="Search learned merchant rules"
               placeholder="Search merchants, patterns, or categories..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="w-full pl-9 pr-3 py-1.5 text-xs sm:text-sm font-medium bg-[#FAF8F5] dark:bg-[#252321] border border-[#E8E5DF] dark:border-[#2A2724] text-[#161514] dark:text-[#FAF8F5] placeholder:text-[#161514]/40 dark:placeholder:text-[#FAF8F5]/30 rounded-xl focus:border-[#CEF431] focus:outline-none shadow-xs"
+              className="w-full pl-9 pr-3 py-1.5 text-xs sm:text-sm font-medium bg-[#FAF8F5] dark:bg-[#252321] border border-[#E8E5DF] dark:border-[#2A2724] text-[#161514] dark:text-[#FAF8F5] placeholder:text-[#161514]/40 dark:placeholder:text-[#FAF8F5]/30 rounded-xl focus:border-[#CEF431] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#161514] dark:focus-visible:ring-[#CEF431] shadow-xs"
             />
           </div>
         </div>

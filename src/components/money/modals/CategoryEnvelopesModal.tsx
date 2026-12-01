@@ -174,7 +174,7 @@ export function CategoryEnvelopesModal({
       <div className="space-y-4 pt-1 text-[#161514] dark:text-[#FAF8F5]">
         {/* ─── 1. OVERVIEW KPI CARDS ─── */}
         <div className="grid grid-cols-3 gap-2">
-          <div className="p-3 rounded-2xl bg-white dark:bg-[#1C1A18] border-2 border-[#161514] dark:border-[#383531] shadow-[2px_2px_0px_0px_#161514] dark:shadow-[2px_2px_0px_0px_#000000]">
+          <div className="p-3 rounded-2xl bg-white dark:bg-[#1C1A18] border border-[#E8E5DF] dark:border-[#2A2724]">
             <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#6B6B6B] dark:text-[#A8A29E] block">
               Envelopes
             </span>
@@ -183,7 +183,7 @@ export function CategoryEnvelopesModal({
             </span>
           </div>
 
-          <div className="p-3 rounded-2xl bg-white dark:bg-[#1C1A18] border-2 border-[#161514] dark:border-[#383531] shadow-[2px_2px_0px_0px_#161514] dark:shadow-[2px_2px_0px_0px_#000000]">
+          <div className="p-3 rounded-2xl bg-white dark:bg-[#1C1A18] border border-[#E8E5DF] dark:border-[#2A2724]">
             <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#6B6B6B] dark:text-[#A8A29E] block">
               Spent This Mo.
             </span>
@@ -192,11 +192,11 @@ export function CategoryEnvelopesModal({
             </span>
           </div>
 
-          <div className="p-3 rounded-2xl bg-white dark:bg-[#1C1A18] border-2 border-[#161514] dark:border-[#383531] shadow-[2px_2px_0px_0px_#161514] dark:shadow-[2px_2px_0px_0px_#000000]">
+          <div className="p-3 rounded-2xl bg-white dark:bg-[#1C1A18] border border-[#E8E5DF] dark:border-[#2A2724]">
             <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#6B6B6B] dark:text-[#A8A29E] block">
               Total Cap
             </span>
-            <span className="text-base sm:text-lg font-mono font-black text-[#03D26F] block mt-0.5">
+            <span className="text-base sm:text-lg font-mono font-black text-[#047857] dark:text-[#03D26F] block mt-0.5">
               {currencySymbol}{totalAllocatedBudget.toLocaleString()}
             </span>
           </div>
@@ -354,7 +354,7 @@ export function CategoryEnvelopesModal({
             <div className="flex items-center justify-between gap-3">
               <div className="flex items-center gap-3 min-w-0">
                 <div
-                  className="size-12 rounded-2xl flex items-center justify-center border-2 border-[#161514] text-[#161514] shrink-0 shadow-[2px_2px_0px_0px_#161514]"
+                  className="size-12 rounded-2xl flex items-center justify-center border-2 border-[#161514] text-[#161514] shrink-0"
                   style={{ backgroundColor: getCategoryAccent(activeCategory) }}
                 >
                   <CategoryIcon name={activeCategory.icon} className="size-6 stroke-[2]" />

@@ -87,15 +87,7 @@ function GoalsPageContent() {
   const searchParams = useSearchParams();
   const router = useRouter();
   const tabParam = searchParams.get("tab");
-
-  // Auto-snap habit cockpit to current day when entering habits space
-  useEffect(() => {
-    const todayStr = format(new Date(), "yyyy-MM-dd");
-    if (selectedDate !== todayStr) {
-      setSelectedDate(todayStr);
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  const todayStr = format(new Date(), "yyyy-MM-dd");
 
   // Subtab & deep-link action handlers
   const actionParam = searchParams.get("action");
@@ -593,30 +585,36 @@ function GoalsPageContent() {
               </button>
             </div>
 
-            {/* Reps Ratio Telemetry */}
-            <span className="text-[11px] font-mono font-bold text-muted-foreground pr-1">
-              {completedTodayHabits.length}/{dueTodayHabits.length} Reps
-            </span>
+            {/* Reps Ratio Telemetry + 1-Tap New Habit */}
+            <div className="flex items-center gap-2 shrink-0">
+              {selectedDate !== todayStr && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    soundFX.playPop();
+                    setSelectedDate(todayStr);
+                  }}
+                  className="px-2 py-1 text-[10px] font-mono font-bold rounded-lg bg-[#CEF431] text-[#161514] border border-[#161514] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#161514]"
+                >
+                  Today
+                </button>
+              )}
+              <span className="text-[11px] font-mono font-bold text-muted-foreground hidden min-[380px]:inline">
+                {completedTodayHabits.length}/{dueTodayHabits.length} Reps
+              </span>
+              <button
+                type="button"
+                onClick={() => {
+                  soundFX.playPop();
+                  setIsChoiceOpen(true);
+                }}
+                className="px-2.5 py-1 text-[11px] font-heading font-black rounded-lg bg-[#CEF431] text-[#161514] border-2 border-[#161514] shadow-[1.5px_1.5px_0px_0px_#161514] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#161514]"
+              >
+                + Habit
+              </button>
+            </div>
           </div>
         )}
-
-        {/* ================= SLOT 4c: DOOR TILE ROW (MAX 4 DOORS TO L2) ================= */}
-        <div className="py-1">
-          <DoorTileRow
-            waterAmount={waterLogged}
-            waterTarget={(waterLog as any)?.waterGoal || 2000}
-            bodyWeight={userProfile.weight || "68 kg"}
-            bodyAge={userProfile.age || "24y"}
-            onOpenNewHabit={() => setIsChoiceOpen(true)}
-            onOpenGym={() => router.push("/goals/gym")}
-            onOpenNutrition={() => router.push("/goals/nutrition")}
-            onOpenStats={() => router.push("/goals/analytics")}
-            onOpenWater={() => setIsWaterSheetOpen(true)}
-            onOpenBodyProfile={openProfileSheet}
-            onOpenReminders={() => setIsRemindersSheetOpen(true)}
-            onOpenRecovery={() => setIsRecoverySheetOpen(true)}
-          />
-        </div>
 
         {/* ================= SLOT 5: PRIMARY HABIT LIST ================= */}
         <div id="habits-section" className="space-y-1">
@@ -730,6 +728,23 @@ function GoalsPageContent() {
           )}
         </div>
 
+        {/* ================= SLOT 4c: DOOR TILE ROW (L2 SUBPAGES) ================= */}
+        <div className="pt-1">
+          <DoorTileRow
+            waterAmount={waterLogged}
+            waterTarget={(waterLog as any)?.waterGoal || 2000}
+            bodyWeight={userProfile.weight || "Set"}
+            bodyAge={userProfile.age || "—"}
+            onOpenNewHabit={() => setIsChoiceOpen(true)}
+            onOpenGym={() => router.push("/goals/gym")}
+            onOpenNutrition={() => router.push("/goals/nutrition")}
+            onOpenStats={() => router.push("/goals/analytics")}
+            onOpenWater={() => setIsWaterSheetOpen(true)}
+            onOpenBodyProfile={openProfileSheet}
+            onOpenReminders={() => setIsRemindersSheetOpen(true)}
+            onOpenRecovery={() => setIsRecoverySheetOpen(true)}
+          />
+        </div>
 
       </div>
 
@@ -791,22 +806,24 @@ function GoalsPageContent() {
           </div>
 
           <div className="space-y-1.5">
-            <label className="text-xs font-heading font-black text-foreground">Age (Years)</label>
+            <label htmlFor="profile-age-input" className="text-xs font-heading font-black text-foreground">Age (Years)</label>
             <input
+              id="profile-age-input"
               type="number"
               min={1}
               max={120}
               value={ageVal}
               onChange={(e) => setAgeVal(e.target.value)}
-              className="w-full bg-card rounded-xl border border-border px-4 py-2.5 text-base font-bold text-foreground shadow-xs outline-none focus:border-foreground"
+              className="w-full bg-card rounded-xl border border-border px-4 py-2.5 text-base font-bold text-foreground shadow-xs outline-none focus-visible:ring-2 focus-visible:ring-[#161514] dark:focus-visible:ring-[#CEF431] focus:border-foreground"
               placeholder="Enter your age"
             />
           </div>
 
           <div className="space-y-1.5">
-            <label className="text-xs font-heading font-black text-foreground">Current Weight</label>
+            <label htmlFor="profile-weight-input" className="text-xs font-heading font-black text-foreground">Current Weight</label>
             <div className="flex gap-2">
               <input
+                id="profile-weight-input"
                 type="number"
                 step="0.1"
                 min={1}
@@ -816,7 +833,7 @@ function GoalsPageContent() {
                   setWeightVal(e.target.value);
                   setProfileForm({ ...profileForm, weight: `${e.target.value} ${weightUnit}` });
                 }}
-                className="flex-1 bg-card rounded-xl border border-border px-4 py-2.5 text-base font-bold text-foreground shadow-xs outline-none focus:border-foreground"
+                className="flex-1 bg-card rounded-xl border border-border px-4 py-2.5 text-base font-bold text-foreground shadow-xs outline-none focus-visible:ring-2 focus-visible:ring-[#161514] dark:focus-visible:ring-[#CEF431] focus:border-foreground"
                 placeholder="Enter weight"
                 required
               />
@@ -1136,10 +1153,11 @@ function GoalsPageContent() {
             </div>
             <input
               type="text"
+              aria-label="Custom reminder time"
               placeholder="Or custom: e.g. 08:00 AM"
               value={editHabitDesc}
               onChange={(e) => setEditHabitDesc(e.target.value)}
-              className="w-full bg-card rounded-xl border border-border px-4 py-2 text-base font-bold text-foreground shadow-xs outline-none focus:border-foreground mt-1"
+              className="w-full bg-card rounded-xl border border-border px-4 py-2 text-base font-bold text-foreground shadow-xs outline-none focus-visible:ring-2 focus-visible:ring-[#161514] dark:focus-visible:ring-[#CEF431] focus:border-foreground mt-1"
             />
           </div>
 

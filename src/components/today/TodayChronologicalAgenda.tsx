@@ -257,11 +257,13 @@ export const TodayChronologicalAgenda = React.memo(function TodayChronologicalAg
   // Render a clean, bulletproof checklist item with natural wrapping and sub-row metadata (Apple / Things 3 pattern)
   const renderChecklistRow = (item: AgendaItem) => {
     return (
-      <div
+      <button
         key={item.id}
+        type="button"
         onClick={() => handleItemToggle(item)}
+        aria-pressed={item.isCompleted}
         className={cn(
-          "group flex items-start sm:items-center justify-between gap-3 px-3 py-2.5 rounded-xl transition-all cursor-pointer select-none",
+          "w-full text-left group flex items-start sm:items-center justify-between gap-3 px-3 py-2.5 rounded-xl transition-colors cursor-pointer select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#161514] dark:focus-visible:ring-[#CEF431]",
           item.isCompleted
             ? "opacity-60 hover:opacity-80"
             : "hover:bg-black/4 dark:hover:bg-white/4 active:scale-[0.99]"
@@ -269,11 +271,10 @@ export const TodayChronologicalAgenda = React.memo(function TodayChronologicalAg
       >
         <div className="flex items-start sm:items-center gap-2.5 sm:gap-3 min-w-0 flex-1">
           {/* 24px Rounded Checkbox (Physical tactile feel) */}
-          <button
-            type="button"
-            aria-label={`Toggle ${item.title}`}
+          <span
+            aria-hidden="true"
             className={cn(
-              "size-5.5 sm:size-6 rounded-md border-2 flex items-center justify-center transition-all shrink-0 active:scale-95 mt-0.5 sm:mt-0",
+              "size-5.5 sm:size-6 rounded-md border-2 flex items-center justify-center transition-colors shrink-0 active:scale-95 mt-0.5 sm:mt-0",
               item.isCompleted
                 ? "bg-[#161514] border-[#161514] text-[#CEF431] dark:bg-[#CEF431] dark:border-[#CEF431] dark:text-[#161514]"
                 : "border-[#161514]/30 dark:border-white/30 bg-transparent group-hover:border-[#161514] dark:group-hover:border-white"
@@ -282,7 +283,7 @@ export const TodayChronologicalAgenda = React.memo(function TodayChronologicalAg
             {item.isCompleted && (
               <Check className="size-3.5 stroke-[3] animate-in zoom-in-75 duration-150" />
             )}
-          </button>
+          </span>
 
           {/* Contextual Emoji / Icon */}
           <span className="text-base select-none shrink-0 mt-0.5 sm:mt-0" aria-hidden="true">
@@ -341,7 +342,7 @@ export const TodayChronologicalAgenda = React.memo(function TodayChronologicalAg
             </span>
           )}
         </div>
-      </div>
+      </button>
     );
   };
 

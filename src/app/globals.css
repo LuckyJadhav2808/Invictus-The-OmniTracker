@@ -130,9 +130,9 @@
   --secondary: #F1EFEA;
   --secondary-foreground: #161514;
   --muted: #F1EFEA;
-  --muted-foreground: #8C8882;
+  --muted-foreground: #6B6B6B;
   --accent: #03D26F;
-  --accent-foreground: #FFFFFF;
+  --accent-foreground: #161514;
   --destructive: #EF4444;
   --destructive-foreground: #FFFFFF;
   --border: #E8E5DF;
@@ -204,7 +204,7 @@
   --muted: #252321;
   --muted-foreground: #A8A29E;
   --accent: #03D26F;
-  --accent-foreground: #FFFFFF;
+  --accent-foreground: #161514;
   --destructive: #EF4444;
   --destructive-foreground: #FFFFFF;
   --border: #2A2724;
@@ -548,36 +548,63 @@ html[data-color-theme="cobalt"] .dark {
   box-shadow: 1px 1px 0px 0px #161514;
 }
 
-/* Dark Mode Neobrutalist Cards & Buttons (Obsidian Ink Surfaces + Pure Black Depth) */
+.neo-btn:focus-visible,
+.neo-button:focus-visible {
+  outline: 2px solid #161514;
+  outline-offset: 2px;
+}
+
+.neo-surface-quiet {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-hairline);
+  border-radius: 1rem;
+  box-shadow: var(--shadow-xs);
+}
+
+/* Dark Mode Neobrutalist Cards & Buttons (Obsidian Ink Surfaces + Tactile Edge Contrast) */
 .dark .neo-card {
   background-color: #1C1A18;
-  border-color: #383531;
-  box-shadow: 3px 3px 0px 0px #000000;
+  border-color: #44403B;
+  box-shadow: 3px 3px 0px 0px #000000, inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
 }
 
 .dark .neo-card:hover {
   transform: translate(-1px, -1px);
-  box-shadow: 4px 4px 0px 0px #000000;
+  border-color: #57524C;
+  box-shadow: 4px 4px 0px 0px #000000, inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
+}
+
+.dark .neo-surface-quiet {
+  background-color: #1C1A18;
+  border-color: #2A2724;
+  box-shadow: none;
 }
 
 .dark .neo-card-flat {
   background-color: #1C1A18;
-  border-color: #383531;
-  box-shadow: 3px 3px 0px 0px #000000;
+  border-color: #44403B;
+  box-shadow: 3px 3px 0px 0px #000000, inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
 }
 
 .dark .neo-btn,
 .dark .neo-button {
   background-color: #1C1A18;
   color: #FAF8F5;
-  border-color: #383531;
-  box-shadow: 3px 3px 0px 0px #000000;
+  border-color: #44403B;
+  box-shadow: 3px 3px 0px 0px #000000, inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
 }
 
 .dark .neo-btn:hover,
 .dark .neo-button:hover {
   transform: translate(-1px, -1px);
-  box-shadow: 4px 4px 0px 0px #000000;
+  border-color: #57524C;
+  box-shadow: 4px 4px 0px 0px #000000, inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
+}
+
+.dark .neo-btn:focus-visible,
+.dark .neo-button:focus-visible {
+  outline: 2px solid #CEF431;
+  outline-offset: 2px;
 }
 
 .dark .neo-btn:active,

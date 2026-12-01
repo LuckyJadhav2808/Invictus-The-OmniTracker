@@ -915,11 +915,20 @@ export function GymRoutineTracker() {
               return (
                 <div
                   key={ex.id}
+                  role="button"
+                  tabIndex={0}
+                  aria-expanded={false}
                   className={cn(
-                    "bg-white dark:bg-[#1C1A18] hover:bg-[#FAF8F5] dark:hover:bg-[#23201D] rounded-2xl p-3.5 border border-[#E8E5DF] dark:border-[#2A2724] transition-all shadow-none cursor-pointer select-none",
+                    "bg-white dark:bg-[#1C1A18] hover:bg-[#FAF8F5] dark:hover:bg-[#23201D] rounded-2xl p-3.5 border border-[#E8E5DF] dark:border-[#2A2724] transition-colors shadow-none cursor-pointer select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#161514] dark:focus-visible:ring-[#CEF431]",
                     isCompleted && "bg-emerald-50/50 dark:bg-emerald-950/20 border-[#03D26F]/30"
                   )}
                   onClick={() => toggleCollapse(ex.id)}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                      e.preventDefault();
+                      toggleCollapse(ex.id);
+                    }
+                  }}
                 >
                   <div className="space-y-2.5">
                     {/* Top Row: Icon + Full Exercise Name + Expand Chevron */}
@@ -1011,15 +1020,17 @@ export function GymRoutineTracker() {
                 <div className="space-y-2">
                   {/* Top line: Full Exercise Name + Actions (Edit, Delete, Collapse) */}
                   <div className="flex items-start justify-between gap-2">
-                    <div
+                    <button
+                      type="button"
                       onClick={() => toggleCollapse(ex.id)}
-                      className="cursor-pointer select-none min-w-0 flex-1"
+                      aria-expanded={true}
+                      className="text-left cursor-pointer select-none min-w-0 flex-1 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#161514] dark:focus-visible:ring-[#CEF431]"
                       title="Click to collapse"
                     >
                       <h5 className="font-semibold text-sm sm:text-base text-[#161514] dark:text-white leading-snug break-words">
                         {ex.name}
                       </h5>
-                    </div>
+                    </button>
 
                     <div className="flex items-center gap-1.5 shrink-0">
                       <button

@@ -399,12 +399,15 @@ export function GymChoiceModal({
                     return (
                       <div key={item.id} className="pb-2">
                         <div
-                          onClick={() => onSelectExerciseFromLibrary(item)}
                           onMouseEnter={() => setFocusedExercise(item)}
                           onTouchStart={() => setFocusedExercise(item)}
-                          className="p-2.5 rounded-xl bg-white dark:bg-[#1C1A18] hover:bg-[#FAF8F5] dark:hover:bg-[#252321] border border-[#E8E5DF] dark:border-[#2A2724] cursor-pointer transition-all flex items-center justify-between gap-2.5 shadow-xs active:translate-y-0.5 group"
+                          className="p-2.5 rounded-xl bg-white dark:bg-[#1C1A18] hover:bg-[#FAF8F5] dark:hover:bg-[#252321] border border-[#E8E5DF] dark:border-[#2A2724] transition-colors flex items-center justify-between gap-2.5 shadow-xs group"
                         >
-                          <div className="flex items-center gap-2.5 min-w-0">
+                          <button
+                            type="button"
+                            onClick={() => onSelectExerciseFromLibrary(item)}
+                            className="flex items-center gap-2.5 min-w-0 flex-1 text-left cursor-pointer rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#161514] dark:focus-visible:ring-[#CEF431]"
+                          >
                             {thumbUrl ? (
                               <div className="h-11 w-11 rounded-lg bg-[#242220] border border-[#E8E5DF] dark:border-[#2A2724] overflow-hidden shrink-0 flex items-center justify-center">
                                 {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -436,7 +439,7 @@ export function GymChoiceModal({
                                 </span>
                               </div>
                             </div>
-                          </div>
+                          </button>
 
                           <div className="flex items-center gap-1.5 shrink-0">
                             {onViewGuide && (

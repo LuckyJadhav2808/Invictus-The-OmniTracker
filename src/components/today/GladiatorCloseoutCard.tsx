@@ -210,6 +210,7 @@ export function GladiatorCloseoutCard({
         <div className="flex items-center gap-2">
           <input
             type="text"
+            aria-label="Closing reflection note"
             value={reflectionNote}
             onChange={(e) => onChangeNote?.(e.target.value)}
             onKeyDown={(e) => {
@@ -218,7 +219,7 @@ export function GladiatorCloseoutCard({
               }
             }}
             placeholder="Add a closing reflection or note for today..."
-            className="flex-1 bg-[#FAF8F5] dark:bg-[#1C1A18] border border-[#161514]/30 dark:border-[#FAF8F5]/30 rounded-lg px-2.5 py-1.5 text-xs text-[#161514] dark:text-[#FAF8F5] font-medium placeholder:text-[#161514]/40 dark:placeholder:text-[#FAF8F5]/40 focus:outline-none focus:border-[#161514] dark:focus:border-[#CEF431]"
+            className="flex-1 bg-[#FAF8F5] dark:bg-[#1C1A18] border border-[#161514]/30 dark:border-[#FAF8F5]/30 rounded-lg px-2.5 py-1.5 text-xs text-[#161514] dark:text-[#FAF8F5] font-medium placeholder:text-[#161514]/40 dark:placeholder:text-[#FAF8F5]/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#161514] dark:focus-visible:ring-[#CEF431] focus:border-[#161514] dark:focus:border-[#CEF431]"
           />
           <button
             type="button"
