@@ -578,9 +578,10 @@ export function BankSmsSettingsSection() {
               </div>
               <textarea
                 rows={3}
+                aria-label="Test bank SMS input"
                 value={testSmsText}
                 onChange={(e) => setTestSmsText(e.target.value)}
-                className="w-full bg-[#FAF8F5] dark:bg-[#1C1A18] border border-[#E8E5DF] dark:border-[#2A2724] rounded-xl p-2.5 text-xs font-mono text-[#161514] dark:text-[#FAF8F5] focus:outline-none shadow-xs"
+                className="w-full bg-[#FAF8F5] dark:bg-[#1C1A18] border border-[#E8E5DF] dark:border-[#2A2724] rounded-xl p-2.5 text-xs font-mono text-[#161514] dark:text-[#FAF8F5] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#161514] dark:focus-visible:ring-[#CEF431] shadow-xs"
                 placeholder="Paste bank SMS text here..."
               />
 

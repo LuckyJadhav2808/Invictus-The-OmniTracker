@@ -11,18 +11,8 @@ import {
   Mail,
   Lock,
   User,
-  CheckCircle2,
   ShieldCheck,
-  Zap,
-  Flame,
-  Wallet,
-  Sparkles,
   ArrowRight,
-  Dumbbell,
-  Receipt,
-  TrendingUp,
-  Activity,
-  Heart,
 } from "lucide-react";
 import { useAuth } from "@/components/shared/AuthProvider";
 import { InvictusLogo } from "@/components/shared/InvictusLogo";
@@ -103,163 +93,48 @@ function LoginForm() {
   return (
     <div className="w-full max-w-5xl mx-auto flex flex-col justify-center items-center py-2 sm:py-4 px-2 sm:px-4">
       <div className="w-full grid grid-cols-1 md:grid-cols-12 gap-4 lg:gap-8 items-center">
-        {/* ─── DESKTOP/TABLET LEFT SHOWCASE (VISIBLE ON MD+ SCREENS) ─── */}
-        <div className="hidden md:flex md:col-span-6 lg:col-span-7 flex-col space-y-3.5 text-left">
-          {/* Brand Monolith Header */}
-          <div className="space-y-1.5">
+        {/* ─── DESKTOP/TABLET LEFT BRAND ANCHOR (VISIBLE ON MD+ SCREENS) ─── */}
+        <div className="hidden md:flex md:col-span-6 lg:col-span-7 flex-col space-y-4 text-left">
+          <div className="space-y-2">
             <div className="flex items-center gap-2">
               <InvictusLogo size="sm" variant="full" href="/" />
-              <span className="inline-flex items-center gap-1.5 bg-[#CEF431] text-[#161514] text-[10px] font-mono font-black uppercase px-2 py-0.5 rounded-full border border-[#161514] shadow-[1px_1px_0px_0px_#161514]">
-                <span className="size-1.5 rounded-full bg-[#161514] animate-pulse" />
-                v{APP_VERSION_CONFIG.version} • Offline-First OS
+              <span className="inline-flex items-center bg-[#CEF431] text-[#161514] text-[10px] font-mono font-black uppercase px-2 py-0.5 rounded-full border border-[#161514]">
+                v{APP_VERSION_CONFIG.version} · Offline-First
               </span>
             </div>
 
             <h1 className="font-heading font-black text-2xl lg:text-3xl text-[#161514] dark:text-[#FAF8F5] tracking-tight leading-tight">
-              Life, habits & money.
-              <span className="block text-[#6B6B6B] dark:text-[#A8A29E] text-lg lg:text-xl font-bold">
+              Life, habits &amp; money.
+              <span className="block text-[#6B6B6B] dark:text-[#A8A29E] text-lg lg:text-xl font-bold mt-0.5">
                 In one focused cockpit.
               </span>
             </h1>
           </div>
 
-          {/* Strobi Companion Dialogue Stage */}
-          <div className="p-3 rounded-2xl bg-[#FAF8F5] dark:bg-[#161514] border-2 border-[#161514] dark:border-[#383531] shadow-[2.5px_2.5px_0px_0px_#161514] dark:shadow-[2.5px_2.5px_0px_0px_#000000] flex items-center gap-3">
+          {/* Strobi Companion */}
+          <div className="p-3.5 rounded-2xl bg-[#FAF8F5] dark:bg-[#161514] border border-[#E8E5DF] dark:border-[#2A2724] flex items-center gap-3.5 max-w-md">
             <div className="shrink-0">
               <StrobiCompanion size={44} gear="gladiator" state="idle" />
             </div>
-            <div className="text-left space-y-0.5">
-              <div className="flex items-center gap-1.5">
-                <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#161514] dark:text-[#FAF8F5] block">
-                  ✨ Strobi Companion
-                </span>
-                <span className="text-[9px] font-mono font-black px-1.5 py-0.2 bg-[#CEF431] text-[#161514] rounded">
-                  ONLINE
-                </span>
-              </div>
-              <p className="text-xs font-heading font-medium text-[#6B6B6B] dark:text-[#A8A29E] leading-snug">
-                &ldquo;Ready to conquer today? 1-Tap Offline Guest lets you explore without creating an account.&rdquo;
-              </p>
-            </div>
-          </div>
-
-          {/* 2x2 Bento Engine Cards */}
-          <div className="grid grid-cols-2 gap-2.5">
-            {/* Tile 1: Today Command */}
-            <div className="bg-[#FAF8F5] dark:bg-[#161514] border-2 border-[#161514] dark:border-[#383531] rounded-xl p-2.5 shadow-[2px_2px_0px_0px_#161514] dark:shadow-[2px_2px_0px_0px_#000000] space-y-1">
-              <div className="flex items-center justify-between">
-                <span className="text-[10px] font-mono font-black uppercase tracking-wider text-[#161514] dark:text-[#FAF8F5] flex items-center gap-1.5">
-                  <CheckCircle2 className="size-3 text-[#03D26F]" />
-                  <span>Today Cockpit</span>
-                </span>
-                <span className="text-[9px] font-mono font-bold px-1.5 py-0.2 bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-400 rounded">
-                  7-Day Arc
-                </span>
-              </div>
-              <p className="text-[10.5px] font-mono text-[#6B6B6B] dark:text-[#A8A29E]">
-                3-second logging & live activity dock
-              </p>
-            </div>
-
-            {/* Tile 2: Habits & Gym */}
-            <div className="bg-[#FAF8F5] dark:bg-[#161514] border-2 border-[#161514] dark:border-[#383531] rounded-xl p-2.5 shadow-[2px_2px_0px_0px_#161514] dark:shadow-[2px_2px_0px_0px_#000000] space-y-1">
-              <div className="flex items-center justify-between">
-                <span className="text-[10px] font-mono font-black uppercase tracking-wider text-[#161514] dark:text-[#FAF8F5] flex items-center gap-1.5">
-                  <Flame className="size-3 text-[#F59E0B]" />
-                  <span>Habits & Gym</span>
-                </span>
-                <span className="text-[9px] font-mono font-bold px-1.5 py-0.2 bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-400 rounded">
-                  Anatomy
-                </span>
-              </div>
-              <p className="text-[10.5px] font-mono text-[#6B6B6B] dark:text-[#A8A29E]">
-                Muscle telemetry & streak protection
-              </p>
-            </div>
-
-            {/* Tile 3: Tasks Engine */}
-            <div className="bg-[#FAF8F5] dark:bg-[#161514] border-2 border-[#161514] dark:border-[#383531] rounded-xl p-2.5 shadow-[2px_2px_0px_0px_#161514] dark:shadow-[2px_2px_0px_0px_#000000] space-y-1">
-              <div className="flex items-center justify-between">
-                <span className="text-[10px] font-mono font-black uppercase tracking-wider text-[#161514] dark:text-[#FAF8F5] flex items-center gap-1.5">
-                  <Zap className="size-3 text-[#5B7FE5]" />
-                  <span>Tasks Engine</span>
-                </span>
-                <span className="text-[9px] font-mono font-bold px-1.5 py-0.2 bg-blue-100 text-blue-800 dark:bg-blue-950 dark:text-blue-400 rounded">
-                  P1 Priority
-                </span>
-              </div>
-              <p className="text-[10.5px] font-mono text-[#6B6B6B] dark:text-[#A8A29E]">
-                Zero-friction kanban & flow state
-              </p>
-            </div>
-
-            {/* Tile 4: Cashflow Ledger */}
-            <div className="bg-[#FAF8F5] dark:bg-[#161514] border-2 border-[#161514] dark:border-[#383531] rounded-xl p-2.5 shadow-[2px_2px_0px_0px_#161514] dark:shadow-[2px_2px_0px_0px_#000000] space-y-1">
-              <div className="flex items-center justify-between">
-                <span className="text-[10px] font-mono font-black uppercase tracking-wider text-[#161514] dark:text-[#FAF8F5] flex items-center gap-1.5">
-                  <Wallet className="size-3 text-[#10B981]" />
-                  <span>Cashflow</span>
-                </span>
-                <span className="text-[9px] font-mono font-bold px-1.5 py-0.2 bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-400 rounded">
-                  Safe Spend
-                </span>
-              </div>
-              <p className="text-[10.5px] font-mono text-[#6B6B6B] dark:text-[#A8A29E]">
-                Belanje envelopes & receipt OCR
-              </p>
-            </div>
-          </div>
-
-          {/* Privacy Guarantee */}
-          <div className="flex items-center gap-2 text-[11px] font-mono text-[#6B6B6B] dark:text-[#A8A29E]">
-            <ShieldCheck className="size-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
-            <span>100% On-Device & Encrypted • Zero cloud surveillance</span>
+            <p className="text-xs font-heading font-semibold text-[#161514] dark:text-[#FAF8F5] leading-snug">
+              Start immediately with 1-Tap Offline Guest, or sign in to sync your encrypted vault.
+            </p>
           </div>
         </div>
 
         {/* ─── AUTH COCKPIT CARD (BENCHMARK MOBILE + DESKTOP DESIGN) ─── */}
-        <div className="col-span-1 md:col-span-6 lg:col-span-5 w-full max-w-sm sm:max-w-md mx-auto space-y-2">
-          {/* Mobile Mascot & Header Hero (Fills the blank space with benchmark personality) */}
-          <div className="flex md:hidden flex-col items-center text-center space-y-1 mb-1">
+        <div className="col-span-1 md:col-span-6 lg:col-span-5 w-full max-w-sm sm:max-w-md mx-auto space-y-2.5">
+          {/* Mobile Compact Header */}
+          <div className="flex md:hidden items-center justify-between px-1">
             <div className="flex items-center gap-2">
               <InvictusLogo size="sm" variant="icon-only" href="/" />
               <span className="font-heading font-black text-lg tracking-tight text-[#161514] dark:text-[#FAF8F5]">
-                INVICTUS
-              </span>
-              <span className="inline-flex items-center gap-1 bg-[#CEF431] text-[#161514] text-[9px] font-mono font-black uppercase px-2 py-0.2 rounded-full border border-[#161514] shadow-xs">
-                v{APP_VERSION_CONFIG.version}
+                Invictus
               </span>
             </div>
-
-            {/* Mascot Banner with Speech Bubble */}
-            <div className="w-full flex items-center justify-center gap-2.5 px-2 py-1 bg-[#FAF8F5] dark:bg-[#1C1A18] rounded-xl border border-[#161514] dark:border-[#383531] shadow-[1.5px_1.5px_0px_0px_#161514] dark:shadow-[1.5px_1.5px_0px_0px_#000000]">
-              <div className="shrink-0">
-                <StrobiCompanion size={32} gear="gladiator" state="idle" />
-              </div>
-              <span className="text-[11px] font-heading font-bold text-[#161514] dark:text-[#FAF8F5] text-left">
-                &ldquo;Ready to conquer today, Gladiator?&rdquo;
-              </span>
-            </div>
-
-            {/* Horizontal Mini Telemetry Ticker (Benchmark Apps feature bar) */}
-            <div className="w-full flex items-center justify-between gap-1 pt-0.5 text-[9.5px] font-mono">
-              <span className="flex items-center gap-1 bg-white dark:bg-[#201D1A] px-2 py-0.5 rounded border border-[#E8E5DF] dark:border-[#383531] text-[#161514] dark:text-[#FAF8F5]">
-                <Flame className="size-2.5 text-[#F59E0B]" />
-                <span>Habits</span>
-              </span>
-              <span className="flex items-center gap-1 bg-white dark:bg-[#201D1A] px-2 py-0.5 rounded border border-[#E8E5DF] dark:border-[#383531] text-[#161514] dark:text-[#FAF8F5]">
-                <Zap className="size-2.5 text-[#5B7FE5]" />
-                <span>Tasks</span>
-              </span>
-              <span className="flex items-center gap-1 bg-white dark:bg-[#201D1A] px-2 py-0.5 rounded border border-[#E8E5DF] dark:border-[#383531] text-[#161514] dark:text-[#FAF8F5]">
-                <Wallet className="size-2.5 text-[#10B981]" />
-                <span>Money</span>
-              </span>
-              <span className="flex items-center gap-1 bg-white dark:bg-[#201D1A] px-2 py-0.5 rounded border border-[#E8E5DF] dark:border-[#383531] text-[#161514] dark:text-[#FAF8F5]">
-                <ShieldCheck className="size-2.5 text-emerald-600" />
-                <span>Private</span>
-              </span>
-            </div>
+            <span className="inline-flex items-center bg-[#CEF431] text-[#161514] text-[10px] font-mono font-black px-2 py-0.5 rounded-full border border-[#161514]">
+              v{APP_VERSION_CONFIG.version}
+            </span>
           </div>
 
           {/* Main Auth Cockpit Container */}
@@ -283,7 +158,7 @@ function LoginForm() {
             <button
               type="button"
               onClick={handleGuestLogin}
-              className="w-full flex items-center justify-between py-2.5 px-3.5 rounded-xl bg-[#CEF431] hover:bg-[#bfe628] text-[#161514] text-xs font-heading font-black uppercase tracking-wider border-2 border-[#161514] shadow-[2.5px_2.5px_0px_0px_#161514] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none transition-all cursor-pointer group"
+              className="w-full flex items-center justify-between py-2.5 px-3.5 rounded-xl bg-[#CEF431] hover:bg-[#bfe628] text-[#161514] text-xs font-heading font-black uppercase tracking-wider border-2 border-[#161514] shadow-[2.5px_2.5px_0px_0px_#161514] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none transition-[transform,background-color,box-shadow] cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#161514] focus-visible:ring-offset-2"
             >
               <div className="flex items-center gap-2">
                 <Compass className="size-4 stroke-[2.5]" />
@@ -310,7 +185,7 @@ function LoginForm() {
                 type="button"
                 onClick={() => setActiveTab("login")}
                 className={cn(
-                  "py-1.5 text-xs font-heading font-black uppercase tracking-wider rounded-lg transition-all cursor-pointer flex items-center justify-center gap-1.5",
+                  "py-1.5 text-xs font-heading font-black uppercase tracking-wider rounded-lg transition-colors cursor-pointer flex items-center justify-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#161514] dark:focus-visible:ring-[#CEF431]",
                   activeTab === "login"
                     ? "bg-[#161514] text-white dark:bg-[#FAF8F5] dark:text-[#161514] shadow-xs"
                     : "text-[#6B6B6B] dark:text-[#A8A29E] hover:text-[#161514] dark:hover:text-[#FAF8F5]"
@@ -323,7 +198,7 @@ function LoginForm() {
                 type="button"
                 onClick={() => setActiveTab("signup")}
                 className={cn(
-                  "py-1.5 text-xs font-heading font-black uppercase tracking-wider rounded-lg transition-all cursor-pointer flex items-center justify-center gap-1.5",
+                  "py-1.5 text-xs font-heading font-black uppercase tracking-wider rounded-lg transition-colors cursor-pointer flex items-center justify-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#161514] dark:focus-visible:ring-[#CEF431]",
                   activeTab === "signup"
                     ? "bg-[#161514] text-white dark:bg-[#FAF8F5] dark:text-[#161514] shadow-xs"
                     : "text-[#6B6B6B] dark:text-[#A8A29E] hover:text-[#161514] dark:hover:text-[#FAF8F5]"
@@ -353,7 +228,7 @@ function LoginForm() {
                     onChange={(e) => setName(e.target.value)}
                     placeholder="e.g. Alex Morgan"
                     required
-                    className="w-full bg-[#FAF8F5] dark:bg-[#1C1A18] rounded-xl border border-[#161514] dark:border-[#2A2724] px-3 py-1.5 sm:py-2 text-xs font-mono font-medium text-[#161514] dark:text-[#FAF8F5] placeholder:text-[#A8A29E] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#161514] dark:focus-visible:ring-[#CEF431] focus:border-[#CEF431] dark:focus:border-[#CEF431] transition-colors"
+                    className="w-full bg-[#FAF8F5] dark:bg-[#1C1A18] rounded-xl border border-[#161514] dark:border-[#2A2724] px-3 py-1.5 sm:py-2 text-base sm:text-sm font-mono font-medium text-[#161514] dark:text-[#FAF8F5] placeholder:text-[#A8A29E] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#161514] dark:focus-visible:ring-[#CEF431] focus:border-[#CEF431] dark:focus:border-[#CEF431] transition-colors"
                   />
                 </div>
               )}
@@ -375,7 +250,7 @@ function LoginForm() {
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="you@example.com"
                   required
-                  className="w-full bg-[#FAF8F5] dark:bg-[#1C1A18] rounded-xl border border-[#161514] dark:border-[#2A2724] px-3 py-1.5 sm:py-2 text-xs font-mono font-medium text-[#161514] dark:text-[#FAF8F5] placeholder:text-[#A8A29E] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#161514] dark:focus-visible:ring-[#CEF431] focus:border-[#CEF431] dark:focus:border-[#CEF431] transition-colors"
+                  className="w-full bg-[#FAF8F5] dark:bg-[#1C1A18] rounded-xl border border-[#161514] dark:border-[#2A2724] px-3 py-1.5 sm:py-2 text-base sm:text-sm font-mono font-medium text-[#161514] dark:text-[#FAF8F5] placeholder:text-[#A8A29E] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#161514] dark:focus-visible:ring-[#CEF431] focus:border-[#CEF431] dark:focus:border-[#CEF431] transition-colors"
                 />
               </div>
 
@@ -396,12 +271,12 @@ function LoginForm() {
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder={activeTab === "signup" ? "Min 4 characters" : "Your password"}
                     required
-                    className="w-full bg-[#FAF8F5] dark:bg-[#1C1A18] rounded-xl border border-[#161514] dark:border-[#2A2724] px-3 py-1.5 sm:py-2 text-xs font-mono font-medium text-[#161514] dark:text-[#FAF8F5] placeholder:text-[#A8A29E] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#161514] dark:focus-visible:ring-[#CEF431] focus:border-[#CEF431] dark:focus:border-[#CEF431] transition-colors pr-9"
+                    className="w-full bg-[#FAF8F5] dark:bg-[#1C1A18] rounded-xl border border-[#161514] dark:border-[#2A2724] px-3 py-1.5 sm:py-2 text-base sm:text-sm font-mono font-medium text-[#161514] dark:text-[#FAF8F5] placeholder:text-[#A8A29E] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#161514] dark:focus-visible:ring-[#CEF431] focus:border-[#CEF431] dark:focus:border-[#CEF431] transition-colors pr-9"
                   />
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
-                    className="absolute right-2 top-1/2 -translate-y-1/2 p-1 text-[#6B6B6B] dark:text-[#A8A29E] hover:text-[#161514] dark:hover:text-[#FAF8F5] cursor-pointer"
+                    className="absolute right-2 top-1/2 -translate-y-1/2 p-1 text-[#6B6B6B] dark:text-[#A8A29E] hover:text-[#161514] dark:hover:text-[#FAF8F5] cursor-pointer rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#161514] dark:focus-visible:ring-[#CEF431]"
                     aria-label={showPassword ? "Hide password" : "Show password"}
                   >
                     {showPassword ? <EyeOff className="size-3.5" /> : <Eye className="size-3.5" />}
@@ -412,7 +287,7 @@ function LoginForm() {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full py-2.5 rounded-xl bg-[#161514] hover:bg-[#2A2826] text-white dark:bg-[#FAF8F5] dark:text-[#161514] dark:hover:bg-[#E8E5DF] font-heading font-black text-xs uppercase tracking-wider border-2 border-[#161514] dark:border-[#FAF8F5] shadow-[2.5px_2.5px_0px_0px_#161514] dark:shadow-[2.5px_2.5px_0px_0px_#FAF8F5] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 mt-1"
+                className="w-full py-2.5 rounded-xl bg-[#161514] hover:bg-[#2A2826] text-white dark:bg-[#FAF8F5] dark:text-[#161514] dark:hover:bg-[#E8E5DF] font-heading font-black text-xs uppercase tracking-wider border-2 border-[#161514] dark:border-[#FAF8F5] shadow-[2.5px_2.5px_0px_0px_#161514] dark:shadow-[2.5px_2.5px_0px_0px_#FAF8F5] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none transition-[transform,background-color,box-shadow] flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 mt-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#161514] dark:focus-visible:ring-[#CEF431] focus-visible:ring-offset-2"
               >
                 {loading ? (
                   <span className="flex items-center gap-2">
@@ -433,18 +308,19 @@ function LoginForm() {
               </button>
             </form>
 
-            {/* Quick Demo Fill Helper */}
-            <div className="pt-1.5 flex items-center justify-between text-[10px] text-[#6B6B6B] dark:text-[#A8A29E] border-t border-[#161514]/10 dark:border-[#2A2724]">
-              <span className="font-medium">Testing locally?</span>
-              <button
-                type="button"
-                onClick={handleFillDemo}
-                className="text-[10px] font-mono font-bold text-[#161514] dark:text-[#FAF8F5] hover:underline cursor-pointer flex items-center gap-1"
-              >
-                <Sparkles className="size-2.5 text-[#F59E0B]" />
-                <span>Fill Demo Credentials</span>
-              </button>
-            </div>
+            {/* Dev-only Demo Fill Helper */}
+            {process.env.NODE_ENV === "development" && (
+              <div className="pt-1.5 flex items-center justify-between text-[10px] text-[#6B6B6B] dark:text-[#A8A29E] border-t border-[#161514]/10 dark:border-[#2A2724]">
+                <span className="font-medium">Local dev?</span>
+                <button
+                  type="button"
+                  onClick={handleFillDemo}
+                  className="text-[10px] font-mono font-bold text-[#161514] dark:text-[#FAF8F5] hover:underline cursor-pointer rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#161514] dark:focus-visible:ring-[#CEF431]"
+                >
+                  Fill Demo Credentials
+                </button>
+              </div>
+            )}
           </div>
 
           {/* Security & Offline Footnote */}

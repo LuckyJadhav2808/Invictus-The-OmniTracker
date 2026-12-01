@@ -80,15 +80,17 @@ export function SettingsHeroSummary({
         {/* Right: Tactile Strobi Companion Miniature */}
         <div className="flex items-center gap-2 shrink-0">
           <div className="hidden sm:flex flex-col items-end text-right">
-            <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#8C8882] dark:text-[#A8A29E]">
-              Life Engine
+            <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#6B6B6B] dark:text-[#A8A29E]">
+              Storage Mode
             </span>
             <span className="text-xs font-heading font-black text-[#161514] dark:text-[#FAF8F5]">
-              100% Calibrated
+              {isGuest ? "Local-First" : "Cloud Synced"}
             </span>
           </div>
-          <div
-            className="cursor-pointer active:scale-95 transition-transform"
+          <button
+            type="button"
+            aria-label="Strobi companion"
+            className="cursor-pointer active:scale-95 transition-transform rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#161514] dark:focus-visible:ring-[#CEF431]"
             onClick={() => {
               soundFX.playPop();
               soundFX.vibrate(15);
@@ -96,7 +98,7 @@ export function SettingsHeroSummary({
             title="Strobi Engine Companion"
           >
             <StrobiCompanion gear="gladiator" state="idle" size={42} showAura={false} />
-          </div>
+          </button>
         </div>
       </div>
 

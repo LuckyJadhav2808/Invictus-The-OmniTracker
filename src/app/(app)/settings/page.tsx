@@ -1187,20 +1187,22 @@ export default function SettingsPage() {
                   <div className="bg-white dark:bg-[#161514] rounded-xl border border-[#E8E5DF] dark:border-[#2A2724] shadow-xs p-2.5 min-w-[65px]">
                     <input
                       type="text"
+                      aria-label="Wake-up hour"
                       maxLength={2}
                       value={wakeHour}
                       onChange={(e) => setWakeHour(e.target.value.padStart(2, "0").slice(-2))}
-                      className="w-full text-center text-2xl font-black text-[#161514] dark:text-[#FAF8F5] bg-transparent outline-none font-mono"
+                      className="w-full text-center text-2xl font-black text-[#161514] dark:text-[#FAF8F5] bg-transparent outline-none focus-visible:ring-2 focus-visible:ring-[#161514] dark:focus-visible:ring-[#CEF431] rounded-md font-mono"
                     />
                   </div>
                   <span className="text-2xl font-black text-[#161514] dark:text-[#FAF8F5]">:</span>
                   <div className="bg-white dark:bg-[#161514] rounded-xl border border-[#E8E5DF] dark:border-[#2A2724] shadow-xs p-2.5 min-w-[65px]">
                     <input
                       type="text"
+                      aria-label="Wake-up minute"
                       maxLength={2}
                       value={wakeMinute}
                       onChange={(e) => setWakeMinute(e.target.value.padStart(2, "0").slice(-2))}
-                      className="w-full text-center text-2xl font-black text-[#161514] dark:text-[#FAF8F5] bg-transparent outline-none font-mono"
+                      className="w-full text-center text-2xl font-black text-[#161514] dark:text-[#FAF8F5] bg-transparent outline-none focus-visible:ring-2 focus-visible:ring-[#161514] dark:focus-visible:ring-[#CEF431] rounded-md font-mono"
                     />
                   </div>
 
@@ -1442,28 +1444,32 @@ export default function SettingsPage() {
                   </h3>
                   <div className="space-y-3">
                     <div className="space-y-1.5">
-                      <label className="text-[10px] font-black uppercase tracking-widest text-[#161514]/70 dark:text-[#FAF8F5]/60">
+                      <label htmlFor="settings-new-password" className="text-[10px] font-black uppercase tracking-widest text-[#161514]/70 dark:text-[#FAF8F5]/60">
                         New Password
                       </label>
                       <input
+                        id="settings-new-password"
                         type="password"
+                        autoComplete="new-password"
                         value={newPassword}
                         onChange={(e) => setNewPassword(e.target.value)}
                         placeholder="Min 4 characters"
-                        className="w-full bg-[#FAF8F5] dark:bg-[#1C1A18] rounded-xl border border-[#E8E5DF] dark:border-[#2A2724] px-4 py-2.5 text-xs text-[#161514] dark:text-[#FAF8F5] outline-none font-bold transition-all shadow-xs"
+                        className="w-full bg-[#FAF8F5] dark:bg-[#1C1A18] rounded-xl border border-[#E8E5DF] dark:border-[#2A2724] px-4 py-2.5 text-xs text-[#161514] dark:text-[#FAF8F5] outline-none focus-visible:ring-2 focus-visible:ring-[#161514] dark:focus-visible:ring-[#CEF431] font-bold transition-colors shadow-xs"
                         required
                       />
                     </div>
                     <div className="space-y-1.5">
-                      <label className="text-[10px] font-black uppercase tracking-widest text-[#161514]/70 dark:text-[#FAF8F5]/60">
+                      <label htmlFor="settings-confirm-password" className="text-[10px] font-black uppercase tracking-widest text-[#161514]/70 dark:text-[#FAF8F5]/60">
                         Confirm Password
                       </label>
                       <input
+                        id="settings-confirm-password"
                         type="password"
+                        autoComplete="new-password"
                         value={confirmPassword}
                         onChange={(e) => setConfirmPassword(e.target.value)}
                         placeholder="Repeat new password"
-                        className="w-full bg-[#FAF8F5] dark:bg-[#1C1A18] rounded-xl border border-[#E8E5DF] dark:border-[#2A2724] px-4 py-2.5 text-xs text-[#161514] dark:text-[#FAF8F5] outline-none font-bold transition-all shadow-xs"
+                        className="w-full bg-[#FAF8F5] dark:bg-[#1C1A18] rounded-xl border border-[#E8E5DF] dark:border-[#2A2724] px-4 py-2.5 text-xs text-[#161514] dark:text-[#FAF8F5] outline-none focus-visible:ring-2 focus-visible:ring-[#161514] dark:focus-visible:ring-[#CEF431] font-bold transition-colors shadow-xs"
                         required
                       />
                     </div>
@@ -1780,15 +1786,16 @@ export default function SettingsPage() {
             Irreversible. Permanently purges all cloud habits, finances, tasks, and workouts.
           </p>
           <div className="space-y-1.5">
-            <label className="text-[10px] font-mono font-bold uppercase tracking-wider text-muted-foreground">
+            <label htmlFor="settings-delete-confirm" className="text-[10px] font-mono font-bold uppercase tracking-wider text-muted-foreground">
               Type &quot;DELETE&quot; to proceed:
             </label>
             <input
+              id="settings-delete-confirm"
               type="text"
               value={deleteConfirmText}
               onChange={(e) => setDeleteConfirmText(e.target.value)}
               placeholder="DELETE"
-              className="w-full rounded-xl border border-rose-300 dark:border-rose-900 bg-rose-50 dark:bg-rose-950/30 px-4 py-2.5 text-xs font-mono font-black text-rose-600 dark:text-rose-400 outline-none"
+              className="w-full rounded-xl border border-rose-300 dark:border-rose-900 bg-rose-50 dark:bg-rose-950/30 px-4 py-2.5 text-xs font-mono font-black text-rose-600 dark:text-rose-400 outline-none focus-visible:ring-2 focus-visible:ring-rose-600"
             />
           </div>
           <div className="flex gap-2 justify-end">
