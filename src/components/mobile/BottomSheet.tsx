@@ -52,9 +52,9 @@ export function BottomSheet({
         <Drawer.Content
           className={cn(
             "fixed bottom-0 left-0 right-0 z-50 flex flex-col rounded-t-3xl outline-none select-none",
-            "bg-[#FAF8F5] dark:bg-[#161514] text-[#161514] dark:text-[#FAF8F5]",
-            "border-t-2 border-x-2 border-[#161514] dark:border-[#38332E]",
-            "shadow-[0px_-6px_24px_rgba(0,0,0,0.18)] pb-[calc(1rem+env(safe-area-inset-bottom,0px))]",
+            "bg-[#FAF8F5] dark:bg-[#1C1A18] text-[#161514] dark:text-[#FAF8F5]",
+            "border-t border-x border-[#161514]/15 dark:border-[#2A2724]",
+            "shadow-[0px_-8px_28px_rgba(0,0,0,0.14)] dark:shadow-[0px_-8px_28px_rgba(0,0,0,0.55)] pb-[calc(1rem+env(safe-area-inset-bottom,0px))]",
             maxHeight,
             className
           )}

@@ -161,13 +161,13 @@ export default function AnalyticsHubPage() {
 
           {/* Quick Metrics */}
           <div className="flex flex-wrap items-center gap-2 sm:gap-3">
-            <div className="px-3 py-2 rounded-xl border-2 border-[#161514] dark:border-[#383531] bg-[#FAF8F5] dark:bg-[#252321] shadow-[2px_2px_0px_0px_#161514] dark:shadow-[2px_2px_0px_0px_#000000] text-center min-w-[70px]">
-              <span className="text-[9px] font-heading font-black uppercase text-[#161514]/60 dark:text-[#FAF8F5]/60 block leading-tight">Habits</span>
-              <span className="text-sm font-heading font-black text-[#161514] dark:text-[#FAF8F5]">{totalHabits}</span>
+            <div className="px-3 py-2 rounded-xl border border-border bg-card text-center min-w-[74px]">
+              <span className="text-[11px] font-heading font-bold text-muted-foreground block leading-tight">Habits</span>
+              <span className="text-sm font-heading font-black tabular-nums text-foreground">{totalHabits}</span>
             </div>
-            <div className="px-3 py-2 rounded-xl border-2 border-[#161514] dark:border-[#383531] bg-emerald-50 dark:bg-emerald-950/40 shadow-[2px_2px_0px_0px_#161514] dark:shadow-[2px_2px_0px_0px_#000000] text-center min-w-[70px]">
-              <span className="text-[9px] font-heading font-black uppercase text-emerald-800 dark:text-emerald-300 block leading-tight">Savings</span>
-              <span className="text-sm font-heading font-black text-emerald-950 dark:text-emerald-200 flex items-center justify-center gap-1">
+            <div className="px-3 py-2 rounded-xl border border-emerald-500/25 bg-emerald-50 dark:bg-emerald-950/35 text-center min-w-[74px]">
+              <span className="text-[11px] font-heading font-bold text-emerald-800 dark:text-emerald-300 block leading-tight">Savings</span>
+              <span className="text-sm font-heading font-black tabular-nums text-emerald-950 dark:text-emerald-200 flex items-center justify-center gap-1">
                 <Wallet className="size-3 text-emerald-700 dark:text-emerald-400" />
                 {currencySymbol}{netBalance.toLocaleString()}
               </span>
@@ -177,24 +177,24 @@ export default function AnalyticsHubPage() {
 
         {/* Tab Controls */}
         <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-          <TabsList className="bg-white dark:bg-[#1C1A18] rounded-2xl sm:rounded-3xl p-1.5 border-2 border-[#161514] dark:border-[#383531] shadow-[3px_3px_0px_0px_#161514] dark:shadow-[3px_3px_0px_0px_#000000] flex w-full max-w-[560px] mb-6 gap-1.5 overflow-x-auto no-scrollbar [mask-image:linear-gradient(to_right,black_calc(100%-20px),transparent)] sm:[mask-image:none] pr-4 sm:pr-1.5">
+          <TabsList className="bg-card rounded-2xl p-1 border border-border flex w-full max-w-[560px] mb-6 gap-1 overflow-x-auto no-scrollbar">
             <TabsTrigger
               value="goals"
-              className="flex-1 rounded-xl sm:rounded-2xl text-xs font-heading font-extrabold py-2 uppercase tracking-wider border-2 border-transparent transition-all cursor-pointer text-[#161514] dark:text-[#FAF8F5] data-[state=active]:bg-[#161514] dark:data-[state=active]:bg-[#CEF431] data-[state=active]:text-white dark:data-[state=active]:text-[#161514] data-[state=active]:border-[#161514] dark:data-[state=active]:border-[#CEF431] data-[state=active]:shadow-[1.5px_1.5px_0px_0px_#161514] dark:data-[state=active]:shadow-[1.5px_1.5px_0px_0px_#000000] flex items-center justify-center gap-1.5"
+              className="flex-1 rounded-xl text-xs font-heading font-bold py-2 tracking-wide transition-all cursor-pointer text-muted-foreground data-[state=active]:bg-[#161514] dark:data-[state=active]:bg-[#CEF431] data-[state=active]:text-[#CEF431] dark:data-[state=active]:text-[#161514] flex items-center justify-center gap-1.5"
             >
               <Flame className="size-3.5" />
               <span>Goals</span>
             </TabsTrigger>
             <TabsTrigger
               value="money"
-              className="flex-1 rounded-xl sm:rounded-2xl text-xs font-heading font-extrabold py-2 uppercase tracking-wider border-2 border-transparent transition-all cursor-pointer text-[#161514] dark:text-[#FAF8F5] data-[state=active]:bg-[#161514] dark:data-[state=active]:bg-[#CEF431] data-[state=active]:text-white dark:data-[state=active]:text-[#161514] data-[state=active]:border-[#161514] dark:data-[state=active]:border-[#CEF431] data-[state=active]:shadow-[1.5px_1.5px_0px_0px_#161514] dark:data-[state=active]:shadow-[1.5px_1.5px_0px_0px_#000000] flex items-center justify-center gap-1.5"
+              className="flex-1 rounded-xl text-xs font-heading font-bold py-2 tracking-wide transition-all cursor-pointer text-muted-foreground data-[state=active]:bg-[#161514] dark:data-[state=active]:bg-[#CEF431] data-[state=active]:text-[#CEF431] dark:data-[state=active]:text-[#161514] flex items-center justify-center gap-1.5"
             >
               <Wallet className="size-3.5" />
               <span>Money</span>
             </TabsTrigger>
             <TabsTrigger
               value="matrix"
-              className="flex-1 rounded-xl sm:rounded-2xl text-xs font-heading font-extrabold py-2 uppercase tracking-wider border-2 border-transparent transition-all cursor-pointer text-[#161514] dark:text-[#FAF8F5] data-[state=active]:bg-[#CEF431] data-[state=active]:text-[#161514] data-[state=active]:border-[#161514] dark:data-[state=active]:border-[#CEF431] data-[state=active]:shadow-[1.5px_1.5px_0px_0px_#161514] dark:data-[state=active]:shadow-[1.5px_1.5px_0px_0px_#000000] flex items-center justify-center gap-1.5"
+              className="flex-1 rounded-xl text-xs font-heading font-bold py-2 tracking-wide transition-all cursor-pointer text-muted-foreground data-[state=active]:bg-[#CEF431] data-[state=active]:text-[#161514] flex items-center justify-center gap-1.5"
             >
               <Calendar className="size-3.5" />
               <span>Matrix</span>
@@ -204,39 +204,39 @@ export default function AnalyticsHubPage() {
           {/* Goals Tab */}
           <TabsContent id="goals-analytics" value="goals" className="space-y-6 scroll-mt-24">
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-              <div className="bg-white dark:bg-[#1C1A18] rounded-2xl p-4 sm:p-5 border-[2.5px] border-[#161514] dark:border-[#383531] shadow-[4px_4px_0px_0px_#161514] dark:shadow-[4px_4px_0px_0px_#000000] flex items-center gap-3.5 hover:-translate-x-0.5 hover:-translate-y-0.5 transition-all">
-                <div className="h-11 w-11 rounded-xl bg-amber-400 border-2 border-[#161514] dark:border-[#383531] shadow-[2px_2px_0px_0px_#161514] dark:shadow-[2px_2px_0px_0px_#000000] flex items-center justify-center text-[#161514] shrink-0">
+              <div className="neo-card p-4 sm:p-5 flex items-center gap-3.5">
+                <div className="h-11 w-11 rounded-xl bg-amber-400/90 border border-[#161514]/15 flex items-center justify-center text-[#161514] shrink-0">
                   <Flame className="h-5 w-5 fill-[#161514]" />
                 </div>
                 <div>
-                  <h5 className="text-[10px] font-black text-[#161514]/70 dark:text-[#FAF8F5]/70 uppercase tracking-wider">Active Streak</h5>
-                  <p className="text-xl font-black text-[#161514] dark:text-[#FAF8F5] mt-0.5 font-heading">{maxStreak} days</p>
+                  <h5 className="text-[11px] font-bold text-muted-foreground">Active Streak</h5>
+                  <p className="text-xl font-black tabular-nums text-foreground mt-0.5 font-heading">{maxStreak} days</p>
                 </div>
               </div>
 
-              <div className="bg-white dark:bg-[#1C1A18] rounded-2xl p-4 sm:p-5 border-[2.5px] border-[#161514] dark:border-[#383531] shadow-[4px_4px_0px_0px_#161514] dark:shadow-[4px_4px_0px_0px_#000000] flex items-center gap-3.5 hover:-translate-x-0.5 hover:-translate-y-0.5 transition-all">
-                <div className="h-11 w-11 rounded-xl bg-[#03D26F] border-2 border-[#161514] dark:border-[#383531] shadow-[2px_2px_0px_0px_#161514] dark:shadow-[2px_2px_0px_0px_#000000] flex items-center justify-center text-[#161514] shrink-0">
+              <div className="neo-card p-4 sm:p-5 flex items-center gap-3.5">
+                <div className="h-11 w-11 rounded-xl bg-[#03D26F]/90 border border-[#161514]/15 flex items-center justify-center text-[#161514] shrink-0">
                   <Trophy className="h-5 w-5 stroke-[2.5]" />
                 </div>
                 <div>
-                  <h5 className="text-[10px] font-black text-[#161514]/70 dark:text-[#FAF8F5]/70 uppercase tracking-wider">Record Streak</h5>
-                  <p className="text-xl font-black text-[#161514] dark:text-[#FAF8F5] mt-0.5 font-heading">{longestStreakOverall} days</p>
+                  <h5 className="text-[11px] font-bold text-muted-foreground">Record Streak</h5>
+                  <p className="text-xl font-black tabular-nums text-foreground mt-0.5 font-heading">{longestStreakOverall} days</p>
                 </div>
               </div>
 
-              <div className="bg-white dark:bg-[#1C1A18] rounded-2xl p-4 sm:p-5 border-[2.5px] border-[#161514] dark:border-[#383531] shadow-[4px_4px_0px_0px_#161514] dark:shadow-[4px_4px_0px_0px_#000000] flex items-center gap-3.5 hover:-translate-x-0.5 hover:-translate-y-0.5 transition-all">
-                <div className="h-11 w-11 rounded-xl bg-[#C084FC] border-2 border-[#161514] dark:border-[#383531] shadow-[2px_2px_0px_0px_#161514] dark:shadow-[2px_2px_0px_0px_#000000] flex items-center justify-center text-[#161514] shrink-0">
+              <div className="neo-card p-4 sm:p-5 flex items-center gap-3.5">
+                <div className="h-11 w-11 rounded-xl bg-[#C084FC]/90 border border-[#161514]/15 flex items-center justify-center text-[#161514] shrink-0">
                   <Calendar className="h-5 w-5 stroke-[2.5]" />
                 </div>
                 <div>
-                  <h5 className="text-[10px] font-black text-[#161514]/70 dark:text-[#FAF8F5]/70 uppercase tracking-wider">Active Habits</h5>
-                  <p className="text-xl font-black text-[#161514] dark:text-[#FAF8F5] mt-0.5 font-heading">{totalHabits}</p>
+                  <h5 className="text-[11px] font-bold text-muted-foreground">Active Habits</h5>
+                  <p className="text-xl font-black tabular-nums text-foreground mt-0.5 font-heading">{totalHabits}</p>
                 </div>
               </div>
             </div>
 
             {habitsChartData.length > 0 ? (
-              <div className="bg-white dark:bg-[#1C1A18] rounded-3xl p-5 sm:p-6 border-[2.5px] border-[#161514] dark:border-[#383531] shadow-[4px_4px_0px_0px_#161514] dark:shadow-[4px_4px_0px_0px_#000000] space-y-4">
+              <div className="neo-card p-5 sm:p-6 space-y-4">
                 <h3 className="font-black text-xs sm:text-sm text-[#161514] dark:text-[#FAF8F5] uppercase tracking-wider font-heading">
                   Streaks comparison per habit
                 </h3>
@@ -254,21 +254,21 @@ export default function AnalyticsHubPage() {
                 </div>
               </div>
             ) : (
-              <div className="bg-white dark:bg-[#1C1A18] rounded-3xl p-8 border-[2.5px] border-[#161514] dark:border-[#383531] shadow-[4px_4px_0px_0px_#161514] dark:shadow-[4px_4px_0px_0px_#000000] text-center space-y-3">
-                <div className="size-12 rounded-2xl bg-amber-100 dark:bg-amber-950/60 border-2 border-[#161514] dark:border-[#383531] shadow-[2px_2px_0px_#161514] dark:shadow-[2px_2px_0px_#000000] flex items-center justify-center mx-auto text-xl">
+              <div className="neo-card p-8 text-center space-y-3">
+                <div className="size-12 rounded-2xl bg-amber-100 dark:bg-amber-950/60 border border-amber-500/25 flex items-center justify-center mx-auto text-xl">
                   🔥
                 </div>
                 <div className="space-y-1 max-w-sm mx-auto">
-                  <h4 className="font-heading font-black text-sm text-[#161514] dark:text-[#FAF8F5] uppercase tracking-wide">
+                  <h4 className="font-heading font-black text-sm text-foreground">
                     No Habit Streaks Recorded Yet
                   </h4>
-                  <p className="text-xs text-[#161514]/70 dark:text-[#FAF8F5]/70 font-medium">
+                  <p className="text-xs text-muted-foreground font-medium">
                     Check off your daily habits in the Today Cockpit or Goals Space to illuminate your streak consistency matrix.
                   </p>
                 </div>
                 <Link
                   href="/goals"
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#03D26F] hover:bg-[#02b861] text-[#161514] font-heading font-black text-xs border-2 border-[#161514] dark:border-[#383531] shadow-[2px_2px_0px_#161514] dark:shadow-[2px_2px_0px_#000000] active:translate-y-0.5 transition-all"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#03D26F] hover:bg-[#02b861] text-[#161514] font-heading font-black text-xs border-2 border-[#161514] shadow-[2px_2px_0px_#161514] active:translate-y-0.5 transition-all"
                 >
                   <span>Open Habits Hub</span>
                   <span>→</span>
@@ -280,29 +280,29 @@ export default function AnalyticsHubPage() {
           {/* Money Tab */}
           <TabsContent id="money-analytics" value="money" className="space-y-6 scroll-mt-24">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div className="bg-white dark:bg-[#1C1A18] rounded-2xl p-4 sm:p-5 border-[2.5px] border-[#161514] dark:border-[#383531] shadow-[4px_4px_0px_0px_#161514] dark:shadow-[4px_4px_0px_0px_#000000] flex items-center gap-3.5 hover:-translate-x-0.5 hover:-translate-y-0.5 transition-all">
-                <div className="h-11 w-11 rounded-xl bg-[#03D26F] border-2 border-[#161514] dark:border-[#383531] shadow-[2px_2px_0px_0px_#161514] dark:shadow-[2px_2px_0px_0px_#000000] flex items-center justify-center text-[#161514] shrink-0">
+              <div className="neo-card p-4 sm:p-5 flex items-center gap-3.5">
+                <div className="h-11 w-11 rounded-xl bg-[#03D26F]/90 border border-[#161514]/15 flex items-center justify-center text-[#161514] shrink-0">
                   <Wallet className="h-5 w-5 stroke-[2.5]" />
                 </div>
                 <div>
-                  <h5 className="text-[10px] font-black text-[#161514]/70 dark:text-[#FAF8F5]/70 uppercase tracking-wider">Total Income</h5>
-                  <p className="text-xl font-black text-[#03D26F] mt-0.5 font-heading">{currencySymbol}{totalIncome.toLocaleString()}</p>
+                  <h5 className="text-[11px] font-bold text-muted-foreground">Total Income</h5>
+                  <p className="text-xl font-black tabular-nums text-[#03D26F] mt-0.5 font-heading">{currencySymbol}{totalIncome.toLocaleString()}</p>
                 </div>
               </div>
 
-              <div className="bg-white dark:bg-[#1C1A18] rounded-2xl p-4 sm:p-5 border-[2.5px] border-[#161514] dark:border-[#383531] shadow-[4px_4px_0px_0px_#161514] dark:shadow-[4px_4px_0px_0px_#000000] flex items-center gap-3.5 hover:-translate-x-0.5 hover:-translate-y-0.5 transition-all">
-                <div className="h-11 w-11 rounded-xl bg-rose-400 border-2 border-[#161514] dark:border-[#383531] shadow-[2px_2px_0px_0px_#161514] dark:shadow-[2px_2px_0px_0px_#000000] flex items-center justify-center text-[#161514] shrink-0">
+              <div className="neo-card p-4 sm:p-5 flex items-center gap-3.5">
+                <div className="h-11 w-11 rounded-xl bg-rose-400/90 border border-[#161514]/15 flex items-center justify-center text-[#161514] shrink-0">
                   <Wallet className="h-5 w-5 stroke-[2.5]" />
                 </div>
                 <div>
-                  <h5 className="text-[10px] font-black text-[#161514]/70 dark:text-[#FAF8F5]/70 uppercase tracking-wider">Total Expense</h5>
-                  <p className="text-xl font-black text-rose-600 dark:text-rose-400 mt-0.5 font-heading">{currencySymbol}{totalExpense.toLocaleString()}</p>
+                  <h5 className="text-[11px] font-bold text-muted-foreground">Total Expense</h5>
+                  <p className="text-xl font-black tabular-nums text-rose-600 dark:text-rose-400 mt-0.5 font-heading">{currencySymbol}{totalExpense.toLocaleString()}</p>
                 </div>
               </div>
             </div>
 
             {expensePieData.length > 0 ? (
-              <div className="bg-white dark:bg-[#1C1A18] rounded-3xl p-5 sm:p-6 border-[2.5px] border-[#161514] dark:border-[#383531] shadow-[4px_4px_0px_0px_#161514] dark:shadow-[4px_4px_0px_0px_#000000] space-y-4">
+              <div className="neo-card p-5 sm:p-6 space-y-4">
                 <h3 className="font-black text-xs sm:text-sm text-[#161514] dark:text-[#FAF8F5] uppercase tracking-wider font-heading">
                   Expense Share per Category
                 </h3>
@@ -331,21 +331,21 @@ export default function AnalyticsHubPage() {
                 </div>
               </div>
             ) : (
-              <div className="bg-white dark:bg-[#1C1A18] rounded-3xl p-8 border-[2.5px] border-[#161514] dark:border-[#383531] shadow-[4px_4px_0px_0px_#161514] dark:shadow-[4px_4px_0px_0px_#000000] text-center space-y-3">
-                <div className="size-12 rounded-2xl bg-emerald-100 dark:bg-emerald-950/60 border-2 border-[#161514] dark:border-[#383531] shadow-[2px_2px_0px_#161514] dark:shadow-[2px_2px_0px_#000000] flex items-center justify-center mx-auto text-xl">
+              <div className="neo-card p-8 text-center space-y-3">
+                <div className="size-12 rounded-2xl bg-emerald-100 dark:bg-emerald-950/60 border border-emerald-500/25 flex items-center justify-center mx-auto text-xl">
                   💰
                 </div>
                 <div className="space-y-1 max-w-sm mx-auto">
-                  <h4 className="font-heading font-black text-sm text-[#161514] dark:text-[#FAF8F5] uppercase tracking-wide">
+                  <h4 className="font-heading font-black text-sm text-foreground">
                     No Expenses Recorded This Month
                   </h4>
-                  <p className="text-xs text-[#161514]/70 dark:text-[#FAF8F5]/70 font-medium">
+                  <p className="text-xs text-muted-foreground font-medium">
                     Log expenses into category envelopes to see your spend distribution pie chart and cashflow comparison.
                   </p>
                 </div>
                 <Link
                   href="/money?action=add_tx"
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#CEF431] hover:bg-[#b8dc22] text-[#161514] font-heading font-black text-xs border-2 border-[#161514] dark:border-[#383531] shadow-[2px_2px_0px_#161514] dark:shadow-[2px_2px_0px_#000000] active:translate-y-0.5 transition-all"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#CEF431] hover:bg-[#b8dc22] text-[#161514] font-heading font-black text-xs border-2 border-[#161514] shadow-[2px_2px_0px_#161514] active:translate-y-0.5 transition-all"
                 >
                   <span>Log First Expense</span>
                   <span>→</span>
@@ -353,7 +353,7 @@ export default function AnalyticsHubPage() {
               </div>
             )}
 
-            <div className="bg-white dark:bg-[#1C1A18] rounded-3xl p-5 sm:p-6 border-[2.5px] border-[#161514] dark:border-[#383531] shadow-[4px_4px_0px_0px_#161514] dark:shadow-[4px_4px_0px_0px_#000000] space-y-4">
+            <div className="neo-card p-5 sm:p-6 space-y-4">
               <h3 className="font-black text-xs sm:text-sm text-[#161514] dark:text-[#FAF8F5] uppercase tracking-wider font-heading">
                 Income vs Expense Bar
               </h3>

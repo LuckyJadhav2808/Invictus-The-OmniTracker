@@ -185,7 +185,7 @@ export default function NutritionPage() {
       {activeTab === "pacing" && (
         <div className="space-y-3.5 animate-in fade-in duration-150">
           {/* Caloric Pace Cockpit */}
-          <div className="bg-card rounded-2xl p-4 sm:p-5 border-2 border-[#161514] dark:border-white/20 shadow-[2px_2px_0px_0px_#161514] dark:shadow-[2px_2px_0px_0px_rgba(255,255,255,0.15)] space-y-3">
+          <div className="neo-card p-4 sm:p-5 space-y-3">
             <div className="flex items-center justify-between">
               <div>
                 <span className="text-[10px] font-mono font-bold text-muted-foreground uppercase tracking-wider block">

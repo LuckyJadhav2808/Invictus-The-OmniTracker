@@ -38,7 +38,7 @@ export function SkeletonCard({
   return (
     <div
       className={cn(
-        "bg-white dark:bg-[#1C1A18] rounded-2xl border-2 border-[#161514] dark:border-[#383531] shadow-[2.5px_2.5px_0px_0px_#161514] dark:shadow-[2.5px_2.5px_0px_0px_#000000] p-3.5 sm:p-5 transition-colors",
+        "bg-card dark:bg-[#1C1A18] rounded-2xl border border-[#161514]/12 dark:border-[#2A2724] p-3.5 sm:p-5 transition-colors",
         className
       )}
     >
@@ -77,7 +77,7 @@ export function TopAppBarSkeleton({ title }: { title?: string }) {
 
         {/* Right: 3-Dots Menu Trigger */}
         <div className="flex items-center shrink-0">
-          <div className="size-9 rounded-xl border-2 border-[#161514] dark:border-[#383531] bg-white dark:bg-[#252220] shadow-[1.5px_1.5px_0px_0px_#161514] dark:shadow-none flex items-center justify-center animate-pulse">
+          <div className="size-9 rounded-xl border border-[#161514]/15 dark:border-[#2A2724] bg-card dark:bg-[#252220] flex items-center justify-center animate-pulse">
             <SkeletonBox className="size-4 rounded" />
           </div>
         </div>

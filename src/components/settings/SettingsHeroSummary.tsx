@@ -87,18 +87,9 @@ export function SettingsHeroSummary({
               {isGuest ? "Local-First" : "Cloud Synced"}
             </span>
           </div>
-          <button
-            type="button"
-            aria-label="Strobi companion"
-            className="cursor-pointer active:scale-95 transition-transform rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#161514] dark:focus-visible:ring-[#CEF431]"
-            onClick={() => {
-              soundFX.playPop();
-              soundFX.vibrate(15);
-            }}
-            title="Strobi Engine Companion"
-          >
+          <div className="shrink-0">
             <StrobiCompanion gear="gladiator" state="idle" size={42} showAura={false} />
-          </button>
+          </div>
         </div>
       </div>
 

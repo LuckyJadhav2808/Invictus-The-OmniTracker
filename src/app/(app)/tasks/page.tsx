@@ -424,12 +424,12 @@ export default function TasksPage() {
         />
 
         {/* RAPID INLINE TASK DOCK (Studio-Grade Linear style) */}
-        <div className="p-3 sm:p-4 rounded-2xl bg-white dark:bg-[#1C1A18] border-2 border-[#161514] dark:border-[#383531] shadow-[2.5px_2.5px_0px_0px_#161514] dark:shadow-[2.5px_2.5px_0px_0px_#000000] space-y-2.5">
+        <div className="p-3 sm:p-4 rounded-2xl bg-card border border-border space-y-2.5">
           <div className="flex items-center justify-between">
-            <span className="text-[10px] font-heading font-black uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
+            <span className="text-xs font-heading font-bold text-muted-foreground flex items-center gap-1.5">
               <Sparkles className="size-3.5 text-amber-500" /> Rapid Task Dock
             </span>
-            <span className="text-[9px] font-mono text-muted-foreground">↵ Enter to add</span>
+            <span className="text-[11px] font-mono text-muted-foreground">↵ Enter to add</span>
           </div>
 
           <form onSubmit={handleQuickTaskSubmit} className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
@@ -439,7 +439,7 @@ export default function TasksPage() {
               value={quickTitle}
               onChange={(e) => setQuickTitle(e.target.value)}
               placeholder="What needs to get done next?"
-              className="flex-1 bg-[#FAF8F5] dark:bg-[#141312] rounded-xl px-3.5 py-2 text-xs font-bold text-[#161514] dark:text-[#FAF8F5] border-2 border-[#161514] dark:border-[#383531] placeholder:text-muted-foreground focus:outline-none focus-visible:ring-2 focus-visible:ring-[#161514] dark:focus-visible:ring-[#CEF431] shadow-2xs transition-colors"
+              className="flex-1 bg-[#FAF8F5] dark:bg-[#141312] rounded-xl px-3.5 py-2 text-xs font-semibold text-foreground border border-[#161514]/15 dark:border-[#2A2724] placeholder:text-muted-foreground focus:outline-none focus-visible:ring-2 focus-visible:ring-[#161514] dark:focus-visible:ring-[#CEF431] transition-colors"
             />
 
             <div className="flex items-center justify-between sm:justify-start gap-1.5 shrink-0">
@@ -453,10 +453,10 @@ export default function TasksPage() {
                       setQuickPriority(prio);
                     }}
                     className={cn(
-                      "px-2 py-1 rounded-lg text-[9px] font-mono font-black border-2 cursor-pointer transition-all uppercase",
+                      "px-2.5 py-1 rounded-lg text-[11px] font-mono font-bold border cursor-pointer transition-all uppercase",
                       quickPriority === prio
-                        ? "bg-[#161514] text-[#CEF431] dark:bg-[#CEF431] dark:text-[#161514] border-[#161514] dark:border-[#CEF431] shadow-[1px_1px_0px_0px_#161514]"
-                        : "bg-muted text-muted-foreground border-border hover:bg-muted/80"
+                        ? "bg-[#161514] text-[#CEF431] dark:bg-[#CEF431] dark:text-[#161514] border-[#161514] dark:border-[#CEF431]"
+                        : "bg-secondary text-muted-foreground border-border hover:bg-muted/80"
                     )}
                   >
                     {prio}
@@ -468,7 +468,7 @@ export default function TasksPage() {
                 aria-label="Task tag"
                 value={quickTag}
                 onChange={(e) => setQuickTag(e.target.value)}
-                className="h-8 px-2 text-[10px] font-mono font-bold bg-[#FAF8F5] dark:bg-[#252220] border-2 border-[#161514] dark:border-[#383531] rounded-lg text-[#161514] dark:text-[#FAF8F5] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#161514] dark:focus-visible:ring-[#CEF431] cursor-pointer"
+                className="h-8 px-2 text-[11px] font-mono font-bold bg-[#FAF8F5] dark:bg-[#252220] border border-[#161514]/15 dark:border-[#2A2724] rounded-lg text-foreground focus:outline-none focus-visible:ring-2 focus-visible:ring-[#161514] dark:focus-visible:ring-[#CEF431] cursor-pointer"
               >
                 <option value="Dev">#Dev</option>
                 <option value="Study">#Study</option>
@@ -479,9 +479,9 @@ export default function TasksPage() {
               <button
                 type="submit"
                 disabled={!quickTitle.trim()}
-                className="h-8 px-3 rounded-lg bg-[#CEF431] hover:bg-[#bce028] text-[#161514] text-[10px] font-heading font-black uppercase tracking-wider border-2 border-[#161514] shadow-[1.5px_1.5px_0px_0px_#161514] active:translate-x-0.5 active:translate-y-0.5 active:shadow-none cursor-pointer disabled:opacity-40 transition-all flex items-center gap-1"
+                className="h-8 px-3 rounded-lg bg-[#CEF431] hover:bg-[#bce028] text-[#161514] text-xs font-heading font-black border-2 border-[#161514] shadow-[1.5px_1.5px_0px_0px_#161514] active:translate-x-0.5 active:translate-y-0.5 active:shadow-none cursor-pointer disabled:opacity-40 transition-all flex items-center gap-1"
               >
-                <Send className="size-2.5 stroke-[2.5]" />
+                <Send className="size-3 stroke-[2.5]" />
                 <span>Add</span>
               </button>
             </div>

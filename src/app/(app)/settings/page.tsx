@@ -957,7 +957,7 @@ export default function SettingsPage() {
             </div>
 
             {/* System Diagnostics & Engine Update Deck */}
-            <div className="bg-white dark:bg-[#161514] rounded-3xl p-4 sm:p-6 border-2 border-[#161514] dark:border-[#38332E] shadow-[3px_3px_0px_0px_#161514] dark:shadow-[3px_3px_0px_0px_#000000] space-y-4">
+            <div className="neo-card rounded-3xl p-4 sm:p-6 space-y-4">
               <div className="flex items-center justify-between border-b border-[#161514]/15 dark:border-[#38332E] pb-3">
                 <div className="flex items-center gap-2">
                   <ShieldCheck className="size-4 text-sky-500 stroke-[2.5]" />
@@ -1085,10 +1085,10 @@ export default function SettingsPage() {
                 ].map(({ key, label, desc, Icon }) => (
                   <div
                     key={key}
-                    className="w-full text-left p-3.5 rounded-2xl border-2 border-[#161514] dark:border-white/30 bg-[#FAF8F5] dark:bg-[#1C1A18] shadow-[2px_2px_0px_0px_#161514] dark:shadow-[2px_2px_0px_0px_#000000] flex items-center justify-between gap-3"
+                    className="w-full text-left p-3.5 rounded-2xl border border-border bg-secondary/50 dark:bg-[#1C1A18] flex items-center justify-between gap-3"
                   >
                     <div className="flex items-center gap-3 min-w-0">
-                      <div className="size-10 rounded-xl border-2 border-[#161514] bg-[#CEF431] text-[#161514] flex items-center justify-center shrink-0 shadow-[1px_1px_0px_0px_#161514]">
+                      <div className="size-10 rounded-xl border border-[#161514]/20 bg-[#CEF431] text-[#161514] flex items-center justify-center shrink-0">
                         <Icon className="size-5 stroke-[2.2]" />
                       </div>
                       <div className="min-w-0 flex-1">

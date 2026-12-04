@@ -618,7 +618,7 @@ function MoneyPageContent() {
       shortLabel: "Overview",
       icon: Wallet,
       badge: todayTxCount > 0 ? (
-        <span className="px-1.5 py-0.2 rounded-full text-[9px] font-mono font-bold bg-[#161514]/15 dark:bg-white/20 text-inherit tabular-nums ml-0.5">
+        <span className="px-1.5 py-0.5 rounded-full text-[11px] font-mono font-bold bg-[#161514]/15 dark:bg-white/20 text-inherit tabular-nums ml-0.5">
           {todayTxCount}
         </span>
       ) : undefined,
@@ -638,7 +638,7 @@ function MoneyPageContent() {
       shortLabel: "IOUs",
       icon: Users,
       badge: pendingIous.length > 0 ? (
-        <span className="px-1.5 py-0.2 rounded-full text-[9px] font-mono font-bold bg-[#161514] text-[#CEF431] dark:bg-[#CEF431] dark:text-[#161514] tabular-nums ml-0.5">
+        <span className="px-1.5 py-0.5 rounded-full text-[11px] font-mono font-bold bg-[#161514] text-[#CEF431] dark:bg-[#CEF431] dark:text-[#161514] tabular-nums ml-0.5">
           {pendingIous.length}
         </span>
       ) : undefined,
@@ -1138,7 +1138,7 @@ function MoneyPageContent() {
                       soundFX.playPop();
                       setIsLedgerSheetOpen(true);
                     }}
-                    className="w-full py-2.5 px-4 rounded-xl bg-white dark:bg-[#161514] hover:bg-[#F1EFEA] dark:hover:bg-[#252321] border-2 border-[#161514] dark:border-[#383531] shadow-[2px_2px_0px_0px_#161514] text-xs font-heading font-black text-[#161514] dark:text-[#FAF8F5] flex items-center justify-between transition-all active:translate-x-[1px] active:translate-y-[1px] active:shadow-none cursor-pointer"
+                    className="w-full min-h-[44px] py-2.5 px-4 rounded-xl bg-card hover:bg-secondary border border-border text-xs font-heading font-bold text-foreground flex items-center justify-between transition-all active:scale-[0.99] cursor-pointer"
                   >
                     <div className="flex items-center gap-2">
                       <Receipt className="size-4 text-[#161514] dark:text-[#CEF431] stroke-[2.2]" />
@@ -1151,8 +1151,8 @@ function MoneyPageContent() {
                   </button>
                 </div>
               ) : (
-                <div className="bg-card rounded-2xl border-2 border-[#161514] dark:border-[#383531] shadow-[2.5px_2.5px_0px_0px_#161514] p-6 text-center space-y-3">
-                  <div className="size-12 rounded-2xl bg-amber-100 dark:bg-amber-950/40 text-amber-700 dark:text-amber-400 border border-[#161514] dark:border-[#383531] flex items-center justify-center mx-auto shadow-[1.5px_1.5px_0px_0px_#161514]">
+                <div className="neo-card p-6 text-center space-y-3">
+                  <div className="size-12 rounded-2xl bg-amber-100 dark:bg-amber-950/40 text-amber-700 dark:text-amber-400 border border-amber-500/25 flex items-center justify-center mx-auto">
                     <Receipt className="size-6 stroke-[2]" />
                   </div>
                   <div className="space-y-1">

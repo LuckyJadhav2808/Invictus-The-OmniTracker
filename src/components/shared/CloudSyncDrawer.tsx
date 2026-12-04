@@ -69,18 +69,18 @@ export function CloudSyncDrawer({ open, onOpenChange }: CloudSyncDrawerProps) {
       <div className="space-y-4 pt-1">
         {/* Status Hero Card */}
         <div
-          className={`rounded-2xl p-4 border-2 shadow-[2.5px_2.5px_0px_0px_#161514] dark:shadow-[2.5px_2.5px_0px_0px_#000000] transition-colors ${
+          className={`rounded-2xl p-4 border transition-colors ${
             isOnline && serverStatus === "connected"
-              ? "bg-[#FAF8F5] dark:bg-[#1C1A18] border-[#161514] dark:border-[#38332E]"
+              ? "bg-card dark:bg-[#1C1A18] border-[#161514]/15 dark:border-[#2A2724]"
               : isOnline && serverStatus === "degraded"
-              ? "bg-amber-50 dark:bg-amber-950/20 border-[#161514] dark:border-[#38332E]"
-              : "bg-rose-50 dark:bg-rose-950/20 border-[#161514] dark:border-[#38332E]"
+              ? "bg-amber-50 dark:bg-amber-950/20 border-amber-500/30"
+              : "bg-rose-50 dark:bg-rose-950/20 border-rose-500/30"
           }`}
         >
           <div className="flex items-center justify-between gap-3">
             <div className="flex items-center gap-3 min-w-0">
               <div
-                className={`h-11 w-11 rounded-xl border-2 border-[#161514] flex items-center justify-center text-xl shadow-[1.5px_1.5px_0px_0px_#161514] shrink-0 ${
+                className={`h-11 w-11 rounded-xl border border-[#161514]/20 flex items-center justify-center text-xl shrink-0 ${
                   isOnline && serverStatus === "connected"
                     ? "bg-[#CEF431] text-[#161514]"
                     : isOnline

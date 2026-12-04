@@ -115,7 +115,7 @@ function BottomNavContent() {
     <>
       <nav
         aria-label="Mobile Primary Navigation"
-        className="fixed bottom-0 left-0 right-0 w-full z-40 lg:hidden bg-[#161514] dark:bg-[#161514] border-t-2 border-[#161514] dark:border-[#2A2724] shadow-[0px_-4px_20px_rgba(0,0,0,0.25)] transition-all duration-200 select-none"
+        className="fixed bottom-0 left-0 right-0 w-full z-40 lg:hidden bg-[#161514] border-t border-[#2A2724] shadow-[0px_-4px_20px_rgba(0,0,0,0.22)] transition-all duration-200 select-none"
       >
         <div className="w-full max-w-md mx-auto px-2 pt-1.5 pb-[max(0.625rem,env(safe-area-inset-bottom,0px))] flex items-center justify-between relative">
           {/* Left Nav Tabs: Today, Habits */}
@@ -133,7 +133,7 @@ function BottomNavContent() {
                   className={cn(
                     "flex flex-col items-center justify-center py-1 px-2 rounded-xl cursor-pointer transition-all duration-150 active:scale-95 select-none relative min-w-[52px] min-h-[44px]",
                     isActive
-                      ? "bg-[#CEF431] text-[#161514] font-black shadow-[1.5px_1.5px_0px_0px_#161514]"
+                      ? "bg-[#CEF431] text-[#161514] font-black"
                       : "text-white/70 hover:text-white"
                   )}
                 >
@@ -143,7 +143,7 @@ function BottomNavContent() {
                       isActive ? "text-[#161514]" : "text-white/75"
                     )}
                   />
-                  <span className="text-[10px] font-heading font-bold tracking-tight mt-0.5 leading-none">
+                  <span className="text-[11px] font-heading font-bold tracking-tight mt-0.5 leading-none">
                     {item.label}
                   </span>
                 </Link>
@@ -171,7 +171,7 @@ function BottomNavContent() {
                   className={cn(
                     "flex flex-col items-center justify-center py-1 px-2 rounded-xl cursor-pointer transition-all duration-150 active:scale-95 select-none relative min-w-[52px] min-h-[44px]",
                     isActive
-                      ? "bg-[#CEF431] text-[#161514] font-black shadow-[1.5px_1.5px_0px_0px_#161514]"
+                      ? "bg-[#CEF431] text-[#161514] font-black"
                       : "text-white/70 hover:text-white"
                   )}
                 >
@@ -181,7 +181,7 @@ function BottomNavContent() {
                       isActive ? "text-[#161514]" : "text-white/75"
                     )}
                   />
-                  <span className="text-[10px] font-heading font-bold tracking-tight mt-0.5 leading-none">
+                  <span className="text-[11px] font-heading font-bold tracking-tight mt-0.5 leading-none">
                     {item.label}
                   </span>
                 </Link>
