@@ -1,28 +1,28 @@
 {
   "application": "Invictus Life OS & Omni-Tracker",
-  "version": "1.8.8",
-  "buildNumber": 39,
+  "version": "1.8.9",
+  "buildNumber": 40,
   "channel": "stable",
   "releaseDate": "December 4, 2026",
   "minSupportedVersion": "1.0.0",
   "git": {
-    "commitHash": "697658c6671841b123339f5fef36a3b2fe8ba501",
-    "shortHash": "697658c",
+    "commitHash": "c3695135265748de2bab508a63907b0fcc6c7de2",
+    "shortHash": "c369513",
     "branch": "main",
     "commitAuthor": "Lucky Manoj Jadhav",
-    "commitDate": "2026-12-04 19:27:31 +0530",
-    "commitMessage": "chore(release): v1.8.8 (Build 39) — updated Android launcher icon, native splash, and valid favicon"
+    "commitDate": "2026-12-04 19:32:22 +0530",
+    "commitMessage": "chore(release): emit v1.8.8 version dump telemetry"
   },
   "apk": {
     "exists": true,
-    "isVersionVerified": true,
+    "isVersionVerified": false,
     "binaryVersion": "1.8.8",
     "fileName": "Invictus.apk",
     "sha256": "5914325fb705faf801f5664cc37951ba80c4f4524b393114b0a6124c01dd7dc5",
     "sizeBytes": 51250849,
     "sizeFormatted": "48.88 MB",
     "directDownloadUrl": "https://invictus-the-omni-tracker.vercel.app/downloads/Invictus.apk",
-    "githubReleaseAssetUrl": "https://github.com/LuckyJadhav2808/Invictus-The-OmniTracker/releases/download/v1.8.8/Invictus.apk"
+    "githubReleaseAssetUrl": "https://github.com/LuckyJadhav2808/Invictus-The-OmniTracker/releases/download/v1.8.9/Invictus.apk"
   },
   "changelog": [
     "🔔 24/7 Live Notification Listener & Tap-to-Import: Wired @posx/capacitor-notifications-listener UI toggle, fixed Auto-Fetch resume sync, added BROADCAST_SMS receiver permission, and instant LocalNotifications payment alerts",
@@ -35,12 +35,12 @@
     "repoUrl": "https://github.com/LuckyJadhav2808/Invictus-The-OmniTracker",
     "latestReleaseUrl": "https://github.com/LuckyJadhav2808/Invictus-The-OmniTracker/releases/latest",
     "inAppDownloadUrl": "https://invictus-the-omni-tracker.vercel.app/downloads/Invictus.apk",
-    "githubAssetDownloadUrl": "https://github.com/LuckyJadhav2808/Invictus-The-OmniTracker/releases/download/v1.8.8/Invictus.apk"
+    "githubAssetDownloadUrl": "https://github.com/LuckyJadhav2808/Invictus-The-OmniTracker/releases/download/v1.8.9/Invictus.apk"
   },
   "environment": {
     "nodeVersion": "v24.12.0",
     "platform": "win32",
     "arch": "x64",
-    "generatedAt": "2026-12-04T14:02:07.151Z"
+    "generatedAt": "2026-12-04T15:33:25.341Z"
   }
 }

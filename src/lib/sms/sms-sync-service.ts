@@ -495,6 +495,7 @@ export async function autoScanTodayBankSms(
   existingTransactions: Transaction[] = [],
   options?: {
     forceCooldownBypass?: boolean;
+    rangePreset?: "today_and_yesterday" | "this_month";
     addCategoryFn?: (
       cat: Omit<Category, "id" | "archived" | "createdAt"> & { id?: string }
     ) => Promise<Category>;
@@ -517,8 +518,7 @@ export async function autoScanTodayBankSms(
       return null;
     }
 
-    // Scan current day and day before (today & yesterday) on launch
-    const range = getPresetDateRange("today_and_yesterday");
+    const range = getPresetDateRange(options?.rangePreset || "this_month");
 
     const result = await syncRecentBankSms(categories, existingTransactions, {
       startTime: range.startTime,

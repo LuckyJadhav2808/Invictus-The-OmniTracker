@@ -10,8 +10,8 @@ export interface AppVersionInfo {
 }
 
 export const APP_VERSION_CONFIG: AppVersionInfo = {
-  version: "1.8.8",
-  buildNumber: 39,
+  version: "1.8.9",
+  buildNumber: 40,
   releaseDate: "December 4, 2026",
   channel: "stable",
   minSupportedVersion: "1.0.0",

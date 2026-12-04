@@ -9,6 +9,9 @@ import com.capacitorjs.plugins.haptics.HapticsPlugin;
 import com.capacitorjs.plugins.app.AppPlugin;
 import com.capacitorjs.plugins.statusbar.StatusBarPlugin;
 import com.capacitorjs.plugins.splashscreen.SplashScreenPlugin;
+import com.capacitor.notifications.listener.NotificationsListenerPlugin;
+import ai.soliman.plugins.messagereader.MessageReaderPlugin;
+import io.capawesome.capacitorjs.plugins.mlkit.textrecognition.TextRecognitionPlugin;
 
 public class MainActivity extends BridgeActivity {
 
@@ -23,6 +26,9 @@ public class MainActivity extends BridgeActivity {
         registerPlugin(AppPlugin.class);
         registerPlugin(StatusBarPlugin.class);
         registerPlugin(SplashScreenPlugin.class);
+        registerPlugin(NotificationsListenerPlugin.class);
+        registerPlugin(MessageReaderPlugin.class);
+        registerPlugin(TextRecognitionPlugin.class);
         super.onCreate(savedInstanceState);
         handleShortcutIntent(getIntent());
     }

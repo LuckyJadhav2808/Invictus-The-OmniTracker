@@ -26,10 +26,10 @@ describe("Loading States Architecture: Spinner vs. Skeletons", () => {
       expect(html).not.toContain("Loading encrypted offline state…");
       // Contains the Sovereign Monolith vector SVG mark
       expect(html).toContain("<svg viewBox=\"0 0 512 512\"");
-      // Contains squircle splash styling & dark mode tokens
-      expect(html).toContain("rounded-3xl");
-      expect(html).toContain("dark:bg-[#121110]");
-      expect(html).toContain("dark:bg-[#1E1C1A]");
+      // Contains native-style squircle splash styling & obsidian/lime tokens
+      expect(html).toContain("rounded-[26px]");
+      expect(html).toContain("bg-[#161514]");
+      expect(html).toContain("#CEF431");
     });
 
     it("renders custom message and submessage accurately", () => {

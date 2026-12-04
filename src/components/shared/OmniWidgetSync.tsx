@@ -235,20 +235,25 @@ export function OmniWidgetSync() {
     let removeNotifListener: (() => Promise<void>) | null = null;
     let appStateHandle: { remove: () => Promise<void> } | null = null;
 
-    const runResumeSmsScan = async () => {
+    const runResumeSmsScan = async (showUpToDateToast = false) => {
       try {
-        const autoSyncEnabled =
-          localStorage.getItem("invictus_sms_auto_fetch_enabled") === "true" ||
-          localStorage.getItem("invictus_sms_auto_sync") === "true";
-        if (!autoSyncEnabled) return;
+        const explicitlyDisabled =
+          localStorage.getItem("invictus_sms_auto_fetch_enabled") === "false" ||
+          localStorage.getItem("invictus_sms_auto_sync") === "false";
+        if (explicitlyDisabled) return;
 
         const { categories: cats, transactions: txs } = latestSyncContextRef.current;
         const result = await autoScanTodayBankSms(cats, txs, {
+          forceCooldownBypass: showUpToDateToast,
+          rangePreset: "this_month",
           addCategoryFn: addCategoryMutation.mutateAsync,
         });
-        if (!cancelled && result && result.transactions.length > 0) {
+        if (cancelled || !result) return;
+        if (result.transactions.length > 0) {
           await bulkAddMutation.mutateAsync(result.transactions);
-          toast.success(`Synced ${result.transactions.length} bank SMS transaction(s)`);
+          toast.success(`Synced ${result.transactions.length} bank SMS this month`);
+        } else if (showUpToDateToast) {
+          toast.info("Month SMS checked · up to date");
         }
       } catch (err) {
         console.warn("[OmniWidgetSync]: Resume SMS scan skipped:", err);
@@ -300,12 +305,12 @@ export function OmniWidgetSync() {
         } catch {}
       });
 
-      await runResumeSmsScan();
+      await runResumeSmsScan(true);
 
       appStateHandle = await App.addListener("appStateChange", ({ isActive }) => {
         if (!isActive || cancelled) return;
         replayCachedNotifications();
-        runResumeSmsScan();
+        runResumeSmsScan(false);
       });
     })();
 

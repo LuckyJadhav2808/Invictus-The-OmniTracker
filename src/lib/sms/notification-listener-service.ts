@@ -9,6 +9,11 @@ export const NotificationsListener = registerPlugin<NotificationsListenerPlugin>
   "NotificationsListener"
 );
 
+const SmsBridgeSettingsFallback = registerPlugin<{
+  openNotificationListenerSettings: () => Promise<void>;
+  isNotificationListenerGranted: () => Promise<{ granted: boolean }>;
+}>("SmsBridge");
+
 const handledNotificationSignatures = new Set<string>();
 
 /**
@@ -21,7 +26,12 @@ export async function isNotificationListenerActive(): Promise<boolean> {
     const res = await NotificationsListener.isListening();
     return Boolean(res?.value);
   } catch {
-    return false;
+    try {
+      const fb = await SmsBridgeSettingsFallback.isNotificationListenerGranted();
+      return Boolean(fb?.granted);
+    } catch {
+      return false;
+    }
   }
 }
 
@@ -31,7 +41,11 @@ export async function isNotificationListenerActive(): Promise<boolean> {
 export async function requestNotificationListenerPermission(): Promise<void> {
   if (typeof window === "undefined") return;
   if (!Capacitor.isNativePlatform() || Capacitor.getPlatform() !== "android") return;
-  await NotificationsListener.requestPermission();
+  try {
+    await NotificationsListener.requestPermission();
+  } catch {
+    await SmsBridgeSettingsFallback.openNotificationListenerSettings();
+  }
 }
 
 /**
