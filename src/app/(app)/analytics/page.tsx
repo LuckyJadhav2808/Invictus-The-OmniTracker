@@ -177,24 +177,24 @@ export default function AnalyticsHubPage() {
 
         {/* Tab Controls */}
         <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-          <TabsList className="bg-card rounded-2xl p-1 border border-border flex w-full max-w-[560px] mb-6 gap-1 overflow-x-auto no-scrollbar">
+          <TabsList className="bg-secondary rounded-full p-1 flex w-full max-w-[460px] mb-6 gap-1 overflow-x-auto no-scrollbar">
             <TabsTrigger
               value="goals"
-              className="flex-1 rounded-xl text-xs font-heading font-bold py-2 tracking-wide transition-all cursor-pointer text-muted-foreground data-[state=active]:bg-[#161514] dark:data-[state=active]:bg-[#CEF431] data-[state=active]:text-[#CEF431] dark:data-[state=active]:text-[#161514] flex items-center justify-center gap-1.5"
+              className="flex-1 min-h-[36px] rounded-full text-xs font-heading font-bold px-3 transition-all cursor-pointer text-muted-foreground data-[state=active]:bg-[#161514] dark:data-[state=active]:bg-[#CEF431] data-[state=active]:text-[#CEF431] dark:data-[state=active]:text-[#161514] flex items-center justify-center gap-1.5"
             >
               <Flame className="size-3.5" />
               <span>Goals</span>
             </TabsTrigger>
             <TabsTrigger
               value="money"
-              className="flex-1 rounded-xl text-xs font-heading font-bold py-2 tracking-wide transition-all cursor-pointer text-muted-foreground data-[state=active]:bg-[#161514] dark:data-[state=active]:bg-[#CEF431] data-[state=active]:text-[#CEF431] dark:data-[state=active]:text-[#161514] flex items-center justify-center gap-1.5"
+              className="flex-1 min-h-[36px] rounded-full text-xs font-heading font-bold px-3 transition-all cursor-pointer text-muted-foreground data-[state=active]:bg-[#161514] dark:data-[state=active]:bg-[#CEF431] data-[state=active]:text-[#CEF431] dark:data-[state=active]:text-[#161514] flex items-center justify-center gap-1.5"
             >
               <Wallet className="size-3.5" />
               <span>Money</span>
             </TabsTrigger>
             <TabsTrigger
               value="matrix"
-              className="flex-1 rounded-xl text-xs font-heading font-bold py-2 tracking-wide transition-all cursor-pointer text-muted-foreground data-[state=active]:bg-[#CEF431] data-[state=active]:text-[#161514] flex items-center justify-center gap-1.5"
+              className="flex-1 min-h-[36px] rounded-full text-xs font-heading font-bold px-3 transition-all cursor-pointer text-muted-foreground data-[state=active]:bg-[#CEF431] data-[state=active]:text-[#161514] flex items-center justify-center gap-1.5"
             >
               <Calendar className="size-3.5" />
               <span>Matrix</span>
@@ -203,34 +203,36 @@ export default function AnalyticsHubPage() {
 
           {/* Goals Tab */}
           <TabsContent id="goals-analytics" value="goals" className="space-y-6 scroll-mt-24">
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-              <div className="neo-card p-4 sm:p-5 flex items-center gap-3.5">
-                <div className="h-11 w-11 rounded-xl bg-amber-400/90 border border-[#161514]/15 flex items-center justify-center text-[#161514] shrink-0">
-                  <Flame className="h-5 w-5 fill-[#161514]" />
+            <div className="neo-card p-5 sm:p-6">
+              <div className="grid grid-cols-3 gap-4 sm:gap-6">
+                <div className="min-w-0">
+                  <div className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
+                    <Flame className="size-3.5 text-amber-500 shrink-0" />
+                    <span>Active Streak</span>
+                  </div>
+                  <p className="text-2xl sm:text-[28px] font-black tabular-nums text-foreground mt-1 font-heading leading-none">
+                    {maxStreak}<span className="text-sm font-semibold text-muted-foreground ml-1">d</span>
+                  </p>
                 </div>
-                <div>
-                  <h5 className="text-[11px] font-bold text-muted-foreground">Active Streak</h5>
-                  <p className="text-xl font-black tabular-nums text-foreground mt-0.5 font-heading">{maxStreak} days</p>
-                </div>
-              </div>
 
-              <div className="neo-card p-4 sm:p-5 flex items-center gap-3.5">
-                <div className="h-11 w-11 rounded-xl bg-[#03D26F]/90 border border-[#161514]/15 flex items-center justify-center text-[#161514] shrink-0">
-                  <Trophy className="h-5 w-5 stroke-[2.5]" />
+                <div className="min-w-0">
+                  <div className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
+                    <Trophy className="size-3.5 text-[#03D26F] shrink-0" />
+                    <span>Record Streak</span>
+                  </div>
+                  <p className="text-2xl sm:text-[28px] font-black tabular-nums text-foreground mt-1 font-heading leading-none">
+                    {longestStreakOverall}<span className="text-sm font-semibold text-muted-foreground ml-1">d</span>
+                  </p>
                 </div>
-                <div>
-                  <h5 className="text-[11px] font-bold text-muted-foreground">Record Streak</h5>
-                  <p className="text-xl font-black tabular-nums text-foreground mt-0.5 font-heading">{longestStreakOverall} days</p>
-                </div>
-              </div>
 
-              <div className="neo-card p-4 sm:p-5 flex items-center gap-3.5">
-                <div className="h-11 w-11 rounded-xl bg-[#C084FC]/90 border border-[#161514]/15 flex items-center justify-center text-[#161514] shrink-0">
-                  <Calendar className="h-5 w-5 stroke-[2.5]" />
-                </div>
-                <div>
-                  <h5 className="text-[11px] font-bold text-muted-foreground">Active Habits</h5>
-                  <p className="text-xl font-black tabular-nums text-foreground mt-0.5 font-heading">{totalHabits}</p>
+                <div className="min-w-0">
+                  <div className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
+                    <Calendar className="size-3.5 text-[#C084FC] shrink-0" />
+                    <span>Active Habits</span>
+                  </div>
+                  <p className="text-2xl sm:text-[28px] font-black tabular-nums text-foreground mt-1 font-heading leading-none">
+                    {totalHabits}
+                  </p>
                 </div>
               </div>
             </div>
@@ -279,24 +281,26 @@ export default function AnalyticsHubPage() {
 
           {/* Money Tab */}
           <TabsContent id="money-analytics" value="money" className="space-y-6 scroll-mt-24">
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div className="neo-card p-4 sm:p-5 flex items-center gap-3.5">
-                <div className="h-11 w-11 rounded-xl bg-[#03D26F]/90 border border-[#161514]/15 flex items-center justify-center text-[#161514] shrink-0">
-                  <Wallet className="h-5 w-5 stroke-[2.5]" />
+            <div className="neo-card p-5 sm:p-6">
+              <div className="grid grid-cols-2 gap-4 sm:gap-6">
+                <div className="min-w-0">
+                  <div className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
+                    <Wallet className="size-3.5 text-[#03D26F] shrink-0" />
+                    <span>Total Income</span>
+                  </div>
+                  <p className="text-2xl sm:text-[28px] font-black tabular-nums text-[#03D26F] mt-1 font-heading leading-none">
+                    {currencySymbol}{totalIncome.toLocaleString()}
+                  </p>
                 </div>
-                <div>
-                  <h5 className="text-[11px] font-bold text-muted-foreground">Total Income</h5>
-                  <p className="text-xl font-black tabular-nums text-[#03D26F] mt-0.5 font-heading">{currencySymbol}{totalIncome.toLocaleString()}</p>
-                </div>
-              </div>
 
-              <div className="neo-card p-4 sm:p-5 flex items-center gap-3.5">
-                <div className="h-11 w-11 rounded-xl bg-rose-400/90 border border-[#161514]/15 flex items-center justify-center text-[#161514] shrink-0">
-                  <Wallet className="h-5 w-5 stroke-[2.5]" />
-                </div>
-                <div>
-                  <h5 className="text-[11px] font-bold text-muted-foreground">Total Expense</h5>
-                  <p className="text-xl font-black tabular-nums text-rose-600 dark:text-rose-400 mt-0.5 font-heading">{currencySymbol}{totalExpense.toLocaleString()}</p>
+                <div className="min-w-0">
+                  <div className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
+                    <Wallet className="size-3.5 text-rose-500 shrink-0" />
+                    <span>Total Expense</span>
+                  </div>
+                  <p className="text-2xl sm:text-[28px] font-black tabular-nums text-rose-600 dark:text-rose-400 mt-1 font-heading leading-none">
+                    {currencySymbol}{totalExpense.toLocaleString()}
+                  </p>
                 </div>
               </div>
             </div>

@@ -90,10 +90,10 @@ export function HorizonWeekStrip({
               type="button"
               onClick={() => handleSelect(day)}
               className={cn(
-                "relative flex flex-col items-center justify-center min-w-[38px] sm:min-w-[44px] h-11 sm:h-12 px-1 sm:px-2 rounded-xl border transition-all cursor-pointer",
+                "relative flex flex-col items-center justify-center min-w-[38px] sm:min-w-[44px] h-11 sm:h-12 px-1 sm:px-2 rounded-xl border-[1.5px] transition-all cursor-pointer",
                 isSelected
-                  ? "bg-[#161514] text-[#CEF431] border-[#161514] dark:bg-[#CEF431] dark:text-[#161514] dark:border-[#CEF431] font-black"
-                  : "bg-card dark:bg-[#1C1A18] text-secondary-foreground dark:text-[#FAF8F5] border-border dark:border-[#2A2724] hover:bg-secondary dark:hover:bg-[#252321] hover:border-[#161514]/25 font-bold"
+                  ? "bg-[#161514] text-[#CEF431] border-[#161514] dark:bg-[#CEF431]/12 dark:text-[#CEF431] dark:border-[#CEF431] font-black"
+                  : "bg-secondary/65 dark:bg-[#1E1C1A] text-secondary-foreground dark:text-[#FAF8F5] border-transparent hover:bg-secondary dark:hover:bg-[#262320] font-bold"
               )}
               aria-label={`Select ${day.dayName}, ${day.dateStr}`}
               aria-current={isSelected ? "date" : undefined}

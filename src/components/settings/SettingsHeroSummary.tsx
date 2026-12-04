@@ -96,8 +96,8 @@ export function SettingsHeroSummary({
       {/* Hairline Divider */}
       <div className="my-3 sm:my-3.5 h-px w-full bg-[#E8E5DF]/70 dark:bg-[#2A2724]/70" />
 
-      {/* Bottom Telemetry Strip: 4 Hairline Stats */}
-      <div className="grid grid-cols-4 gap-1.5 sm:gap-2 text-center">
+      {/* Bottom Telemetry Strip: Grouped 4-Stat Whitespace Grid */}
+      <div className="grid grid-cols-4 gap-2 text-center pt-1">
         {/* Metric 1: Vault Storage */}
         <button
           type="button"
@@ -105,14 +105,14 @@ export function SettingsHeroSummary({
             soundFX.playPop();
             onSelectTab?.("datavault");
           }}
-          className="p-1 sm:p-1.5 rounded-xl hover:bg-black/5 dark:hover:bg-white/5 transition-colors text-left flex flex-col items-center justify-center cursor-pointer"
+          className="p-1.5 rounded-xl hover:bg-black/5 dark:hover:bg-white/5 transition-colors flex flex-col items-center justify-center cursor-pointer"
         >
-          <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#8C8882] dark:text-[#A8A29E] flex items-center gap-1">
+          <span className="text-xs font-medium text-muted-foreground flex items-center gap-1">
             <HardDrive className="size-3 stroke-[2]" />
             <span className="hidden xs:inline">Vault</span>
           </span>
-          <span className="text-xs sm:text-sm font-heading font-black text-[#161514] dark:text-[#FAF8F5]">
-            {storageKb} <span className="text-[10px] font-mono font-normal text-muted-foreground">KB</span>
+          <span className="text-sm sm:text-base font-heading font-black tabular-nums text-foreground mt-0.5">
+            {storageKb} <span className="text-xs font-sans font-normal text-muted-foreground">KB</span>
           </span>
         </button>
 
@@ -123,13 +123,13 @@ export function SettingsHeroSummary({
             soundFX.playPop();
             onSelectTab?.("preferences");
           }}
-          className="p-1 sm:p-1.5 rounded-xl hover:bg-black/5 dark:hover:bg-white/5 transition-colors text-left flex flex-col items-center justify-center cursor-pointer border-l border-[#E8E5DF]/60 dark:border-[#2A2724]/60"
+          className="p-1.5 rounded-xl hover:bg-black/5 dark:hover:bg-white/5 transition-colors flex flex-col items-center justify-center cursor-pointer"
         >
-          <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#8C8882] dark:text-[#A8A29E] flex items-center gap-1">
+          <span className="text-xs font-medium text-muted-foreground flex items-center gap-1">
             <Sparkles className="size-3 stroke-[2]" />
             <span className="hidden xs:inline">Currency</span>
           </span>
-          <span className="text-xs sm:text-sm font-heading font-black text-[#161514] dark:text-[#FAF8F5]">
+          <span className="text-sm sm:text-base font-heading font-black text-foreground mt-0.5">
             {currency}
           </span>
         </button>
@@ -141,24 +141,24 @@ export function SettingsHeroSummary({
             soundFX.playPop();
             onSelectTab?.("preferences");
           }}
-          className="p-1 sm:p-1.5 rounded-xl hover:bg-black/5 dark:hover:bg-white/5 transition-colors text-left flex flex-col items-center justify-center cursor-pointer border-l border-[#E8E5DF]/60 dark:border-[#2A2724]/60"
+          className="p-1.5 rounded-xl hover:bg-black/5 dark:hover:bg-white/5 transition-colors flex flex-col items-center justify-center cursor-pointer"
         >
-          <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#8C8882] dark:text-[#A8A29E] flex items-center gap-1">
+          <span className="text-xs font-medium text-muted-foreground flex items-center gap-1">
             <Globe className="size-3 stroke-[2]" />
             <span className="hidden xs:inline">Region</span>
           </span>
-          <span className="text-xs sm:text-sm font-heading font-black text-[#161514] dark:text-[#FAF8F5] truncate max-w-[70px] sm:max-w-[90px]">
+          <span className="text-sm sm:text-base font-heading font-black text-foreground truncate max-w-[76px] sm:max-w-[96px] mt-0.5">
             {shortTz}
           </span>
         </button>
 
         {/* Metric 4: Version */}
-        <div className="p-1 sm:p-1.5 rounded-xl flex flex-col items-center justify-center border-l border-[#E8E5DF]/60 dark:border-[#2A2724]/60">
-          <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#8C8882] dark:text-[#A8A29E] flex items-center gap-1">
+        <div className="p-1.5 rounded-xl flex flex-col items-center justify-center">
+          <span className="text-xs font-medium text-muted-foreground flex items-center gap-1">
             <ShieldCheck className="size-3 stroke-[2]" />
             <span className="hidden xs:inline">Engine</span>
           </span>
-          <span className="text-xs sm:text-sm font-heading font-black text-[#161514] dark:text-[#FAF8F5]">
+          <span className="text-sm sm:text-base font-heading font-black tabular-nums text-foreground mt-0.5">
             v{version}
           </span>
         </div>

@@ -118,17 +118,16 @@ export function HabitListRow({
     >
       <div
         className={cn(
-          "border-b border-[#161514]/10 dark:border-white/10 transition-colors select-none",
-          isCompletedToday && "opacity-80"
+          "rounded-2xl border transition-colors select-none mb-2",
+          isCompletedToday
+            ? "bg-secondary/35 dark:bg-[#161514]/60 border-transparent opacity-65"
+            : isExpanded
+            ? "bg-[#CEF431]/10 dark:bg-[#CEF431]/8 border-[#161514]/30 dark:border-[#CEF431]/65"
+            : "bg-secondary/65 dark:bg-[#22201E] border-transparent hover:bg-secondary dark:hover:bg-[#282522]"
         )}
       >
         {/* Main Row Surface (56-64px height) */}
-        <div
-          className={cn(
-            "w-full min-h-[58px] py-2 px-3 flex items-center justify-between gap-3 hover:bg-black/[0.02] dark:hover:bg-white/[0.02] active:bg-black/[0.04] transition-colors relative",
-            isExpanded && "bg-black/[0.02] dark:bg-white/[0.02]"
-          )}
-        >
+        <div className="w-full min-h-[58px] py-2.5 px-3.5 flex items-center justify-between gap-3 relative">
           {/* Left: Icon + Title + Meta Stack */}
           <button
             type="button"
@@ -155,7 +154,7 @@ export function HabitListRow({
           <div className="min-w-0 flex-1 pr-1">
             <h4
               className={cn(
-                "font-heading font-black text-xs sm:text-sm text-foreground leading-snug line-clamp-2 transition-all",
+                "font-heading font-bold text-sm sm:text-[15px] text-foreground leading-snug line-clamp-1 transition-all",
                 isCompletedToday && "line-through text-muted-foreground opacity-75"
               )}
             >
@@ -163,7 +162,7 @@ export function HabitListRow({
             </h4>
 
             {/* Meta Line: Time + Streak */}
-            <div className="flex items-center gap-2 flex-wrap mt-0.5 text-[10px] font-mono font-medium text-muted-foreground">
+            <div className="flex items-center gap-2 flex-wrap mt-0.5 text-xs font-sans font-medium text-muted-foreground tabular-nums">
               {currentStreak > 0 && (
                 <span className="flex items-center gap-1 font-bold text-amber-600 dark:text-amber-400">
                   <Flame className={cn("size-3", getStreakColor(currentStreak))} />

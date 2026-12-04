@@ -251,13 +251,17 @@ export function TasksPrimaryList({
             </div>
           )
         ) : (
-          visibleTasks.map((task) => {
+          visibleTasks.map((task, idx) => {
             const isDone = task.status === "completed";
             const prio = priorityConfig[task.priority] || priorityConfig.p3;
-            const PrioIcon = prio.icon;
             const completedSubtasks = task.subtasks.filter((s) => s.completed).length;
             const hasSubtasks = task.subtasks.length > 0;
             const isSubtasksOpen = expandedSubtaskId === task.id;
+            const isFirstActive = !isDone && idx === visibleTasks.findIndex((t) => t.status !== "completed");
+
+            const metaItems: string[] = [prio.label];
+            if (task.projectTag) metaItems.push(`#${task.projectTag}`);
+            if (task.dueDate) metaItems.push(task.dueDate);
 
             return (
               <SwipeActionRow
@@ -282,77 +286,53 @@ export function TasksPrimaryList({
               >
                 <div
                   className={cn(
-                    "rounded-xl border transition-all shadow-2xs group overflow-hidden",
+                    "rounded-2xl border transition-all group overflow-hidden",
                     isDone
-                      ? "bg-emerald-50/40 dark:bg-emerald-950/10 border-emerald-500/20"
-                      : "bg-card border-border hover:border-[#161514]/30 dark:hover:border-[#FAF8F5]/30"
+                      ? "bg-secondary/35 dark:bg-[#161514]/60 border-transparent opacity-55"
+                      : isFirstActive
+                      ? "bg-[#CEF431]/12 dark:bg-[#CEF431]/8 border-[#161514]/35 dark:border-[#CEF431]/65"
+                      : "bg-secondary/65 dark:bg-[#22201E] border-transparent hover:bg-secondary dark:hover:bg-[#282522]"
                   )}
                 >
-                {/* Main 56-64px single-line row */}
-                <div className="px-3 py-2.5 flex items-center justify-between gap-2.5 min-h-[56px]">
-                  {/* Left: 24px Physical Tactile Checkbox */}
+                {/* Main 56-64px clean 2-line row */}
+                <div className="px-3.5 py-3 flex items-center justify-between gap-3 min-h-[56px]">
+                  {/* Left: Circular Tactile Ring */}
                   <button
                     type="button"
                     onClick={() => handleToggleTask(task)}
                     className={cn(
-                      "size-6 rounded-md border flex items-center justify-center shrink-0 cursor-pointer transition-all active:scale-90 shadow-xs",
+                      "size-6 rounded-full border-2 flex items-center justify-center shrink-0 cursor-pointer transition-all active:scale-90",
                       isDone
-                        ? "bg-[#03D26F] text-[#161514] border-[#161514] dark:border-[#03D26F]"
-                        : "bg-white dark:bg-[#252321] border-[#161514] dark:border-[#FAF8F5]/40 hover:bg-[#FAF8F5]"
+                        ? "bg-[#161514] text-[#CEF431] border-[#161514] dark:bg-[#CEF431] dark:border-[#CEF431] dark:text-[#161514]"
+                        : isFirstActive
+                        ? "bg-transparent border-[#161514] dark:border-[#CEF431]"
+                        : "bg-transparent border-[#161514]/25 dark:border-white/25 hover:border-[#161514]/60 dark:hover:border-white/60"
                     )}
                     aria-label={`Mark "${task.title}" as ${isDone ? "incomplete" : "complete"}`}
                   >
-                    {isDone ? (
-                      <CheckCircle2 className="size-4 stroke-[3]" />
-                    ) : (
-                      <Circle className="size-3.5 opacity-20" />
-                    )}
+                    {isDone && <CheckCircle2 className="size-3.5 stroke-[3]" />}
                   </button>
 
-                  {/* Middle: Title & Meta Info */}
+                  {/* Middle: Title + Single 12px Metadata Line */}
                   <div
                     className="flex-1 min-w-0 cursor-pointer"
                     onClick={() => onEditTask(task)}
                   >
-                    <div className="flex items-center gap-1.5">
-                      <span
-                        className={cn(
-                          "text-xs sm:text-sm font-heading font-black tracking-tight text-foreground leading-snug break-words line-clamp-2",
-                          isDone && "line-through opacity-50"
-                        )}
-                      >
-                        {task.title}
-                      </span>
-                    </div>
-
-                    <div className="flex flex-wrap items-center gap-1.5 mt-0.5">
-                      {/* Priority pill */}
-                      <span
-                        className={cn(
-                          "text-[9px] font-mono font-bold px-1.5 py-0.2 rounded border flex items-center gap-0.5",
-                          prio.color
-                        )}
-                      >
-                        <PrioIcon className="size-2.5" />
-                        {prio.label}
-                      </span>
-
-                      {/* Project Tag */}
-                      {task.projectTag && (
-                        <span className="text-[9px] font-mono font-semibold px-1.5 py-0.2 rounded bg-muted text-muted-foreground border border-border">
-                          #{task.projectTag}
-                        </span>
+                    <span
+                      className={cn(
+                        "block text-sm sm:text-[15px] font-heading font-bold tracking-tight leading-snug break-words line-clamp-1",
+                        isDone
+                          ? "line-through text-muted-foreground font-medium"
+                          : isFirstActive
+                          ? "text-foreground dark:text-[#CEF431]"
+                          : "text-foreground"
                       )}
+                    >
+                      {task.title}
+                    </span>
 
-                      {/* Due Date */}
-                      {task.dueDate && (
-                        <span className="text-[10px] font-mono text-muted-foreground flex items-center gap-0.5">
-                          <Clock className="size-2.5" />
-                          {task.dueDate}
-                        </span>
-                      )}
-
-                      {/* Subtasks trigger pill */}
+                    <div className="flex items-center gap-2 mt-0.5 text-xs text-muted-foreground tabular-nums truncate">
+                      <span className="truncate">{metaItems.join(" · ")}</span>
                       {hasSubtasks && (
                         <button
                           type="button"
@@ -361,15 +341,13 @@ export function TasksPrimaryList({
                             soundFX.playPop();
                             setExpandedSubtaskId(isSubtasksOpen ? null : task.id);
                           }}
-                          className="text-[9px] font-mono font-bold px-1.5 py-0.2 rounded bg-sky-500/10 text-sky-700 dark:text-sky-300 border border-sky-500/20 hover:bg-sky-500/20 transition-colors flex items-center gap-0.5"
+                          className="text-xs font-semibold text-foreground/80 hover:text-foreground inline-flex items-center gap-0.5 shrink-0 cursor-pointer"
                         >
-                          <span>
-                            {completedSubtasks}/{task.subtasks.length}
-                          </span>
+                          <span>· {completedSubtasks}/{task.subtasks.length}</span>
                           {isSubtasksOpen ? (
-                            <ChevronUp className="size-2.5" />
+                            <ChevronUp className="size-3" />
                           ) : (
-                            <ChevronDown className="size-2.5" />
+                            <ChevronDown className="size-3" />
                           )}
                         </button>
                       )}

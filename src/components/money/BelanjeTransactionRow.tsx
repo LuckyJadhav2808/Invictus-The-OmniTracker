@@ -158,8 +158,8 @@ function BelanjeTransactionRowInner({
         className={cn(
           "group relative transition-colors duration-150 flex items-center justify-between gap-2",
           variant === "row"
-            ? "bg-transparent hover:bg-[#FAF8F5] dark:hover:bg-[#252321]"
-            : "bg-white dark:bg-[#1C1A18] hover:bg-[#FAF8F5] dark:hover:bg-[#252321] border border-[#E8E5DF] dark:border-[#383531] rounded-2xl shadow-xs",
+            ? "bg-transparent hover:bg-secondary/50 dark:hover:bg-[#252321]"
+            : "bg-secondary/65 dark:bg-[#22201E] hover:bg-secondary dark:hover:bg-[#282522] border border-transparent rounded-2xl",
           compact ? "p-2.5 sm:p-3" : "p-3 sm:p-3.5"
         )}
       >
@@ -184,21 +184,19 @@ function BelanjeTransactionRowInner({
 
         <div className="min-w-0 flex-1 space-y-0.5">
           {/* Merchant / Note Heading */}
-          <h4 className="text-xs sm:text-[13.5px] font-heading font-black text-[#161514] dark:text-[#FAF8F5] leading-tight break-words line-clamp-2">
+          <h4 className="text-sm sm:text-[15px] font-heading font-bold text-foreground leading-tight break-words line-clamp-1">
             {tx.note || category?.name || "Transaction"}
           </h4>
 
-          {/* Subtext: Account • Time • Category Tag */}
-          <div className="flex items-center gap-1.5 text-[10.5px] font-mono text-[#6B6B6B] dark:text-[#A8A29E] leading-none flex-wrap">
-            <span className="font-semibold text-[#161514] dark:text-[#FAF8F5] shrink-0">{accountLabel}</span>
-            <span className="shrink-0">•</span>
-            <span className="shrink-0">{formattedTimeOrDate}</span>
+          {/* Subtext: Single clean 12px line */}
+          <div className="flex items-center gap-1.5 text-xs font-sans text-muted-foreground leading-snug truncate">
+            <span className="font-medium text-foreground/80 shrink-0">{accountLabel}</span>
+            <span className="shrink-0">·</span>
+            <span className="shrink-0 tabular-nums">{formattedTimeOrDate}</span>
             {category?.name && tx.note && tx.note.toLowerCase() !== category.name.toLowerCase() && (
               <>
-                <span className="shrink-0">•</span>
-                <span className="truncate max-w-[110px] sm:max-w-[140px] text-[10px] px-1 py-0.5 rounded bg-stone-100 dark:bg-[#252321] border border-stone-200 dark:border-[#383531]">
-                  {category.name}
-                </span>
+                <span className="shrink-0">·</span>
+                <span className="truncate">{category.name}</span>
               </>
             )}
           </div>

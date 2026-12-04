@@ -254,8 +254,14 @@ export const TodayChronologicalAgenda = React.memo(function TodayChronologicalAg
     }
   };
 
-  // Render a clean, bulletproof checklist item with natural wrapping and sub-row metadata (Apple / Things 3 pattern)
-  const renderChecklistRow = (item: AgendaItem) => {
+  // Render a clean, REPZY-inspired 2-line checklist row (active-only highlight, zero emoji soup)
+  const renderChecklistRow = (item: AgendaItem, isFirstDue = false) => {
+    const metaParts: string[] = [];
+    if (item.timeLabel) metaParts.push(item.timeLabel);
+    if (item.streakCount && item.streakCount > 0) metaParts.push(`${item.streakCount}d streak`);
+    if (metaParts.length === 0) metaParts.push(item.type === "habit" ? "Daily habit" : "Scheduled task");
+    const subtitle = metaParts.join(" · ");
+
     return (
       <button
         key={item.id}
@@ -263,21 +269,25 @@ export const TodayChronologicalAgenda = React.memo(function TodayChronologicalAg
         onClick={() => handleItemToggle(item)}
         aria-pressed={item.isCompleted}
         className={cn(
-          "w-full text-left group flex items-start sm:items-center justify-between gap-3 px-3 py-2.5 rounded-xl transition-colors cursor-pointer select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#161514] dark:focus-visible:ring-[#CEF431]",
+          "w-full text-left group flex items-center justify-between gap-3 px-3.5 py-3 rounded-2xl border transition-all cursor-pointer select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#161514] dark:focus-visible:ring-[#CEF431]",
           item.isCompleted
-            ? "opacity-60 hover:opacity-80"
-            : "hover:bg-black/4 dark:hover:bg-white/4 active:scale-[0.99]"
+            ? "bg-secondary/35 dark:bg-[#161514]/60 border-transparent opacity-55 hover:opacity-80"
+            : isFirstDue
+            ? "bg-[#CEF431]/12 dark:bg-[#CEF431]/8 border-[#161514]/35 dark:border-[#CEF431]/65"
+            : "bg-secondary/65 dark:bg-[#22201E] border-transparent hover:bg-secondary dark:hover:bg-[#282522] active:scale-[0.99]"
         )}
       >
-        <div className="flex items-start sm:items-center gap-2.5 sm:gap-3 min-w-0 flex-1">
-          {/* 24px Rounded Checkbox (Physical tactile feel) */}
+        <div className="flex items-center gap-3 min-w-0 flex-1">
+          {/* Circular Tactile Ring */}
           <span
             aria-hidden="true"
             className={cn(
-              "size-5.5 sm:size-6 rounded-md border-2 flex items-center justify-center transition-colors shrink-0 active:scale-95 mt-0.5 sm:mt-0",
+              "size-6 rounded-full border-2 flex items-center justify-center transition-colors shrink-0 active:scale-95",
               item.isCompleted
                 ? "bg-[#161514] border-[#161514] text-[#CEF431] dark:bg-[#CEF431] dark:border-[#CEF431] dark:text-[#161514]"
-                : "border-[#161514]/30 dark:border-white/30 bg-transparent group-hover:border-[#161514] dark:group-hover:border-white"
+                : isFirstDue
+                ? "border-[#161514] dark:border-[#CEF431] bg-transparent"
+                : "border-[#161514]/25 dark:border-white/25 bg-transparent group-hover:border-[#161514]/60 dark:group-hover:border-white/60"
             )}
           >
             {item.isCompleted && (
@@ -285,63 +295,27 @@ export const TodayChronologicalAgenda = React.memo(function TodayChronologicalAg
             )}
           </span>
 
-          {/* Contextual Emoji / Icon */}
-          <span className="text-base select-none shrink-0 mt-0.5 sm:mt-0" aria-hidden="true">
-            {item.icon}
-          </span>
-
-          {/* Title & Mobile Sub-Row Metadata (Zero Clipping & Full Width) */}
+          {/* Strict 2-Line Stack: Title + 12px Metadata */}
           <div className="flex flex-col min-w-0 flex-1">
             <span
               className={cn(
-                "font-heading text-xs sm:text-sm tracking-tight leading-snug break-words line-clamp-2 transition-all",
+                "font-heading text-sm sm:text-[15px] tracking-tight leading-snug break-words line-clamp-1 transition-all",
                 item.isCompleted
-                  ? "line-through text-muted-foreground font-normal"
+                  ? "line-through text-muted-foreground font-medium"
+                  : isFirstDue
+                  ? "text-foreground dark:text-[#CEF431] font-bold"
                   : "text-foreground font-bold"
               )}
             >
               {item.title}
             </span>
-
-            {/* Mobile Sub-metadata (Streak & Time) */}
-            {((item.streakCount !== undefined && item.streakCount > 0) || item.timeLabel) && !item.isCompleted && (
-              <div className="flex items-center gap-2 mt-0.5 text-[11px] font-mono sm:hidden">
-                {item.streakCount !== undefined && item.streakCount > 0 && (
-                  <span className="inline-flex items-center gap-0.5 font-bold text-orange-600 dark:text-orange-400 tabular-nums">
-                    <Flame className="size-3 fill-current" />
-                    {item.streakCount}d
-                  </span>
-                )}
-                {item.streakCount !== undefined && item.streakCount > 0 && item.timeLabel && (
-                  <span className="text-muted-foreground/40">•</span>
-                )}
-                {item.timeLabel && (
-                  <span className="text-muted-foreground inline-flex items-center gap-1">
-                    <Clock className="size-3" />
-                    {item.timeLabel}
-                  </span>
-                )}
-              </div>
-            )}
+            <span className="text-xs font-sans text-muted-foreground tabular-nums truncate mt-0.5">
+              {subtitle}
+            </span>
           </div>
         </div>
 
-        {/* Desktop Right Metadata: Streak & Time on the right for wide viewports */}
-        <div className="hidden sm:flex items-center gap-2.5 shrink-0 pl-2">
-          {item.streakCount !== undefined && item.streakCount > 0 && !item.isCompleted && (
-            <span className="flex items-center gap-0.5 text-xs font-heading font-bold text-orange-600 dark:text-orange-400 tabular-nums">
-              <Flame className="size-3 fill-current" />
-              {item.streakCount}d
-            </span>
-          )}
-
-          {item.timeLabel && !item.isCompleted && (
-            <span className="text-xs font-sans font-medium text-muted-foreground flex items-center gap-1">
-              <Clock className="size-3" />
-              {item.timeLabel}
-            </span>
-          )}
-        </div>
+        <ChevronRight className="size-4 text-muted-foreground/50 group-hover:text-foreground shrink-0 transition-colors" />
       </button>
     );
   };
@@ -349,12 +323,12 @@ export const TodayChronologicalAgenda = React.memo(function TodayChronologicalAg
   return (
     <div
       className={cn(
-        "bg-card border border-border rounded-2xl p-3.5 sm:p-5 shadow-xs transition-colors",
+        "bg-card border border-border rounded-2xl p-3.5 sm:p-5 transition-colors",
         className
       )}
     >
-      {/* 1. TOP FILTER BAR (Exact Benchmark from Reference Image: To Do | Completed | Pending/All) */}
-      <div className="flex items-center gap-1.5 p-1 rounded-xl bg-secondary border border-border mb-3.5">
+      {/* 1. UNIFIED PILL SEGMENTED CONTROL (To Do | Done | All) */}
+      <div className="flex items-center gap-1 p-1 rounded-full bg-secondary mb-4">
         <button
           type="button"
           onClick={() => {
@@ -362,13 +336,12 @@ export const TodayChronologicalAgenda = React.memo(function TodayChronologicalAg
             setFilter("todo");
           }}
           className={cn(
-            "flex-1 py-1.5 px-2.5 rounded-lg text-xs font-heading font-black transition-all cursor-pointer flex items-center justify-center gap-1.5",
+            "flex-1 min-h-[36px] px-3 rounded-full text-xs font-heading font-bold transition-all cursor-pointer flex items-center justify-center gap-1.5",
             filter === "todo"
-              ? "bg-[#161514] text-[#FAF8F5] dark:bg-[#CEF431] dark:text-[#161514] shadow-xs"
+              ? "bg-[#161514] text-[#FAF8F5] dark:bg-[#CEF431] dark:text-[#161514]"
               : "text-muted-foreground hover:text-foreground"
           )}
         >
-          <Sparkles className="size-3 stroke-[2.5]" />
           <span>To Do ({totalTodo})</span>
         </button>
 
@@ -379,13 +352,12 @@ export const TodayChronologicalAgenda = React.memo(function TodayChronologicalAg
             setFilter("completed");
           }}
           className={cn(
-            "flex-1 py-1.5 px-2.5 rounded-lg text-xs font-heading font-black transition-all cursor-pointer flex items-center justify-center gap-1.5",
+            "flex-1 min-h-[36px] px-3 rounded-full text-xs font-heading font-bold transition-all cursor-pointer flex items-center justify-center gap-1.5",
             filter === "completed"
-              ? "bg-[#161514] text-[#FAF8F5] dark:bg-[#CEF431] dark:text-[#161514] shadow-xs"
+              ? "bg-[#161514] text-[#FAF8F5] dark:bg-[#CEF431] dark:text-[#161514]"
               : "text-muted-foreground hover:text-foreground"
           )}
         >
-          <CheckCircle2 className="size-3 stroke-[2.5]" />
           <span>Done ({totalCompleted})</span>
         </button>
 
@@ -396,13 +368,12 @@ export const TodayChronologicalAgenda = React.memo(function TodayChronologicalAg
             setFilter("all");
           }}
           className={cn(
-            "flex-1 py-1.5 px-2.5 rounded-lg text-xs font-heading font-black transition-all cursor-pointer flex items-center justify-center gap-1.5",
+            "flex-1 min-h-[36px] px-3 rounded-full text-xs font-heading font-bold transition-all cursor-pointer flex items-center justify-center gap-1.5",
             filter === "all"
-              ? "bg-[#161514] text-[#FAF8F5] dark:bg-[#CEF431] dark:text-[#161514] shadow-xs"
+              ? "bg-[#161514] text-[#FAF8F5] dark:bg-[#CEF431] dark:text-[#161514]"
               : "text-muted-foreground hover:text-foreground"
           )}
         >
-          <ListTodo className="size-3 stroke-[2.5]" />
           <span>All ({totalAll})</span>
         </button>
       </div>
@@ -482,9 +453,16 @@ export const TodayChronologicalAgenda = React.memo(function TodayChronologicalAg
                 </button>
 
                 {!isCollapsed && (
-                  <div className="mt-1 divide-y divide-[#161514]/5 dark:divide-white/5">
+                  <div className="mt-2 space-y-1.5">
                     {sec.filtered.length > 0 ? (
-                      sec.filtered.map((item) => renderChecklistRow(item))
+                      sec.filtered.map((item, itemIdx) => {
+                        const isFirstDue =
+                          !item.isCompleted &&
+                          filter !== "completed" &&
+                          idx === 0 &&
+                          itemIdx === sec.filtered.findIndex((x) => !x.isCompleted);
+                        return renderChecklistRow(item, isFirstDue);
+                      })
                     ) : (
                       <div className="py-2.5 px-3 text-xs font-sans font-medium text-muted-foreground/60 italic">
                         {filter === "completed" ? `No ${sec.label.toLowerCase()} items completed.` : sec.emptyText}
