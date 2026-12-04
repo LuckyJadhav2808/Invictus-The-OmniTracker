@@ -320,6 +320,37 @@ export function getPresetDateRange(preset: SmsDatePreset): { startTime: number; 
 }
 
 /**
+ * Resolves exact [startTime, endTime] bounds for an SMS sync.
+ * Defaults to the 1st of the current calendar month (00:00:00) through now unless
+ * explicit bounds or a 30-day forceFullScan are requested.
+ */
+export function resolveSmsSyncBounds(
+  options?: Pick<SyncBankSmsOptions, "startTime" | "endTime" | "forceFullScan">,
+  nowMs: number = Date.now()
+): { startTime: number; endTime: number } {
+  const endTime = options?.endTime ?? nowMs;
+  if (options?.startTime !== undefined) {
+    return { startTime: options.startTime, endTime };
+  }
+  if (options?.forceFullScan) {
+    return { startTime: nowMs - 30 * 24 * 60 * 60 * 1000, endTime };
+  }
+  return { startTime: getPresetDateRange("this_month").startTime, endTime };
+}
+
+/**
+ * Enforces exact [startTime, endTime] bounds after ContentProvider queries so a 24h
+ * query buffer never leaks prior-month (e.g. Nov 30) SMS into this month's ledger.
+ */
+export function filterSmsMessagesByBounds<T extends { date: number }>(
+  messages: T[],
+  startTime: number,
+  endTime: number
+): T[] {
+  return messages.filter((m) => (startTime <= 0 || m.date >= startTime) && m.date <= endTime);
+}
+
+/**
  * Scans bank SMS from the Android device inbox, parses them locally with regex,
  * classifies categories, and returns new deduplicated transaction records.
  */
@@ -346,21 +377,9 @@ export async function syncRecentBankSms(
   }
 
   // 2. Determine Query Time Bounds
-  let startTime = 0;
-  const endTime = options?.endTime ?? Date.now();
-
-  if (options?.startTime !== undefined) {
-    startTime = options.startTime;
-  } else if (options?.forceFullScan) {
-    startTime = Date.now() - 30 * 24 * 60 * 60 * 1000; // Force 30-day lookback
-  } else {
-    const saved = localStorage.getItem(LAST_SMS_SYNC_KEY);
-    if (saved) {
-      startTime = Math.max(0, parseInt(saved, 10) - 48 * 60 * 60 * 1000); // 48hr lookback buffer ensures today + yesterday are captured
-    } else {
-      startTime = Date.now() - 30 * 24 * 60 * 60 * 1000;
-    }
-  }
+  // Default (manual "Scan Inbox" or app open) is strictly current calendar month (1st to Now)
+  // unless an explicit startTime or 30-day forceFullScan is requested.
+  const { startTime, endTime } = resolveSmsSyncBounds(options);
 
   // 3. Fetch from Content Provider (Dual-Reader: @solimanware/capacitor-sms-reader + SmsBridge fallback)
   const bufferedMinDate = startTime > 0 ? Math.max(0, startTime - 24 * 60 * 60 * 1000) : 0;
@@ -404,7 +423,7 @@ export async function syncRecentBankSms(
     }
   }
 
-  const rawMessages = Array.from(mergedMap.values());
+  const rawMessages = filterSmsMessagesByBounds(Array.from(mergedMap.values()), startTime, endTime);
   if (rawMessages.length === 0) {
     if (!options?.startTime) {
       localStorage.setItem(LAST_SMS_SYNC_KEY, String(Date.now()));

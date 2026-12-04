@@ -371,7 +371,9 @@ export function WalletCardDeck({
               </button>
             </div>
             <span className="text-[10.5px] font-mono text-[#64748B] dark:text-stone-400 block mt-1.5">
-              Spendable digital liquidity
+              {monthlyStats.rolloverSurplus > 0
+                ? `Base ${currencySymbol}${Math.round(monthlyStats.baseUpiBudget).toLocaleString()} + ${currencySymbol}${Math.round(monthlyStats.rolloverSurplus).toLocaleString()} ${monthlyStats.previousMonthLabel.split(" ")[0]} rollover`
+                : "Spendable digital liquidity"}
             </span>
           </div>
 

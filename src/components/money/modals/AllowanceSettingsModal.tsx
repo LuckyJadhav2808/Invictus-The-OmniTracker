@@ -278,6 +278,9 @@ export function AllowanceSettingsModal({
               <RefreshCw className="size-3.5 text-blue-500" />
               <span>Monthly Rollover Surplus</span>
             </span>
+            <p className="text-[10px] font-mono text-[#161514]/60 dark:text-[#FAF8F5]/55">
+              Adds unspent UPI budget from last month to this month&apos;s limit
+            </p>
           </div>
           <button
             type="button"

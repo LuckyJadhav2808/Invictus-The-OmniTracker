@@ -158,4 +158,42 @@ describe("SMS Sync Service & On-Launch Auto-Scanner", () => {
       expect(await getPendingSmsTransactions()).toEqual([]);
     });
   });
+
+  describe("Current-Month Isolation & Strict Date Bounds", () => {
+    it("defaults to 1st of current month when no startTime or forceFullScan is given", async () => {
+      const { resolveSmsSyncBounds } = await import("./sms-sync-service");
+      const firstOfMonth = getPresetDateRange("this_month").startTime;
+      const nowMs = firstOfMonth + 3 * 24 * 60 * 60 * 1000;
+
+      const bounds = resolveSmsSyncBounds(undefined, nowMs);
+      expect(bounds.startTime).toBe(firstOfMonth);
+      expect(bounds.endTime).toBe(nowMs);
+    });
+
+    it("uses 30-day lookback only when forceFullScan is true", async () => {
+      const { resolveSmsSyncBounds } = await import("./sms-sync-service");
+      const nowMs = 1796400000000;
+      const bounds = resolveSmsSyncBounds({ forceFullScan: true }, nowMs);
+      expect(bounds.startTime).toBe(nowMs - 30 * 24 * 60 * 60 * 1000);
+      expect(bounds.endTime).toBe(nowMs);
+    });
+
+    it("filters out prior-month SMS leaked by 24h ContentProvider query buffer", async () => {
+      const { filterSmsMessagesByBounds } = await import("./sms-sync-service");
+      const firstOfMonth = getPresetDateRange("this_month").startTime;
+      const nowMs = firstOfMonth + 3 * 24 * 60 * 60 * 1000;
+
+      const filtered = filterSmsMessagesByBounds(
+        [
+          { id: "nov-30", date: firstOfMonth - 6 * 60 * 60 * 1000 },
+          { id: "dec-01", date: firstOfMonth + 10 * 60 * 60 * 1000 },
+          { id: "future", date: nowMs + 60 * 60 * 1000 },
+        ],
+        firstOfMonth,
+        nowMs
+      );
+
+      expect(filtered.map((m) => m.id)).toEqual(["dec-01"]);
+    });
+  });
 });
