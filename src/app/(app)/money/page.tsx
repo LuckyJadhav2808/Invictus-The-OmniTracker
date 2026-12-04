@@ -581,11 +581,11 @@ function MoneyPageContent() {
     }));
   }, [categories, transactions, effectiveTargetMonthKey]);
 
-  // Transactions for the current selected month sorted latest first
+  // Transactions for the current selected month sorted latest first (zero Date allocations in comparator)
   const currentMonthTransactions = useMemo(() => {
     return transactions
       .filter((tx) => selectedMonth === "all" || tx.date?.startsWith(effectiveTargetMonthKey))
-      .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime() || (b.id || "").localeCompare(a.id || ""));
+      .sort((a, b) => (b.date || "").localeCompare(a.date || "") || (b.id || "").localeCompare(a.id || ""));
   }, [transactions, selectedMonth, effectiveTargetMonthKey]);
 
   // Capped 5-row glance for Slot 5 Overview
@@ -634,7 +634,7 @@ function MoneyPageContent() {
     },
     {
       id: "debts",
-      label: "IOUs 🤝",
+      label: "IOUs",
       shortLabel: "IOUs",
       icon: Users,
       badge: pendingIous.length > 0 ? (
@@ -1093,7 +1093,7 @@ function MoneyPageContent() {
                   <h3 className="text-sm font-heading font-black text-foreground">
                     Latest Entries
                   </h3>
-                  <span className="px-1.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-muted text-muted-foreground tabular-nums">
+                  <span className="px-2 py-0.5 rounded-full text-xs font-mono font-bold bg-muted text-muted-foreground tabular-nums">
                     {currentMonthTransactions.length}
                   </span>
                 </div>
@@ -1104,29 +1104,29 @@ function MoneyPageContent() {
                     soundFX.playPop();
                     setIsAddTxOpen(true);
                   }}
-                  className="px-2.5 py-1 text-[11px] font-heading font-black rounded-lg bg-[#CEF431] text-[#161514] border-2 border-[#161514] shadow-[1.5px_1.5px_0px_0px_#161514] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#161514] flex items-center gap-1"
+                  className="min-h-[34px] px-3.5 text-xs font-heading font-black rounded-full bg-[#CEF431] text-[#161514] border-2 border-[#161514] shadow-[1.5px_1.5px_0px_0px_#161514] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#161514] flex items-center gap-1"
                 >
-                  <Plus className="size-3 stroke-[3]" />
+                  <Plus className="size-3.5 stroke-[3]" />
                   <span>Expense</span>
                 </button>
               </div>
 
               {recentTransactions.length > 0 ? (
                 <div className="space-y-2.5">
-                  <div className="bg-card border border-border rounded-2xl overflow-hidden divide-y divide-border/60 shadow-xs">
+                  <div className="space-y-2">
                     {recentTransactions.map((tx) => (
                       <BelanjeTransactionRow
                         key={tx.id}
                         tx={tx}
                         category={categoryMap.get(tx.categoryId)}
                         currencySymbol={currencySymbol}
-                        onInspect={(t) => setInspectingTx(t)}
-                        onEdit={(t) => setEditingTx(t)}
+                        onInspect={setInspectingTx}
+                        onEdit={setEditingTx}
                         onDuplicate={handleDuplicateTransaction}
                         onDelete={handleDeleteTransaction}
                         showQuickActions={true}
                         compact={false}
-                        variant="row"
+                        variant="card"
                       />
                     ))}
                   </div>

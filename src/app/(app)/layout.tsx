@@ -8,6 +8,7 @@ import { BottomNav } from "@/components/shared/BottomNav";
 import { DesktopDiagonalFlowerMenu } from "@/components/shared/DesktopDiagonalFlowerMenu";
 import { GlobalAnnouncementBanner } from "@/components/shared/GlobalAnnouncementBanner";
 import { QuickActionModal } from "@/components/shared/QuickActionModal";
+import { CommandPalette } from "@/components/shared/CommandPalette";
 import { OmniWidgetSync } from "@/components/shared/OmniWidgetSync";
 import { AutoUpdateBanner } from "@/components/shared/AutoUpdateBanner";
 import { APP_VERSION_CONFIG } from "@/config/version";
@@ -144,14 +145,14 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
               type="button"
               onClick={() => {
                 if (typeof window !== "undefined") {
-                  window.dispatchEvent(new CustomEvent("invictus:open-quick-actions"));
+                  window.dispatchEvent(new CustomEvent("invictus:open-command-palette"));
                 }
               }}
-              className="bg-white dark:bg-[#1C1A18] border border-[#E8E5DF] dark:border-[#2A2724] px-2.5 py-1 rounded-lg text-[11px] font-medium text-[#161514] dark:text-[#FAF8F5] flex items-center gap-1.5 shadow-xs hover:bg-[#F1EFEA] dark:hover:bg-[#252321] transition-colors cursor-pointer"
+              className="bg-card border border-border px-2.5 py-1 rounded-full text-xs font-medium text-foreground flex items-center gap-1.5 hover:bg-secondary transition-colors cursor-pointer"
               title="Open Command Palette (⌘K)"
             >
-              <kbd className="hidden sm:inline-block font-mono bg-[#F1EFEA] dark:bg-[#252321] px-1 rounded border border-[#E8E5DF] dark:border-[#2A2724] text-[10px] text-[#8C8882] dark:text-[#A8A29E]">⌘ K</kbd>
-              <span>Quick Actions</span>
+              <kbd className="hidden sm:inline-block font-mono bg-secondary px-1.5 rounded text-[11px] text-muted-foreground">⌘ K</kbd>
+              <span>Command Palette</span>
             </button>
             <span className="text-[#8C8882] dark:text-[#A8A29E]">•</span>
             <span className="flex items-center gap-1.5 shrink-0">
@@ -165,6 +166,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
       {/* Global Modals & Background Synchronization */}
       <Suspense fallback={null}>
         <QuickActionModal />
+        <CommandPalette />
         <OmniWidgetSync />
       </Suspense>
 

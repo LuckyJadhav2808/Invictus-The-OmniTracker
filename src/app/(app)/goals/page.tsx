@@ -476,26 +476,33 @@ function GoalsPageContent() {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [handleCheckAllDue]);
 
-  // Filtered habits list based on active filter
-  const displayedHabits = habits.filter((habit) => {
-    const isDone = isCompletedToday(habit.id);
-    const isRest = isHabitRestDay(habit);
-    if (habitStatusFilter === "pending") return !isDone && !isRest;
-    if (habitStatusFilter === "completed") return isDone;
-    return true;
-  });
+  // Memoized filtered habits list based on active filter
+  const displayedHabits = useMemo(() => {
+    return habits.filter((habit) => {
+      const isDone = isCompletedToday(habit.id);
+      const isRest = isHabitRestDay(habit);
+      if (habitStatusFilter === "pending") return !isDone && !isRest;
+      if (habitStatusFilter === "completed") return isDone;
+      return true;
+    });
+  }, [habits, habitStatusFilter, isCompletedToday, isHabitRestDay]);
 
   // Limit visible rows to 6 when not expanded to ensure <= 1.5 screen viewports
-  const visibleHabits =
-    !showAllHabits && displayedHabits.length > 6
+  const visibleHabits = useMemo(() => {
+    return !showAllHabits && displayedHabits.length > 6
       ? displayedHabits.slice(0, 6)
       : displayedHabits;
+  }, [showAllHabits, displayedHabits]);
 
-  const longestStreakValue = Object.values(streaks).reduce((max, s) => Math.max(max, s.longestStreak), 0);
-  const weeklyAveragePercent =
-    dueTodayHabits.length > 0 && weekLogs.length > 0
+  const longestStreakValue = useMemo(() => {
+    return Object.values(streaks).reduce((max, s) => Math.max(max, s.longestStreak), 0);
+  }, [streaks]);
+
+  const weeklyAveragePercent = useMemo(() => {
+    return dueTodayHabits.length > 0 && weekLogs.length > 0
       ? Math.min(100, Math.round((weekLogs.length / Math.max(1, habits.length * 7)) * 100))
       : dailyCompletionPercent;
+  }, [dueTodayHabits.length, weekLogs.length, habits.length, dailyCompletionPercent]);
 
   return (
     <div className="w-full max-w-xl lg:max-w-5xl xl:max-w-6xl mx-auto pb-6 sm:pb-8 select-none space-y-3 sm:space-y-4 px-1 sm:px-3">
@@ -528,11 +535,11 @@ function GoalsPageContent() {
           onSelectDate={setSelectedDate}
         />
 
-        {/* ================= SLOT 4b: FILTER CHIP STRIP ================= */}
+        {/* ================= SLOT 4b: UNIFIED PILL FILTER STRIP ================= */}
         {habits.length > 0 && (
           <div className="flex items-center justify-between gap-2 pt-0.5 pb-1">
             {/* Filter Chips: All, Due, Done */}
-            <div className="flex items-center gap-1">
+            <div className="flex items-center gap-1 p-1 rounded-full bg-secondary">
               <button
                 type="button"
                 onClick={() => {
@@ -540,14 +547,14 @@ function GoalsPageContent() {
                   setHabitStatusFilter("all");
                 }}
                 className={cn(
-                  "px-2.5 py-1 text-xs font-mono font-bold rounded-lg transition-all cursor-pointer flex items-center gap-1",
+                  "min-h-[32px] px-3 text-xs font-heading font-bold rounded-full transition-all cursor-pointer flex items-center gap-1",
                   habitStatusFilter === "all"
-                    ? "bg-[#161514] text-[#CEF431] dark:bg-[#CEF431] dark:text-[#161514] font-black shadow-2xs"
-                    : "text-muted-foreground hover:bg-muted"
+                    ? "bg-[#161514] text-[#CEF431] dark:bg-[#CEF431] dark:text-[#161514]"
+                    : "text-muted-foreground hover:text-foreground"
                 )}
               >
                 <span>All</span>
-                <span className="opacity-80">({habits.length})</span>
+                <span className="opacity-80 tabular-nums">({habits.length})</span>
               </button>
 
               <button
@@ -557,14 +564,14 @@ function GoalsPageContent() {
                   setHabitStatusFilter("pending");
                 }}
                 className={cn(
-                  "px-2.5 py-1 text-xs font-mono font-bold rounded-lg transition-all cursor-pointer flex items-center gap-1",
+                  "min-h-[32px] px-3 text-xs font-heading font-bold rounded-full transition-all cursor-pointer flex items-center gap-1",
                   habitStatusFilter === "pending"
-                    ? "bg-[#161514] text-[#CEF431] dark:bg-[#CEF431] dark:text-[#161514] font-black shadow-2xs"
-                    : "text-muted-foreground hover:bg-muted"
+                    ? "bg-[#161514] text-[#CEF431] dark:bg-[#CEF431] dark:text-[#161514]"
+                    : "text-muted-foreground hover:text-foreground"
                 )}
               >
                 <span>Due</span>
-                <span className="opacity-80">({pendingTodayHabits.length})</span>
+                <span className="opacity-80 tabular-nums">({pendingTodayHabits.length})</span>
               </button>
 
               <button
@@ -574,14 +581,14 @@ function GoalsPageContent() {
                   setHabitStatusFilter("completed");
                 }}
                 className={cn(
-                  "px-2.5 py-1 text-xs font-mono font-bold rounded-lg transition-all cursor-pointer flex items-center gap-1",
+                  "min-h-[32px] px-3 text-xs font-heading font-bold rounded-full transition-all cursor-pointer flex items-center gap-1",
                   habitStatusFilter === "completed"
-                    ? "bg-[#161514] text-[#03D26F] dark:bg-[#03D26F] dark:text-[#161514] font-black shadow-2xs"
-                    : "text-muted-foreground hover:bg-muted"
+                    ? "bg-[#161514] text-[#03D26F] dark:bg-[#03D26F] dark:text-[#161514]"
+                    : "text-muted-foreground hover:text-foreground"
                 )}
               >
                 <span>Done</span>
-                <span className="opacity-80">({completedTodayHabits.length})</span>
+                <span className="opacity-80 tabular-nums">({completedTodayHabits.length})</span>
               </button>
             </div>
 
@@ -594,13 +601,13 @@ function GoalsPageContent() {
                     soundFX.playPop();
                     setSelectedDate(todayStr);
                   }}
-                  className="px-2 py-1 text-[10px] font-mono font-bold rounded-lg bg-[#CEF431] text-[#161514] border border-[#161514] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#161514]"
+                  className="min-h-[32px] px-3 text-xs font-heading font-bold rounded-full bg-[#CEF431] text-[#161514] border border-[#161514] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#161514]"
                 >
                   Today
                 </button>
               )}
-              <span className="text-[11px] font-mono font-bold text-muted-foreground hidden min-[380px]:inline">
-                {completedTodayHabits.length}/{dueTodayHabits.length} Reps
+              <span className="text-xs font-mono font-semibold tabular-nums text-muted-foreground hidden min-[380px]:inline">
+                {completedTodayHabits.length}/{dueTodayHabits.length}
               </span>
               <button
                 type="button"
@@ -608,7 +615,7 @@ function GoalsPageContent() {
                   soundFX.playPop();
                   setIsChoiceOpen(true);
                 }}
-                className="px-2.5 py-1 text-[11px] font-heading font-black rounded-lg bg-[#CEF431] text-[#161514] border-2 border-[#161514] shadow-[1.5px_1.5px_0px_0px_#161514] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#161514]"
+                className="min-h-[34px] px-3.5 text-xs font-heading font-black rounded-full bg-[#CEF431] text-[#161514] border-2 border-[#161514] shadow-[1.5px_1.5px_0px_0px_#161514] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#161514]"
               >
                 + Habit
               </button>
@@ -1183,7 +1190,14 @@ function GoalsPageContent() {
             const title = targetHabit ? targetHabit.title : "Habit";
             try {
               await deleteHabitMutation.mutateAsync(deleteHabitId);
-              toast.info(`Removed habit "${title}" from routines`);
+              toast.info(`Removed habit "${title}"`, {
+                action: targetHabit
+                  ? {
+                      label: "Restore",
+                      onClick: () => addHabitMutation.mutate(targetHabit as any),
+                    }
+                  : undefined,
+              });
             } catch {
               toast.error(`Failed to delete "${title}"`);
             }
