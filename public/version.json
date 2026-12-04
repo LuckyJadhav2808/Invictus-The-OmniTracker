@@ -6,21 +6,21 @@
   "releaseDate": "December 4, 2026",
   "minSupportedVersion": "1.0.0",
   "git": {
-    "commitHash": "8827c8fd8225713c35acd5c4fb3a34990b5b06fd",
-    "shortHash": "8827c8f",
+    "commitHash": "3cf1eb82820e0e15065fef44e9d6d65c897f12c0",
+    "shortHash": "3cf1eb8",
     "branch": "main",
     "commitAuthor": "Lucky Manoj Jadhav",
-    "commitDate": "2026-12-04 22:07:28 +0530",
-    "commitMessage": "chore(release): emit v1.8.10 version dump telemetry"
+    "commitDate": "2026-12-04 22:55:20 +0530",
+    "commitMessage": "fix(android): Trim emulator ABIs and harden in-app APK updater (v1.8.11)"
   },
   "apk": {
     "exists": true,
-    "isVersionVerified": false,
-    "binaryVersion": "1.8.10",
+    "isVersionVerified": true,
+    "binaryVersion": "1.8.11",
     "fileName": "Invictus.apk",
-    "sha256": "c9bcc195377b1a8a53dc97fddce58e237c7ec2729f6fd0162a2a572691be0608",
-    "sizeBytes": 51250865,
-    "sizeFormatted": "48.88 MB",
+    "sha256": "5e0b35d105526bc8f35110909b10c355fd1eaeead706d2f8d9e6487f5752fa37",
+    "sizeBytes": 28056420,
+    "sizeFormatted": "26.76 MB",
     "directDownloadUrl": "https://invictus-the-omni-tracker.vercel.app/downloads/Invictus.apk",
     "githubReleaseAssetUrl": "https://github.com/LuckyJadhav2808/Invictus-The-OmniTracker/releases/download/v1.8.11/Invictus.apk"
   },
@@ -41,6 +41,6 @@
     "nodeVersion": "v24.12.0",
     "platform": "win32",
     "arch": "x64",
-    "generatedAt": "2026-12-04T17:24:24.951Z"
+    "generatedAt": "2026-12-04T17:36:14.303Z"
   }
 }
