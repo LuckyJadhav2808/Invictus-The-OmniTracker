@@ -6,20 +6,20 @@
   "releaseDate": "December 4, 2026",
   "minSupportedVersion": "1.0.0",
   "git": {
-    "commitHash": "b4ec17fc970b42cf15c67d2756f45b2a940b9093",
-    "shortHash": "b4ec17f",
+    "commitHash": "f7862218a40c55e104caa5e44dcfba9041e113df",
+    "shortHash": "f786221",
     "branch": "main",
     "commitAuthor": "Lucky Manoj Jadhav",
-    "commitDate": "2026-12-04 21:23:45 +0530",
-    "commitMessage": "fix(goals): Move infinite-scroll sentinel inside VList in GymChoiceModal"
+    "commitDate": "2026-12-04 22:02:01 +0530",
+    "commitMessage": "fix(money): Enforce current-month SMS bounds and surface rollover surplus (v1.8.10)"
   },
   "apk": {
     "exists": true,
-    "isVersionVerified": false,
-    "binaryVersion": "1.8.9",
+    "isVersionVerified": true,
+    "binaryVersion": "1.8.10",
     "fileName": "Invictus.apk",
-    "sha256": "eddee9a04eaed47e07c496642a82ae885028ce425800b224866e75b7d412659b",
-    "sizeBytes": 51250849,
+    "sha256": "c9bcc195377b1a8a53dc97fddce58e237c7ec2729f6fd0162a2a572691be0608",
+    "sizeBytes": 51250865,
     "sizeFormatted": "48.88 MB",
     "directDownloadUrl": "https://invictus-the-omni-tracker.vercel.app/downloads/Invictus.apk",
     "githubReleaseAssetUrl": "https://github.com/LuckyJadhav2808/Invictus-The-OmniTracker/releases/download/v1.8.10/Invictus.apk"
@@ -41,6 +41,6 @@
     "nodeVersion": "v24.12.0",
     "platform": "win32",
     "arch": "x64",
-    "generatedAt": "2026-12-04T16:31:14.193Z"
+    "generatedAt": "2026-12-04T16:37:16.494Z"
   }
 }
