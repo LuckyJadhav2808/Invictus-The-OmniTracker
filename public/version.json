@@ -6,19 +6,19 @@
   "releaseDate": "December 4, 2026",
   "minSupportedVersion": "1.0.0",
   "git": {
-    "commitHash": "c3695135265748de2bab508a63907b0fcc6c7de2",
-    "shortHash": "c369513",
+    "commitHash": "b0344564966983ec117be738b8f0dd51e2888f4d",
+    "shortHash": "b034456",
     "branch": "main",
     "commitAuthor": "Lucky Manoj Jadhav",
-    "commitDate": "2026-12-04 19:32:22 +0530",
-    "commitMessage": "chore(release): emit v1.8.8 version dump telemetry"
+    "commitDate": "2026-12-04 21:14:00 +0530",
+    "commitMessage": "fix(android): remove duplicate NotificationListener fallback methods in SmsBridgePlugin"
   },
   "apk": {
     "exists": true,
-    "isVersionVerified": false,
-    "binaryVersion": "1.8.8",
+    "isVersionVerified": true,
+    "binaryVersion": "1.8.9",
     "fileName": "Invictus.apk",
-    "sha256": "5914325fb705faf801f5664cc37951ba80c4f4524b393114b0a6124c01dd7dc5",
+    "sha256": "eddee9a04eaed47e07c496642a82ae885028ce425800b224866e75b7d412659b",
     "sizeBytes": 51250849,
     "sizeFormatted": "48.88 MB",
     "directDownloadUrl": "https://invictus-the-omni-tracker.vercel.app/downloads/Invictus.apk",
@@ -41,6 +41,6 @@
     "nodeVersion": "v24.12.0",
     "platform": "win32",
     "arch": "x64",
-    "generatedAt": "2026-12-04T15:33:25.341Z"
+    "generatedAt": "2026-12-04T15:49:59.672Z"
   }
 }
