@@ -322,35 +322,6 @@ public class SmsBridgePlugin extends Plugin {
         call.resolve(ret);
     }
 
-    @PluginMethod
-    public void openNotificationListenerSettings(PluginCall call) {
-        try {
-            Context context = getContext();
-            Intent intent = new Intent(android.provider.Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS);
-            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-            context.startActivity(intent);
-            call.resolve();
-        } catch (Exception e) {
-            call.reject("Could not open Notification Listener settings", e);
-        }
-    }
-
-    @PluginMethod
-    public void isNotificationListenerGranted(PluginCall call) {
-        try {
-            Context context = getContext();
-            java.util.Set<String> enabled = androidx.core.app.NotificationManagerCompat.getEnabledListenerPackages(context);
-            boolean granted = enabled != null && enabled.contains(context.getPackageName());
-            JSObject ret = new JSObject();
-            ret.put("granted", granted);
-            call.resolve(ret);
-        } catch (Exception e) {
-            JSObject ret = new JSObject();
-            ret.put("granted", false);
-            call.resolve(ret);
-        }
-    }
-
     @PermissionCallback
     private void allPermCallback(PluginCall call) {
         Context context = getContext();
