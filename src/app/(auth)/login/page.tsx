@@ -119,18 +119,16 @@ function LoginForm() {
 
       {/* ─── CENTER HERO: STROBI MASCOT + EDITORIAL HEADLINE ─── */}
       <main className="flex-1 flex flex-col items-center justify-center text-center space-y-5 py-6">
-        <button
-          type="button"
-          onClick={handleCycleStrobi}
-          aria-label="Tap Strobi mascot"
-          className="p-4 rounded-3xl bg-white dark:bg-[#1C1A18] border-2 border-[#161514] dark:border-[#44403B] shadow-[4px_4px_0px_0px_#161514] dark:shadow-[4px_4px_0px_0px_#000000] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-[transform,box-shadow] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#161514] dark:focus-visible:ring-[#CEF431] focus-visible:ring-offset-2"
+        <div
+          className="p-4 rounded-3xl bg-white dark:bg-[#1C1A18] border-2 border-[#161514] dark:border-[#44403B] shadow-[4px_4px_0px_0px_#161514] dark:shadow-[4px_4px_0px_0px_#000000]"
         >
           <StrobiCompanion
             size={124}
             gear="gladiator"
             state={STROBI_STATES[strobiIndex]}
+            onClick={handleCycleStrobi}
           />
-        </button>
+        </div>
 
         <div className="space-y-2 max-w-xs sm:max-w-sm">
           <h1 className="font-heading font-black text-3xl sm:text-4xl text-[#161514] dark:text-[#FAF8F5] tracking-tight leading-[1.08]">

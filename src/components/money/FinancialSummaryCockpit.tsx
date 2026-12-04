@@ -67,19 +67,19 @@ export function FinancialSummaryCockpit({
 
       {/* 🧭 Ambient Strobi Financial Pace Telemetry (Neobrutalist, Unclipped, Tactile) */}
       <div className="flex items-center justify-between gap-2.5 px-3 py-2.5 rounded-xl bg-card border-2 border-[#161514] dark:border-[#383531] shadow-[2px_2px_0px_0px_#161514] select-none">
-        <button
-          type="button"
-          onClick={onAddTransaction}
-          className="flex items-center gap-2.5 cursor-pointer group flex-1 min-w-0 text-left rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#161514] dark:focus-visible:ring-[#CEF431]"
-          title="Click to Log Expense"
-        >
+        <div className="flex items-center gap-2.5 flex-1 min-w-0">
           <StrobiCompanion
             gear="money"
             state={dailyStats.isOverDailyBudget ? "fire" : "idle"}
             size={32}
             className="shrink-0"
           />
-          <div className="min-w-0">
+          <button
+            type="button"
+            onClick={onAddTransaction}
+            className="min-w-0 flex-1 text-left cursor-pointer rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#161514] dark:focus-visible:ring-[#CEF431]"
+            title="Click to Log Expense"
+          >
             <div className="text-[10px] font-mono uppercase tracking-wider text-muted-foreground font-bold leading-tight">
               {dailyStats.isOverDailyBudget ? "Pace Exceeded" : "Daily Safe Pace"}
             </div>
@@ -97,8 +97,8 @@ export function FinancialSummaryCockpit({
                 </span>
               )}
             </p>
-          </div>
-        </button>
+          </button>
+        </div>
 
         {onOpenEditAllowances && (
           <button
