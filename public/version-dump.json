@@ -6,21 +6,21 @@
   "releaseDate": "December 4, 2026",
   "minSupportedVersion": "1.0.0",
   "git": {
-    "commitHash": "6225532b046696e319fb4b5ee591bd59606d346c",
-    "shortHash": "6225532",
+    "commitHash": "697658c6671841b123339f5fef36a3b2fe8ba501",
+    "shortHash": "697658c",
     "branch": "main",
     "commitAuthor": "Lucky Manoj Jadhav",
-    "commitDate": "2026-12-04 19:26:03 +0530",
-    "commitMessage": "fix(assets): update Android mipmap icons, native splash screens, valid ICO favicon, and inline splash/logo marks"
+    "commitDate": "2026-12-04 19:27:31 +0530",
+    "commitMessage": "chore(release): v1.8.8 (Build 39) — updated Android launcher icon, native splash, and valid favicon"
   },
   "apk": {
     "exists": true,
-    "isVersionVerified": false,
-    "binaryVersion": "1.8.7",
+    "isVersionVerified": true,
+    "binaryVersion": "1.8.8",
     "fileName": "Invictus.apk",
-    "sha256": "ce79d2bcf470335cba10cc5cd87712071ef76fd6b670c8b2aeafa8dede50e41b",
-    "sizeBytes": 51335745,
-    "sizeFormatted": "48.96 MB",
+    "sha256": "5914325fb705faf801f5664cc37951ba80c4f4524b393114b0a6124c01dd7dc5",
+    "sizeBytes": 51250849,
+    "sizeFormatted": "48.88 MB",
     "directDownloadUrl": "https://invictus-the-omni-tracker.vercel.app/downloads/Invictus.apk",
     "githubReleaseAssetUrl": "https://github.com/LuckyJadhav2808/Invictus-The-OmniTracker/releases/download/v1.8.8/Invictus.apk"
   },
@@ -41,6 +41,6 @@
     "nodeVersion": "v24.12.0",
     "platform": "win32",
     "arch": "x64",
-    "generatedAt": "2026-12-04T13:57:31.145Z"
+    "generatedAt": "2026-12-04T14:02:07.151Z"
   }
 }
