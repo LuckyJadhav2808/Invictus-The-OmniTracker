@@ -11,16 +11,20 @@ import android.os.Bundle;
 import android.telephony.SmsMessage;
 import android.util.Log;
 import androidx.core.app.NotificationCompat;
+import androidx.work.BackoffPolicy;
+import androidx.work.Constraints;
+import androidx.work.Data;
+import androidx.work.ExistingWorkPolicy;
+import androidx.work.NetworkType;
+import androidx.work.OneTimeWorkRequest;
+import androidx.work.WorkManager;
 
 import org.json.JSONObject;
 
-import java.io.OutputStream;
-import java.net.HttpURLConnection;
-import java.net.URL;
-import java.nio.charset.StandardCharsets;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.Locale;
+import java.util.concurrent.TimeUnit;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -111,8 +115,16 @@ public class SmsBroadcastReceiver extends BroadcastReceiver {
 
             // Step 1: TRAI Bank Sender Verification OR defensive financial-context check
             boolean isKnownSender = BANK_HEADER_PATTERN.matcher(sender.trim()).matches();
-            boolean hasFinancialContext = (bodyText.toLowerCase().contains("debited") || bodyText.toLowerCase().contains("spent") || bodyText.toLowerCase().contains("paid") || bodyText.toLowerCase().contains("payment"))
-                    && (bodyText.toUpperCase().contains("UPI") || bodyText.toUpperCase().contains("A/C") || bodyText.toUpperCase().contains("ACCT") || bodyText.toUpperCase().contains("CARD") || bodyText.toUpperCase().contains("RS") || bodyText.toUpperCase().contains("INR") || bodyText.contains("₹"));
+            String bodyLower = bodyText.toLowerCase();
+            String bodyUpper = bodyText.toUpperCase();
+            boolean hasFinancialContext = (bodyLower.contains("debited") || bodyLower.contains("spent")
+                    || bodyLower.contains("paid") || bodyLower.contains("payment")
+                    || bodyLower.contains("sent") || bodyLower.contains("withdrawn")
+                    || bodyLower.contains("purchase") || bodyLower.contains("deducted")
+                    || bodyLower.contains("transfer"))
+                    && (bodyUpper.contains("UPI") || bodyUpper.contains("A/C") || bodyUpper.contains("ACCT")
+                    || bodyUpper.contains("CARD") || bodyUpper.contains("RS") || bodyUpper.contains("INR")
+                    || bodyText.contains("₹"));
 
             if (!isKnownSender && !hasFinancialContext) {
                 return; // Not a financial SMS -> Drop immediately
@@ -218,15 +230,12 @@ public class SmsBroadcastReceiver extends BroadcastReceiver {
             final String finalDedup = dedupSig;
             final String finalDate = todayDate;
 
-            // Step 8: Headless Background Sync, Local Persistent Storage & Actionable Notification
-            new Thread(new Runnable() {
-                @Override
-                public void run() {
-                    savePendingTransaction(context, finalAmount, finalType, finalMerchant, finalDate, finalBank, finalAcc, finalSender, finalDedup);
-                    syncToCloud(context, finalAmount, finalType, finalMerchant, finalDate, finalBank, finalAcc, finalSender, finalDedup);
-                    showNotification(context, finalAmount, finalType, finalMerchant, finalBank, finalDedup);
-                }
-            }).start();
+            // Step 8: Persist locally & fire notification IMMEDIATELY before Android freezes the receiver
+            savePendingTransaction(context, finalAmount, finalType, finalMerchant, finalDate, finalBank, finalAcc, finalSender, finalDedup);
+            showNotification(context, finalAmount, finalType, finalMerchant, finalBank, finalDedup);
+
+            // Hand cloud sync to WorkManager so Android reliably retries if offline or killed
+            enqueueCloudSyncWork(context, finalAmount, finalType, finalMerchant, finalDate, finalBank, finalAcc, finalSender, finalDedup);
 
         } catch (Exception e) {
             Log.e(TAG, "Error in SMS parsing", e);
@@ -272,41 +281,39 @@ public class SmsBroadcastReceiver extends BroadcastReceiver {
         }
     }
 
-    private void syncToCloud(Context context, double amount, String type, String merchant, String date, String bank, String acc, String sender, String dedupSig) {
+    private void enqueueCloudSyncWork(Context context, double amount, String type, String merchant, String date, String bank, String acc, String sender, String dedupSig) {
         try {
             android.content.SharedPreferences prefs = context.getSharedPreferences("invictus_sms_prefs", Context.MODE_PRIVATE);
             String targetUserId = prefs.getString("userId", DEFAULT_USER_ID);
             String targetEndpoint = prefs.getString("endpoint", SYNC_ENDPOINT);
 
-            JSONObject payload = new JSONObject();
-            payload.put("userId", targetUserId);
-            payload.put("amount", amount);
-            payload.put("type", type);
-            payload.put("merchant", merchant);
-            payload.put("date", date);
-            payload.put("bankName", bank);
-            payload.put("accountLast4", acc);
-            payload.put("rawSender", sender);
-            payload.put("dedupSignature", dedupSig);
+            Data inputData = new Data.Builder()
+                    .putString("userId", targetUserId)
+                    .putString("endpoint", targetEndpoint)
+                    .putDouble("amount", amount)
+                    .putString("type", type)
+                    .putString("merchant", merchant)
+                    .putString("date", date)
+                    .putString("bankName", bank)
+                    .putString("accountLast4", acc)
+                    .putString("rawSender", sender)
+                    .putString("dedupSignature", dedupSig)
+                    .build();
 
-            URL url = new URL(targetEndpoint);
-            HttpURLConnection conn = (HttpURLConnection) url.openConnection();
-            conn.setRequestMethod("POST");
-            conn.setRequestProperty("Content-Type", "application/json; utf-8");
-            conn.setDoOutput(true);
-            conn.setConnectTimeout(8000);
-            conn.setReadTimeout(8000);
+            Constraints constraints = new Constraints.Builder()
+                    .setRequiredNetworkType(NetworkType.CONNECTED)
+                    .build();
 
-            byte[] input = payload.toString().getBytes(StandardCharsets.UTF_8);
-            try (OutputStream os = conn.getOutputStream()) {
-                os.write(input, 0, input.length);
-            }
+            OneTimeWorkRequest syncRequest = new OneTimeWorkRequest.Builder(SmsSyncWorker.class)
+                    .setInputData(inputData)
+                    .setConstraints(constraints)
+                    .setBackoffCriteria(BackoffPolicy.EXPONENTIAL, 30, TimeUnit.SECONDS)
+                    .build();
 
-            int code = conn.getResponseCode();
-            Log.d(TAG, "Cloud sync completed with HTTP " + code);
-            conn.disconnect();
+            WorkManager.getInstance(context.getApplicationContext())
+                    .enqueueUniqueWork("sms_sync_" + dedupSig, ExistingWorkPolicy.KEEP, syncRequest);
         } catch (Exception e) {
-            Log.w(TAG, "Cloud sync failed (will retry on next app open)", e);
+            Log.w(TAG, "Failed to enqueue WorkManager SMS sync", e);
         }
     }
 
@@ -376,8 +383,16 @@ public class SmsBroadcastReceiver extends BroadcastReceiver {
             String title = (isExpense ? "⚡ Spent ₹" : "⚡ Received ₹") + formattedAmt + ": " + merchant;
             String body = "Tap to view, or 1-tap Import / Edit (" + bank + ")";
 
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                if (androidx.core.content.ContextCompat.checkSelfPermission(context, android.Manifest.permission.POST_NOTIFICATIONS)
+                        != android.content.pm.PackageManager.PERMISSION_GRANTED) {
+                    Log.w(TAG, "POST_NOTIFICATIONS permission not granted; skipping notification.");
+                    return;
+                }
+            }
+
             NotificationCompat.Builder builder = new NotificationCompat.Builder(context, CHANNEL_ID)
-                    .setSmallIcon(R.mipmap.ic_launcher)
+                    .setSmallIcon(R.drawable.ic_stat_icon)
                     .setContentTitle(title)
                     .setContentText(body)
                     .setStyle(new NotificationCompat.BigTextStyle().bigText("Detected bank payment of ₹" + formattedAmt + " to " + merchant + " (" + bank + "). Tap to review, or select Import / Edit."))

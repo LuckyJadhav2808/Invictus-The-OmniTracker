@@ -19,3 +19,9 @@ project(':capacitor-splash-screen').projectDir = new File('../node_modules/@capa
 
 include ':capacitor-status-bar'
 project(':capacitor-status-bar').projectDir = new File('../node_modules/@capacitor/status-bar/android')
+
+include ':posx-capacitor-notifications-listener'
+project(':posx-capacitor-notifications-listener').projectDir = new File('../node_modules/@posx/capacitor-notifications-listener/android')
+
+include ':solimanware-capacitor-sms-reader'
+project(':solimanware-capacitor-sms-reader').projectDir = new File('../node_modules/@solimanware/capacitor-sms-reader/android')

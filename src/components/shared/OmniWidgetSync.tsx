@@ -1,12 +1,18 @@
 "use client";
 
-import { useEffect, useMemo } from "react";
-import { useCategories, useTransactions, useSavingsGoals, useBudgetPreferences } from "@/lib/queries/money";
+import { useEffect, useMemo, useRef } from "react";
+import { Capacitor } from "@capacitor/core";
+import { App } from "@capacitor/app";
+import { useCategories, useTransactions, useSavingsGoals, useBudgetPreferences, useBulkAddTransactions, useAddCategory } from "@/lib/queries/money";
 import { useHabits, useHabitLogs, useStreaks } from "@/lib/queries/goals";
 import { useAuth } from "@/components/shared/AuthProvider";
 import { useWidgetSync } from "@/lib/hooks/useWidgetSync";
 import { useLiveActivityStore } from "@/store/live-activity-store";
 import { computeMonthlyBudgetStats, computeDailyBudgetStats } from "@/lib/utils/budget-rollover";
+import { autoScanTodayBankSms } from "@/lib/sms/sms-sync-service";
+import { initNotificationTransactionListener, replayCachedNotifications } from "@/lib/sms/notification-listener-service";
+import { categorizeMerchants } from "@/lib/sms/constrained-categorizer";
+import { toast } from "sonner";
 import { format } from "date-fns";
 
 export function OmniWidgetSync() {
@@ -23,6 +29,11 @@ export function OmniWidgetSync() {
   const { data: habits = [] } = useHabits();
   const { data: logs = [] } = useHabitLogs(todayStr);
   const { data: streaks = {} } = useStreaks();
+  const bulkAddMutation = useBulkAddTransactions();
+  const addCategoryMutation = useAddCategory();
+
+  const latestSyncContextRef = useRef({ categories, transactions });
+  latestSyncContextRef.current = { categories, transactions };
 
   // Read User Preferences (Authoritative User Database with LocalStorage Fallback)
   const baseUpiBudget = useMemo(() => {
@@ -213,6 +224,81 @@ export function OmniWidgetSync() {
       activeStreak: (user as any)?.streakCount || (user as any)?.streak || 1,
     });
   }, [budgetStats, dailyStats, customDailyBudget, currencySymbol, habits.length, habitsCompletedCount, habitsList, activeGoal, syncToWidget, user]);
+
+  // Global Android On-Resume SMS Inbox Sync & Native Notification Caching Replay
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    if (!Capacitor.isNativePlatform() || Capacitor.getPlatform() !== "android") return;
+
+    let cancelled = false;
+    let removeNotifListener: (() => Promise<void>) | null = null;
+    let appStateHandle: { remove: () => Promise<void> } | null = null;
+
+    const runResumeSmsScan = async () => {
+      try {
+        const autoSyncEnabled = localStorage.getItem("invictus_sms_auto_sync") === "true";
+        if (!autoSyncEnabled) return;
+
+        const { categories: cats, transactions: txs } = latestSyncContextRef.current;
+        const result = await autoScanTodayBankSms(cats, txs, {
+          addCategoryFn: addCategoryMutation.mutateAsync,
+        });
+        if (!cancelled && result && result.transactions.length > 0) {
+          await bulkAddMutation.mutateAsync(result.transactions);
+          toast.success(`Synced ${result.transactions.length} bank SMS transaction(s)`);
+        }
+      } catch (err) {
+        console.warn("[OmniWidgetSync]: Resume SMS scan skipped:", err);
+      }
+    };
+
+    (async () => {
+      removeNotifListener = await initNotificationTransactionListener(async (parsed) => {
+        if (cancelled) return;
+        const { categories: cats, transactions: txs } = latestSyncContextRef.current;
+        if (txs.some((t) => t.dedupSignature === parsed.dedupSignature)) return;
+
+        const categorizations = await categorizeMerchants([parsed.merchant], cats, {
+          provider: "none",
+          addCategoryFn: addCategoryMutation.mutateAsync,
+        });
+        const categoryId = categorizations[parsed.merchant]?.categoryId || "cat-food";
+
+        await bulkAddMutation.mutateAsync([
+          {
+            amount: parsed.amount,
+            type: "expense",
+            note: parsed.merchant,
+            categoryId,
+            paymentMethod: parsed.paymentMethod,
+            date: parsed.date,
+            source: "bank_sms",
+            dedupSignature: parsed.dedupSignature,
+            sourceMetadata: {
+              bankName: parsed.bankName,
+              accountMasked: parsed.accountMasked || "",
+              rawSender: parsed.bankName,
+            },
+          } as any,
+        ]);
+        toast.success(`Detected ₹${parsed.amount} at ${parsed.merchant}`);
+      });
+
+      await runResumeSmsScan();
+
+      appStateHandle = await App.addListener("appStateChange", ({ isActive }) => {
+        if (!isActive || cancelled) return;
+        replayCachedNotifications();
+        runResumeSmsScan();
+      });
+    })();
+
+    return () => {
+      cancelled = true;
+      removeNotifListener?.();
+      appStateHandle?.remove();
+    };
+  }, [addCategoryMutation.mutateAsync, bulkAddMutation.mutateAsync]);
 
   return null;
 }

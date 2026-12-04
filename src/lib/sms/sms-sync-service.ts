@@ -10,6 +10,7 @@
  */
 
 import { registerPlugin } from "@capacitor/core";
+import type { MessageReaderPlugin } from "@solimanware/capacitor-sms-reader";
 import { parseBankSms, ParsedSmsTransaction } from "./sms-local-parser";
 import { categorizeMerchants } from "./constrained-categorizer";
 import { type Category, type Transaction } from "@/types";
@@ -54,6 +55,7 @@ export interface SmsBridgePluginInterface {
 }
 
 export const SmsBridge = registerPlugin<SmsBridgePluginInterface>("SmsBridge");
+export const MessageReader = registerPlugin<MessageReaderPlugin>("MessageReader");
 
 export const LAST_SMS_SYNC_KEY = "invictus_last_sms_sync_timestamp";
 export const LAST_AUTO_SCAN_KEY = "invictus_last_auto_scan_timestamp";
@@ -360,14 +362,49 @@ export async function syncRecentBankSms(
     }
   }
 
-  // 3. Fetch from Content Provider
-  const res = await SmsBridge.fetchInboxSms({
-    startTime,
-    endTime,
-    limit: 500,
-  });
+  // 3. Fetch from Content Provider (Dual-Reader: @solimanware/capacitor-sms-reader + SmsBridge fallback)
+  const bufferedMinDate = startTime > 0 ? Math.max(0, startTime - 24 * 60 * 60 * 1000) : 0;
+  const bufferedMaxDate = endTime + 24 * 60 * 60 * 1000;
 
-  const rawMessages = res.messages || [];
+  const [readerRes, bridgeRes] = await Promise.allSettled([
+    MessageReader.getMessages({
+      minDate: bufferedMinDate,
+      maxDate: bufferedMaxDate,
+      limit: 500,
+    }),
+    SmsBridge.fetchInboxSms({
+      startTime,
+      endTime,
+      limit: 500,
+    }),
+  ]);
+
+  const mergedMap = new Map<string, { id: string; address: string; body: string; date: number }>();
+
+  if (readerRes.status === "fulfilled" && Array.isArray(readerRes.value?.messages)) {
+    for (const m of readerRes.value.messages) {
+      if (!m?.body || !m?.sender) continue;
+      const key = m.id ? `id:${m.id}` : `${m.sender}|${m.date}|${m.body.slice(0, 40)}`;
+      mergedMap.set(key, {
+        id: String(m.id || key),
+        address: m.sender,
+        body: m.body,
+        date: Number(m.date || 0),
+      });
+    }
+  }
+
+  if (bridgeRes.status === "fulfilled" && Array.isArray(bridgeRes.value?.messages)) {
+    for (const m of bridgeRes.value.messages) {
+      if (!m?.body || !m?.address) continue;
+      const key = m.id ? `id:${m.id}` : `${m.address}|${m.date}|${m.body.slice(0, 40)}`;
+      if (!mergedMap.has(key)) {
+        mergedMap.set(key, m);
+      }
+    }
+  }
+
+  const rawMessages = Array.from(mergedMap.values());
   if (rawMessages.length === 0) {
     if (!options?.startTime) {
       localStorage.setItem(LAST_SMS_SYNC_KEY, String(Date.now()));
