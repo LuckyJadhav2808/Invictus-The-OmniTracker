@@ -473,9 +473,8 @@ export function GymChoiceModal({
                       </div>
                     );
                   })}
+                  <div key="load-more-sentinel" ref={loadMoreSentinelRef} className="h-4 w-full" />
                 </VList>
-
-                <div ref={loadMoreSentinelRef} className="h-2 w-full" />
 
                 {libData && libData.totalCount > libData.exercises.length && (
                   <div className="pt-2 pb-1 text-center">
