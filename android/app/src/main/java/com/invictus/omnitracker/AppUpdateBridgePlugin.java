@@ -13,8 +13,10 @@ import com.getcapacitor.Plugin;
 import com.getcapacitor.PluginCall;
 import com.getcapacitor.PluginMethod;
 import com.getcapacitor.annotation.CapacitorPlugin;
+import java.io.BufferedInputStream;
 import java.io.File;
 import java.io.FileOutputStream;
+import java.io.IOException;
 import java.io.InputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
@@ -57,28 +59,107 @@ public class AppUpdateBridgePlugin extends Plugin {
         }
     }
 
+    private String normalizeDownloadUrl(String rawUrl) {
+        if (rawUrl == null || rawUrl.trim().isEmpty()) {
+            return null;
+        }
+        String normalized = rawUrl.trim();
+        if (normalized.contains("localhost") || normalized.contains("127.0.0.1")) {
+            normalized = normalized.replaceAll("^https?://(localhost|127\\.0\\.0\\.1)(:\\d+)?", "https://invictus-the-omni-tracker.vercel.app");
+        }
+        if (!normalized.startsWith("http://") && !normalized.startsWith("https://")) {
+            String baseOrigin = "https://invictus-the-omni-tracker.vercel.app";
+            normalized = baseOrigin + (normalized.startsWith("/") ? "" : "/") + normalized;
+        }
+        return normalized;
+    }
+
+    private void downloadApkWithRedirects(String targetUrl, File apkFile) throws IOException {
+        if (apkFile.exists()) {
+            apkFile.delete();
+        }
+
+        URL url = new URL(targetUrl);
+        HttpURLConnection connection = (HttpURLConnection) url.openConnection();
+        connection.setConnectTimeout(30000);
+        connection.setReadTimeout(120000);
+        connection.setUseCaches(false);
+        connection.setDefaultUseCaches(false);
+        connection.setRequestProperty("User-Agent", APP_USER_AGENT);
+        connection.setRequestProperty("Accept", "*/*");
+        connection.setRequestProperty("Accept-Encoding", "identity");
+        connection.connect();
+
+        int responseCode = connection.getResponseCode();
+        int redirectCount = 0;
+        while ((responseCode == HttpURLConnection.HTTP_MOVED_TEMP ||
+                responseCode == HttpURLConnection.HTTP_MOVED_PERM ||
+                responseCode == 307 || responseCode == 308) && redirectCount < 7) {
+            String redirectUrl = connection.getHeaderField("Location");
+            connection.disconnect();
+            if (redirectUrl == null || redirectUrl.isEmpty()) {
+                break;
+            }
+            if (!redirectUrl.startsWith("http://") && !redirectUrl.startsWith("https://")) {
+                redirectUrl = new URL(url, redirectUrl).toString();
+            }
+            url = new URL(redirectUrl);
+            connection = (HttpURLConnection) url.openConnection();
+            connection.setConnectTimeout(30000);
+            connection.setReadTimeout(120000);
+            connection.setUseCaches(false);
+            connection.setDefaultUseCaches(false);
+            connection.setRequestProperty("User-Agent", APP_USER_AGENT);
+            connection.setRequestProperty("Accept", "*/*");
+            connection.setRequestProperty("Accept-Encoding", "identity");
+            connection.connect();
+            responseCode = connection.getResponseCode();
+            redirectCount++;
+        }
+
+        if (responseCode != HttpURLConnection.HTTP_OK) {
+            String msg = "APK download server returned HTTP " + responseCode + " (" + connection.getResponseMessage() + ")";
+            connection.disconnect();
+            throw new IOException(msg);
+        }
+
+        int fileLength = connection.getContentLength();
+        try (InputStream input = new BufferedInputStream(connection.getInputStream(), 65536);
+             FileOutputStream output = new FileOutputStream(apkFile)) {
+            byte[] data = new byte[65536];
+            long total = 0;
+            int count;
+            long lastEventTime = 0;
+
+            while ((count = input.read(data)) != -1) {
+                total += count;
+                output.write(data, 0, count);
+
+                long now = System.currentTimeMillis();
+                if (now - lastEventTime > 250 || (fileLength > 0 && total == fileLength)) {
+                    lastEventTime = now;
+                    int progress = fileLength > 0 ? (int) ((total * 100) / fileLength) : 0;
+                    JSObject progressObj = new JSObject();
+                    progressObj.put("progress", progress);
+                    progressObj.put("bytesDownloaded", total);
+                    progressObj.put("totalBytes", fileLength);
+                    notifyListeners("downloadProgress", progressObj);
+                }
+            }
+            output.flush();
+        } finally {
+            connection.disconnect();
+        }
+    }
+
     @PluginMethod
     public void downloadAndInstallApk(PluginCall call) {
-        String downloadUrl = call.getString("url");
-        if (downloadUrl == null || downloadUrl.trim().isEmpty()) {
+        final String finalDownloadUrl = normalizeDownloadUrl(call.getString("url"));
+        if (finalDownloadUrl == null) {
             call.reject("Missing APK download URL");
             return;
         }
-
-        downloadUrl = downloadUrl.trim();
-
-        // Guard against localhost / 127.0.0.1 on native Android devices
-        if (downloadUrl.contains("localhost") || downloadUrl.contains("127.0.0.1")) {
-            downloadUrl = downloadUrl.replaceAll("^https?://(localhost|127\\.0\\.0\\.1)(:\\d+)?", "https://invictus-the-omni-tracker.vercel.app");
-        }
-
-        // Defensive Protocol Repair: Auto-prepend HTTPS domain if relative path is passed
-        if (!downloadUrl.startsWith("http://") && !downloadUrl.startsWith("https://")) {
-            String baseOrigin = "https://invictus-the-omni-tracker.vercel.app";
-            downloadUrl = baseOrigin + (downloadUrl.startsWith("/") ? "" : "/") + downloadUrl;
-        }
-
-        final String finalDownloadUrl = downloadUrl;
+        final String finalFallbackUrl = normalizeDownloadUrl(call.getString("fallbackUrl"));
 
         // Run background thread for network streaming
         new Thread(() -> {
@@ -90,87 +171,15 @@ public class AppUpdateBridgePlugin extends Plugin {
                 }
 
                 File apkFile = new File(cacheDir, "Invictus_Update.apk");
-                if (apkFile.exists()) {
-                    apkFile.delete();
-                }
-
-                URL url = new URL(finalDownloadUrl);
-                HttpURLConnection connection = (HttpURLConnection) url.openConnection();
-                connection.setConnectTimeout(25000);
-                connection.setReadTimeout(60000);
-                connection.setUseCaches(false);
-                connection.setDefaultUseCaches(false);
-                connection.setRequestProperty("User-Agent", APP_USER_AGENT);
-                connection.setRequestProperty("Accept", "*/*");
-                connection.setRequestProperty("Accept-Encoding", "identity");
-                connection.setRequestProperty("Cache-Control", "no-cache, no-store, must-revalidate");
-                connection.setRequestProperty("Pragma", "no-cache");
-                connection.connect();
-
-                int responseCode = connection.getResponseCode();
-                // Handle multi-hop 301 / 302 / 307 / 308 redirects (e.g. GitHub Releases redirect to AWS S3/Cloudflare CDN)
-                int redirectCount = 0;
-                while ((responseCode == HttpURLConnection.HTTP_MOVED_TEMP || 
-                        responseCode == HttpURLConnection.HTTP_MOVED_PERM || 
-                        responseCode == 307 || responseCode == 308) && redirectCount < 7) {
-                    String redirectUrl = connection.getHeaderField("Location");
-                    connection.disconnect();
-                    if (redirectUrl != null && !redirectUrl.isEmpty()) {
-                        if (!redirectUrl.startsWith("http://") && !redirectUrl.startsWith("https://")) {
-                            redirectUrl = new URL(url, redirectUrl).toString();
-                        }
-                        url = new URL(redirectUrl);
-                        connection = (HttpURLConnection) url.openConnection();
-                        connection.setConnectTimeout(25000);
-                        connection.setReadTimeout(60000);
-                        connection.setUseCaches(false);
-                        connection.setDefaultUseCaches(false);
-                        connection.setRequestProperty("User-Agent", APP_USER_AGENT);
-                        connection.setRequestProperty("Accept", "*/*");
-                        connection.setRequestProperty("Accept-Encoding", "identity");
-                        connection.setRequestProperty("Cache-Control", "no-cache, no-store, must-revalidate");
-                        connection.setRequestProperty("Pragma", "no-cache");
-                        connection.connect();
-                        responseCode = connection.getResponseCode();
-                    }
-                    redirectCount++;
-                }
-
-                if (responseCode != HttpURLConnection.HTTP_OK) {
-                    String errorMsg = "APK download server returned HTTP " + responseCode + " (" + connection.getResponseMessage() + ")";
-                    call.reject(errorMsg);
-                    return;
-                }
-
-                int fileLength = connection.getContentLength();
-                InputStream input = connection.getInputStream();
-                FileOutputStream output = new FileOutputStream(apkFile);
-
-                byte[] data = new byte[8192];
-                long total = 0;
-                int count;
-                long lastEventTime = 0;
-
-                while ((count = input.read(data)) != -1) {
-                    total += count;
-                    output.write(data, 0, count);
-
-                    long now = System.currentTimeMillis();
-                    if (now - lastEventTime > 250 || (fileLength > 0 && total == fileLength)) {
-                        lastEventTime = now;
-                        int progress = fileLength > 0 ? (int) ((total * 100) / fileLength) : 0;
-                        JSObject progressObj = new JSObject();
-                        progressObj.put("progress", progress);
-                        progressObj.put("bytesDownloaded", total);
-                        progressObj.put("totalBytes", fileLength);
-                        notifyListeners("downloadProgress", progressObj);
+                try {
+                    downloadApkWithRedirects(finalDownloadUrl, apkFile);
+                } catch (Exception primaryErr) {
+                    if (finalFallbackUrl != null && !finalFallbackUrl.equals(finalDownloadUrl)) {
+                        downloadApkWithRedirects(finalFallbackUrl, apkFile);
+                    } else {
+                        throw primaryErr;
                     }
                 }
-
-                output.flush();
-                output.close();
-                input.close();
-                connection.disconnect();
 
                 // Pre-flight package verification before invoking Android PackageInstaller
                 PackageManager pm = context.getPackageManager();

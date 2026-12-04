@@ -11,7 +11,7 @@ export interface DownloadProgressEvent {
 interface AppUpdateBridgePluginType {
   canInstallPackages(): Promise<{ canInstall: boolean }>;
   openInstallPermissionSettings(): Promise<{ opened: boolean }>;
-  downloadAndInstallApk(options: { url: string }): Promise<{ success: boolean; message?: string }>;
+  downloadAndInstallApk(options: { url: string; fallbackUrl?: string }): Promise<{ success: boolean; message?: string }>;
   addListener(
     eventName: "downloadProgress",
     listenerFunc: (event: DownloadProgressEvent) => void
@@ -55,9 +55,11 @@ export const NativeAppUpdater = {
 
   async downloadAndInstall(
     apkUrl: string,
-    onProgress?: (progress: DownloadProgressEvent) => void
+    onProgress?: (progress: DownloadProgressEvent) => void,
+    fallbackUrl?: string
   ): Promise<{ success: boolean; message?: string }> {
     const safeUrl = resolveAbsoluteApkUrl(apkUrl);
+    const safeFallback = fallbackUrl ? resolveAbsoluteApkUrl(fallbackUrl) : undefined;
 
     if (!this.isSupported()) {
       // Web browser direct download fallback
@@ -79,12 +81,16 @@ export const NativeAppUpdater = {
         });
       }
 
-      // Append cache-buster so neither local HTTP stack nor proxy serves a stale APK
-      const cacheBuster = `cb=${Date.now()}`;
-      const sep = safeUrl.includes("?") ? "&" : "?";
-      const downloadTargetUrl = `${safeUrl}${sep}${cacheBuster}`;
+      // GitHub release URLs are immutable per version tag; avoid cache-busting query params on CDN/S3 redirects.
+      const isGithubUrl = safeUrl.includes("github.com");
+      const downloadTargetUrl = isGithubUrl
+        ? safeUrl
+        : `${safeUrl}${safeUrl.includes("?") ? "&" : "?"}cb=${Date.now()}`;
 
-      const res = await AppUpdateBridge.downloadAndInstallApk({ url: downloadTargetUrl });
+      const res = await AppUpdateBridge.downloadAndInstallApk({
+        url: downloadTargetUrl,
+        ...(safeFallback && safeFallback !== downloadTargetUrl ? { fallbackUrl: safeFallback } : {}),
+      });
       return res;
     } finally {
       if (progressListener && typeof progressListener.remove === "function") {

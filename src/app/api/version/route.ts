@@ -105,11 +105,13 @@ export async function GET(request: Request) {
       }
     } catch {}
 
-    // Only serve local APK if it genuinely exists AND matches the target version
+    // Prefer immutable GitHub Release CDN as primary download URL (never stale on Vercel static disk),
+    // and expose Vercel's staged /downloads/Invictus.apk as fallback when verified.
+    const githubReleaseApkUrl = `https://github.com/LuckyJadhav2808/Invictus-The-OmniTracker/releases/download/v${effectiveTargetVersion}/Invictus.apk`;
+    let fallbackApkUrl = "";
+
     if (localFileExists && localApkMatchesTarget) {
-      if (!apkDownloadUrl || apkDownloadUrl.includes("github.com") || apkDownloadUrl === "/api/download/android") {
-        apkDownloadUrl = "/downloads/Invictus.apk";
-      }
+      fallbackApkUrl = `${serverOrigin}/downloads/Invictus.apk`;
       if (!apkSizeBytes) {
         try {
           const stat = fs.statSync(localApkPath);
@@ -122,9 +124,10 @@ export async function GET(request: Request) {
           apkSha256 = crypto.createHash("sha256").update(fileBuf).digest("hex");
         } catch {}
       }
-    } else {
-      // Local file is either missing or stale! Route directly to the immutable GitHub Release binary
-      apkDownloadUrl = `https://github.com/LuckyJadhav2808/Invictus-The-OmniTracker/releases/download/v${effectiveTargetVersion}/Invictus.apk`;
+    }
+
+    if (!apkDownloadUrl || apkDownloadUrl === "/api/download/android" || apkDownloadUrl.endsWith("/downloads/Invictus.apk")) {
+      apkDownloadUrl = githubReleaseApkUrl;
     }
 
     if (apkDownloadUrl && apkDownloadUrl.startsWith("/")) {
@@ -152,6 +155,7 @@ export async function GET(request: Request) {
       releaseNotes,
       downloadUrl,
       apkDownloadUrl,
+      fallbackApkUrl,
       apkSha256,
       apkSizeBytes,
       otaBundleUrl,

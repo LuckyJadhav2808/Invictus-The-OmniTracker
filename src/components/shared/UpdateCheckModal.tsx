@@ -28,6 +28,7 @@ interface UpdateData {
   releaseNotes: string[];
   downloadUrl: string;
   apkDownloadUrl: string;
+  fallbackApkUrl?: string;
   apkSha256?: string;
   apkSizeBytes?: number;
   otaBundleUrl?: string;
@@ -124,11 +125,15 @@ export function UpdateCheckModal({ open, onOpenChange, autoCheck = false }: Upda
 
     try {
       toast.info("Downloading APK update in-app... 🚀");
-      const res = await NativeAppUpdater.downloadAndInstall(apkUrl, (evt) => {
-        setProgress(evt.progress);
-        setDownloadedBytes(evt.bytesDownloaded);
-        setTotalBytes(evt.totalBytes);
-      });
+      const res = await NativeAppUpdater.downloadAndInstall(
+        apkUrl,
+        (evt) => {
+          setProgress(evt.progress);
+          setDownloadedBytes(evt.bytesDownloaded);
+          setTotalBytes(evt.totalBytes);
+        },
+        data?.fallbackApkUrl
+      );
 
       if (res.success) {
         toast.success("Download complete! Launching package installer... 📦");
