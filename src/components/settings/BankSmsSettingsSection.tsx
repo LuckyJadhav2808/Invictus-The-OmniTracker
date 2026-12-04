@@ -18,8 +18,14 @@ import {
   ChevronUp,
   Trash2,
   Calendar,
+  Bell,
 } from "lucide-react";
 import { toast } from "sonner";
+import { App } from "@capacitor/app";
+import {
+  isNotificationListenerActive,
+  requestNotificationListenerPermission,
+} from "@/lib/sms/notification-listener-service";
 import {
   isSmsSyncAvailable,
   syncRecentBankSms,
@@ -44,6 +50,7 @@ export function BankSmsSettingsSection() {
 
   const [isNative, setIsNative] = useState(false);
   const [hasSmsPermission, setHasSmsPermission] = useState<boolean | null>(null);
+  const [hasNotifListener, setHasNotifListener] = useState<boolean>(false);
   const [autoSyncEnabled, setAutoSyncEnabled] = useState(false);
   const [isSyncing, setIsSyncing] = useState(false);
   const [isPurging, setIsPurging] = useState(false);
@@ -80,12 +87,28 @@ export function BankSmsSettingsSection() {
         } catch {
           if (mounted) setHasSmsPermission(false);
         }
+        try {
+          const listening = await isNotificationListenerActive();
+          if (mounted) setHasNotifListener(listening);
+        } catch {
+          if (mounted) setHasNotifListener(false);
+        }
       }
     });
+
+    let appHandle: { remove: () => Promise<void> } | null = null;
+    App.addListener("appStateChange", async ({ isActive }) => {
+      if (!isActive || !mounted) return;
+      const listening = await isNotificationListenerActive().catch(() => false);
+      if (mounted) setHasNotifListener(listening);
+    }).then((h) => {
+      appHandle = h;
+    }).catch(() => {});
 
     refreshSyncTime();
     return () => {
       mounted = false;
+      appHandle?.remove();
     };
   }, []);
 
@@ -95,8 +118,21 @@ export function BankSmsSettingsSection() {
     setAutoSyncEnabled(next);
     if (typeof window !== "undefined") {
       localStorage.setItem("invictus_sms_auto_fetch_enabled", String(next));
+      localStorage.setItem("invictus_sms_auto_sync", String(next));
     }
     toast.info(next ? "Automatic bank SMS fetching enabled" : "Automatic bank SMS fetching disabled");
+  };
+
+  const handleEnableNotifListener = async () => {
+    soundFX.play("click");
+    try {
+      await requestNotificationListenerPermission();
+      toast.info("Enable Notification Access for Invictus", {
+        description: "Allows 24/7 background detection of GPay, PhonePe, Paytm, and Bank alerts.",
+      });
+    } catch (err: any) {
+      toast.error(err?.message || "Could not open Notification Access settings");
+    }
   };
 
   const handleRequestPermission = async () => {
@@ -423,6 +459,39 @@ export function BankSmsSettingsSection() {
             </span>
           </button>
         </div>
+
+        {/* 24/7 Native NotificationListenerService (System-Bound for GPay / PhonePe / Bank Push) */}
+        {isNative && (
+          <div className="flex items-center justify-between bg-[#FAF8F5] dark:bg-[#1C1A18] border border-[#E8E5DF] dark:border-[#2A2724] rounded-2xl p-3.5 shadow-xs gap-2.5">
+            <div className="flex items-center gap-3 min-w-0 pr-2">
+              <div className="size-9 rounded-xl bg-amber-100 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/40 flex items-center justify-center text-amber-800 dark:text-amber-400 shrink-0">
+                <Bell className="size-4" />
+              </div>
+              <div className="min-w-0">
+                <h5 className="font-black text-xs text-[#161514] dark:text-[#FAF8F5] uppercase font-heading truncate">
+                  24/7 Live Notification Listener
+                </h5>
+                <p className="text-xs text-muted-foreground truncate">
+                  {hasNotifListener
+                    ? "Active — catches Bank, GPay & PhonePe alerts even when closed"
+                    : "Grant Notification Access for reliable background capture"}
+                </p>
+              </div>
+            </div>
+            <button
+              type="button"
+              onClick={handleEnableNotifListener}
+              className={cn(
+                "px-3 py-1.5 rounded-full border font-black text-xs transition-all cursor-pointer whitespace-nowrap shrink-0",
+                hasNotifListener
+                  ? "bg-[#03D26F]/20 text-[#047857] dark:text-[#03D26F] border-[#03D26F]/40"
+                  : "bg-[#CEF431] text-[#161514] border-[#161514]"
+              )}
+            >
+              {hasNotifListener ? "Active (24/7)" : "Enable Access"}
+            </button>
+          </div>
+        )}
 
         {/* Feature 1: Learned Merchant Rules Modal Trigger */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between items-start bg-[#FAF8F5] dark:bg-[#1C1A18] border border-[#E8E5DF] dark:border-[#2A2724] rounded-2xl p-3.5 shadow-xs gap-2.5">

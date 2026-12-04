@@ -108,24 +108,18 @@ export async function categorizeMerchants(
     }
   }
 
-  // If no AI provider requested or no merchants left for AI, assign fallback category
+  // If no AI provider requested or no merchants left for AI, assign "Other" fallback category
   if (remainingForAi.length === 0 || provider === "none") {
     for (const merchant of remainingForAi) {
-      const defaultCat = currentCategories.find((c) => c.type === "expense") || currentCategories[0] || {
-        id: "cat-general",
-        name: "General",
-        type: "expense" as const,
-        icon: "💳",
-        color: "slate",
-        archived: false,
-      };
+      const resolved = await resolveOrProvisionCategory("cat-other");
       results[merchant] = {
         merchant,
-        categoryId: defaultCat.id,
-        categoryName: defaultCat.name,
+        categoryId: resolved.category.id,
+        categoryName: resolved.category.name,
         source: "fallback",
+        wasCategoryCreated: resolved.wasCreated,
       };
-      MerchantCategoryCache.set(merchant, defaultCat.id, defaultCat.name, false);
+      MerchantCategoryCache.set(merchant, resolved.category.id, resolved.category.name, false);
     }
     return results;
   }

@@ -124,6 +124,18 @@ export const CATEGORY_BLUEPRINTS: Record<string, CategoryBlueprint> = {
   },
 };
 
+function matchesSynonym(text: string, synonym: string): boolean {
+  const t = text.toLowerCase().trim();
+  const s = synonym.toLowerCase().trim();
+  if (!t || !s) return false;
+  if (t === s) return true;
+  if (s.length <= 3) {
+    const escaped = s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    return new RegExp(`\\b${escaped}\\b`, "i").test(t);
+  }
+  return t.includes(s) || (t.length > 3 && s.includes(t));
+}
+
 /**
  * Searches user's existing categories for a semantic synonym.
  * Prevents duplicate categories like creating "Groceries" when user already has "Kirana".
@@ -152,7 +164,7 @@ export function findSynonymCategory(
     if (
       bp.key.toLowerCase() === normalizedTarget ||
       bp.name.toLowerCase() === normalizedTarget ||
-      bp.synonyms.some((s) => normalizedTarget.includes(s) || s.includes(normalizedTarget))
+      bp.synonyms.some((s) => matchesSynonym(normalizedTarget, s))
     ) {
       matchedBlueprint = bp;
       break;
@@ -166,7 +178,7 @@ export function findSynonymCategory(
       const catName = cat.name.toLowerCase().trim();
       if (
         catName === matchedBlueprint.name.toLowerCase() ||
-        matchedBlueprint.synonyms.some((syn) => catName.includes(syn) || syn.includes(catName))
+        matchedBlueprint.synonyms.some((syn) => matchesSynonym(catName, syn))
       ) {
         return cat;
       }
@@ -199,7 +211,7 @@ export function findBlueprintForMerchant(merchantOrNote: string): CategoryBluepr
     if (
       bp.key.toLowerCase() === normalized ||
       bp.name.toLowerCase() === normalized ||
-      bp.synonyms.some((s) => normalized.includes(s) || s.includes(normalized))
+      bp.synonyms.some((s) => matchesSynonym(normalized, s))
     ) {
       return bp;
     }
@@ -235,20 +247,19 @@ export async function ensureCategoryExists(
     (bp) =>
       bp.key.toLowerCase() === normalized ||
       bp.name.toLowerCase() === normalized ||
-      bp.synonyms.some((s) => normalized.includes(s) || s.includes(normalized))
+      bp.synonyms.some((s) => matchesSynonym(normalized, s))
   );
 
   if (!blueprint) {
-    // Generate a fallback blueprint from the name
-    blueprint = {
-      key: `cat-${normalized.replace(/[^a-z0-9]/g, "-")}`,
-      name: desiredKeyOrName.charAt(0).toUpperCase() + desiredKeyOrName.slice(1),
-      icon: "💳",
-      color: "lime",
-      type: "expense",
-      monthlyBudget: 2000,
-      synonyms: [normalized],
-    };
+    // NEVER create a category named after an unknown person or raw merchant (e.g. "Pruthvi").
+    // Fall back to an existing General/Other category, or provision "General Expense".
+    const existingOther =
+      findSynonymCategory("other", existingCategories) ||
+      findSynonymCategory("general", existingCategories);
+    if (existingOther) {
+      return { category: existingOther, wasCreated: false };
+    }
+    blueprint = CATEGORY_BLUEPRINTS["cat-general"];
   }
 
   // 3. Provision the new category

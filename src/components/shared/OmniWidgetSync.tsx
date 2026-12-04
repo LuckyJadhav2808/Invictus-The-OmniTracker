@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef } from "react";
 import { Capacitor } from "@capacitor/core";
 import { App } from "@capacitor/app";
+import { LocalNotifications } from "@capacitor/local-notifications";
 import { useCategories, useTransactions, useSavingsGoals, useBudgetPreferences, useBulkAddTransactions, useAddCategory } from "@/lib/queries/money";
 import { useHabits, useHabitLogs, useStreaks } from "@/lib/queries/goals";
 import { useAuth } from "@/components/shared/AuthProvider";
@@ -236,7 +237,9 @@ export function OmniWidgetSync() {
 
     const runResumeSmsScan = async () => {
       try {
-        const autoSyncEnabled = localStorage.getItem("invictus_sms_auto_sync") === "true";
+        const autoSyncEnabled =
+          localStorage.getItem("invictus_sms_auto_fetch_enabled") === "true" ||
+          localStorage.getItem("invictus_sms_auto_sync") === "true";
         if (!autoSyncEnabled) return;
 
         const { categories: cats, transactions: txs } = latestSyncContextRef.current;
@@ -262,7 +265,7 @@ export function OmniWidgetSync() {
           provider: "none",
           addCategoryFn: addCategoryMutation.mutateAsync,
         });
-        const categoryId = categorizations[parsed.merchant]?.categoryId || "cat-food";
+        const categoryId = categorizations[parsed.merchant]?.categoryId || "cat-general";
 
         await bulkAddMutation.mutateAsync([
           {
@@ -281,7 +284,20 @@ export function OmniWidgetSync() {
             },
           } as any,
         ]);
-        toast.success(`Detected ₹${parsed.amount} at ${parsed.merchant}`);
+        toast.success(`Detected ${currencySymbol}${parsed.amount} at ${parsed.merchant}`);
+        try {
+          await LocalNotifications.schedule({
+            notifications: [
+              {
+                id: Math.floor(Date.now() % 1000000),
+                title: `⚡ Logged ${currencySymbol}${parsed.amount}: ${parsed.merchant}`,
+                body: `Imported from ${parsed.bankName}. Tap to inspect in Money Ledger.`,
+                channelId: "invictus_finance",
+                extra: { url: "/money" },
+              },
+            ],
+          });
+        } catch {}
       });
 
       await runResumeSmsScan();

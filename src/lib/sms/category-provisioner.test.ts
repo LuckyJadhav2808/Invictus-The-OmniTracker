@@ -80,11 +80,11 @@ describe("Dynamic Category Auto-Provisioning Engine", () => {
     expect(mockAddCategory).not.toHaveBeenCalled();
   });
 
-  it("handles obscure category with graceful fallback blueprint", async () => {
-    const result = await ensureCategoryExists("Crypto Arbitrage", baseCategories);
+  it("falls back to General Expense instead of creating person/unknown merchant categories", async () => {
+    const result = await ensureCategoryExists("Pruthvi", baseCategories);
 
     expect(result.wasCreated).toBe(true);
-    expect(result.category.name).toBe("Crypto Arbitrage");
-    expect(result.category.icon).toBe("💳");
+    expect(result.category.id).toBe("cat-general");
+    expect(result.category.name).toBe("General Expense");
   });
 });
