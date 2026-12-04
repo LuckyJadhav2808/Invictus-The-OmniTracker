@@ -6,30 +6,30 @@
   "releaseDate": "December 4, 2026",
   "minSupportedVersion": "1.0.0",
   "git": {
-    "commitHash": "9fcbf8d67d79b889a18a771bef7714a79c6c97c2",
-    "shortHash": "9fcbf8d",
+    "commitHash": "eb093f31fc8fa95f753b9e7a95688a3bb47ae74d",
+    "shortHash": "eb093f3",
     "branch": "main",
     "commitAuthor": "Lucky Manoj Jadhav",
-    "commitDate": "2026-12-04 16:07:04 +0530",
-    "commitMessage": "feat(ux): add Cmd+K CommandPalette, habit delete undo, and Habits/Money performance polish"
+    "commitDate": "2026-12-04 19:17:10 +0530",
+    "commitMessage": "chore(release): v1.8.7 (Build 38) — 24/7 notification listener, SMS category fix, and UI polish"
   },
   "apk": {
     "exists": true,
-    "isVersionVerified": false,
-    "binaryVersion": "1.8.6",
+    "isVersionVerified": true,
+    "binaryVersion": "1.8.7",
     "fileName": "Invictus.apk",
-    "sha256": "cde246916504d99d934209ed598ba31e3175f2dd594ef2837d768181c62032fb",
-    "sizeBytes": 51335721,
+    "sha256": "ce79d2bcf470335cba10cc5cd87712071ef76fd6b670c8b2aeafa8dede50e41b",
+    "sizeBytes": 51335745,
     "sizeFormatted": "48.96 MB",
     "directDownloadUrl": "https://invictus-the-omni-tracker.vercel.app/downloads/Invictus.apk",
     "githubReleaseAssetUrl": "https://github.com/LuckyJadhav2808/Invictus-The-OmniTracker/releases/download/v1.8.7/Invictus.apk"
   },
   "changelog": [
-    "🌸 Desktop Diagonal Flower Menu & Quick Actions: Added bottom-right 90° diagonal quick-action flower on desktop, top-level Money Log Expense CTA, and unified zero-scroll Transaction modal with sticky footer",
-    "💧 3D Physics Liquid Hydration & Flickable Spending Ring: Integrated Kokonut UI LiquidSlider with ||| L custom capacity menu and physics-driven SpendingRing with real MoM % deltas",
-    "📸 Native ML Kit & Spatial Receipt OCR: Wired @capacitor-mlkit/text-recognition for Android, Bradley-Roth adaptive thresholding, bounding-box row pairing, and chrono/fuse/compromise/currency parsing",
-    "💬 Dual-Engine Bank SMS & Category Fix: Wired transaction-sms-parser with TRAI DLT header support, global pending-SMS review toast, and eliminated junk merchant category creation",
-    "🔗 Universal Cross-Page Event Bridge: Fixed every Flower Menu petal and subpage action across Today, Habits, Tasks, Money, and all subroutes"
+    "🔔 24/7 Live Notification Listener & Tap-to-Import: Wired @posx/capacitor-notifications-listener UI toggle, fixed Auto-Fetch resume sync, added BROADCAST_SMS receiver permission, and instant LocalNotifications payment alerts",
+    "🧠 Smart SMS Category Fix: Fixed person-name category pollution (e.g. P2P UPI transfers) and 2-letter substring collisions so unknown recipients cleanly resolve to General Expense",
+    "✨ Production UI Overhaul & Minimalist Icon: Floating frosted bottom dock, active-only row highlighting, 2-line checklist density, grouped stat grids, and redesigned minimalist Invictus monolith icon",
+    "⌘K Command Palette & 1-Tap Undo: Added global Radix + Fuse.js Cmd+K / Ctrl+K launcher across all routes, tasks, habits, and transactions plus Restore undo on habit/expense deletion",
+    "⚡ Habits & Money Performance Polish: Memoized derived habit/streak calculations and zero-allocation ledger sorting"
   ],
   "links": {
     "repoUrl": "https://github.com/LuckyJadhav2808/Invictus-The-OmniTracker",
@@ -41,6 +41,6 @@
     "nodeVersion": "v24.12.0",
     "platform": "win32",
     "arch": "x64",
-    "generatedAt": "2026-12-04T13:45:07.672Z"
+    "generatedAt": "2026-12-04T13:53:19.245Z"
   }
 }

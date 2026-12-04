@@ -34,19 +34,12 @@ export function InvictusLogo({
         currentSize.icon
       )}
     >
-      {/* Invictus Sovereign Monolith Brand Mark */}
+      {/* Invictus Machined Geometric Monolith Mark */}
       <svg viewBox="0 0 512 512" className="w-full h-full p-1" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <g id="icon" transform="translate(256, 256)">
-          {/* Contiguous Roman Monolith "I" Body in High-Contrast Electric Lime */}
-          <path
-            d="M -140 -160 L 140 -160 L 105 -100 L 55 -100 L 55 100 L 105 100 L 140 160 L -140 160 L -105 100 L -55 100 L -55 -100 L -105 -100 Z"
-            fill="#CEF431"
-          />
-          {/* Ascending Victory Chevron Cutout */}
-          <path
-            d="M 0 -50 L 36 15 L 16 15 L 0 -10 L -16 15 L -36 15 Z"
-            fill="#161514"
-          />
+        <g transform="translate(256, 256)">
+          <path d="M -96 -144 H 72 L 96 -120 V -96 H -96 Z" fill="#CEF431" />
+          <rect x="-34" y="-76" width="68" height="152" rx="8" fill="#CEF431" />
+          <path d="M -96 96 H 96 V 144 H -72 L -96 120 Z" fill="#CEF431" />
         </g>
       </svg>
     </div>
