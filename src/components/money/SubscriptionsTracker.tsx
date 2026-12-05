@@ -1,7 +1,7 @@
 "use client";
 
-import { useState } from "react";
-import { CreditCard, Plus, Trash2, Clock, Zap, Sparkles } from "lucide-react";
+import { useState, useMemo } from "react";
+import { CreditCard, Plus, Trash2, Clock, Zap, Sparkles, BellRing } from "lucide-react";
 import { ResponsiveFormContainer } from "@/components/shared/ResponsiveFormContainer";
 import { NeobrutalistSelect } from "@/components/shared/NeobrutalistSelect";
 import { TemplateSelectionModal, TemplatePack } from "@/components/shared/TemplateSelectionModal";
@@ -9,7 +9,8 @@ import { SUBSCRIPTION_TEMPLATE_PACKS } from "@/lib/templates-data";
 import { DeleteConfirmationModal } from "@/components/shared/DeleteConfirmationModal";
 import { toast } from "sonner";
 import { format } from "date-fns";
-import { useSubscriptions, useAddSubscription, useDeleteSubscription, useAddTransaction, useCategories } from "@/lib/queries/money";
+import { useSubscriptions, useAddSubscription, useDeleteSubscription, useAddTransaction, useCategories, useTransactions } from "@/lib/queries/money";
+import { detectSilentRecurringMerchants, type DetectedRecurringMerchant } from "@/lib/finance/intelligence";
 
 export interface SubscriptionItem {
   id: string;
@@ -43,6 +44,33 @@ export function SubscriptionsTracker() {
 
   const addTxMutation = useAddTransaction();
   const { data: categories = [] } = useCategories();
+  const { data: transactions = [] } = useTransactions();
+
+  const silentRecurring = useMemo(
+    () =>
+      detectSilentRecurringMerchants({
+        transactions,
+        subscriptions,
+      }),
+    [transactions, subscriptions]
+  );
+
+  const handleTrackDetectedRecurring = async (item: DetectedRecurringMerchant) => {
+    try {
+      await addSubMutation.mutateAsync({
+        name: item.displayName,
+        amount: item.averageAmount,
+        cost: item.averageAmount,
+        billingCycle: item.cadence === "monthly" ? "monthly" : "monthly",
+        renewalDate: item.nextExpectedDate,
+        nextRenewalDate: item.nextExpectedDate,
+        category: "Recurring UPI",
+      });
+      toast.success(`Tracking ${item.displayName} (₹${item.averageAmount}/${item.cadence})!`);
+    } catch {
+      toast.error("Failed to track recurring charge");
+    }
+  };
 
   const handleApplySubPack = (pack: TemplatePack) => {
     pack.items.forEach((item) => {
@@ -164,6 +192,50 @@ export function SubscriptionsTracker() {
           <span>Add Subscription</span>
         </button>
       </div>
+
+      {/* Silent Recurring Detector Banner (Auto-detected repeating UPI/expense merchants) */}
+      {silentRecurring.length > 0 && (
+        <div className="bg-[#CEF431]/20 dark:bg-[#CEF431]/10 rounded-xl p-4 border-2 border-[#161514] dark:border-[#CEF431]/60 shadow-[2px_2px_0px_0px_#161514] space-y-2.5">
+          <div className="flex items-center justify-between gap-2">
+            <div className="flex items-center gap-2">
+              <BellRing className="size-4 text-[#161514] dark:text-[#CEF431] shrink-0" />
+              <span className="text-xs font-heading font-black uppercase tracking-wider text-[#161514] dark:text-[#FAF8F5]">
+                Silent Recurring Detected ({silentRecurring.length})
+              </span>
+            </div>
+            <span className="text-[10px] font-mono text-[#161514]/70 dark:text-[#FAF8F5]/70">
+              Auto-spotted from ledger
+            </span>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            {silentRecurring.slice(0, 4).map((item) => (
+              <div
+                key={item.merchantKey}
+                className="bg-white dark:bg-[#1C1A18] rounded-lg p-2.5 border border-[#161514]/25 dark:border-[#383531] flex items-center justify-between gap-2"
+              >
+                <div className="min-w-0 flex-1">
+                  <div className="text-xs font-bold text-[#161514] dark:text-[#FAF8F5] truncate">
+                    {item.displayName}
+                  </div>
+                  <div className="text-[10px] font-mono text-[#6B6B6B] dark:text-[#A8A29E] truncate">
+                    ₹{item.averageAmount.toLocaleString()} · {item.cadence} ·{" "}
+                    {item.daysUntilNext >= 0
+                      ? `due in ${item.daysUntilNext}d`
+                      : `${Math.abs(item.daysUntilNext)}d overdue`}
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => handleTrackDetectedRecurring(item)}
+                  className="shrink-0 text-[10px] font-heading font-black uppercase px-2.5 py-1 rounded-lg bg-[#161514] text-[#CEF431] hover:opacity-90 cursor-pointer"
+                >
+                  Track
+                </button>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
 
       {/* Subscription Cards List or Zero-Confusion Onboarding */}
       {isLoading ? (

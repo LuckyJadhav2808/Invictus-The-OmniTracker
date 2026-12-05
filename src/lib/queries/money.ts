@@ -512,6 +512,41 @@ export function useUpdateTransaction() {
         (old || []).map((t) => (t.id === updatedTx.id ? { ...t, ...updatedTx } : t))
       );
 
+      // Closed-loop merchant learning: whenever an expense category is manually changed,
+      // persist to local MerchantCategoryCache + MongoDB /api/money/merchant-rules.
+      if (updatedTx.categoryId) {
+        const prevTx = previousTxs?.find((t) => t.id === updatedTx.id);
+        const txType = updatedTx.type || prevTx?.type;
+        const merchantLabel = (updatedTx.note || prevTx?.note || "").trim();
+        if (txType === "expense" && updatedTx.categoryId !== prevTx?.categoryId && merchantLabel.length >= 2) {
+          const cats = queryClient.getQueryData<Category[]>(["categories", userId]) || [];
+          const matchedCat = cats.find((c) => c.id === updatedTx.categoryId);
+          const categoryName = matchedCat?.name || "General";
+
+          import("@/lib/sms/merchant-cache").then(({ MerchantCategoryCache }) => {
+            MerchantCategoryCache.set(merchantLabel, updatedTx.categoryId!, categoryName, true);
+          }).catch(() => {});
+
+          if (!isGuestMode(user) && userId) {
+            fetch("/api/money/merchant-rules", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                userId,
+                merchantPattern: merchantLabel,
+                displayName: merchantLabel,
+                categoryId: updatedTx.categoryId,
+                categoryName,
+              }),
+            })
+              .then(() => {
+                queryClient.invalidateQueries({ queryKey: ["merchant-rules", userId] });
+              })
+              .catch(() => {});
+          }
+        }
+      }
+
       return { previousTxs, userId };
     },
     onError: (_err, _updatedTx, context) => {

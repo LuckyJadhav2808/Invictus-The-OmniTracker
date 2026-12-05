@@ -37,7 +37,7 @@ export interface ParsedSmartIntent {
 
 // Category heuristics for expense detection with comprehensive Indian & everyday merchant terms
 const EXPENSE_CATEGORY_KEYWORDS: Record<string, string[]> = {
-  Food: ["lunch", "dinner", "breakfast", "coffee", "cafe", "starbucks", "swiggy", "zomato", "groceries", "food", "pizza", "burger", "mess", "canteen", "chai", "dosa", "biryani", "supermarket"],
+  Food: ["lunch", "dinner", "breakfast", "coffee", "cafe", "starbucks", "swiggy", "zomato", "groceries", "food", "pizza", "burger", "mess", "canteen", "chai", "dosa", "biryani", "supermarket", "bread", "butter", "milk", "eggs"],
   Travel: ["uber", "ola", "cab", "auto", "metro", "flight", "petrol", "diesel", "fuel", "train", "irctc", "bus", "rapido", "parking", "toll"],
   Shopping: ["amazon", "flipkart", "myntra", "clothes", "shoes", "decathlon", "bought", "shopping", "store", "electronics", "ajio", "meesho"],
   Bills: ["recharge", "wifi", "broadband", "electricity", "rent", "subscription", "netflix", "spotify", "bill", "bijli", "water bill"],
@@ -324,4 +324,52 @@ export function parseTaskIntent(input: string): ParsedTaskDetails {
     projectTag,
     detectedSnippet: parts.join(" • "),
   };
+}
+
+const CLAUSE_ACTION_SIGNAL =
+  /\b(spent|paid|bought|cost|rs\.?|inr|rupees|remind|todo|task|push|call|buy|pay|finish|submit|fix|deploy|send|book|study|read|gym|workout|every|daily|weekly|at\s+\d|tomorrow|today|tonight)\b|₹|\$|\d+(?:\.\d+)?/i;
+
+/**
+ * Splits a compound natural-language command into independent clauses when
+ * multiple actionable intents are present (e.g. "spent 120 on chai and push code at 9pm").
+ * Preserves single-intent phrases like "bread and butter 80".
+ */
+export function splitIntentClauses(input: string): string[] {
+  const trimmed = (input || "").trim();
+  if (!trimmed) return [];
+
+  // Explicit multi-command delimiters always split
+  if (/;|\s\+\s|,\s*then\s+/i.test(trimmed)) {
+    const parts = trimmed
+      .split(/\s*;\s*|\s+\+\s+|,\s*then\s+/i)
+      .map((p) => p.trim())
+      .filter(Boolean);
+    if (parts.length > 1) return parts;
+  }
+
+  // Conjunction split (" and " / " & " / " then ") only when each side looks like an intent
+  const conjParts = trimmed
+    .split(/\s+(?:and|then)\s+|\s+&\s+/i)
+    .map((p) => p.trim())
+    .filter(Boolean);
+
+  if (conjParts.length >= 2 && conjParts.every((p) => CLAUSE_ACTION_SIGNAL.test(p))) {
+    return conjParts;
+  }
+
+  return [trimmed];
+}
+
+/**
+ * Raycast-style multi-intent parser: turns one messy sentence into 1..N structured
+ * actions across Money, Habits, and Tasks.
+ */
+export function parseMultiSmartIntent(input: string): ParsedSmartIntent[] {
+  const clauses = splitIntentClauses(input);
+  return clauses
+    .map((clause) => {
+      const cleanedClause = clause.replace(/^(?:remind\s+me\s+to|remember\s+to)\s+/i, "").trim();
+      return parseSmartIntent(cleanedClause || clause);
+    })
+    .filter((intent) => intent.confidence > 0);
 }

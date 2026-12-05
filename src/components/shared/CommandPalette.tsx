@@ -22,9 +22,13 @@ import {
   Command,
 } from "lucide-react";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
-import { useTasks } from "@/lib/queries/tasks";
-import { useHabits } from "@/lib/queries/goals";
-import { useTransactions } from "@/lib/queries/money";
+import { useTasks, useCreateTask } from "@/lib/queries/tasks";
+import { useHabits, useAddHabit } from "@/lib/queries/goals";
+import { useTransactions, useAddTransaction, useCategories } from "@/lib/queries/money";
+import { parseMultiSmartIntent, type ParsedSmartIntent } from "@/lib/nlp/smart-intent-parser";
+import { detectCategoryFromNote } from "@/lib/utils/merchant-categorizer";
+import { format } from "date-fns";
+import { toast } from "sonner";
 import { useTheme } from "@/lib/hooks/useTheme";
 import { soundFX } from "@/components/shared/SoundFX";
 import { cn } from "@/lib/utils";
@@ -50,6 +54,11 @@ export function CommandPalette() {
   const { data: tasks = [] } = useTasks();
   const { data: habits = [] } = useHabits();
   const { data: transactions = [] } = useTransactions();
+  const { data: categories = [] } = useCategories();
+  const addTransactionMutation = useAddTransaction();
+  const createTaskMutation = useCreateTask();
+  const addHabitMutation = useAddHabit();
+  const [isCommittingIntents, setIsCommittingIntents] = useState(false);
 
   // Global Cmd+K / Ctrl+K & custom event listener
   useEffect(() => {
@@ -204,20 +213,113 @@ export function CommandPalette() {
     return fuse.search(q).slice(0, 14).map((r) => r.item);
   }, [query, entries, fuse]);
 
+  const detectedIntents: ParsedSmartIntent[] = useMemo(() => {
+    const q = query.trim();
+    if (q.length < 3) return [];
+    const parsed = parseMultiSmartIntent(q);
+    // Only surface live chips when there's a clear expense, time/schedule, or multi-intent signal
+    const hasStrongSignal =
+      parsed.length > 1 ||
+      parsed.some(
+        (i) =>
+          i.domain === "MONEY_EXPENSE" ||
+          i.domain === "HABIT_ROUTINE" ||
+          Boolean(i.task?.dueDate || i.task?.dueTime)
+      );
+    return hasStrongSignal ? parsed : [];
+  }, [query]);
+
+  const handleCommitIntents = useCallback(async () => {
+    if (detectedIntents.length === 0 || isCommittingIntents) return;
+    setIsCommittingIntents(true);
+    soundFX.play("celebrate");
+    const todayStr = format(new Date(), "yyyy-MM-dd");
+    const summaryParts: string[] = [];
+
+    try {
+      for (const intent of detectedIntents) {
+        if (intent.domain === "MONEY_EXPENSE" && intent.expense) {
+          const note = intent.expense.merchant || intent.expense.note || intent.rawText;
+          const catMatch =
+            detectCategoryFromNote(note, categories) ||
+            categories.find(
+              (c) =>
+                c.type === "expense" &&
+                intent.expense?.category &&
+                c.name.toLowerCase().includes(intent.expense.category.toLowerCase())
+            ) ||
+            categories.find((c) => c.type === "expense") ||
+            categories[0];
+
+          const resolvedCategoryId =
+            (catMatch && "categoryId" in catMatch ? catMatch.categoryId : catMatch?.id) || "cat-food";
+
+          await addTransactionMutation.mutateAsync({
+            amount: intent.expense.amount,
+            type: "expense",
+            categoryId: resolvedCategoryId,
+            date: intent.expense.date || todayStr,
+            note,
+            paymentMethod: "UPI",
+          } as any);
+          summaryParts.push(`💸 ₹${intent.expense.amount} ${note}`);
+        } else if (intent.domain === "HABIT_ROUTINE" && intent.habit) {
+          await addHabitMutation.mutateAsync({
+            title: intent.habit.title,
+            category: "Discipline",
+            frequency: intent.habit.frequency,
+            reminderTime: intent.habit.reminderTime,
+          } as any);
+          summaryParts.push(`🔥 ${intent.habit.title}`);
+        } else if (intent.task?.title) {
+          await createTaskMutation.mutateAsync({
+            title: intent.task.title,
+            status: "todo",
+            priority: intent.task.priority === "high" ? "p1" : intent.task.priority === "low" ? "p3" : "p2",
+            dueDate: intent.task.dueDate || todayStr,
+            dueTime: intent.task.dueTime,
+            projectTag: "Personal",
+          } as any);
+          summaryParts.push(`✅ ${intent.task.title}${intent.task.dueTime ? ` (${intent.task.dueTime})` : ""}`);
+        }
+      }
+
+      toast.success(`Logged ${summaryParts.length} action${summaryParts.length > 1 ? "s" : ""}`, {
+        description: summaryParts.join("  •  "),
+      });
+      setQuery("");
+      setOpen(false);
+    } catch {
+      toast.error("Could not commit one or more actions");
+    } finally {
+      setIsCommittingIntents(false);
+    }
+  }, [detectedIntents, isCommittingIntents, categories, addTransactionMutation, addHabitMutation, createTaskMutation]);
+
   useEffect(() => {
     setActiveIndex(0);
   }, [query]);
 
   const handleInputKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if ((e.metaKey || e.ctrlKey) && e.key === "Enter" && detectedIntents.length > 0) {
+      e.preventDefault();
+      handleCommitIntents();
+      return;
+    }
     if (e.key === "ArrowDown") {
       e.preventDefault();
       setActiveIndex((prev) => (results.length ? (prev + 1) % results.length : 0));
     } else if (e.key === "ArrowUp") {
       e.preventDefault();
       setActiveIndex((prev) => (results.length ? (prev - 1 + results.length) % results.length : 0));
-    } else if (e.key === "Enter" && results[activeIndex]) {
-      e.preventDefault();
-      results[activeIndex].onSelect();
+    } else if (e.key === "Enter") {
+      if (detectedIntents.length > 0 && results.length === 0) {
+        e.preventDefault();
+        handleCommitIntents();
+      } else if (results[activeIndex]) {
+        e.preventDefault();
+        results[activeIndex].onSelect();
+      }
     }
   };
 
@@ -247,6 +349,62 @@ export function CommandPalette() {
             ESC
           </kbd>
         </div>
+
+        {/* Multi-Intent Raycast-style Live Preview Chips */}
+        {detectedIntents.length > 0 && (
+          <div className="px-3 py-2.5 border-b border-border bg-[#CEF431]/15 dark:bg-[#CEF431]/10 flex items-center justify-between gap-2">
+            <div className="flex flex-wrap items-center gap-1.5 min-w-0 flex-1">
+              {detectedIntents.map((intent, idx) => {
+                if (intent.domain === "MONEY_EXPENSE" && intent.expense) {
+                  return (
+                    <span
+                      key={`intent-${idx}`}
+                      className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-white dark:bg-[#1C1A18] border border-[#161514] text-[11px] font-mono font-bold text-[#161514] dark:text-[#FAF8F5] shadow-[1.5px_1.5px_0px_0px_#161514]"
+                    >
+                      <span>💸 ₹{intent.expense.amount}</span>
+                      <span className="text-[#047857] dark:text-[#03D26F]">{intent.expense.category || "Expense"}</span>
+                      {intent.expense.merchant && (
+                        <span className="text-muted-foreground truncate max-w-[110px]">· {intent.expense.merchant}</span>
+                      )}
+                    </span>
+                  );
+                }
+                if (intent.domain === "HABIT_ROUTINE" && intent.habit) {
+                  return (
+                    <span
+                      key={`intent-${idx}`}
+                      className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-white dark:bg-[#1C1A18] border border-[#161514] text-[11px] font-mono font-bold text-[#161514] dark:text-[#FAF8F5] shadow-[1.5px_1.5px_0px_0px_#161514]"
+                    >
+                      <span>🔥 {intent.habit.title}</span>
+                      {intent.habit.reminderTime && (
+                        <span className="text-muted-foreground">· {intent.habit.reminderTime}</span>
+                      )}
+                    </span>
+                  );
+                }
+                return (
+                  <span
+                    key={`intent-${idx}`}
+                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-white dark:bg-[#1C1A18] border border-[#161514] text-[11px] font-mono font-bold text-[#161514] dark:text-[#FAF8F5] shadow-[1.5px_1.5px_0px_0px_#161514]"
+                  >
+                    <span>✅ {intent.task?.title || intent.rawText}</span>
+                    {intent.task?.dueTime && (
+                      <span className="text-purple-700 dark:text-purple-300">· {intent.task.dueTime}</span>
+                    )}
+                  </span>
+                );
+              })}
+            </div>
+            <button
+              type="button"
+              disabled={isCommittingIntents}
+              onClick={handleCommitIntents}
+              className="shrink-0 px-2.5 py-1 rounded-lg bg-[#161514] text-[#CEF431] hover:opacity-90 border border-[#161514] text-[11px] font-heading font-black uppercase tracking-wider shadow-[2px_2px_0px_0px_#161514] active:translate-x-0.5 active:translate-y-0.5 transition-all cursor-pointer disabled:opacity-50"
+            >
+              {isCommittingIntents ? "Saving..." : `Log ${detectedIntents.length > 1 ? `All (${detectedIntents.length})` : "1-Tap"}`}
+            </button>
+          </div>
+        )}
 
         {/* Results List (Active-Only Highlight + 2-Line Row Cap) */}
         <div

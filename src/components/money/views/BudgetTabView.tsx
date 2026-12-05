@@ -4,7 +4,8 @@ import { useState, useEffect, useMemo } from "react";
 import { type Category, type Transaction } from "@/types";
 import { type MonthlyBudgetStats } from "@/lib/utils/budget-rollover";
 import { cn } from "@/lib/utils";
-import { Plus, Sparkles, Sliders, RefreshCw, Banknote, Smartphone, Zap, X } from "lucide-react";
+import { Plus, Sparkles, Sliders, RefreshCw, Banknote, Smartphone, Zap, X, TrendingUp, TrendingDown } from "lucide-react";
+import { computeSmartBurnForecast } from "@/lib/finance/intelligence";
 import { CategoryIcon, getCategoryAccent } from "@/components/money/MoneyQuickActionsAndCards";
 import { BUDGET_CATEGORY_TEMPLATE_PACKS } from "@/lib/templates-data";
 import { type TemplatePack } from "@/components/shared/TemplateSelectionModal";
@@ -113,6 +114,15 @@ export function BudgetTabView({
     return map;
   }, [transactions, monthlyStats.targetMonthKey]);
 
+  const smartForecast = useMemo(
+    () =>
+      computeSmartBurnForecast({
+        transactions,
+        monthlyStats,
+      }),
+    [transactions, monthlyStats]
+  );
+
   return (
     <div className="space-y-4">
       {/* ─── Belanje-Style Header (Plan, Save & Budget) ─── */}
@@ -126,6 +136,61 @@ export function BudgetTabView({
           </p>
         </div>
       </div>
+
+      {/* ─── Smart Burn Forecast (Weekday vs Weekend Weighted Projection) ─── */}
+      {monthlyStats.isCurrentCalendarMonth && (
+        <div className="bg-white dark:bg-[#161514] p-4 rounded-2xl border-2 border-[#161514] dark:border-[#383531] shadow-[2.5px_2.5px_0px_0px_#161514] flex flex-wrap items-center justify-between gap-3">
+          <div className="space-y-0.5 min-w-0">
+            <div className="flex items-center gap-2">
+              <span className="text-xs font-heading font-black uppercase tracking-wider text-[#161514] dark:text-[#FAF8F5]">
+                Smart Burn Forecast
+              </span>
+              <span
+                className={cn(
+                  "text-[10px] font-mono font-bold px-2 py-0.5 rounded-full border",
+                  smartForecast.riskStatus === "deficit"
+                    ? "bg-rose-50 text-rose-700 border-rose-300 dark:bg-rose-500/20 dark:text-rose-300 dark:border-rose-500/30"
+                    : smartForecast.riskStatus === "tight"
+                    ? "bg-amber-50 text-amber-800 border-amber-300 dark:bg-amber-500/20 dark:text-amber-300 dark:border-amber-500/30"
+                    : "bg-[#CEF431]/30 text-[#161514] border-[#161514] dark:bg-[#03D26F]/20 dark:text-[#03D26F] dark:border-[#03D26F]/40"
+                )}
+              >
+                {smartForecast.riskStatus === "deficit"
+                  ? "Projected Deficit"
+                  : smartForecast.riskStatus === "tight"
+                  ? "Tight Margin"
+                  : "On Track"}
+              </span>
+            </div>
+            <p className="text-[11px] font-mono text-[#6B6B6B] dark:text-[#A8A29E]">
+              Weekday {currencySymbol}{smartForecast.weekdayAvgSpend.toLocaleString()}/d · Weekend {currencySymbol}{smartForecast.weekendAvgSpend.toLocaleString()}/d ({smartForecast.remainingWeekdays}w + {smartForecast.remainingWeekends}we left)
+            </p>
+          </div>
+          <div className="text-right shrink-0">
+            <div className="text-[10px] font-mono uppercase tracking-wider text-[#6B6B6B] dark:text-[#A8A29E]">
+              Est. Month-End
+            </div>
+            <div
+              className={cn(
+                "text-base font-mono font-black tabular-nums flex items-center justify-end gap-1",
+                smartForecast.projectedMonthEndBalance < 0
+                  ? "text-rose-600 dark:text-rose-400"
+                  : "text-[#047857] dark:text-[#03D26F]"
+              )}
+            >
+              {smartForecast.projectedMonthEndBalance < 0 ? (
+                <TrendingDown className="size-3.5 stroke-[2.5]" />
+              ) : (
+                <TrendingUp className="size-3.5 stroke-[2.5]" />
+              )}
+              <span>
+                {smartForecast.projectedMonthEndBalance < 0 ? "-" : ""}
+                {currencySymbol}{Math.abs(smartForecast.projectedMonthEndBalance).toLocaleString()}
+              </span>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Rollover & Allowances Summary Banner */}
       <div className="bg-white dark:bg-[#161514] p-5 rounded-3xl border border-[#E8E5DF] dark:border-[#2A2724] shadow-xs space-y-4">

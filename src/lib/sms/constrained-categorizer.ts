@@ -12,6 +12,7 @@
 import { MerchantCategoryCache } from "./merchant-cache";
 import { detectCategoryFromNote } from "@/lib/utils/merchant-categorizer";
 import { ensureCategoryExists, findBlueprintForMerchant } from "./category-provisioner";
+import { classifyMerchantSemantically } from "@/lib/ai/semantic-classifier";
 import { type Category } from "@/types";
 
 export interface CategorizedMerchantResult {
@@ -108,9 +109,39 @@ export async function categorizeMerchants(
     }
   }
 
-  // If no AI provider requested or no merchants left for AI, assign "Other" fallback category
-  if (remainingForAi.length === 0 || provider === "none") {
+  // Step 2.5: On-Device Semantic Embeddings (@xenova/transformers) before falling back to "Other"
+  const stillUnclassified: string[] = [];
+  if (remainingForAi.length > 0 && typeof window !== "undefined") {
     for (const merchant of remainingForAi) {
+      try {
+        const semanticMatch = await classifyMerchantSemantically(merchant, currentCategories);
+        if (semanticMatch) {
+          results[merchant] = {
+            merchant,
+            categoryId: semanticMatch.categoryId,
+            categoryName: semanticMatch.categoryName,
+            source: "ai",
+          };
+          MerchantCategoryCache.set(
+            merchant,
+            semanticMatch.categoryId,
+            semanticMatch.categoryName,
+            false
+          );
+          continue;
+        }
+      } catch {
+        // Fall through cleanly if ONNX runtime is unavailable
+      }
+      stillUnclassified.push(merchant);
+    }
+  } else {
+    stillUnclassified.push(...remainingForAi);
+  }
+
+  // If no AI provider requested or no merchants left for AI, assign "Other" fallback without polluting cache
+  if (stillUnclassified.length === 0 || provider === "none") {
+    for (const merchant of stillUnclassified) {
       const resolved = await resolveOrProvisionCategory("cat-other");
       results[merchant] = {
         merchant,
@@ -119,7 +150,6 @@ export async function categorizeMerchants(
         source: "fallback",
         wasCategoryCreated: resolved.wasCreated,
       };
-      MerchantCategoryCache.set(merchant, resolved.category.id, resolved.category.name, false);
     }
     return results;
   }
@@ -130,7 +160,7 @@ export async function categorizeMerchants(
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
-        merchants: remainingForAi,
+        merchants: stillUnclassified,
         categories: currentCategories.map((c) => ({ id: c.id, name: c.name })),
       }),
     });
@@ -138,7 +168,7 @@ export async function categorizeMerchants(
     if (res.ok) {
       const data = await res.json();
       if (data.classifications && typeof data.classifications === "object") {
-        for (const merchant of remainingForAi) {
+        for (const merchant of stillUnclassified) {
           const classified = data.classifications[merchant];
           if (classified && classified.categoryId) {
             const resolved = await resolveOrProvisionCategory(
@@ -177,8 +207,8 @@ export async function categorizeMerchants(
     // Network or API failure: graceful fallback to local default
   }
 
-  // Fallback for remaining merchants
-  for (const merchant of remainingForAi) {
+  // Fallback for remaining merchants (do not cache generic fallback so future rules/AI can re-evaluate)
+  for (const merchant of stillUnclassified) {
     if (!results[merchant]) {
       const defaultCat = currentCategories.find((c) => c.type === "expense") || currentCategories[0] || {
         id: "cat-general",
@@ -194,7 +224,6 @@ export async function categorizeMerchants(
         categoryName: defaultCat.name,
         source: "fallback",
       };
-      MerchantCategoryCache.set(merchant, defaultCat.id, defaultCat.name, false);
     }
   }
 

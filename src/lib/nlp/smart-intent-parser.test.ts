@@ -108,4 +108,27 @@ describe("parseTaskIntent (NLP-powered task auto-fill)", () => {
     const res = parseTaskIntent("Prepare presentation for client meeting");
     expect(res.projectTag).toBe("Work");
   });
+
+  it("splits multi-intent natural language into separate expense and task actions", async () => {
+    const { parseMultiSmartIntent } = await import("./smart-intent-parser");
+    const intents = parseMultiSmartIntent("spent 120 on chai and push code at 9pm");
+
+    expect(intents.length).toBe(2);
+    expect(intents[0].domain).toBe("MONEY_EXPENSE");
+    expect(intents[0].expense?.amount).toBe(120);
+    expect(intents[0].expense?.category).toBe("Food");
+
+    expect(intents[1].domain).toBe("TASK");
+    expect(intents[1].task?.title.toLowerCase()).toContain("push code");
+    expect(intents[1].task?.dueTime).toBe("9:00 PM");
+  });
+
+  it("keeps single-phrase conjunctions like 'bread and butter 80' as one expense", async () => {
+    const { parseMultiSmartIntent } = await import("./smart-intent-parser");
+    const intents = parseMultiSmartIntent("bread and butter 80");
+
+    expect(intents.length).toBe(1);
+    expect(intents[0].domain).toBe("MONEY_EXPENSE");
+    expect(intents[0].expense?.amount).toBe(80);
+  });
 });
