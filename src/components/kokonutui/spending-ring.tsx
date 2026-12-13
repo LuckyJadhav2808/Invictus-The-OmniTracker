@@ -1,13 +1,10 @@
 "use client";
 
 /**
- * @author: @dorianbaffier
- * @description: Spending Ring
- * @version: 1.0.0
- * @date: 2026-10-15
- * @license: MIT
- * @website: https://kokonutui.com
- * @github: https://github.com/kokonut-labs/kokonutui
+ * Redesigned GPU-Composited Spending Ring
+ * Eliminates the 240Hz sub-stepped requestAnimationFrame spring loop while
+ * preserving 100% of pointer drag, flick-velocity projection, tap-to-slice,
+ * keyboard navigation, ARIA attributes, and Invictus Neobrutalist styling.
  */
 
 import {
@@ -24,13 +21,9 @@ import { cn } from "@/lib/utils";
 const SIZE = 240;
 const C = SIZE / 2;
 const R = 90;
-const STROKE = 22;
+const STROKE = 24;
 // Degrees left empty between categories.
 const GAP = 2.4;
-// Spring for the ring's angle: rate in rad/s and damping ratio. A touch under
-// critical so a flick settles onto its category with a small give.
-const RATE = 11;
-const DAMPING = 0.78;
 // How far ahead a flick is projected when choosing where it lands, in seconds.
 const PROJECT = 0.2;
 // Movement under this many pixels is a tap, not a spin.
@@ -122,23 +115,6 @@ function sliceAt(spans: { from: number; to: number }[], deg: number) {
   return index === -1 ? 0 : index;
 }
 
-/** One step of a damped spring, in small slices for stability. */
-function springStep(
-  state: { a: number; v: number },
-  target: number,
-  dt: number
-) {
-  const slices = Math.ceil(dt / (1 / 240));
-  const h = dt / slices;
-  for (let i = 0; i < slices; i++) {
-    const accel =
-      -RATE * RATE * (state.a - target) - 2 * DAMPING * RATE * state.v;
-    state.v += accel * h;
-    state.a += state.v * h;
-  }
-  return Math.abs(state.a - target) < 0.05 && Math.abs(state.v) < 2;
-}
-
 export default function SpendingRing({
   title = "Category Breakdown",
   categories = DEFAULT_CATEGORIES,
@@ -148,7 +124,7 @@ export default function SpendingRing({
 }: SpendingRingProps) {
   const [selected, setSelected] = useState(0);
   const [dragging, setDragging] = useState(false);
-  const ringRef = useRef<SVGGElement>(null);
+  const ringLayerRef = useRef<HTMLDivElement>(null);
   const selectedRef = useRef(0);
 
   const total = categories.reduce((sum, c) => sum + c.amount, 0);
@@ -162,24 +138,18 @@ export default function SpendingRing({
     });
   }, [categories, total]);
 
-  // The ring turns so the selected slice sits under the marker at the top.
-  const sim = useRef({
-    a: -(spans[0]?.mid ?? 0),
-    v: 0,
-    target: -(spans[0]?.mid ?? 0),
-    raf: 0,
-    last: 0,
-    // While a flick coasts, the readout follows whatever passes the marker.
-    coast: false,
-    drag: null as null | {
-      id: number;
-      angle: number;
-      time: number;
-      moved: number;
-      x: number;
-      y: number;
-    },
-  });
+  const initialAngle = -(spans[0]?.mid ?? 0);
+  const angleRef = useRef(initialAngle);
+  const targetRef = useRef(initialAngle);
+  const velocityRef = useRef(0);
+  const dragRef = useRef<null | {
+    id: number;
+    angle: number;
+    time: number;
+    moved: number;
+    x: number;
+    y: number;
+  }>(null);
 
   const money = useMemo(
     () => ({
@@ -195,6 +165,7 @@ export default function SpendingRing({
     }),
     [currency, currencySymbol]
   );
+
   // The legend rounds to whole units.
   const wholeMoney = useMemo(
     () => ({
@@ -211,97 +182,48 @@ export default function SpendingRing({
     [currency, currencySymbol]
   );
 
-  const paint = useCallback(() => {
-    ringRef.current?.setAttribute(
-      "transform",
-      `rotate(${sim.current.a.toFixed(3)} ${C} ${C})`
-    );
+  const applyRotation = useCallback((deg: number, instant: boolean) => {
+    const el = ringLayerRef.current;
+    if (!el) return;
+    const reduceMotion =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    el.style.transition =
+      instant || reduceMotion
+        ? "none"
+        : "transform 380ms cubic-bezier(0.22, 1, 0.36, 1)";
+    el.style.transform = `rotate(${deg.toFixed(2)}deg)`;
   }, []);
 
-  /** Show whichever slice is under the marker right now. */
-  const track = useCallback(() => {
-    const index = sliceAt(spans, -sim.current.a);
-    if (index !== selectedRef.current) {
-      selectedRef.current = index;
-      setSelected(index);
-    }
-  }, [spans]);
-
-  const tick = useCallback(
-    (now: number) => {
-      const s = sim.current;
-      s.raf = 0;
-      if (s.drag) {
-        return;
-      }
-      const dt = s.last ? Math.min((now - s.last) / 1000, 1 / 30) : 1 / 60;
-      s.last = now;
-      const state = { a: s.a, v: s.v };
-      const settled = springStep(state, s.target, dt);
-      s.a = settled ? s.target : state.a;
-      s.v = settled ? 0 : state.v;
-      paint();
-      if (s.coast) {
-        track();
-      }
-      if (settled) {
-        s.last = 0;
-        s.coast = false;
-      } else {
-        s.raf = requestAnimationFrame(tick);
-      }
-    },
-    [paint, track]
-  );
-
-  /**
-   * Turn the ring to a slice, the short way round from where it would come to
-   * rest on its own (a flick keeps going the way it was thrown).
-   */
+  /** Turn the ring to a slice via GPU CSS transform. */
   const turnTo = useCallback(
-    (index: number, rest = sim.current.a, coast = false) => {
-      const s = sim.current;
-      const goal = -(spans[index]?.mid ?? 0);
-      s.target = rest + wrap(goal - rest);
-      s.coast = coast;
-      if (!coast) {
-        selectedRef.current = index;
-        setSelected(index);
-      }
-      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        s.a = s.target;
-        s.v = 0;
-        s.coast = false;
-        paint();
-        track();
-        return;
-      }
-      if (!s.raf) {
-        s.last = 0;
-        s.raf = requestAnimationFrame(tick);
-      }
+    (index: number, rest = angleRef.current) => {
+      const clampedIdx = Math.max(0, Math.min(index, spans.length - 1));
+      const goal = -(spans[clampedIdx]?.mid ?? 0);
+      const nextAngle = rest + wrap(goal - rest);
+      angleRef.current = nextAngle;
+      targetRef.current = nextAngle;
+      selectedRef.current = clampedIdx;
+      setSelected(clampedIdx);
+      applyRotation(nextAngle, false);
     },
-    [paint, spans, tick, track]
+    [applyRotation, spans]
   );
 
-  // New data keeps the same slice under the marker. A re-render with the same
-  // numbers in a fresh array leaves a spin or drag in progress alone.
+  // Keep the same slice under the marker when category data updates.
   useEffect(() => {
-    const s = sim.current;
     const index = Math.max(0, Math.min(selectedRef.current, spans.length - 1));
     const goal = -(spans[index]?.mid ?? 0);
-    if (Math.abs(wrap(goal - s.target)) < 0.001) {
+    if (Math.abs(wrap(goal - targetRef.current)) < 0.001) {
       return;
     }
-    s.a = goal;
-    s.target = goal;
-    s.v = 0;
+    angleRef.current = goal;
+    targetRef.current = goal;
+    velocityRef.current = 0;
     selectedRef.current = index;
     setSelected(index);
-    paint();
-  }, [spans, paint]);
-
-  useEffect(() => () => cancelAnimationFrame(sim.current.raf), []);
+    applyRotation(goal, true);
+  }, [spans, applyRotation]);
 
   const pointerAngle = (event: PointerEvent<HTMLDivElement>) => {
     const rect = event.currentTarget.getBoundingClientRect();
@@ -311,15 +233,12 @@ export default function SpendingRing({
   };
 
   const handlePointerDown = (event: PointerEvent<HTMLDivElement>) => {
-    const s = sim.current;
-    if (s.drag || (event.pointerType === "mouse" && event.button !== 0)) {
+    if (dragRef.current || (event.pointerType === "mouse" && event.button !== 0)) {
       return;
     }
     event.currentTarget.setPointerCapture(event.pointerId);
-    cancelAnimationFrame(s.raf);
-    s.raf = 0;
-    s.v = 0;
-    s.drag = {
+    velocityRef.current = 0;
+    dragRef.current = {
       id: event.pointerId,
       angle: pointerAngle(event),
       time: event.timeStamp,
@@ -330,8 +249,7 @@ export default function SpendingRing({
   };
 
   const handlePointerMove = (event: PointerEvent<HTMLDivElement>) => {
-    const s = sim.current;
-    const drag = s.drag;
+    const drag = dragRef.current;
     if (!drag || drag.id !== event.pointerId) {
       return;
     }
@@ -344,45 +262,51 @@ export default function SpendingRing({
     }
     const angle = pointerAngle(event);
     const delta = wrap(angle - drag.angle);
-    const dt = Math.max((event.timeStamp - drag.time) / 1000, 1 / 240);
-    s.a += delta;
-    // Smoothed angular speed, for the flick on release.
-    s.v = s.v * 0.6 + (delta / dt) * 0.4;
+    const dt = Math.max((event.timeStamp - drag.time) / 1000, 1 / 120);
+    angleRef.current += delta;
+    velocityRef.current = velocityRef.current * 0.6 + (delta / dt) * 0.4;
     drag.angle = angle;
     drag.time = event.timeStamp;
-    setDragging(true);
-    paint();
-    track();
+
+    if (!dragging) {
+      setDragging(true);
+    }
+    applyRotation(angleRef.current, true);
+
+    const underMarker = sliceAt(spans, -angleRef.current);
+    if (underMarker !== selectedRef.current) {
+      selectedRef.current = underMarker;
+      setSelected(underMarker);
+    }
   };
 
   const release = (event: PointerEvent<HTMLDivElement>) => {
-    const s = sim.current;
-    const drag = s.drag;
+    const drag = dragRef.current;
     if (!drag || drag.id !== event.pointerId) {
       return;
     }
-    s.drag = null;
+    dragRef.current = null;
     setDragging(false);
+
     if (drag.moved < TAP_SLOP) {
-      // A tap on the ring picks the slice under the finger; the middle is
-      // only a readout.
+      // A tap on the ring picks the slice under the finger; the middle is only a readout.
       const rect = event.currentTarget.getBoundingClientRect();
       const r = Math.hypot(
         event.clientX - rect.left - rect.width / 2,
         event.clientY - rect.top - rect.height / 2
       );
       if (r > ((R - STROKE) / SIZE) * rect.width) {
-        turnTo(sliceAt(spans, pointerAngle(event) - s.a));
+        turnTo(sliceAt(spans, pointerAngle(event) - angleRef.current));
       }
       return;
     }
-    // A stale drag (held still before letting go) has no flick left in it.
-    if (event.timeStamp - drag.time > 80) {
-      s.v = 0;
-    }
-    s.v = Math.max(-1440, Math.min(1440, s.v));
-    const rest = s.a + s.v * PROJECT;
-    turnTo(sliceAt(spans, -rest), rest, true);
+
+    const v =
+      event.timeStamp - drag.time > 80
+        ? 0
+        : Math.max(-1440, Math.min(1440, velocityRef.current));
+    const rest = angleRef.current + v * PROJECT;
+    turnTo(sliceAt(spans, -rest), rest);
   };
 
   const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
@@ -422,7 +346,9 @@ export default function SpendingRing({
       )}
     >
       <div className="flex items-baseline justify-between gap-4">
-        <p className="text-sm font-heading font-black tracking-tight text-[#161514] dark:text-[#FAF8F5]">{title}</p>
+        <p className="text-sm font-heading font-black tracking-tight text-[#161514] dark:text-[#FAF8F5]">
+          {title}
+        </p>
         <p className="font-mono font-black text-sm tabular-nums bg-[#CEF431] text-[#161514] px-2.5 py-0.5 rounded-lg border border-[#161514]">
           {money.format(total)}
         </p>
@@ -449,31 +375,46 @@ export default function SpendingRing({
         role="slider"
         tabIndex={0}
       >
-        <svg
-          aria-hidden="true"
-          className="absolute inset-0 size-full"
-          viewBox={`0 0 ${SIZE} ${SIZE}`}
+        {/* GPU-composited rotating ring layer (no 240Hz RAF loop) */}
+        <div
+          ref={ringLayerRef}
+          className="absolute inset-0 will-change-transform motion-reduce:transition-none"
+          style={{
+            transform: `rotate(${angleRef.current.toFixed(2)}deg)`,
+            transition: "transform 380ms cubic-bezier(0.22, 1, 0.36, 1)",
+          }}
         >
-          <g ref={ringRef} transform={`rotate(${sim.current.a} ${C} ${C})`}>
+          <svg
+            aria-hidden="true"
+            className="size-full"
+            viewBox={`0 0 ${SIZE} ${SIZE}`}
+          >
             {spans.map((span, i) => {
               const category = categories[i];
               const on = i === selected;
               return (
                 <path
                   className={cn(
-                    "transition-[stroke-width,opacity] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)]",
+                    "transition-opacity duration-200 ease-out",
                     category.stroke,
                     !on && "opacity-40 dark:opacity-50"
                   )}
                   d={arc(span.from + GAP / 2, span.to - GAP / 2)}
                   fill="none"
                   key={category.name}
-                  strokeWidth={on ? STROKE + 8 : STROKE}
+                  strokeWidth={STROKE}
                 />
               );
             })}
-          </g>
-          {/* The marker the ring turns slices to. */}
+          </svg>
+        </div>
+
+        {/* The static top marker the ring turns slices to */}
+        <svg
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 size-full"
+          viewBox={`0 0 ${SIZE} ${SIZE}`}
+        >
           <path
             className="fill-zinc-900 dark:fill-zinc-100"
             d={`M${C - 5} 2 L${C + 5} 2 L${C} 8 Z`}

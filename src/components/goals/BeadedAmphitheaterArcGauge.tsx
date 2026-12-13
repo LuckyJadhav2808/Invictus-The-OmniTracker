@@ -1,6 +1,6 @@
 "use client";
 
-import { useId } from "react";
+import { useMemo, useState } from "react";
 import { cn } from "@/lib/utils";
 
 export interface BeadedAmphitheaterArcGaugeProps {
@@ -17,6 +17,8 @@ export interface DotPoint {
   isFilled: boolean;
   index: number;
 }
+
+type RingFocus = "today" | "week" | "streak" | null;
 
 export function calculateArcDots(
   cx: number,
@@ -48,29 +50,68 @@ export function calculateArcDots(
   return dots;
 }
 
+function buildTrackArcPath(cx: number, cy: number, radius: number, startAngle = 200, totalSweep = 220) {
+  const startRad = (startAngle * Math.PI) / 180;
+  const endRad = ((startAngle - totalSweep) * Math.PI) / 180;
+  const x0 = cx + radius * Math.cos(startRad);
+  const y0 = cy - radius * Math.sin(startRad);
+  const x1 = cx + radius * Math.cos(endRad);
+  const y1 = cy - radius * Math.sin(endRad);
+  return `M ${x0.toFixed(2)} ${y0.toFixed(2)} A ${radius} ${radius} 0 1 1 ${x1.toFixed(2)} ${y1.toFixed(2)}`;
+}
+
+const CX = 170;
+const CY = 152;
+const OUTER_TRACK = buildTrackArcPath(CX, CY, 126);
+const MIDDLE_TRACK = buildTrackArcPath(CX, CY, 104);
+const INNER_TRACK = buildTrackArcPath(CX, CY, 82);
+
 export function BeadedAmphitheaterArcGauge({
   todayPercent = 0,
   weekPercent = 75,
   streakPercent = 50,
   className,
 }: BeadedAmphitheaterArcGaugeProps) {
-  const arcLabelId = useId();
+  const [focusedRing, setFocusedRing] = useState<RingFocus>(null);
 
-  // Clamp percentages between 0 and 100
   const clampedToday = Math.max(0, Math.min(100, Math.round(todayPercent)));
   const clampedWeek = Math.max(0, Math.min(100, Math.round(weekPercent)));
   const clampedStreak = Math.max(0, Math.min(100, Math.round(streakPercent)));
 
-  // Full-width Hero Canvas Dimensions (Wide, high-presence amphitheater)
-  const cx = 170;
-  const cy = 152;
+  const outerDots = useMemo(
+    () => calculateArcDots(CX, CY, 126, 21, clampedToday),
+    [clampedToday]
+  );
+  const middleDots = useMemo(
+    () => calculateArcDots(CX, CY, 104, 17, clampedWeek),
+    [clampedWeek]
+  );
+  const innerDots = useMemo(
+    () => calculateArcDots(CX, CY, 82, 13, clampedStreak),
+    [clampedStreak]
+  );
 
-  // Outer: Today completion dots (21 dots) - High presence Electric Lime
-  const outerDots = calculateArcDots(cx, cy, 126, 21, clampedToday);
-  // Middle: Weekly consistency dots (17 dots) - Emerald
-  const middleDots = calculateArcDots(cx, cy, 104, 17, clampedWeek);
-  // Inner: Streak momentum dots (13 dots) - Amber
-  const innerDots = calculateArcDots(cx, cy, 82, 13, clampedStreak);
+  const isConquered = clampedToday === 100;
+
+  const activeValue =
+    focusedRing === "week"
+      ? clampedWeek
+      : focusedRing === "streak"
+      ? clampedStreak
+      : clampedToday;
+
+  const activeLabel =
+    focusedRing === "week"
+      ? "% WEEK"
+      : focusedRing === "streak"
+      ? "% STREAK"
+      : isConquered
+      ? "CONQUERED 🏆"
+      : "% TODAY";
+
+  const toggleFocus = (ring: Exclude<RingFocus, null>) => {
+    setFocusedRing((prev) => (prev === ring ? null : ring));
+  };
 
   return (
     <div
@@ -79,131 +120,200 @@ export function BeadedAmphitheaterArcGauge({
         className
       )}
     >
-      <svg
-        viewBox="0 0 340 195"
-        className="w-full max-w-[360px] h-auto overflow-visible"
-        aria-label={`Habits completion gauge: ${clampedToday}% today`}
-        role="img"
-      >
-        <defs>
-          {/* Curved text path along the outer halo */}
-          <path
-            id={arcLabelId}
-            d="M 26,152 A 144,144 0 0,1 314,152"
-            fill="none"
-          />
-          {/* Glow filter for 100% conquered dots */}
-          <filter id="limeArcHeroGlow" x="-50%" y="-50%" width="200%" height="200%">
-            <feDropShadow dx="0" dy="0" stdDeviation="3" floodColor="#CEF431" floodOpacity="0.85" />
-          </filter>
-        </defs>
-
-        {/* Curved Header Label: TODAY • WEEK • STREAK */}
-        <text
-          fill="currentColor"
-          className="text-[9.5px] font-mono font-black uppercase tracking-[0.25em] text-[#8C8882] dark:text-[#A8A29E] select-none"
+      <div className="relative w-full max-w-[360px]">
+        <svg
+          viewBox="0 0 340 190"
+          className="w-full h-auto overflow-visible"
+          aria-label={`Habits completion gauge: ${clampedToday}% today, ${clampedWeek}% week, ${clampedStreak}% streak`}
+          role="img"
         >
-          <textPath href={`#${arcLabelId}`} startOffset="50%" textAnchor="middle">
-            TODAY • WEEK • STREAK
-          </textPath>
-        </text>
-
-        {/* 1. Outer Arc: Today's Completion (Electric Lime #CEF431) */}
-        {outerDots.map((dot) => (
-          <circle
-            key={`outer-${dot.index}`}
-            cx={dot.x}
-            cy={dot.y}
-            r={dot.isFilled ? 5.2 : 4.0}
-            fill={dot.isFilled ? "#CEF431" : "rgba(150, 150, 150, 0.22)"}
-            stroke={dot.isFilled ? "#161514" : "rgba(150, 150, 150, 0.12)"}
-            strokeWidth={dot.isFilled ? (clampedToday === 100 ? 1.6 : 1.2) : 0.8}
-            className="transition-all duration-300 motion-reduce:transition-none"
-            filter={clampedToday === 100 && dot.isFilled ? "url(#limeArcHeroGlow)" : undefined}
-            style={{
-              transition: "fill 250ms ease-out, stroke 250ms ease-out, r 250ms ease-out",
-            }}
-          />
-        ))}
-
-        {/* 2. Middle Arc: Weekly Consistency (Malachite Emerald #03D26F) */}
-        {middleDots.map((dot) => (
-          <circle
-            key={`middle-${dot.index}`}
-            cx={dot.x}
-            cy={dot.y}
-            r={dot.isFilled ? 4.5 : 3.4}
-            fill={dot.isFilled ? "#03D26F" : "rgba(150, 150, 150, 0.18)"}
-            stroke={dot.isFilled ? "#161514" : "rgba(150, 150, 150, 0.08)"}
-            strokeWidth={dot.isFilled ? 1.2 : 0.8}
-            className="transition-all duration-300 motion-reduce:transition-none"
-            style={{
-              transition: "fill 250ms ease-out, stroke 250ms ease-out, r 250ms ease-out",
-            }}
-          />
-        ))}
-
-        {/* 3. Inner Arc: Streak Momentum (Amber #F59E0B) */}
-        {innerDots.map((dot) => (
-          <circle
-            key={`inner-${dot.index}`}
-            cx={dot.x}
-            cy={dot.y}
-            r={dot.isFilled ? 3.8 : 2.8}
-            fill={dot.isFilled ? "#F59E0B" : "rgba(150, 150, 150, 0.16)"}
-            stroke={dot.isFilled ? "#161514" : "rgba(150, 150, 150, 0.08)"}
-            strokeWidth={dot.isFilled ? 1.0 : 0.8}
-            className="transition-all duration-300 motion-reduce:transition-none"
-            style={{
-              transition: "fill 250ms ease-out, stroke 250ms ease-out, r 250ms ease-out",
-            }}
-          />
-        ))}
-
-        {/* Center Primary Telemetry Display (Unobstructed, Dominant Focal Point) */}
-        <g className="select-none">
-          {/* Primary Number: 56-64px bold mono, biggest type on screen */}
-          <text
-            x={cx}
-            y={cy - 12}
-            textAnchor="middle"
-            fill="currentColor"
-            className={cn(
-              "text-6xl font-mono font-black tracking-tighter transition-colors select-none",
-              clampedToday === 100
-                ? "fill-[#CEF431] text-[#CEF431]"
-                : "fill-[#161514] text-[#161514] dark:fill-[#FAF8F5] dark:text-[#FAF8F5]"
+          {/* Subtle Recessed Amphitheater Track Rails (Zero filter overhead) */}
+          <g fill="none" strokeLinecap="round" className="text-[#161514] dark:text-[#FAF8F5]">
+            <path d={OUTER_TRACK} stroke="currentColor" strokeOpacity={0.07} strokeWidth={11} />
+            <path d={MIDDLE_TRACK} stroke="currentColor" strokeOpacity={0.06} strokeWidth={9.5} />
+            <path d={INNER_TRACK} stroke="currentColor" strokeOpacity={0.05} strokeWidth={8} />
+            {isConquered && (
+              <path
+                d={OUTER_TRACK}
+                stroke="#CEF431"
+                strokeOpacity={0.28}
+                strokeWidth={14}
+              />
             )}
-            style={{
-              fontSize: "58px",
-              fontWeight: 900,
-            }}
-          >
-            {clampedToday}
-          </text>
+          </g>
 
-          {/* Small Caps Label Beneath Primary Number */}
-          <text
-            x={cx}
-            y={cy + 16}
-            textAnchor="middle"
-            fill="currentColor"
+          {/* 1. Outer Arc: Today's Completion (Electric Lime #CEF431) */}
+          <g
             className={cn(
-              "text-xs font-mono font-black uppercase tracking-widest transition-colors select-none",
-              clampedToday === 100
-                ? "fill-[#03D26F] text-[#03D26F]"
-                : "fill-[#8C8882] text-[#8C8882] dark:fill-[#A8A29E] dark:text-[#A8A29E]"
+              "transition-opacity duration-200 motion-reduce:transition-none",
+              focusedRing && focusedRing !== "today" ? "opacity-25" : "opacity-100"
             )}
-            style={{
-              fontSize: "11px",
-              fontWeight: 800,
-              letterSpacing: "0.18em",
-            }}
           >
-            {clampedToday === 100 ? "CONQUERED 🏆" : "% TODAY"}
-          </text>
-        </g>
-      </svg>
+            {outerDots.map((dot) => (
+              <circle
+                key={`outer-${dot.index}`}
+                cx={dot.x}
+                cy={dot.y}
+                r={4.8}
+                fill={dot.isFilled ? "#CEF431" : "rgba(150, 150, 150, 0.22)"}
+                stroke={dot.isFilled ? "#161514" : "rgba(150, 150, 150, 0.12)"}
+                strokeWidth={dot.isFilled ? (isConquered ? 1.6 : 1.25) : 0.8}
+                className="motion-reduce:transition-none"
+                style={{
+                  transformBox: "fill-box",
+                  transformOrigin: "center",
+                  transform: dot.isFilled ? "scale(1.12)" : "scale(0.84)",
+                  transition: `transform 240ms cubic-bezier(0.34, 1.56, 0.64, 1) ${dot.index * 10}ms`,
+                }}
+              />
+            ))}
+          </g>
+
+          {/* 2. Middle Arc: Weekly Consistency (Malachite Emerald #03D26F) */}
+          <g
+            className={cn(
+              "transition-opacity duration-200 motion-reduce:transition-none",
+              focusedRing && focusedRing !== "week" ? "opacity-25" : "opacity-100"
+            )}
+          >
+            {middleDots.map((dot) => (
+              <circle
+                key={`middle-${dot.index}`}
+                cx={dot.x}
+                cy={dot.y}
+                r={4.2}
+                fill={dot.isFilled ? "#03D26F" : "rgba(150, 150, 150, 0.18)"}
+                stroke={dot.isFilled ? "#161514" : "rgba(150, 150, 150, 0.08)"}
+                strokeWidth={dot.isFilled ? 1.2 : 0.8}
+                className="motion-reduce:transition-none"
+                style={{
+                  transformBox: "fill-box",
+                  transformOrigin: "center",
+                  transform: dot.isFilled ? "scale(1.1)" : "scale(0.82)",
+                  transition: `transform 240ms cubic-bezier(0.34, 1.56, 0.64, 1) ${dot.index * 10}ms`,
+                }}
+              />
+            ))}
+          </g>
+
+          {/* 3. Inner Arc: Streak Momentum (Amber #F59E0B) */}
+          <g
+            className={cn(
+              "transition-opacity duration-200 motion-reduce:transition-none",
+              focusedRing && focusedRing !== "streak" ? "opacity-25" : "opacity-100"
+            )}
+          >
+            {innerDots.map((dot) => (
+              <circle
+                key={`inner-${dot.index}`}
+                cx={dot.x}
+                cy={dot.y}
+                r={3.5}
+                fill={dot.isFilled ? "#F59E0B" : "rgba(150, 150, 150, 0.16)"}
+                stroke={dot.isFilled ? "#161514" : "rgba(150, 150, 150, 0.08)"}
+                strokeWidth={dot.isFilled ? 1.0 : 0.8}
+                className="motion-reduce:transition-none"
+                style={{
+                  transformBox: "fill-box",
+                  transformOrigin: "center",
+                  transform: dot.isFilled ? "scale(1.1)" : "scale(0.8)",
+                  transition: `transform 240ms cubic-bezier(0.34, 1.56, 0.64, 1) ${dot.index * 10}ms`,
+                }}
+              />
+            ))}
+          </g>
+
+          {/* Center Primary Telemetry Display */}
+          <g className="select-none">
+            <text
+              x={CX}
+              y={CY - 12}
+              textAnchor="middle"
+              fill="currentColor"
+              className={cn(
+                "font-mono font-black tracking-tighter transition-colors select-none",
+                focusedRing === "week"
+                  ? "fill-[#03D26F] text-[#03D26F]"
+                  : focusedRing === "streak"
+                  ? "fill-[#F59E0B] text-[#F59E0B]"
+                  : isConquered
+                  ? "fill-[#CEF431] text-[#CEF431]"
+                  : "fill-[#161514] text-[#161514] dark:fill-[#FAF8F5] dark:text-[#FAF8F5]"
+              )}
+              style={{ fontSize: "58px", fontWeight: 900 }}
+            >
+              {activeValue}
+            </text>
+            <text
+              x={CX}
+              y={CY + 16}
+              textAnchor="middle"
+              fill="currentColor"
+              className={cn(
+                "font-mono font-black uppercase tracking-widest transition-colors select-none",
+                focusedRing === null && isConquered
+                  ? "fill-[#03D26F] text-[#03D26F]"
+                  : "fill-[#8C8882] text-[#8C8882] dark:fill-[#A8A29E] dark:text-[#A8A29E]"
+              )}
+              style={{
+                fontSize: "11px",
+                fontWeight: 800,
+                letterSpacing: "0.18em",
+              }}
+            >
+              {activeLabel}
+            </text>
+          </g>
+        </svg>
+      </div>
+
+      {/* Interactive Ring Inspection Pills (Tap to isolate Today / Week / Streak) */}
+      <div className="flex items-center justify-center gap-1.5 mt-1">
+        <button
+          type="button"
+          onClick={() => toggleFocus("today")}
+          aria-pressed={focusedRing === "today"}
+          className={cn(
+            "px-2.5 py-0.5 rounded-full border text-[10px] font-mono font-bold flex items-center gap-1.5 transition-colors cursor-pointer",
+            focusedRing === "today"
+              ? "bg-[#CEF431] text-[#161514] border-[#161514] shadow-[1.5px_1.5px_0px_0px_#161514]"
+              : "bg-white/80 dark:bg-[#1C1A18]/80 text-[#6B6B6B] dark:text-[#A8A29E] border-[#E8E5DF] dark:border-[#383531] hover:border-[#161514]"
+          )}
+        >
+          <span className="size-1.5 rounded-full bg-[#CEF431] border border-[#161514]" />
+          <span>Today {clampedToday}%</span>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => toggleFocus("week")}
+          aria-pressed={focusedRing === "week"}
+          className={cn(
+            "px-2.5 py-0.5 rounded-full border text-[10px] font-mono font-bold flex items-center gap-1.5 transition-colors cursor-pointer",
+            focusedRing === "week"
+              ? "bg-[#03D26F] text-[#161514] border-[#161514] shadow-[1.5px_1.5px_0px_0px_#161514]"
+              : "bg-white/80 dark:bg-[#1C1A18]/80 text-[#6B6B6B] dark:text-[#A8A29E] border-[#E8E5DF] dark:border-[#383531] hover:border-[#161514]"
+          )}
+        >
+          <span className="size-1.5 rounded-full bg-[#03D26F] border border-[#161514]" />
+          <span>Week {clampedWeek}%</span>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => toggleFocus("streak")}
+          aria-pressed={focusedRing === "streak"}
+          className={cn(
+            "px-2.5 py-0.5 rounded-full border text-[10px] font-mono font-bold flex items-center gap-1.5 transition-colors cursor-pointer",
+            focusedRing === "streak"
+              ? "bg-[#F59E0B] text-[#161514] border-[#161514] shadow-[1.5px_1.5px_0px_0px_#161514]"
+              : "bg-white/80 dark:bg-[#1C1A18]/80 text-[#6B6B6B] dark:text-[#A8A29E] border-[#E8E5DF] dark:border-[#383531] hover:border-[#161514]"
+          )}
+        >
+          <span className="size-1.5 rounded-full bg-[#F59E0B] border border-[#161514]" />
+          <span>Streak {clampedStreak}%</span>
+        </button>
+      </div>
     </div>
   );
 }

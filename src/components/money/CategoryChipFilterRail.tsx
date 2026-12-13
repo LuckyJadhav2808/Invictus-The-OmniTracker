@@ -1,6 +1,5 @@
 "use client";
 
-import { useAutoAnimate } from "@formkit/auto-animate/react";
 import { cn } from "@/lib/utils";
 import { soundFX } from "@/components/shared/SoundFX";
 import { CategoryIcon, getCategoryAccent } from "@/components/money/MoneyQuickActionsAndCards";
@@ -52,7 +51,6 @@ export function CategoryChipFilterRail({
   hideHeader = false,
   hideInlineActions = false,
 }: CategoryChipFilterRailProps) {
-  const [scrollContainerRef] = useAutoAnimate<HTMLDivElement>({ duration: 150, easing: "ease-out" });
 
   return (
     <div className={cn("space-y-1.5", !hideHeader && "bg-white dark:bg-[#1C1A18] p-3 sm:p-3.5 rounded-2xl border border-[#E8E5DF] dark:border-[#383531] shadow-xs")}>
@@ -121,7 +119,6 @@ export function CategoryChipFilterRail({
 
       {/* ─── SCROLLABLE HORIZONTAL TAG/CHIP RAIL (Belanje Benchmark) ─── */}
       <div
-        ref={scrollContainerRef}
         className="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-1 px-0.5 touch-pan-x"
       >
         {/* "All Wallets" Primary Filter Pill */}

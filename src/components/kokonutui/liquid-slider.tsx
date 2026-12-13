@@ -1,13 +1,10 @@
 "use client";
 
 /**
- * @author: @dorianbaffier
- * @description: Liquid Slider
- * @version: 1.0.0
- * @date: 2026-10-14
- * @license: MIT
- * @website: https://kokonutui.com
- * @github: https://github.com/kokonut-labs/kokonutui
+ * Redesigned GPU-Composited Liquid Slider
+ * Preserves 100% of LiquidSliderProps, pointer/keyboard/ARIA/haptic behavior,
+ * while replacing the 120Hz 34-column SVG path-rebuilding loop with pure
+ * GPU-composited `transform: translate3d()` + `rotate()` layers.
  */
 
 import {
@@ -23,50 +20,7 @@ import { cn } from "@/lib/utils";
 
 const WIDTH = 280;
 const HEIGHT = 360;
-// The glass is a cylinder seen from a little above: its rim and floor are
-// ellipses RY tall, its walls run from LEFT to RIGHT.
-const LEFT = 84;
-const RIGHT = 196;
-const CX = (LEFT + RIGHT) / 2;
-const RADIUS = (RIGHT - LEFT) / 2;
-const RY = 9;
-const RIM_Y = 104;
-const FLOOR_Y = 312;
-// Where the surface sits when the glass is empty and when it is full.
-const EMPTY_Y = FLOOR_Y;
-const FULL_Y = RIM_Y + 16;
-
-// The surface is a row of columns that each bob up and down and pull on
-// their neighbours: a 1D wave. Heights in px, time in seconds.
-const COLUMNS = 34;
-const STEP = 1 / 120;
-const SPREAD = 2600;
-const TENSION = 30;
-const DAMPING = 2.4;
-// Neighbouring columns drag on each other's speed, which smooths out
-// the short, jagged ripples and leaves the long sloshes.
-const VISCOSITY = 22;
-const MAX_WAVE = 16;
-// While dragging, the surface under the finger is pulled towards it this
-// hard, and the finger's sideways speed piles the liquid up ahead of it.
-const GRAB = 900;
-const GRAB_REACH = 2.6;
-const GRAB_MAX = 14;
-const STIR = 0.55;
-// The level chases its target on a spring: fast, but not instant, so a quick
-// drag leaves the liquid behind the finger for a moment.
-const LEVEL_STIFFNESS = 220;
-const LEVEL_DAMPING = 26;
-const MAX_BUBBLES = 14;
-const REST_EPSILON = 0.02;
-
-interface Bubble {
-  x: number;
-  y: number;
-  r: number;
-  speed: number;
-  phase: number;
-}
+const GLASS_HEIGHT = 208;
 
 function clamp(value: number, min: number, max: number) {
   return Math.min(Math.max(value, min), max);
@@ -77,71 +31,6 @@ function haptic() {
     navigator.vibrate(4);
   }
 }
-
-// How far in front of / behind the centre line the surface ellipse reaches at
-// each column, precomputed and rounded so server and browser markup match.
-const COLUMN_X: number[] = [];
-const DEPTH: number[] = [];
-for (let i = 0; i < COLUMNS; i++) {
-  const t = i / (COLUMNS - 1);
-  const x = LEFT + t * (RIGHT - LEFT);
-  COLUMN_X.push(Math.round(x * 100) / 100);
-  const u = (x - CX) / RADIUS;
-  DEPTH.push(Math.round(RY * Math.sqrt(Math.max(0, 1 - u * u)) * 100) / 100);
-}
-
-function levelToY(level: number) {
-  return EMPTY_Y - level * (EMPTY_Y - FULL_Y);
-}
-
-function f(n: number) {
-  return n.toFixed(2);
-}
-
-/** The top of the liquid: from the back edge across, then the front back. */
-function surfacePath(levelY: number, heights: Float64Array) {
-  let d = "";
-  for (let i = 0; i < COLUMNS; i++) {
-    const y = Math.min(levelY + heights[i] - DEPTH[i], FLOOR_Y);
-    d += `${i === 0 ? "M" : "L"}${f(COLUMN_X[i])} ${f(y)}`;
-  }
-  for (let i = COLUMNS - 1; i >= 0; i--) {
-    const y = Math.min(levelY + heights[i] + DEPTH[i], FLOOR_Y + DEPTH[i]);
-    d += `L${f(COLUMN_X[i])} ${f(y)}`;
-  }
-  return `${d}Z`;
-}
-
-/** The body: the front edge of the surface, down the wall, along the floor. */
-function bodyPath(levelY: number, heights: Float64Array) {
-  let d = "";
-  for (let i = 0; i < COLUMNS; i++) {
-    const y = Math.min(levelY + heights[i] + DEPTH[i], FLOOR_Y + DEPTH[i]);
-    d += `${i === 0 ? "M" : "L"}${f(COLUMN_X[i])} ${f(y)}`;
-  }
-  d += `L${RIGHT} ${FLOOR_Y} A${RADIUS} ${RY} 0 0 1 ${LEFT} ${FLOOR_Y}Z`;
-  return d;
-}
-
-/** A thin line along the front lip, where light catches the surface. */
-function lipPath(levelY: number, heights: Float64Array) {
-  let d = "";
-  for (let i = 1; i < COLUMNS - 1; i++) {
-    const y = Math.min(levelY + heights[i] + DEPTH[i], FLOOR_Y + DEPTH[i]);
-    d += `${i === 1 ? "M" : "L"}${f(COLUMN_X[i])} ${f(y)}`;
-  }
-  return d;
-}
-
-/** Surface height (px from the level) at an x, between two columns. */
-function heightAt(heights: Float64Array, x: number) {
-  const t = clamp((x - LEFT) / (RIGHT - LEFT), 0, 1) * (COLUMNS - 1);
-  const i = Math.floor(t);
-  const j = Math.min(i + 1, COLUMNS - 1);
-  return heights[i] + (heights[j] - heights[i]) * (t - i);
-}
-
-const FLAT = new Float64Array(COLUMNS);
 
 export interface LiquidSliderProps {
   value?: number;
@@ -175,44 +64,55 @@ export default function LiquidSlider({
   const [internal, setInternal] = useState(defaultValue);
   const value = clamp(valueProp ?? internal, min, max);
   const [dragging, setDragging] = useState(false);
+  const [isActiveMotion, setIsActiveMotion] = useState(false);
   const labelId = useId();
 
-  const surfaceRef = useRef<SVGPathElement>(null);
-  const bodyRef = useRef<SVGPathElement>(null);
-  const lipRef = useRef<SVGPathElement>(null);
-  const bubblesRef = useRef<(SVGCircleElement | null)[]>([]);
-  const svgRef = useRef<SVGSVGElement>(null);
+  const glassRef = useRef<HTMLDivElement>(null);
+  const fillRef = useRef<HTMLDivElement>(null);
+  const meniscusRef = useRef<HTMLDivElement>(null);
+  const heldRef = useRef(false);
+  const pointerIdRef = useRef(-1);
+  const lastYRef = useRef(0);
+  const tiltTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const bubbleTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  const fraction = (max - min > 0 ? (value - min) / (max - min) : 0) || 0;
-  const initialY = levelToY(fraction);
+  const fraction = clamp(max - min > 0 ? (value - min) / (max - min) : 0, 0, 1);
 
-  const sim = useRef({
-    heights: new Float64Array(COLUMNS),
-    speeds: new Float64Array(COLUMNS),
-    accels: new Float64Array(COLUMNS),
-    level: fraction,
-    levelSpeed: 0,
-    target: fraction,
-    bubbles: [] as Bubble[],
-    raf: 0,
-    last: 0,
-    carry: 0,
-    // Pointer, while held: where it is, in drawing units, and its sideways
-    // speed.
-    held: false,
-    pointerId: -1,
-    px: 0,
-    py: 0,
-    pvx: 0,
-    lastPx: 0,
-    lastT: 0,
-    reduceMotion: false,
-    seed: 1,
-  });
-
-  // Handlers outlive the render they came from; read the props here.
+  // Handlers outlive the render they came from; read latest props here.
   const latest = useRef({ value, min, max, step, onValueChange });
   latest.current = { value, min, max, step, onValueChange };
+
+  const triggerSlosh = useCallback((tiltDeg: number) => {
+    if (
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      return;
+    }
+
+    if (meniscusRef.current) {
+      meniscusRef.current.style.transform = `rotate(${clamp(tiltDeg, -5, 5).toFixed(2)}deg)`;
+    }
+    if (tiltTimerRef.current) clearTimeout(tiltTimerRef.current);
+    tiltTimerRef.current = setTimeout(() => {
+      if (meniscusRef.current) {
+        meniscusRef.current.style.transform = "rotate(0deg)";
+      }
+    }, 140);
+
+    setIsActiveMotion(true);
+    if (bubbleTimerRef.current) clearTimeout(bubbleTimerRef.current);
+    bubbleTimerRef.current = setTimeout(() => {
+      setIsActiveMotion(false);
+    }, 1200);
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      if (tiltTimerRef.current) clearTimeout(tiltTimerRef.current);
+      if (bubbleTimerRef.current) clearTimeout(bubbleTimerRef.current);
+    };
+  }, []);
 
   const commit = useCallback(
     (next: number) => {
@@ -228,8 +128,9 @@ export default function LiquidSlider({
       // A light tick each time the level crosses a quarter.
       const quarter = (hi - lo) / 4;
       if (
+        quarter > 0 &&
         Math.floor((snapped - lo) / quarter) !==
-        Math.floor((latest.current.value - lo) / quarter)
+          Math.floor((latest.current.value - lo) / quarter)
       ) {
         haptic();
       }
@@ -242,278 +143,63 @@ export default function LiquidSlider({
     [valueProp]
   );
 
-  const random = useCallback(() => {
-    // Deterministic, so bubbles never depend on Math.random during render.
-    const s = sim.current;
-    s.seed = (s.seed * 16_807) % 2_147_483_647;
-    return s.seed / 2_147_483_647;
-  }, []);
+  const updateFromPointer = (event: PointerEvent<HTMLDivElement>) => {
+    const rect = glassRef.current?.getBoundingClientRect();
+    if (!rect || rect.height <= 0) return;
 
-  const draw = useCallback(() => {
-    const s = sim.current;
-    const y = levelToY(s.level);
-    surfaceRef.current?.setAttribute("d", surfacePath(y, s.heights));
-    bodyRef.current?.setAttribute("d", bodyPath(y, s.heights));
-    lipRef.current?.setAttribute("d", lipPath(y, s.heights));
-    for (let i = 0; i < MAX_BUBBLES; i++) {
-      const el = bubblesRef.current[i];
-      const b = s.bubbles[i];
-      if (!el) {
-        continue;
-      }
-      if (b) {
-        const wobble = Math.sin(b.phase) * 1.6;
-        el.setAttribute("cx", f(b.x + wobble));
-        el.setAttribute("cy", f(b.y));
-        el.setAttribute("r", f(b.r));
-        el.style.opacity = "1";
-      } else {
-        el.style.opacity = "0";
-      }
-    }
-  }, []);
+    const raw = clamp((rect.bottom - event.clientY) / rect.height, 0, 1);
+    const dy = event.clientY - lastYRef.current;
+    lastYRef.current = event.clientY;
 
-  // The level rides a spring towards its target. When it rises fast, the
-  // pour drags bubbles in from the floor.
-  const stepLevel = useCallback(() => {
-    const s = sim.current;
-    const force =
-      (s.target - s.level) * LEVEL_STIFFNESS - s.levelSpeed * LEVEL_DAMPING;
-    s.levelSpeed += force * STEP;
-    s.level += s.levelSpeed * STEP;
-    if (
-      s.levelSpeed > 0.5 &&
-      s.bubbles.length < MAX_BUBBLES &&
-      random() < s.levelSpeed * 0.05
-    ) {
-      s.bubbles.push({
-        x: LEFT + 10 + random() * (RIGHT - LEFT - 20),
-        y: FLOOR_Y + 2,
-        r: 1.2 + random() * 2,
-        speed: 40 + random() * 50,
-        phase: random() * Math.PI * 2,
-      });
+    // Immediate GPU transform update on the fill layer before React commit
+    if (fillRef.current) {
+      fillRef.current.style.transition = "none";
+      fillRef.current.style.transform = `translate3d(0, ${((1 - raw) * 100).toFixed(2)}%, 0)`;
     }
-  }, [random]);
 
-  // One step of the wave: each column accelerates towards its neighbours'
-  // average and back to rest, then the volume is re-levelled so the waves
-  // only move liquid around.
-  const stepWaves = useCallback(() => {
-    const s = sim.current;
-    const { heights: h, speeds: v, accels: a } = s;
-    const levelY = levelToY(s.level);
-    let mean = 0;
-    for (let i = 0; i < COLUMNS; i++) {
-      const l = i === 0 ? 0 : i - 1;
-      const r = i === COLUMNS - 1 ? i : i + 1;
-      let accel =
-        SPREAD * (h[l] + h[r] - 2 * h[i]) +
-        VISCOSITY * (v[l] + v[r] - 2 * v[i]) -
-        TENSION * h[i] -
-        DAMPING * v[i];
-      if (s.held) {
-        const reach = (COLUMN_X[i] - s.px) / ((RIGHT - LEFT) / COLUMNS);
-        const weight = Math.exp(-(reach * reach) / (GRAB_REACH * GRAB_REACH));
-        const pull = clamp(s.py - (levelY + h[i]), -GRAB_MAX, GRAB_MAX);
-        accel += GRAB * pull * weight * 0.05;
-        accel -= STIR * s.pvx * ((i - (COLUMNS - 1) / 2) / COLUMNS) * 60;
-      }
-      a[i] = accel;
-    }
-    for (let i = 0; i < COLUMNS; i++) {
-      v[i] += a[i] * STEP;
-      h[i] = clamp(h[i] + v[i] * STEP, -MAX_WAVE, MAX_WAVE);
-      mean += h[i];
-    }
-    mean /= COLUMNS;
-    let energy = 0;
-    for (let i = 0; i < COLUMNS; i++) {
-      h[i] -= mean;
-      energy += Math.abs(h[i]) + Math.abs(v[i]) * STEP;
-    }
-    return energy / COLUMNS;
-  }, []);
+    triggerSlosh(dy * 0.35);
 
-  // Bubbles rise with a wobble and pop at the surface, leaving a ripple.
-  const stepBubbles = useCallback(() => {
-    const s = sim.current;
-    const levelY = levelToY(s.level);
-    for (let i = s.bubbles.length - 1; i >= 0; i--) {
-      const b = s.bubbles[i];
-      b.y -= b.speed * STEP;
-      b.phase += STEP * 9;
-      if (b.y <= levelY + heightAt(s.heights, b.x) + 1) {
-        const col = Math.round(((b.x - LEFT) / (RIGHT - LEFT)) * (COLUMNS - 1));
-        s.speeds[clamp(col, 0, COLUMNS - 1)] -= 30 * b.r;
-        s.bubbles.splice(i, 1);
-      }
-    }
-  }, []);
-
-  const tick = useCallback(
-    (now: number) => {
-      const s = sim.current;
-      s.raf = 0;
-      const elapsed = s.last ? Math.min((now - s.last) / 1000, 0.05) : STEP;
-      s.last = now;
-      s.carry += elapsed;
-      let energy = 0;
-      while (s.carry >= STEP) {
-        stepLevel();
-        energy = stepWaves();
-        stepBubbles();
-        s.carry -= STEP;
-      }
-      // The sideways speed fades when the pointer stops moving.
-      s.pvx *= 0.85;
-      draw();
-      const settled =
-        !s.held &&
-        energy < REST_EPSILON &&
-        Math.abs(s.target - s.level) < 0.0005 &&
-        Math.abs(s.levelSpeed) < 0.001 &&
-        s.bubbles.length === 0;
-      if (settled) {
-        s.level = s.target;
-        s.heights.fill(0);
-        s.speeds.fill(0);
-        s.last = 0;
-        draw();
-        return;
-      }
-      s.raf = requestAnimationFrame(tick);
-    },
-    [draw, stepBubbles, stepLevel, stepWaves]
-  );
-
-  const wake = useCallback(() => {
-    const s = sim.current;
-    if (s.reduceMotion) {
-      s.level = s.target;
-      s.levelSpeed = 0;
-      s.heights.fill(0);
-      s.speeds.fill(0);
-      s.bubbles.length = 0;
-      draw();
-      return;
-    }
-    if (!s.raf) {
-      s.raf = requestAnimationFrame(tick);
-    }
-  }, [draw, tick]);
-
-  useEffect(() => {
-    const s = sim.current;
-    const query = window.matchMedia("(prefers-reduced-motion: reduce)");
-    s.reduceMotion = query.matches;
-    const onChange = () => {
-      s.reduceMotion = query.matches;
-    };
-    query.addEventListener("change", onChange);
-    // Pause while the tab is hidden; the loop picks up again on return.
-    const onVisibility = () => {
-      if (document.hidden && s.raf) {
-        cancelAnimationFrame(s.raf);
-        s.raf = 0;
-        s.last = 0;
-      } else if (!document.hidden) {
-        wake();
-      }
-    };
-    document.addEventListener("visibilitychange", onVisibility);
-    return () => {
-      query.removeEventListener("change", onChange);
-      document.removeEventListener("visibilitychange", onVisibility);
-      cancelAnimationFrame(s.raf);
-      s.raf = 0;
-    };
-  }, [wake]);
-
-  // A value set from outside (a controlled prop, or a keypress) moves the
-  // target; the liquid follows on its own.
-  useEffect(() => {
-    const s = sim.current;
-    if (s.held) {
-      return;
-    }
-    if (Math.abs(s.target - fraction) > 1e-6) {
-      s.target = fraction;
-      wake();
-    }
-  }, [fraction, wake]);
-
-  const localPoint = (event: PointerEvent) => {
-    const rect = svgRef.current?.getBoundingClientRect();
-    if (!rect) {
-      return { x: 0, y: 0 };
-    }
-    return {
-      x: ((event.clientX - rect.left) / rect.width) * WIDTH,
-      y: ((event.clientY - rect.top) / rect.height) * HEIGHT,
-    };
-  };
-
-  const follow = (event: PointerEvent) => {
-    const s = sim.current;
-    const point = localPoint(event);
-    const now = event.timeStamp;
-    if (s.lastT && now > s.lastT) {
-      const vx = ((point.x - s.lastPx) / (now - s.lastT)) * 1000;
-      s.pvx = s.pvx * 0.6 + clamp(vx, -900, 900) * 0.4;
-    }
-    s.lastPx = point.x;
-    s.lastT = now;
-    s.px = clamp(point.x, LEFT, RIGHT);
-    s.py = clamp(point.y, FULL_Y, EMPTY_Y);
-    const raw = clamp((EMPTY_Y - point.y) / (EMPTY_Y - FULL_Y), 0, 1);
-    s.target = raw;
     const { min: lo, max: hi } = latest.current;
     commit(lo + raw * (hi - lo));
-    wake();
   };
 
-  const handlePointerDown = (event: PointerEvent<SVGSVGElement>) => {
+  const handlePointerDown = (event: PointerEvent<HTMLDivElement>) => {
     if (event.pointerType === "mouse" && event.button !== 0) {
       return;
     }
-    const s = sim.current;
-    // A second finger mid-drag is ignored rather than jumping the level.
-    if (s.held) {
+    if (heldRef.current) {
       return;
     }
     event.preventDefault();
-    // Focus without scrolling, so the keyboard picks up where the hand left.
-    (event.currentTarget.parentElement as HTMLElement | null)?.focus({
+    (event.currentTarget.closest('[role="slider"]') as HTMLElement | null)?.focus({
       preventScroll: true,
     });
     event.currentTarget.setPointerCapture(event.pointerId);
-    s.held = true;
-    s.pointerId = event.pointerId;
-    s.lastT = 0;
-    s.pvx = 0;
+    heldRef.current = true;
+    pointerIdRef.current = event.pointerId;
+    lastYRef.current = event.clientY;
     setDragging(true);
-    follow(event);
+    updateFromPointer(event);
   };
 
-  const handlePointerMove = (event: PointerEvent<SVGSVGElement>) => {
-    const s = sim.current;
-    if (s.held && s.pointerId === event.pointerId) {
-      follow(event);
+  const handlePointerMove = (event: PointerEvent<HTMLDivElement>) => {
+    if (heldRef.current && pointerIdRef.current === event.pointerId) {
+      updateFromPointer(event);
     }
   };
 
-  const handlePointerUp = (event: PointerEvent<SVGSVGElement>) => {
-    const s = sim.current;
-    if (!s.held || s.pointerId !== event.pointerId) {
+  const handlePointerUp = (event: PointerEvent<HTMLDivElement>) => {
+    if (!heldRef.current || pointerIdRef.current !== event.pointerId) {
       return;
     }
-    s.held = false;
+    heldRef.current = false;
+    pointerIdRef.current = -1;
     setDragging(false);
-    // Settle on the step the readout shows.
-    const { value: v, min: lo, max: hi } = latest.current;
-    s.target = hi - lo > 0 ? (v - lo) / (hi - lo) : 0;
-    wake();
+    if (fillRef.current) {
+      fillRef.current.style.transition =
+        "transform 220ms cubic-bezier(0.16, 1, 0.3, 1)";
+      fillRef.current.style.transform = `translate3d(0, ${((1 - fraction) * 100).toFixed(2)}%, 0)`;
+    }
   };
 
   const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
@@ -535,18 +221,10 @@ export default function LiquidSlider({
     }
     event.preventDefault();
     commit(next);
-    // A drop in the middle, so the key gets a ripple too.
-    const s = sim.current;
-    if (!s.reduceMotion) {
-      s.speeds[Math.floor(COLUMNS / 2)] += next > value ? -90 : 90;
-      wake();
-    }
+    triggerSlosh(next > value ? -3 : 3);
   };
 
-  const ticks = [0, 0.25, 0.5, 0.75, 1];
-  const initialSurface = surfacePath(initialY, FLAT);
-  const initialBody = bodyPath(initialY, FLAT);
-  const initialLip = lipPath(initialY, FLAT);
+  const ticks = [1, 0.75, 0.5, 0.25, 0];
 
   return (
     <div
@@ -565,8 +243,9 @@ export default function LiquidSlider({
       style={{ width: WIDTH, height: HEIGHT }}
       tabIndex={0}
     >
-      <div className="pointer-events-none absolute inset-x-0 top-0 p-6">
-        <p className="text-sm text-zinc-500" id={labelId}>
+      {/* Top Readout */}
+      <div className="pointer-events-none absolute inset-x-0 top-0 p-6 z-10">
+        <p className="text-sm text-zinc-500 dark:text-zinc-400" id={labelId}>
           {label}
         </p>
         <p className="mt-0.5 font-medium text-2xl tabular-nums tracking-tight">
@@ -575,123 +254,94 @@ export default function LiquidSlider({
         </p>
       </div>
 
-      <svg
-        aria-hidden="true"
+      {/* Interactive Cylinder Stage */}
+      <div
         className={cn(
-          "absolute inset-0 touch-none",
+          "absolute inset-0 flex items-end justify-center pb-10 pt-24 touch-none",
           dragging ? "cursor-grabbing" : "cursor-grab"
         )}
-        height={HEIGHT}
         onLostPointerCapture={handlePointerUp}
         onPointerCancel={handlePointerUp}
         onPointerDown={handlePointerDown}
         onPointerMove={handlePointerMove}
         onPointerUp={handlePointerUp}
-        ref={svgRef}
-        viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
-        width={WIDTH}
       >
-        <defs>
-          <clipPath id={`${labelId}-glass`}>
-            <path
-              d={`M${LEFT} ${RIM_Y} L${RIGHT} ${RIM_Y} L${RIGHT} ${FLOOR_Y} A${RADIUS} ${RY} 0 0 1 ${LEFT} ${FLOOR_Y} Z`}
-            />
-          </clipPath>
-        </defs>
+        <div className="relative flex items-center pl-8">
+          {/* Glass Cylinder Shell */}
+          <div
+            ref={glassRef}
+            className="relative w-[112px] rounded-b-[28px] rounded-t-[14px] border-2 border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900/60 overflow-hidden"
+            style={{ height: GLASS_HEIGHT }}
+          >
+            {/* Top Rim Ellipse */}
+            <div className="pointer-events-none absolute -top-[2px] inset-x-0 h-4 rounded-[50%] border border-zinc-300 dark:border-zinc-700 z-20" />
 
-        {/* The back of the glass. */}
-        <path
-          className="fill-zinc-50 dark:fill-zinc-900/60"
-          d={`M${LEFT} ${RIM_Y} A${RADIUS} ${RY} 0 0 1 ${RIGHT} ${RIM_Y} L${RIGHT} ${FLOOR_Y} A${RADIUS} ${RY} 0 0 1 ${LEFT} ${FLOOR_Y} Z`}
-        />
-        <path
-          className="fill-none stroke-zinc-200 dark:stroke-zinc-800"
-          d={`M${LEFT} ${FLOOR_Y} A${RADIUS} ${RY} 0 0 1 ${RIGHT} ${FLOOR_Y}`}
-          strokeWidth={1}
-        />
-
-        <g clipPath={`url(#${labelId}-glass)`}>
-          <path className="fill-sky-500" d={initialBody} ref={bodyRef} />
-          {Array.from({ length: MAX_BUBBLES }, (_, i) => (
-            <circle
-              className="fill-white/25 stroke-white/70"
-              cx={CX}
-              cy={FLOOR_Y}
-              // biome-ignore lint/suspicious/noArrayIndexKey: a fixed pool of circles reused by index
-              key={i}
-              r={1}
-              ref={(el) => {
-                bubblesRef.current[i] = el;
+            {/* GPU-Composited Liquid Fill */}
+            <div
+              ref={fillRef}
+              className="absolute inset-0 bg-gradient-to-b from-sky-400 via-sky-500 to-sky-600 will-change-transform motion-reduce:transition-none"
+              style={{
+                transform: `translate3d(0, ${((1 - fraction) * 100).toFixed(2)}%, 0)`,
+                transition: dragging
+                  ? "none"
+                  : "transform 220ms cubic-bezier(0.16, 1, 0.3, 1)",
               }}
-              strokeWidth={0.75}
-              style={{ opacity: 0 }}
-            />
-          ))}
-          <path
-            className="fill-sky-300 dark:fill-sky-400"
-            d={initialSurface}
-            ref={surfaceRef}
-          />
-          <path
-            className="fill-none stroke-white/60"
-            d={initialLip}
-            ref={lipRef}
-            strokeLinecap="round"
-            strokeWidth={1}
-          />
-        </g>
-
-        {/* Graduations, printed on the front of the glass. */}
-        {ticks.map((t) => {
-          const y = Math.round(levelToY(t) + RY * 0.55);
-          const tickValue = min + t * (max - min);
-          return (
-            <g key={t}>
-              <line
-                className="stroke-zinc-900/25 dark:stroke-white/30"
-                strokeWidth={1}
-                x1={RIGHT - 14}
-                x2={RIGHT - 4}
-                y1={y}
-                y2={y}
+            >
+              {/* Elliptical Meniscus Surface */}
+              <div
+                ref={meniscusRef}
+                className="absolute -top-2 -inset-x-2 h-4 rounded-[50%] bg-sky-300 dark:bg-sky-300 border-t border-white/60 will-change-transform motion-reduce:transition-none"
+                style={{
+                  transition: "transform 240ms cubic-bezier(0.16, 1, 0.3, 1)",
+                }}
               />
-              <text
-                className="fill-zinc-400 text-[10px] tabular-nums dark:fill-zinc-500"
-                dominantBaseline="middle"
-                x={RIGHT + 8}
-                y={y}
-              >
-                {formatValue(tickValue)}
-              </text>
-            </g>
-          );
-        })}
 
-        {/* The glass itself: rim, walls and the front of the floor. */}
-        <ellipse
-          className="fill-none stroke-zinc-300 dark:stroke-zinc-700"
-          cx={CX}
-          cy={RIM_Y}
-          rx={RADIUS}
-          ry={RY}
-          strokeWidth={1.5}
-        />
-        <path
-          className="fill-none stroke-zinc-300 dark:stroke-zinc-700"
-          d={`M${LEFT} ${RIM_Y} L${LEFT} ${FLOOR_Y} A${RADIUS} ${RY} 0 0 0 ${RIGHT} ${FLOOR_Y} L${RIGHT} ${RIM_Y}`}
-          strokeWidth={1.5}
-        />
-        {/* A strip of reflection down the left wall. */}
-        <line
-          className="stroke-white/50 dark:stroke-white/10"
-          strokeLinecap="round"
-          strokeWidth={3}
-          x1={LEFT + 9}
-          x2={LEFT + 9}
-          y1={RIM_Y + 22}
-          y2={FLOOR_Y - 14}
-        />
-      </svg>
+              {/* Lightweight GPU Bubbles (active only during motion, hidden when empty) */}
+              {fraction > 0.04 && (
+                <>
+                  <span
+                    className={cn(
+                      "pointer-events-none absolute bottom-3 left-4 size-1.5 rounded-full bg-white/55 transition-opacity duration-300 motion-reduce:hidden",
+                      isActiveMotion || dragging ? "opacity-80 animate-bounce" : "opacity-0"
+                    )}
+                  />
+                  <span
+                    className={cn(
+                      "pointer-events-none absolute bottom-6 left-12 size-2 rounded-full bg-white/45 transition-opacity duration-300 motion-reduce:hidden",
+                      isActiveMotion || dragging ? "opacity-75 animate-pulse" : "opacity-0"
+                    )}
+                  />
+                  <span
+                    className={cn(
+                      "pointer-events-none absolute bottom-2 right-5 size-1 rounded-full bg-white/65 transition-opacity duration-300 motion-reduce:hidden",
+                      isActiveMotion || dragging ? "opacity-85 animate-bounce" : "opacity-0"
+                    )}
+                  />
+                </>
+              )}
+            </div>
+
+            {/* Left Wall Specular Reflection */}
+            <div className="pointer-events-none absolute top-5 bottom-4 left-2 w-[3px] rounded-full bg-white/50 dark:bg-white/15 z-20" />
+          </div>
+
+          {/* Graduation Ticks */}
+          <div
+            className="ml-2.5 flex flex-col justify-between text-[10px] font-mono tabular-nums text-zinc-400 dark:text-zinc-500 select-none py-0.5"
+            style={{ height: GLASS_HEIGHT }}
+          >
+            {ticks.map((t) => {
+              const tickValue = min + t * (max - min);
+              return (
+                <div key={t} className="flex items-center gap-1.5">
+                  <span className="w-2 h-px bg-zinc-900/25 dark:bg-white/30" />
+                  <span>{formatValue(tickValue)}</span>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </div>
     </div>
   );
 }

@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, useEffect, useMemo } from "react";
-import { useAutoAnimate } from "@formkit/auto-animate/react";
 import { useWhoOwesWhoStore, type IOU, type IOUType } from "@/store/who-owes-who-store";
 import { soundFX } from "@/components/shared/SoundFX";
 import { cn } from "@/lib/utils";
@@ -78,8 +77,6 @@ export function WhoOwesWhoTabView({
   onLogSettlementIncome,
 }: WhoOwesWhoTabViewProps) {
   const { ious, addIOU, settleIOU, unsettleIOU, deleteIOU } = useWhoOwesWhoStore();
-  const [formAnimRef] = useAutoAnimate<HTMLFormElement>();
-  const [listAnimRef] = useAutoAnimate<HTMLDivElement>();
 
   // Active filter tab: "lent" (They Owe Me) vs "borrowed" (I Owe Them)
   const [activeTab, setActiveTab] = useState<IOUType>("lent");
@@ -306,7 +303,6 @@ export function WhoOwesWhoTabView({
       {/* ─── ADD IOU FORM (Clean Standalone Card) ─── */}
       {isFormOpen && (
         <form
-          ref={formAnimRef}
           onSubmit={handleCreateIOU}
           className="bg-white dark:bg-[#161514] rounded-2xl p-4 sm:p-5 border-2 border-[#161514] dark:border-[#383531] shadow-[3px_3px_0px_0px_#161514] dark:shadow-[3px_3px_0px_0px_#000000] space-y-3.5 transition-all"
         >
@@ -574,7 +570,7 @@ export function WhoOwesWhoTabView({
       </div>
 
       {/* ─── PENDING IOU ITEMS LIST ─── */}
-      <div ref={listAnimRef} className="space-y-2.5">
+      <div className="space-y-2.5">
         {pendingItems.length === 0 ? (
           <div className="p-8 text-center bg-white dark:bg-[#161514] rounded-3xl border border-dashed border-[#E8E5DF] dark:border-[#383531] space-y-2">
             <span className="text-2xl">✨</span>

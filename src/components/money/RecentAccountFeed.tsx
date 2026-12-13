@@ -1,7 +1,6 @@
 "use client";
 
 import { useMemo, useRef } from "react";
-import { useAutoAnimate } from "@formkit/auto-animate/react";
 import { useVirtualizer } from "@tanstack/react-virtual";
 import { type Transaction, type Category } from "@/types";
 import { type DailyBudgetStats, type MonthlyBudgetStats } from "@/lib/utils/budget-rollover";
@@ -52,7 +51,6 @@ export function RecentAccountFeed({
     return map;
   }, [categories]);
 
-  const [feedListRef] = useAutoAnimate<HTMLDivElement>({ duration: 180, easing: "ease-out" });
 
   // Determine current feed config based on active card in deck
   const feedConfig = useMemo(() => {
@@ -333,7 +331,7 @@ export function RecentAccountFeed({
         </div>
       ) : (
         /* Render Belanje Squircles */
-        <div ref={feedListRef} className="space-y-1.5">
+        <div className="space-y-1.5">
           {feedConfig.items.map((tx) => (
             <BelanjeTransactionRow
               key={tx.id}

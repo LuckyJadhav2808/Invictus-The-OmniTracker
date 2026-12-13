@@ -1,5 +1,4 @@
 import { useState, useMemo, useEffect } from "react";
-import { useAutoAnimate } from "@formkit/auto-animate/react";
 import { ResponsiveFormContainer } from "@/components/shared/ResponsiveFormContainer";
 import { NeobrutalistPDFStatement } from "@/components/money/NeobrutalistPDFStatement";
 import { NeobrutalistSelect } from "@/components/shared/NeobrutalistSelect";
@@ -39,8 +38,6 @@ export function PDFExportModal({
   const [showAdvancedOptions, setShowAdvancedOptions] = useState(false);
   const [manualDownloadUrl, setManualDownloadUrl] = useState<string | null>(null);
 
-  // Performance-optimized 60fps layout transitions (Zero CLS)
-  const [optionsRef] = useAutoAnimate<HTMLDivElement>({ duration: 180, easing: "ease-out" });
 
   // Cash Selection States (Feature 6)
   const [includeCashExpenses, setIncludeCashExpenses] = useState(true);
@@ -239,7 +236,7 @@ export function PDFExportModal({
         </div>
 
         {/* Collapsible Range & Cash Filter Customizer */}
-        <div ref={optionsRef} className="space-y-3">
+        <div className="space-y-3">
           <button
             type="button"
             onClick={() => {

@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, useDeferredValue, useEffect } from "react";
-import { useAutoAnimate } from "@formkit/auto-animate/react";
 import { Utensils, Sparkles, Check, Zap, X } from "lucide-react";
 import { AdaptiveDrawerDialog } from "@/components/shared/AdaptiveDrawerDialog";
 import { MEAL_TYPES, type MealTypeOption } from "@/components/goals/NutritionChoiceModal";
@@ -52,9 +51,6 @@ export function QuickMealModal({
   const [showSuggestions, setShowSuggestions] = useState(false);
   const [selectedDishId, setSelectedDishId] = useState<string | null>(null);
 
-  // Performance-optimized layout animations (Zero CLS)
-  const [dropdownParentRef] = useAutoAnimate<HTMLDivElement>({ duration: 150, easing: "ease-out" });
-  const [macrosParentRef] = useAutoAnimate<HTMLDivElement>({ duration: 180, easing: "ease-out" });
 
   const deferredName = useDeferredValue(name.trim());
   const shouldSearch = deferredName.length >= 2 && showSuggestions;
@@ -179,7 +175,7 @@ export function QuickMealModal({
         </div>
 
         {/* Meal Name Input with Live 1,000+ Database Autocomplete */}
-        <div ref={dropdownParentRef} className="space-y-1.5 relative">
+        <div className="space-y-1.5 relative">
           <div className="flex items-center justify-between">
             <label className="text-[11px] font-heading font-black uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
               <span>What did you eat? *</span>
@@ -319,7 +315,7 @@ export function QuickMealModal({
         </div>
 
         {/* Optional Macros Section */}
-        <div ref={macrosParentRef}>
+        <div>
           {!showMacros ? (
             <button
               type="button"

@@ -1,130 +1,171 @@
-'use client';
+"use client";
 
-import { useEffect, useRef } from 'react';
+/**
+ * Redesigned GPU-Composited ConfettiCelebration
+ * Replaces the full-viewport <canvas> + 90-particle per-frame draw loop
+ * with 28 Neobrutalist geometric pieces animated on the GPU compositor thread
+ * via Web Animations API (transform + opacity only). Zero RAF loop.
+ */
+
+import { useEffect, useMemo, useRef } from "react";
 
 interface ConfettiCelebrationProps {
   active: boolean;
   onComplete?: () => void;
 }
 
-interface Particle {
-  x: number;
-  y: number;
+const CELEBRATION_COLORS = [
+  "#CEF431", // Neon lime
+  "#03D26F", // Emerald
+  "#FF4343", // Hazard coral
+  "#FFB800", // Trophy gold
+  "#38BDF8", // Cyan
+  "#161514", // Carbon ink
+];
+
+const PIECE_COUNT = 28;
+
+interface PieceSpec {
+  id: number;
+  startXPercent: number;
   w: number;
   h: number;
   color: string;
-  vx: number;
-  vy: number;
-  rotation: number;
-  rotationSpeed: number;
-  opacity: number;
+  dx: number;
+  peakY: number;
+  endY: number;
+  rot0: number;
+  rot1: number;
+  duration: number;
 }
 
-const CELEBRATION_COLORS = [
-  '#CEF431', // Neon lime
-  '#03D26F', // Emerald
-  '#FF4343', // Hazard coral
-  '#FFB800', // Trophy gold
-  '#38BDF8', // Cyan
-  '#161514', // Carbon ink
-];
-
 export function ConfettiCelebration({ active, onComplete }: ConfettiCelebrationProps) {
-  const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const containerRef = useRef<HTMLDivElement | null>(null);
+  const onCompleteRef = useRef(onComplete);
+  onCompleteRef.current = onComplete;
+
+  // Deterministic burst geometry per activation without Math.random during render
+  const pieces = useMemo<PieceSpec[]>(() => {
+    if (!active) return [];
+    return Array.from({ length: PIECE_COUNT }, (_, i) => {
+      const t = i / (PIECE_COUNT - 1);
+      const spread = (t - 0.5) * 2; // -1 .. 1
+      const jitter = ((i * 37) % 11) / 11 - 0.5;
+      const dx = spread * 220 + jitter * 90;
+      const peakY = -(120 + ((i * 53) % 110));
+      const endY = 380 + ((i * 71) % 180);
+      const rot0 = (i * 47) % 360;
+      const rot1 = rot0 + (spread >= 0 ? 1 : -1) * (240 + ((i * 29) % 220));
+      return {
+        id: i,
+        startXPercent: 35 + ((i * 19) % 30),
+        w: 7 + (i % 4) * 2,
+        h: 10 + (i % 3) * 3,
+        color: CELEBRATION_COLORS[i % CELEBRATION_COLORS.length],
+        dx,
+        peakY,
+        endY,
+        rot0,
+        rot1,
+        duration: 1150 + (i % 5) * 85,
+      };
+    });
+  }, [active]);
 
   useEffect(() => {
     if (!active) return;
 
-    // Respect user's reduced motion preference
-    if (typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      if (onComplete) onComplete();
+    if (
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      onCompleteRef.current?.();
       return;
     }
 
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
+    const container = containerRef.current;
+    if (!container) return;
 
-    const width = (canvas.width = window.innerWidth);
-    const height = (canvas.height = window.innerHeight);
+    const nodes = Array.from(container.children) as HTMLElement[];
+    const animations: Animation[] = [];
 
-    // Initialize 90 geometric confetti pieces
-    const particles: Particle[] = Array.from({ length: 90 }, () => {
-      return {
-        x: width * (0.3 + Math.random() * 0.4), // burst from center
-        y: height * 0.35,
-        w: Math.random() * 8 + 6,
-        h: Math.random() * 12 + 8,
-        color: CELEBRATION_COLORS[Math.floor(Math.random() * CELEBRATION_COLORS.length)],
-        vx: (Math.random() - 0.5) * 18,
-        vy: -Math.random() * 14 - 6, // blast upward
-        rotation: Math.random() * 360,
-        rotationSpeed: (Math.random() - 0.5) * 12,
-        opacity: 1,
-      };
+    nodes.forEach((el, i) => {
+      const p = pieces[i];
+      if (!p || typeof el.animate !== "function") return;
+
+      const anim = el.animate(
+        [
+          {
+            transform: `translate3d(0, 0, 0) rotate(${p.rot0}deg) scale(0.95)`,
+            opacity: 1,
+            offset: 0,
+          },
+          {
+            transform: `translate3d(${(p.dx * 0.55).toFixed(1)}px, ${p.peakY.toFixed(1)}px, 0) rotate(${((p.rot0 + p.rot1) * 0.5).toFixed(0)}deg) scale(1)`,
+            opacity: 1,
+            offset: 0.36,
+          },
+          {
+            transform: `translate3d(${p.dx.toFixed(1)}px, ${p.endY.toFixed(1)}px, 0) rotate(${p.rot1.toFixed(0)}deg) scale(0.95)`,
+            opacity: 0,
+            offset: 1,
+          },
+        ],
+        {
+          duration: p.duration,
+          easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+          fill: "forwards",
+        }
+      );
+      animations.push(anim);
     });
 
-    let animationFrameId: number;
-    const gravity = 0.45;
-    const drag = 0.98;
+    let cancelled = false;
+    const maxDuration = pieces.reduce((m, p) => Math.max(m, p.duration), 1200);
 
-    const render = () => {
-      ctx.clearRect(0, 0, width, height);
-      let aliveCount = 0;
-
-      for (let i = 0; i < particles.length; i++) {
-        const p = particles[i];
-
-        p.x += p.vx;
-        p.y += p.vy;
-        p.vy += gravity;
-        p.vx *= drag;
-        p.rotation += p.rotationSpeed;
-
-        // Fade out as it drops below 70% viewport
-        if (p.y > height * 0.6) {
-          p.opacity -= 0.02;
+    if (animations.length > 0) {
+      Promise.allSettled(animations.map((a) => a.finished)).then(() => {
+        if (!cancelled) {
+          onCompleteRef.current?.();
         }
-
-        if (p.opacity > 0 && p.y < height + 50) {
-          aliveCount++;
-          ctx.save();
-          ctx.translate(p.x, p.y);
-          ctx.rotate((p.rotation * Math.PI) / 180);
-          ctx.fillStyle = p.color;
-          ctx.globalAlpha = Math.max(0, p.opacity);
-          // Neobrutalist bold border around confetti piece
-          ctx.strokeStyle = '#161514';
-          ctx.lineWidth = 1;
-          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
-          ctx.strokeRect(-p.w / 2, -p.h / 2, p.w, p.h);
-          ctx.restore();
-        }
-      }
-
-      if (aliveCount > 0) {
-        animationFrameId = requestAnimationFrame(render);
-      } else {
-        ctx.clearRect(0, 0, width, height);
-        if (onComplete) onComplete();
-      }
-    };
-
-    animationFrameId = requestAnimationFrame(render);
+      });
+    } else {
+      const fallbackTimer = setTimeout(() => {
+        if (!cancelled) onCompleteRef.current?.();
+      }, maxDuration);
+      return () => {
+        cancelled = true;
+        clearTimeout(fallbackTimer);
+      };
+    }
 
     return () => {
-      cancelAnimationFrame(animationFrameId);
+      cancelled = true;
+      animations.forEach((a) => a.cancel());
     };
-  }, [active, onComplete]);
+  }, [active, pieces]);
 
   if (!active) return null;
 
   return (
-    <canvas
-      ref={canvasRef}
-      className="fixed inset-0 pointer-events-none z-[9999]"
+    <div
+      ref={containerRef}
+      className="fixed inset-0 pointer-events-none z-[9999] overflow-hidden"
       aria-hidden="true"
-    />
+    >
+      {pieces.map((p) => (
+        <span
+          key={p.id}
+          className="absolute border border-[#161514] rounded-[2px] will-change-transform"
+          style={{
+            left: `${p.startXPercent}%`,
+            top: "35%",
+            width: p.w,
+            height: p.h,
+            backgroundColor: p.color,
+          }}
+        />
+      ))}
+    </div>
   );
 }

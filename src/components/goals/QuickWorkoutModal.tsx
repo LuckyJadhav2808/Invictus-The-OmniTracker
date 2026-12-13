@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, useMemo, useDeferredValue, useEffect } from "react";
-import { useAutoAnimate } from "@formkit/auto-animate/react";
 import { VList } from "virtua";
 import {
   Dumbbell,
@@ -174,9 +173,6 @@ export function QuickWorkoutModal({
     return routines.find((r: any) => r.dayOfWeek === selectedDay);
   }, [routines, selectedDay]);
 
-  // Performance-optimized 60fps layout animations (Zero CLS)
-  const [exercisesListRef] = useAutoAnimate<HTMLDivElement>({ duration: 180, easing: "ease-out" });
-  const [searchDeckRef] = useAutoAnimate<HTMLDivElement>({ duration: 150, easing: "ease-out" });
 
   const exercises = currentRoutine?.exercises || [];
   const completedCount = exercises.filter((ex: any) => ex.completed).length;
@@ -466,7 +462,7 @@ export function QuickWorkoutModal({
           </div>
 
           {/* ================= 3. ||| LIVE 4,300+ EXERCISE SEARCH & BUILDER DECK ================= */}
-          <div ref={searchDeckRef}>
+          <div>
             {showSearch && (
               <div className="p-3 bg-white dark:bg-[#1C1A18] border-2 border-[#161514] dark:border-[#38332E] rounded-2xl shadow-[3px_3px_0px_0px_#161514] dark:shadow-[3px_3px_0px_0px_#000000] space-y-2.5 animate-in fade-in zoom-in-95 duration-150">
                 <div className="flex items-center justify-between">
@@ -620,7 +616,7 @@ export function QuickWorkoutModal({
               </div>
             ) : (
               /* Exercise Cards List with Animated Miniatures, Guide, and Check/Uncheck */
-              <div ref={exercisesListRef} className="space-y-2 max-h-[360px] overflow-y-auto pr-0.5">
+              <div className="space-y-2 max-h-[360px] overflow-y-auto pr-0.5">
                 {exercises.map((ex: any) => {
                   const isDone = Boolean(ex.completed);
 

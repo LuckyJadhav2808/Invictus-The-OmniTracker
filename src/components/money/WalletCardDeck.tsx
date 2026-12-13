@@ -61,8 +61,10 @@ export function WalletCardDeck({
 
   const [internalActiveIndex, setInternalActiveIndex] = useState(0);
   const activeCardIndex = externalActiveCardIndex !== undefined ? externalActiveCardIndex : internalActiveIndex;
-  const [dragOffset, setDragOffset] = useState(0);
-  const [isDragging, setIsDragging] = useState(false);
+  const dragOffsetRef = useRef(0);
+  const isDraggingRef = useRef(false);
+  const rafIdRef = useRef<number | null>(null);
+  const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
   const touchStartXRef = useRef<number | null>(null);
   const touchStartYRef = useRef<number | null>(null);
 
@@ -105,12 +107,54 @@ export function WalletCardDeck({
     updateCardIndex(index);
   };
 
-  // Touch handlers for swipe & flip gestures
+  const applyDragTransform = useCallback(
+    (deltaX: number) => {
+      if (rafIdRef.current !== null) {
+        cancelAnimationFrame(rafIdRef.current);
+      }
+      rafIdRef.current = requestAnimationFrame(() => {
+        const frontEl = cardRefs.current[activeCardIndex];
+        if (frontEl) {
+          frontEl.style.transition = "none";
+          frontEl.style.transform = `translate3d(${deltaX}px, 0, 0) rotate(${deltaX * 0.03}deg) scale(1)`;
+        }
+        const nextIdx = (activeCardIndex + 1) % totalCards;
+        const nextEl = cardRefs.current[nextIdx];
+        if (nextEl) {
+          const extraPull = deltaX < 0 ? Math.min(10, Math.abs(deltaX) * 0.15) : 0;
+          nextEl.style.transition = "none";
+          nextEl.style.transform = `translate3d(${18 - extraPull}px, 0, 0) scale(0.96)`;
+        }
+        rafIdRef.current = null;
+      });
+    },
+    [activeCardIndex, totalCards]
+  );
+
+  const resetDragTransforms = useCallback(() => {
+    if (rafIdRef.current !== null) {
+      cancelAnimationFrame(rafIdRef.current);
+      rafIdRef.current = null;
+    }
+    const frontEl = cardRefs.current[activeCardIndex];
+    if (frontEl) {
+      frontEl.style.transition = "transform 260ms cubic-bezier(0.16, 1, 0.3, 1), opacity 200ms ease-out";
+      frontEl.style.transform = "translate3d(0px, 0, 0) rotate(0deg) scale(1)";
+    }
+    const nextIdx = (activeCardIndex + 1) % totalCards;
+    const nextEl = cardRefs.current[nextIdx];
+    if (nextEl) {
+      nextEl.style.transition = "transform 260ms cubic-bezier(0.16, 1, 0.3, 1), opacity 200ms ease-out";
+      nextEl.style.transform = "translate3d(18px, 0, 0) scale(0.96)";
+    }
+  }, [activeCardIndex, totalCards]);
+
+  // Touch handlers for swipe & flip gestures (DOM-ref driven to avoid per-pixel React re-renders)
   const handleTouchStart = (e: React.TouchEvent) => {
     touchStartXRef.current = e.touches[0].clientX;
     touchStartYRef.current = e.touches[0].clientY;
-    setIsDragging(true);
-    setDragOffset(0);
+    isDraggingRef.current = true;
+    dragOffsetRef.current = 0;
   };
 
   const handleTouchMove = (e: React.TouchEvent) => {
@@ -122,46 +166,57 @@ export function WalletCardDeck({
 
     // Only drag horizontally if user isn't scrolling vertically
     if (Math.abs(deltaX) > Math.abs(deltaY)) {
-      setDragOffset(deltaX);
+      dragOffsetRef.current = deltaX;
+      applyDragTransform(deltaX);
     }
   };
 
   const handleTouchEnd = () => {
-    if (dragOffset < -40) {
-      nextCard();
-    } else if (dragOffset > 40) {
-      prevCard();
-    }
-    setIsDragging(false);
-    setDragOffset(0);
+    const delta = dragOffsetRef.current;
+    isDraggingRef.current = false;
+    dragOffsetRef.current = 0;
     touchStartXRef.current = null;
     touchStartYRef.current = null;
+    resetDragTransforms();
+
+    if (delta < -40) {
+      nextCard();
+    } else if (delta > 40) {
+      prevCard();
+    }
   };
 
   // Mouse drag handlers for desktop
   const handleMouseDown = (e: React.MouseEvent) => {
     touchStartXRef.current = e.clientX;
-    setIsDragging(true);
-    setDragOffset(0);
+    isDraggingRef.current = true;
+    dragOffsetRef.current = 0;
   };
 
   const handleMouseMove = (e: React.MouseEvent) => {
-    if (!isDragging || touchStartXRef.current === null) return;
+    if (!isDraggingRef.current || touchStartXRef.current === null) return;
     const deltaX = e.clientX - touchStartXRef.current;
-    setDragOffset(deltaX);
+    dragOffsetRef.current = deltaX;
+    applyDragTransform(deltaX);
   };
 
   const handleMouseUp = () => {
-    if (isDragging) {
-      if (dragOffset < -40) {
+    if (isDraggingRef.current) {
+      const delta = dragOffsetRef.current;
+      isDraggingRef.current = false;
+      dragOffsetRef.current = 0;
+      touchStartXRef.current = null;
+      resetDragTransforms();
+
+      if (delta < -40) {
         nextCard();
-      } else if (dragOffset > 40) {
+      } else if (delta > 40) {
         prevCard();
       }
+    } else {
+      dragOffsetRef.current = 0;
+      touchStartXRef.current = null;
     }
-    setIsDragging(false);
-    setDragOffset(0);
-    touchStartXRef.current = null;
   };
 
   const budgetPercentageRemaining = Math.max(
@@ -188,21 +243,20 @@ export function WalletCardDeck({
       // Front active card
       return {
         zIndex: 4,
-        transform: `translate3d(${dragOffset}px, 0, 0) rotate(${dragOffset * 0.03}deg) scale(1)`,
+        transform: `translate3d(0px, 0, 0) rotate(0deg) scale(1)`,
         opacity: 1,
         pointerEvents: "auto",
-        transition: isDragging ? "none" : "transform 260ms cubic-bezier(0.16, 1, 0.3, 1), opacity 200ms ease-out",
+        transition: "transform 260ms cubic-bezier(0.16, 1, 0.3, 1), opacity 200ms ease-out",
       };
     } else if (diff === 1) {
       // 1st stacked card peeking on the right
       const peekX = 18;
-      const extraPull = dragOffset < 0 ? Math.min(10, Math.abs(dragOffset) * 0.15) : 0;
       return {
         zIndex: 3,
-        transform: `translate3d(${peekX - extraPull}px, 0, 0) scale(0.96)`,
+        transform: `translate3d(${peekX}px, 0, 0) scale(0.96)`,
         opacity: 0.88,
         pointerEvents: "auto",
-        transition: isDragging ? "none" : "transform 260ms cubic-bezier(0.16, 1, 0.3, 1), opacity 200ms ease-out",
+        transition: "transform 260ms cubic-bezier(0.16, 1, 0.3, 1), opacity 200ms ease-out",
       };
     } else if (diff === 2) {
       // 2nd stacked card peeking further
@@ -212,7 +266,7 @@ export function WalletCardDeck({
         transform: `translate3d(${peekX}px, 0, 0) scale(0.92)`,
         opacity: 0.5,
         pointerEvents: "auto",
-        transition: isDragging ? "none" : "transform 260ms cubic-bezier(0.16, 1, 0.3, 1), opacity 200ms ease-out",
+        transition: "transform 260ms cubic-bezier(0.16, 1, 0.3, 1), opacity 200ms ease-out",
       };
     } else {
       // Hidden tucked behind
@@ -321,6 +375,9 @@ export function WalletCardDeck({
               }
             }
           }}
+          ref={(el) => {
+            cardRefs.current[0] = el;
+          }}
           style={getCardStyle(0)}
           className="absolute inset-y-0 left-0 w-[calc(100%-28px)] sm:w-[calc(100%-36px)] rounded-3xl p-5 sm:p-6 bg-gradient-to-br from-white via-[#F8FAFC] to-[#EEF2F6] dark:from-[#161514] dark:via-[#1E1C1A] dark:to-[#141E28] text-[#161514] dark:text-white border-2 border-[#161514] shadow-[3px_3px_0px_0px_#161514] flex flex-col justify-between overflow-hidden group cursor-pointer will-change-transform focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#CEF431]"
         >
@@ -425,6 +482,9 @@ export function WalletCardDeck({
                 onSelectPaymentMethod?.("cash");
               }
             }
+          }}
+          ref={(el) => {
+            cardRefs.current[1] = el;
           }}
           style={getCardStyle(1)}
           className="absolute inset-y-0 left-0 w-[calc(100%-28px)] sm:w-[calc(100%-36px)] rounded-3xl p-5 sm:p-6 bg-gradient-to-br from-white via-[#FFFDF5] to-[#FEF3C7] dark:from-[#1C1A18] dark:via-[#24211D] dark:to-[#2E2416] text-[#161514] dark:text-white border-2 border-[#161514] shadow-[3px_3px_0px_0px_#161514] flex flex-col justify-between overflow-hidden group cursor-pointer will-change-transform focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#CEF431]"
@@ -541,6 +601,9 @@ export function WalletCardDeck({
               }
             }
           }}
+          ref={(el) => {
+            cardRefs.current[2] = el;
+          }}
           style={getCardStyle(2)}
           className="absolute inset-y-0 left-0 w-[calc(100%-28px)] sm:w-[calc(100%-36px)] rounded-3xl p-5 sm:p-6 bg-gradient-to-br from-white via-[#F0FDF4] to-[#DCFCE7] dark:from-[#161514] dark:via-[#1A201C] dark:to-[#122B1E] text-[#161514] dark:text-white border-2 border-[#161514] shadow-[3px_3px_0px_0px_#161514] flex flex-col justify-between overflow-hidden group cursor-pointer will-change-transform focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#CEF431]"
         >
@@ -636,6 +699,9 @@ export function WalletCardDeck({
                 onOpenAllowances?.();
               }
             }
+          }}
+          ref={(el) => {
+            cardRefs.current[3] = el;
           }}
           style={getCardStyle(3)}
           className="absolute inset-y-0 left-0 w-[calc(100%-28px)] sm:w-[calc(100%-36px)] rounded-3xl p-5 sm:p-6 bg-white dark:bg-[#1C1A18] text-[#161514] dark:text-[#FAF8F5] border-2 border-dashed border-[#161514] dark:border-[#383531] shadow-[3px_3px_0px_0px_#161514] dark:shadow-[3px_3px_0px_0px_#383531] flex flex-col items-center justify-center text-center group cursor-pointer hover:bg-[#FAF8F5] dark:hover:bg-[#252321] will-change-transform focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#CEF431]"

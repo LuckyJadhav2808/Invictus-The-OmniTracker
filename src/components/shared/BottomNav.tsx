@@ -117,7 +117,7 @@ function BottomNavContent() {
         aria-label="Mobile Primary Navigation"
         className="pointer-events-none fixed bottom-0 left-0 right-0 z-40 lg:hidden px-4 pb-[max(0.75rem,env(safe-area-inset-bottom,0px))] flex justify-center select-none"
       >
-        <div className="pointer-events-auto w-full max-w-[360px] rounded-full bg-[#161514]/88 dark:bg-[#1C1A18]/90 backdrop-blur-xl border border-white/12 shadow-[0_12px_32px_rgba(0,0,0,0.28)] px-2.5 py-1.5 flex items-center justify-between relative">
+        <div className="pointer-events-auto w-full max-w-[360px] rounded-full bg-[#161514]/96 dark:bg-[#1C1A18]/96 border border-white/12 shadow-[0_12px_32px_rgba(0,0,0,0.28)] px-2.5 py-1.5 flex items-center justify-between relative">
           {/* Left Nav Tabs: Today, Habits */}
           <div className="flex items-center flex-1 justify-evenly">
             {leftNavItems.map((item) => {

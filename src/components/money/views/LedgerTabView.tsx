@@ -2,7 +2,6 @@
 
 import { useState, useMemo, useEffect, useRef, useCallback } from "react";
 import Fuse from "fuse.js";
-import { useAutoAnimate } from "@formkit/auto-animate/react";
 import { useVirtualizer } from "@tanstack/react-virtual";
 import { type Transaction, type Category } from "@/types";
 import { cn } from "@/lib/utils";
@@ -290,7 +289,6 @@ export function LedgerTabView({
     return map;
   }, [categories]);
 
-  const [frequentParentRef] = useAutoAnimate<HTMLDivElement>();
 
   // Memoized Fuse index for fast, typo-tolerant search across notes, categories, and methods
   const transactionFuse = useMemo(() => {
@@ -705,7 +703,7 @@ export function LedgerTabView({
                   </span>
                 )}
               </div>
-              <div ref={frequentParentRef} className="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
+              <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
                 {frequentHabits.map((item) => (
                   <button
                     key={item.name}

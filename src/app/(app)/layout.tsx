@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, Suspense } from "react";
+import dynamic from "next/dynamic";
 import { useRouter, usePathname } from "next/navigation";
 import { useAuth } from "@/components/shared/AuthProvider";
 import { Sidebar } from "@/components/shared/Sidebar";
@@ -8,8 +9,12 @@ import { BottomNav } from "@/components/shared/BottomNav";
 import { DesktopDiagonalFlowerMenu } from "@/components/shared/DesktopDiagonalFlowerMenu";
 import { GlobalAnnouncementBanner } from "@/components/shared/GlobalAnnouncementBanner";
 import { QuickActionModal } from "@/components/shared/QuickActionModal";
-import { CommandPalette } from "@/components/shared/CommandPalette";
 import { OmniWidgetSync } from "@/components/shared/OmniWidgetSync";
+
+const LazyCommandPalette = dynamic(
+  () => import("@/components/shared/CommandPalette").then((m) => m.CommandPalette),
+  { ssr: false }
+);
 import { AutoUpdateBanner } from "@/components/shared/AutoUpdateBanner";
 import { APP_VERSION_CONFIG } from "@/config/version";
 import { InvictusLoadingScreen } from "@/components/shared/InvictusLoadingScreen";
@@ -28,6 +33,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
   const [mounted, setMounted] = useState(false);
   const [checking, setChecking] = useState(true);
   const [safeModeActive, setSafeModeActive] = useState(false);
+  const [commandPaletteLoaded, setCommandPaletteLoaded] = useState(false);
 
   useEffect(() => {
     setMounted(true);
@@ -85,6 +91,26 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
 
     setChecking(false);
   }, [user, loading, router]);
+
+  // Lazy-mount CommandPalette only on first Cmd+K / Ctrl+K or button trigger
+  useEffect(() => {
+    if (commandPaletteLoaded) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setCommandPaletteLoaded(true);
+      }
+    };
+    const onCustomOpen = () => {
+      setCommandPaletteLoaded(true);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    window.addEventListener("invictus:open-command-palette", onCustomOpen);
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+      window.removeEventListener("invictus:open-command-palette", onCustomOpen);
+    };
+  }, [commandPaletteLoaded]);
 
   // Scroll Restoration: Reset custom viewport and window scroll to top on route change
   useEffect(() => {
@@ -166,7 +192,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
       {/* Global Modals & Background Synchronization */}
       <Suspense fallback={null}>
         <QuickActionModal />
-        <CommandPalette />
+        {commandPaletteLoaded && <LazyCommandPalette initialOpen={true} />}
         <OmniWidgetSync />
       </Suspense>
 

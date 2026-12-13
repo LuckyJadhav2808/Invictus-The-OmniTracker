@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, useEffect, useMemo, useRef } from "react";
-import { useAutoAnimate } from "@formkit/auto-animate/react";
 import {
   Sheet,
   SheetContent,
@@ -83,7 +82,6 @@ export function TransactionFormModal({
 }: TransactionFormModalProps) {
   const isEditing = Boolean(initialData?.id);
   const isCashMode = mode === "cash" && !isEditing;
-  const [formBodyRef] = useAutoAnimate<HTMLDivElement>();
 
   // Form states
   const [type, setType] = useState<"expense" | "income">("expense");
@@ -350,7 +348,6 @@ export function TransactionFormModal({
             className="flex-1 flex flex-col min-h-0"
           >
             <div
-              ref={formBodyRef}
               className="flex-1 overflow-y-auto px-4 py-3 space-y-3 scrollbar-thin bg-white dark:bg-[#161514]"
             >
               {/* 1. Compact Type Switcher + Date Stepper Row */}
