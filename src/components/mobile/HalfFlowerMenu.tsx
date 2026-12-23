@@ -7,8 +7,9 @@ import React, {
   useState,
   useId,
 } from "react";
+import { createPortal } from "react-dom";
 import { usePathname, useRouter } from "next/navigation";
-import { Plus, Sparkles } from "lucide-react";
+import { Plus } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { soundFX } from "@/components/shared/SoundFX";
 import { getContextQuickActions } from "@/lib/navigation/quick-actions";
@@ -36,10 +37,15 @@ export function HalfFlowerMenu({
   const pathname = usePathname();
   const router = useRouter();
   const [isOpen, setIsOpen] = useState(false);
+  const [mounted, setMounted] = useState(false);
   const menuId = useId();
   const containerRef = useRef<HTMLDivElement>(null);
   const toggleBtnRef = useRef<HTMLButtonElement>(null);
   const petalRefs = useRef<Array<HTMLButtonElement | null>>([]);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   // Context-aware petals based on active space (High-Frequency Micro-Actions)
   const petals: FlowerPetalItem[] = getContextQuickActions(pathname, (href) => router.push(href));
@@ -49,8 +55,8 @@ export function HalfFlowerMenu({
   // Theta angles: 0° is straight UP.
   // We distribute symmetrically from -67.5° to +67.5°
   // Radius R = 86px
-  const orbitRadius = 88;
-  const angleSpread = 135; // degrees total spread
+  const orbitRadius = 98;
+  const angleSpread = 116; // keeps outer petal labels cleanly above the bottom pill
   const step = petalCount > 1 ? angleSpread / (petalCount - 1) : 0;
   const startAngle = -angleSpread / 2; // -67.5°
 
@@ -98,14 +104,17 @@ export function HalfFlowerMenu({
       className={cn("relative flex items-center justify-center select-none", className)}
       onKeyDown={handleKeyDown}
     >
-      {/* 1. Atmospheric Dim Backdrop */}
-      {isOpen && (
-        <div
-          className="fixed inset-0 bg-black/45 dark:bg-black/65 backdrop-blur-xs z-40 animate-in fade-in-0 duration-150"
-          onClick={closeMenu}
-          aria-hidden="true"
-        />
-      )}
+      {/* 1. Full-Viewport Atmospheric Dim Backdrop (portaled out of backdrop-blur BottomNav pill) */}
+      {mounted &&
+        isOpen &&
+        createPortal(
+          <div
+            className="fixed inset-0 bg-black/45 dark:bg-black/65 backdrop-blur-xs z-[39] lg:hidden animate-in fade-in-0 duration-150"
+            onClick={closeMenu}
+            aria-hidden="true"
+          />,
+          document.body
+        )}
 
       {/* 2. Half-Flower Petals Arc */}
       <ul

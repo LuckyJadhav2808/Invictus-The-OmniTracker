@@ -89,10 +89,10 @@ export function ThemeToggle({
               role="radio"
               aria-checked={isSelected}
               className={cn(
-                "relative flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-heading font-bold transition-all cursor-pointer",
+                "relative flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[12.5px] font-sans font-semibold transition-all cursor-pointer whitespace-nowrap",
                 isSelected
-                  ? "bg-white dark:bg-[#1C1A18] text-[#161514] dark:text-[#FAF8F5] shadow-xs border border-[#E8E5DF] dark:border-[#383531]"
-                  : "text-[#8C8882] dark:text-[#A8A29E] hover:text-[#161514] dark:hover:text-[#FAF8F5] border border-transparent"
+                  ? "bg-white dark:bg-[#1C1A18] text-[#1B1917] dark:text-[#FAF7F2] shadow-xs border border-[#E8E5DF] dark:border-[#383531]"
+                  : "text-[#57524C] dark:text-[#A8A29E] hover:text-[#1B1917] dark:hover:text-[#FAF7F2] border border-transparent"
               )}
             >
               <Icon className="size-3.5 stroke-[2]" />

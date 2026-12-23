@@ -35,13 +35,10 @@ export function ThemeColorSelector({ className }: ThemeColorSelectorProps) {
   return (
     <div className={cn("space-y-3", className)}>
       <div>
-        <span className="text-[13px] font-semibold text-[#1B1917] dark:text-[#F4EFE6] flex items-center gap-2">
+        <span className="text-[14px] font-semibold text-[#1B1917] dark:text-[#F4EFE6] flex items-center gap-2">
           <Palette className="size-4 text-[#D99B26]" />
           <span>Accent Palette</span>
         </span>
-        <p className="text-[12px] text-[#57524C] dark:text-[#B3ACA2] mt-0.5">
-          Pair warm cream or obsidian surfaces with your preferred button accent.
-        </p>
       </div>
 
       <div
@@ -68,17 +65,17 @@ export function ThemeColorSelector({ className }: ThemeColorSelectorProps) {
             >
               <div className="flex items-start justify-between gap-2">
                 <div className="min-w-0 flex-1">
-                  <div className="flex items-center gap-1.5">
-                    <span className="font-semibold text-[13.5px] text-[#1B1917] dark:text-[#F4EFE6]">
+                  <div className="flex items-center gap-1.5 flex-wrap">
+                    <span className="font-semibold text-[13.5px] text-[#1B1917] dark:text-[#F4EFE6] leading-snug">
                       {t.name}
                     </span>
                     {t.id === "classic" && (
-                      <span className="px-2 py-0.5 rounded-full bg-[var(--pastel-mint)]/30 text-[#2F855A] dark:text-[#8AD4A0] font-mono text-[10px] font-medium">
+                      <span className="px-2 py-0.5 rounded-full bg-[var(--pastel-mint)]/30 text-[#2F855A] dark:text-[#8AD4A0] text-[10px] font-semibold shrink-0">
                         Default
                       </span>
                     )}
                   </div>
-                  <p className="text-[11.5px] text-[#57524C] dark:text-[#B3ACA2] truncate mt-0.5">
+                  <p className="text-[11.5px] text-[#57524C] dark:text-[#B3ACA2] leading-snug mt-0.5">
                     {t.tagline}
                   </p>
                 </div>

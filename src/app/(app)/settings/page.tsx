@@ -8,7 +8,6 @@ import {
   User,
   Download,
   Upload,
-  Smartphone,
   ChevronRight,
   Check,
   Trash2,
@@ -49,7 +48,7 @@ const InAppDiagnosticsModal = dynamic(
   { ssr: false }
 );
 
-type SettingsTab = "general" | "spaces" | "alerts" | "security" | "vault";
+type SettingsTab = "general" | "alerts" | "security" | "data";
 
 const CURRENCIES = ["INR", "USD", "EUR", "GBP", "JPY", "AUD", "CAD"];
 const TIMEZONES = [
@@ -386,11 +385,11 @@ function SettingsPageContent() {
             </button>
 
             <div className="hidden sm:block">
-              <h1 className="font-heading text-[44px] leading-[0.9] tracking-[-0.02em] text-[#1B1917]">
+              <h1 className="font-sans font-extrabold text-[36px] leading-[1.1] tracking-[-0.03em] text-[#1B1917]">
                 Settings
               </h1>
-              <p className="font-mono text-[12px] text-[#1B1917]/70 mt-1">
-                Local-First · v{APP_VERSION_CONFIG.version.split(".").slice(0, 2).join(".")}
+              <p className="font-sans text-[12.5px] font-medium text-[#57524C] mt-0.5">
+                v{APP_VERSION_CONFIG.version}
               </p>
             </div>
           </div>
@@ -405,28 +404,31 @@ function SettingsPageContent() {
           </button>
 
           <div className="hidden sm:block rotate-6">
-            <StrobiCompanion size={58} gear="gladiator" title="Strobi — Settings" />
+            <StrobiCompanion size={54} gear="gladiator" title="Strobi — Settings" />
           </div>
         </header>
 
         {/* Mobile Title */}
-        <div className="sm:hidden flex items-start justify-between">
-          <div>
-            <h1 className="font-heading text-[48px] leading-[0.95] tracking-[-0.02em] text-[#1B1917]">
+        <div className="sm:hidden flex items-center justify-between gap-3">
+          <div className="min-w-0">
+            <h1 className="font-sans font-extrabold text-[36px] leading-[1.1] tracking-[-0.03em] text-[#1B1917]">
               Settings
             </h1>
-            <p className="font-mono text-[12px] text-[#1B1917]/70 mt-1">
-              Local-First · v{APP_VERSION_CONFIG.version.split(".").slice(0, 2).join(".")}
+            <p className="font-sans text-[12.5px] font-medium text-[#57524C] mt-0.5">
+              v{APP_VERSION_CONFIG.version}
             </p>
           </div>
-          <div className="rotate-6">
-            <StrobiCompanion size={52} gear="gladiator" title="Strobi — Settings" />
+          <div className="rotate-6 shrink-0">
+            <StrobiCompanion size={48} gear="gladiator" title="Strobi — Settings" />
           </div>
         </div>
 
-        {/* 5-Pill Tabs */}
-        <nav className="flex items-center gap-1 rounded-full bg-white p-1 overflow-x-auto no-scrollbar sm:w-fit">
-          {(["general", "spaces", "alerts", "security", "vault"] as const).map((t) => (
+        {/* 4-Pill Tabs */}
+        <nav
+          aria-label="Settings sections"
+          className="grid grid-cols-4 sm:flex sm:items-center gap-1 rounded-full bg-white p-1 sm:w-fit"
+        >
+          {(["general", "alerts", "security", "data"] as const).map((t) => (
             <button
               key={t}
               type="button"
@@ -435,7 +437,7 @@ function SettingsPageContent() {
                 setTab(t);
               }}
               className={cn(
-                "h-9 px-4 rounded-full text-[13px] font-semibold capitalize cursor-pointer transition-colors shrink-0",
+                "h-9 px-3 sm:px-4 rounded-full text-[13px] font-semibold capitalize cursor-pointer transition-colors whitespace-nowrap min-w-0",
                 tab === t ? "bg-[#1B1917] text-white" : "text-[#57524C] hover:text-[#1B1917]"
               )}
             >
@@ -446,181 +448,146 @@ function SettingsPageContent() {
 
         {/* ================= GENERAL TAB ================= */}
         {tab === "general" && (
-          <section className="rounded-[26px] bg-white p-5 sm:p-6 space-y-5">
-            {/* Appearance: Light / Dark / System */}
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#F0ECE6]">
-              <div>
-                <p className="text-[15px] font-semibold text-[#1B1917]">Appearance</p>
-                <p className="text-[12.5px] text-[#57524C]">Switch between sunlit light and velvet obsidian dark</p>
-              </div>
-              <ThemeToggle variant="segmented" />
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
-              <div className="space-y-1.5">
-                <label htmlFor="pref-name" className="text-[12.5px] font-medium text-[#57524C]">
-                  Display Name
-                </label>
-                <input
-                  id="pref-name"
-                  type="text"
-                  value={displayName}
-                  onChange={(e) => setDisplayName(e.target.value)}
-                  className="w-full h-11 rounded-[14px] bg-[#F7F4EF] px-3.5 text-[14.5px] font-medium text-[#1B1917] outline-none"
-                />
-              </div>
-
-              <div className="space-y-1.5">
-                <label htmlFor="pref-tz" className="text-[12.5px] font-medium text-[#57524C]">
-                  Timezone
-                </label>
-                <select
-                  id="pref-tz"
-                  value={timezone}
-                  onChange={(e) => setTimezone(e.target.value)}
-                  className="w-full h-11 rounded-[14px] bg-[#F7F4EF] px-3.5 text-[14.5px] font-medium text-[#1B1917] outline-none cursor-pointer"
-                >
-                  {TIMEZONES.map((tz) => (
-                    <option key={tz} value={tz}>{tz}</option>
-                  ))}
-                </select>
-              </div>
-
-              <div className="space-y-1.5">
-                <label htmlFor="pref-curr" className="text-[12.5px] font-medium text-[#57524C]">
-                  Currency
-                </label>
-                <select
-                  id="pref-curr"
-                  value={currency}
-                  onChange={(e) => setCurrency(e.target.value)}
-                  className="w-full h-11 rounded-[14px] bg-[#F7F4EF] px-3.5 text-[14.5px] font-medium text-[#1B1917] outline-none cursor-pointer"
-                >
-                  {CURRENCIES.map((c) => (
-                    <option key={c} value={c}>{c}</option>
-                  ))}
-                </select>
-              </div>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div className="space-y-1.5">
-                <p className="text-[12.5px] font-medium text-[#57524C]">Week Starts On</p>
-                <div className="grid grid-cols-2 rounded-full bg-[#F7F4EF] p-1">
-                  {([
-                    { id: 1 as const, label: "Monday" },
-                    { id: 0 as const, label: "Sunday" },
-                  ]).map((w) => (
-                    <button
-                      key={w.id}
-                      type="button"
-                      onClick={() => setWeekStartsOn(w.id)}
-                      className={cn(
-                        "h-9 rounded-full text-[13px] font-semibold cursor-pointer",
-                        weekStartsOn === w.id ? "bg-[#1B1917] text-white" : "text-[#57524C]"
-                      )}
-                    >
-                      {w.label}
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              <div className="space-y-1.5">
-                <p className="text-[12.5px] font-medium text-[#57524C]">Habit Sound</p>
-                <div className="grid grid-cols-4 rounded-full bg-[#F7F4EF] p-1">
-                  {([
-                    { id: "tap" as const, label: "Pop" },
-                    { id: "chime" as const, label: "Chords" },
-                    { id: "haptic" as const, label: "Thud" },
-                    { id: "off" as const, label: "Mute" },
-                  ]).map((s) => (
-                    <button
-                      key={s.id}
-                      type="button"
-                      onClick={() => {
-                        setCompletionSound(s.id);
-                        localStorage.setItem("invictus_completion_sound", s.id);
-                        playCompletionSound(s.id);
-                      }}
-                      className={cn(
-                        "h-9 rounded-full text-[12px] font-semibold cursor-pointer",
-                        completionSound === s.id ? "bg-[#1B1917] text-white" : "text-[#57524C]"
-                      )}
-                    >
-                      {s.label}
-                    </button>
-                  ))}
-                </div>
-              </div>
-            </div>
-
-            <div className="pt-3 border-t border-[#F0ECE6] flex items-center justify-between gap-4">
-              <div>
-                <p className="text-[15px] font-semibold text-[#1B1917]">Playful Toasts</p>
-                <p className="text-[12.5px] text-[#57524C]">Celebrate streaks and logged wins with Strobi</p>
-              </div>
-              <button
-                type="button"
-                aria-label="Toggle playful toasts"
-                onClick={() => {
-                  soundFX.playPop();
-                  setPlayfulToastsEnabled(!playfulToastsEnabled);
-                }}
-                className={cn(
-                  "w-12 h-7 rounded-full p-0.5 transition-colors flex items-center cursor-pointer shrink-0",
-                  playfulToastsEnabled ? "bg-[#1B1917] justify-end" : "bg-[#E7E1D8] justify-start"
-                )}
-              >
-                <span className="size-6 rounded-full bg-white shadow-xs" />
-              </button>
-            </div>
-
-            <div className="flex justify-end">
-              <button
-                type="button"
-                disabled={isSaving}
-                onClick={handleSave}
-                className="w-full sm:w-auto h-11 px-6 rounded-full bg-[#1B1917] text-white text-[14px] font-semibold inline-flex items-center justify-center gap-2 cursor-pointer active:scale-95 transition-transform disabled:opacity-50"
-              >
-                <Check className="size-4 stroke-[2.5]" />
-                <span>{isSaving ? "Saving…" : "Save Preferences"}</span>
-              </button>
-            </div>
-          </section>
-        )}
-
-        {/* ================= SPACES TAB ================= */}
-        {tab === "spaces" && (
           <div className="space-y-4">
-            <section className="rounded-[26px] bg-white p-5 sm:p-6 space-y-3">
-              <div>
-                <p className="text-[16px] font-semibold text-[#1B1917]">Color Persona</p>
-                <p className="text-[12.5px] text-[#57524C] mt-0.5">Personalize your accent palette across spaces</p>
+            <section className="rounded-[26px] bg-white p-5 sm:p-6 space-y-5">
+              {/* Appearance: Light / Dark / System */}
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#F0ECE6]">
+                <p className="text-[15px] font-semibold text-[#1B1917]">Appearance</p>
+                <ThemeToggle variant="segmented" />
               </div>
-              <ThemeColorSelector />
+
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+                <div className="space-y-1.5 min-w-0">
+                  <label htmlFor="pref-name" className="text-[12.5px] font-medium text-[#57524C]">
+                    Display name
+                  </label>
+                  <input
+                    id="pref-name"
+                    type="text"
+                    value={displayName}
+                    onChange={(e) => setDisplayName(e.target.value)}
+                    className="w-full min-w-0 h-11 rounded-[14px] bg-[#F7F4EF] px-3.5 font-sans text-[14px] font-medium text-[#1B1917] outline-none"
+                  />
+                </div>
+
+                <div className="space-y-1.5 min-w-0">
+                  <label htmlFor="pref-tz" className="text-[12.5px] font-medium text-[#57524C]">
+                    Timezone
+                  </label>
+                  <select
+                    id="pref-tz"
+                    value={timezone}
+                    onChange={(e) => setTimezone(e.target.value)}
+                    className="w-full min-w-0 h-11 rounded-[14px] bg-[#F7F4EF] px-3.5 font-sans text-[14px] font-medium text-[#1B1917] outline-none cursor-pointer"
+                  >
+                    {TIMEZONES.map((tz) => (
+                      <option key={tz} value={tz}>{tz}</option>
+                    ))}
+                  </select>
+                </div>
+
+                <div className="space-y-1.5 min-w-0">
+                  <label htmlFor="pref-curr" className="text-[12.5px] font-medium text-[#57524C]">
+                    Currency
+                  </label>
+                  <select
+                    id="pref-curr"
+                    value={currency}
+                    onChange={(e) => setCurrency(e.target.value)}
+                    className="w-full min-w-0 h-11 rounded-[14px] bg-[#F7F4EF] px-3.5 font-sans text-[14px] font-medium text-[#1B1917] outline-none cursor-pointer"
+                  >
+                    {CURRENCIES.map((c) => (
+                      <option key={c} value={c}>{c}</option>
+                    ))}
+                  </select>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="space-y-1.5 min-w-0">
+                  <p className="text-[12.5px] font-medium text-[#57524C]">Week starts</p>
+                  <div className="grid grid-cols-2 rounded-full bg-[#F7F4EF] p-1">
+                    {([
+                      { id: 1 as const, label: "Monday" },
+                      { id: 0 as const, label: "Sunday" },
+                    ]).map((w) => (
+                      <button
+                        key={w.id}
+                        type="button"
+                        onClick={() => setWeekStartsOn(w.id)}
+                        className={cn(
+                          "h-9 rounded-full text-[13px] font-semibold cursor-pointer whitespace-nowrap",
+                          weekStartsOn === w.id ? "bg-[#1B1917] text-white" : "text-[#57524C]"
+                        )}
+                      >
+                        {w.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="space-y-1.5 min-w-0">
+                  <p className="text-[12.5px] font-medium text-[#57524C]">Sound</p>
+                  <div className="grid grid-cols-4 rounded-full bg-[#F7F4EF] p-1">
+                    {([
+                      { id: "tap" as const, label: "Pop" },
+                      { id: "chime" as const, label: "Chime" },
+                      { id: "haptic" as const, label: "Thud" },
+                      { id: "off" as const, label: "Mute" },
+                    ]).map((s) => (
+                      <button
+                        key={s.id}
+                        type="button"
+                        onClick={() => {
+                          setCompletionSound(s.id);
+                          localStorage.setItem("invictus_completion_sound", s.id);
+                          playCompletionSound(s.id);
+                        }}
+                        className={cn(
+                          "h-9 rounded-full text-[12px] font-semibold cursor-pointer whitespace-nowrap px-1",
+                          completionSound === s.id ? "bg-[#1B1917] text-white" : "text-[#57524C]"
+                        )}
+                      >
+                        {s.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              <div className="pt-3 border-t border-[#F0ECE6] flex items-center justify-between gap-4">
+                <p className="text-[15px] font-semibold text-[#1B1917]">Toasts</p>
+                <button
+                  type="button"
+                  aria-label="Toggle playful toasts"
+                  onClick={() => {
+                    soundFX.playPop();
+                    setPlayfulToastsEnabled(!playfulToastsEnabled);
+                  }}
+                  className={cn(
+                    "w-12 h-7 rounded-full p-0.5 transition-colors flex items-center cursor-pointer shrink-0",
+                    playfulToastsEnabled ? "bg-[#1B1917] justify-end" : "bg-[#E7E1D8] justify-start"
+                  )}
+                >
+                  <span className="size-6 rounded-full bg-white shadow-xs" />
+                </button>
+              </div>
+
+              <div className="flex justify-end">
+                <button
+                  type="button"
+                  disabled={isSaving}
+                  onClick={handleSave}
+                  className="w-full sm:w-auto h-11 px-6 rounded-full bg-[#1B1917] text-white text-[14px] font-semibold inline-flex items-center justify-center gap-2 cursor-pointer active:scale-95 transition-transform disabled:opacity-50"
+                >
+                  <Check className="size-4 stroke-[2.5]" />
+                  <span>{isSaving ? "Saving…" : "Save"}</span>
+                </button>
+              </div>
             </section>
 
-            <section className="rounded-[26px] bg-white divide-y divide-[#F0ECE6] overflow-hidden">
-              {[
-                { name: "Today Overview", sub: "Gold · Daily focus & agenda", href: "/today" },
-                { name: "Habits & Health", sub: "Sky · Routines, Gym & Water", href: "/goals" },
-                { name: "Tasks & Projects", sub: "Coral · Kanban, Matrix & Streams", href: "/tasks" },
-                { name: "Money & Ledger", sub: "Mint · Budgets, Envelopes & IOUs", href: "/money" },
-              ].map((sp) => (
-                <button
-                  key={sp.name}
-                  type="button"
-                  onClick={() => router.push(sp.href)}
-                  className="w-full px-5 py-4 flex items-center justify-between text-left hover:bg-[#FAF7F2]/60 cursor-pointer"
-                >
-                  <div>
-                    <p className="text-[15px] font-semibold text-[#1B1917]">{sp.name}</p>
-                    <p className="text-[12.5px] text-[#57524C] mt-0.5">{sp.sub}</p>
-                  </div>
-                  <ChevronRight className="size-4.5 text-[#A39D94]" />
-                </button>
-              ))}
+            <section className="rounded-[26px] bg-white p-5 sm:p-6">
+              <ThemeColorSelector />
             </section>
           </div>
         )}
@@ -628,11 +595,8 @@ function SettingsPageContent() {
         {/* ================= ALERTS TAB ================= */}
         {tab === "alerts" && (
           <div className="space-y-4">
-            <section className="rounded-[26px] bg-white p-6 flex items-center justify-between gap-4">
-              <div>
-                <p className="text-[16px] font-semibold text-[#1B1917]">Habit Reminders &amp; Alerts</p>
-                <p className="text-[13px] text-[#57524C] mt-0.5">Configure per-habit notification times</p>
-              </div>
+            <section className="rounded-[26px] bg-white p-5 flex items-center justify-between gap-4">
+              <p className="text-[15px] font-semibold text-[#1B1917]">Habit Reminders</p>
               <button
                 type="button"
                 onClick={() => router.push("/goals/reminders")}
@@ -656,12 +620,12 @@ function SettingsPageContent() {
                 <span className="size-10 rounded-full bg-[#F2EEE8] flex items-center justify-center shrink-0">
                   <KeyRound className="size-4.5 text-[#1B1917]" />
                 </span>
-                <div>
-                  <p className="text-[16px] font-semibold text-[#1B1917]">Change Password</p>
-                  <p className="text-[12.5px] text-[#57524C]">
+                <div className="min-w-0">
+                  <p className="text-[15px] font-semibold text-[#1B1917]">Password</p>
+                  <p className="text-[12.5px] text-[#57524C] truncate">
                     {isGuestAccount
-                      ? "You're in guest mode — sign in to manage a password."
-                      : `Signed in as ${user?.email || "your account"}`}
+                      ? "Guest mode"
+                      : user?.email || "Signed in"}
                   </p>
                 </div>
               </div>
@@ -673,15 +637,15 @@ function SettingsPageContent() {
                       type="password"
                       value={newPassword}
                       onChange={(e) => setNewPassword(e.target.value)}
-                      placeholder="New password (min 6 chars)"
-                      className="w-full h-11 rounded-[14px] bg-[#F7F4EF] px-3.5 text-[14px] text-[#1B1917] outline-none"
+                      placeholder="New password"
+                      className="w-full min-w-0 h-11 rounded-[14px] bg-[#F7F4EF] px-3.5 text-[14px] text-[#1B1917] outline-none"
                     />
                     <input
                       type="password"
                       value={confirmPassword}
                       onChange={(e) => setConfirmPassword(e.target.value)}
-                      placeholder="Confirm new password"
-                      className="w-full h-11 rounded-[14px] bg-[#F7F4EF] px-3.5 text-[14px] text-[#1B1917] outline-none"
+                      placeholder="Confirm password"
+                      className="w-full min-w-0 h-11 rounded-[14px] bg-[#F7F4EF] px-3.5 text-[14px] text-[#1B1917] outline-none"
                     />
                   </div>
                   <button
@@ -689,17 +653,14 @@ function SettingsPageContent() {
                     disabled={isChangingPassword || !newPassword}
                     className="h-10 px-5 rounded-full bg-[#1B1917] text-white text-[13.5px] font-semibold cursor-pointer disabled:opacity-40"
                   >
-                    {isChangingPassword ? "Updating…" : "Update Password"}
+                    {isChangingPassword ? "Updating…" : "Update"}
                   </button>
                 </form>
               )}
             </section>
 
-            <section className="rounded-[26px] bg-white p-5 sm:p-6 flex items-center justify-between gap-4">
-              <div>
-                <p className="text-[16px] font-semibold text-[#1B1917]">Sign Out</p>
-                <p className="text-[12.5px] text-[#57524C]">End your current session on this device</p>
-              </div>
+            <section className="rounded-[26px] bg-white p-5 flex items-center justify-between gap-4">
+              <p className="text-[15px] font-semibold text-[#1B1917]">Sign Out</p>
               <button
                 type="button"
                 onClick={async () => {
@@ -716,8 +677,8 @@ function SettingsPageContent() {
           </div>
         )}
 
-        {/* ================= VAULT TAB ================= */}
-        {tab === "vault" && (
+        {/* ================= DATA TAB ================= */}
+        {tab === "data" && (
           <div className="space-y-4">
             <section className="rounded-[26px] bg-white divide-y divide-[#F0ECE6] overflow-hidden">
               <input
@@ -732,50 +693,50 @@ function SettingsPageContent() {
                 type="button"
                 disabled={isExporting}
                 onClick={handleExportBackup}
-                className="w-full px-5 py-4 flex items-center justify-between text-left hover:bg-[#FAF7F2]/60 cursor-pointer disabled:opacity-50"
+                className="w-full px-5 py-4 flex items-center justify-between gap-3 text-left hover:bg-[#FAF7F2]/60 cursor-pointer disabled:opacity-50"
               >
-                <span className="flex items-center gap-3.5">
+                <span className="flex items-center gap-3.5 min-w-0">
                   <span className="size-10 rounded-full bg-[var(--pastel-mint)] flex items-center justify-center shrink-0">
                     <Download className="size-4.5 text-[#1B1917]" />
                   </span>
-                  <span>
-                    <span className="block text-[15px] font-semibold text-[#1B1917]">
-                      {isExporting ? "Encrypting…" : "Export Encrypted Backup"}
+                  <span className="min-w-0">
+                    <span className="block text-[15px] font-semibold text-[#1B1917] truncate">
+                      {isExporting ? "Encrypting…" : "Export Backup"}
                     </span>
-                    <span className="block text-[12.5px] text-[#57524C] mt-0.5">
-                      AES-GCM-256 snapshot (local &amp; cloud)
+                    <span className="block text-[12px] text-[#57524C] mt-0.5 truncate">
+                      Encrypted JSON
                     </span>
                   </span>
                 </span>
-                <ChevronRight className="size-4.5 text-[#A39D94]" />
+                <ChevronRight className="size-4.5 text-[#A39D94] shrink-0" />
               </button>
 
               <button
                 type="button"
                 disabled={isImporting}
                 onClick={() => fileInputRef.current?.click()}
-                className="w-full px-5 py-4 flex items-center justify-between text-left hover:bg-[#FAF7F2]/60 cursor-pointer disabled:opacity-50"
+                className="w-full px-5 py-4 flex items-center justify-between gap-3 text-left hover:bg-[#FAF7F2]/60 cursor-pointer disabled:opacity-50"
               >
-                <span className="flex items-center gap-3.5">
+                <span className="flex items-center gap-3.5 min-w-0">
                   <span className="size-10 rounded-full bg-[var(--pastel-sky)] flex items-center justify-center shrink-0">
                     <Upload className="size-4.5 text-[#1B1917]" />
                   </span>
-                  <span>
-                    <span className="block text-[15px] font-semibold text-[#1B1917]">
-                      {isImporting ? "Restoring…" : "Import / Restore Backup"}
+                  <span className="min-w-0">
+                    <span className="block text-[15px] font-semibold text-[#1B1917] truncate">
+                      {isImporting ? "Restoring…" : "Import Backup"}
                     </span>
-                    <span className="block text-[12.5px] text-[#57524C] mt-0.5">
-                      Restore from an .invictus.json file
+                    <span className="block text-[12px] text-[#57524C] mt-0.5 truncate">
+                      .invictus.json
                     </span>
                   </span>
                 </span>
-                <ChevronRight className="size-4.5 text-[#A39D94]" />
+                <ChevronRight className="size-4.5 text-[#A39D94] shrink-0" />
               </button>
 
               {[
-                { label: "Check for Updates", sub: `Current version v${APP_VERSION_CONFIG.version}`, icon: RefreshCw, action: () => setIsUpdateOpen(true) },
-                { label: "Report a Bug or Idea", sub: "Send feedback straight to the builder", icon: Bug, action: () => setIsReportOpen(true) },
-                { label: "Runtime Diagnostics", sub: "Inspect logs, offline queue & health", icon: Activity, action: () => setIsDiagnosticsOpen(true) },
+                { label: "Updates", sub: `v${APP_VERSION_CONFIG.version}`, icon: RefreshCw, action: () => setIsUpdateOpen(true) },
+                { label: "Report a Bug", sub: "Feedback", icon: Bug, action: () => setIsReportOpen(true) },
+                { label: "Diagnostics", sub: "Logs & health", icon: Activity, action: () => setIsDiagnosticsOpen(true) },
               ].map((item) => {
                 const Icon = item.icon;
                 return (
@@ -786,18 +747,18 @@ function SettingsPageContent() {
                       soundFX.playPop();
                       item.action();
                     }}
-                    className="w-full px-5 py-4 flex items-center justify-between text-left hover:bg-[#FAF7F2]/60 cursor-pointer"
+                    className="w-full px-5 py-4 flex items-center justify-between gap-3 text-left hover:bg-[#FAF7F2]/60 cursor-pointer"
                   >
-                    <span className="flex items-center gap-3.5">
+                    <span className="flex items-center gap-3.5 min-w-0">
                       <span className="size-10 rounded-full bg-[#F2EEE8] flex items-center justify-center shrink-0">
                         <Icon className="size-4.5 text-[#1B1917]" />
                       </span>
-                      <span>
-                        <span className="block text-[15px] font-semibold text-[#1B1917]">{item.label}</span>
-                        <span className="block text-[12.5px] text-[#57524C] mt-0.5">{item.sub}</span>
+                      <span className="min-w-0">
+                        <span className="block text-[15px] font-semibold text-[#1B1917] truncate">{item.label}</span>
+                        <span className="block text-[12px] text-[#57524C] mt-0.5 truncate">{item.sub}</span>
                       </span>
                     </span>
-                    <ChevronRight className="size-4.5 text-[#A39D94]" />
+                    <ChevronRight className="size-4.5 text-[#A39D94] shrink-0" />
                   </button>
                 );
               })}
@@ -807,16 +768,13 @@ function SettingsPageContent() {
               <DeveloperInfoCard />
             </section>
 
-            <section className="rounded-[26px] bg-white p-6 space-y-3">
-              <p className="text-[16px] font-semibold text-[#1B1917]">Storage &amp; Danger Zone</p>
-              <p className="text-[13px] text-[#57524C]">
-                Clear local cache safely, or permanently delete all data on this device and account.
-              </p>
+            <section className="rounded-[26px] bg-white p-5 space-y-3">
+              <p className="text-[15px] font-semibold text-[#1B1917]">Danger Zone</p>
               <div className="flex flex-wrap gap-2.5">
                 <button
                   type="button"
                   onClick={handleClearCache}
-                  className="h-11 px-5 rounded-full bg-[#F2EEE8] text-[#1B1917] text-[13.5px] font-semibold inline-flex items-center gap-2 cursor-pointer"
+                  className="h-10 px-4 rounded-full bg-[#F2EEE8] text-[#1B1917] text-[13.5px] font-semibold inline-flex items-center gap-2 cursor-pointer"
                 >
                   <Eraser className="size-4" />
                   <span>Clear cache</span>
@@ -827,53 +785,15 @@ function SettingsPageContent() {
                     setDeleteConfirmText("");
                     setIsDeleteSheetOpen(true);
                   }}
-                  className="h-11 px-5 rounded-full bg-[#FDECEC] text-[#B42318] text-[13.5px] font-semibold inline-flex items-center gap-2 cursor-pointer"
+                  className="h-10 px-4 rounded-full bg-[#FDECEC] text-[#B42318] text-[13.5px] font-semibold inline-flex items-center gap-2 cursor-pointer"
                 >
                   <Trash2 className="size-4" />
-                  <span>Delete my data</span>
+                  <span>Delete data</span>
                 </button>
               </div>
             </section>
           </div>
         )}
-
-        {/* Quick Export & Updates Footer Row */}
-        <section className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-          <button
-            type="button"
-            disabled={isExporting}
-            onClick={handleExportBackup}
-            className="rounded-[24px] bg-white p-5 flex items-center justify-between text-left active:scale-[0.985] transition-transform cursor-pointer disabled:opacity-50"
-          >
-            <span className="flex items-center gap-3.5">
-              <span className="size-10 rounded-full bg-[#F2EEE8] flex items-center justify-center shrink-0">
-                <Download className="size-4.5 text-[#1B1917]" />
-              </span>
-              <span>
-                <span className="block text-[15px] font-semibold text-[#1B1917]">Export Backup</span>
-                <span className="block font-mono text-[11.5px] text-[#57524C]">AES-256 encrypted JSON</span>
-              </span>
-            </span>
-            <ChevronRight className="size-4.5 text-[#A39D94]" />
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setIsUpdateOpen(true)}
-            className="rounded-[24px] bg-white p-5 flex items-center justify-between text-left active:scale-[0.985] transition-transform cursor-pointer"
-          >
-            <span className="flex items-center gap-3.5">
-              <span className="size-10 rounded-full bg-[#F2EEE8] flex items-center justify-center shrink-0">
-                <Smartphone className="size-4.5 text-[#1B1917]" />
-              </span>
-              <span>
-                <span className="block text-[15px] font-semibold text-[#1B1917]">Updates &amp; App</span>
-                <span className="block text-[12px] text-[#57524C]">v{APP_VERSION_CONFIG.version}</span>
-              </span>
-            </span>
-            <ChevronRight className="size-4.5 text-[#A39D94]" />
-          </button>
-        </section>
       </div>
 
       {/* Safe Typed Delete Confirmation Sheet */}
