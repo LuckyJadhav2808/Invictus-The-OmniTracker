@@ -10,19 +10,19 @@ export interface AppVersionInfo {
 }
 
 export const APP_VERSION_CONFIG: AppVersionInfo = {
-  version: "1.8.12",
-  buildNumber: 43,
+  version: "1.8.13",
+  buildNumber: 44,
   releaseDate: "December 23, 2026",
   channel: "stable",
   minSupportedVersion: "1.0.0",
   githubRepoUrl: "https://github.com/LuckyJadhav2808/Invictus-The-OmniTracker",
   latestReleaseApiUrl: "https://api.github.com/repos/LuckyJadhav2808/Invictus-The-OmniTracker/releases/latest",
   changelog: [
-    "Full pastel visual redesign across Today, Habits & Health, Tasks, Money, Analytics, Profile, Settings, and Auth screens",
-    "New dedicated sub-pages for creating tasks (/tasks/new), habits (/goals/new), money entries (/money/new), splits, allowance, body, reminders, streaks, and water",
-    "Fixed Safe Mode watchdog false-positive circuit breaker triggered by normal rapid route navigation in production",
-    "Fixed stale IndexedDB query hydration so newly created tasks and money entries appear immediately and persist across reloads",
-    "Deterministic post-save navigation to /tasks and /money instead of browser back(), plus ESLint cleanup",
+    "New native Android Strobi launcher icons (square, round, adaptive foreground) synced across all 5 mipmap densities with Warm Espresso #1B1917 background",
+    "New day & night Android splash screens: Warm Cream #FAF7F2 (day) and Velvet Obsidian #111110 (night) with die-cut Strobi sticker and INVICTUS wordmark",
+    "Explicit Android 12+ Theme.SplashScreen attributes (windowSplashScreenBackground, windowSplashScreenAnimatedIcon, postSplashScreenTheme) to eliminate cold-start flash",
+    "Updated Capacitor SplashScreen & StatusBar colors to match #FAF7F2 warm cream launch",
+    "Updated scripts/generate-android-icons.mjs as single source of truth for Strobi web, PWA, and Android icons",
   ],
 };
 
