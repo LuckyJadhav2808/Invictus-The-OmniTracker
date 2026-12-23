@@ -6,30 +6,30 @@
   "releaseDate": "December 23, 2026",
   "minSupportedVersion": "1.0.0",
   "git": {
-    "commitHash": "eb830c97af0a8b3af292ade38c6e2584b3667971",
-    "shortHash": "eb830c9",
+    "commitHash": "d84b7f9a572b748ec9a2d927ef79b11c7234aa1c",
+    "shortHash": "d84b7f9",
     "branch": "main",
     "commitAuthor": "Lucky Manoj Jadhav",
-    "commitDate": "2026-12-13 13:32:58 +0530",
-    "commitMessage": "perf(ui): redesign heavy SVG/canvas/RAF components and optimize mobile runtime"
+    "commitDate": "2026-12-23 22:49:15 +0530",
+    "commitMessage": "feat(release): pastel UI redesign, Safe Mode & IDB hydration fixes (v1.8.12)"
   },
   "apk": {
     "exists": true,
-    "isVersionVerified": false,
-    "binaryVersion": "1.8.11",
+    "isVersionVerified": true,
+    "binaryVersion": "1.8.12",
     "fileName": "Invictus.apk",
-    "sha256": "5e0b35d105526bc8f35110909b10c355fd1eaeead706d2f8d9e6487f5752fa37",
-    "sizeBytes": 28056420,
+    "sha256": "cffb651fc2eebb4bc36148b3823fb60d1756153ed198efeb376361058c4cfe64",
+    "sizeBytes": 28056712,
     "sizeFormatted": "26.76 MB",
     "directDownloadUrl": "https://invictus-the-omni-tracker.vercel.app/downloads/Invictus.apk",
     "githubReleaseAssetUrl": "https://github.com/LuckyJadhav2808/Invictus-The-OmniTracker/releases/download/v1.8.12/Invictus.apk"
   },
   "changelog": [
-    "🔔 24/7 Live Notification Listener & Tap-to-Import: Wired @posx/capacitor-notifications-listener UI toggle, fixed Auto-Fetch resume sync, added BROADCAST_SMS receiver permission, and instant LocalNotifications payment alerts",
-    "🧠 Smart SMS Category Fix: Fixed person-name category pollution (e.g. P2P UPI transfers) and 2-letter substring collisions so unknown recipients cleanly resolve to General Expense",
-    "✨ Production UI Overhaul & Minimalist Icon: Floating frosted bottom dock, active-only row highlighting, 2-line checklist density, grouped stat grids, and redesigned minimalist Invictus monolith icon",
-    "⌘K Command Palette & 1-Tap Undo: Added global Radix + Fuse.js Cmd+K / Ctrl+K launcher across all routes, tasks, habits, and transactions plus Restore undo on habit/expense deletion",
-    "⚡ Habits & Money Performance Polish: Memoized derived habit/streak calculations and zero-allocation ledger sorting"
+    "Full pastel visual redesign across Today, Habits & Health, Tasks, Money, Analytics, Profile, Settings, and Auth screens",
+    "New dedicated sub-pages for creating tasks (/tasks/new), habits (/goals/new), money entries (/money/new), splits, allowance, body, reminders, streaks, and water",
+    "Fixed Safe Mode watchdog false-positive circuit breaker triggered by normal rapid route navigation in production",
+    "Fixed stale IndexedDB query hydration so newly created tasks and money entries appear immediately and persist across reloads",
+    "Deterministic post-save navigation to /tasks and /money instead of browser back(), plus ESLint cleanup"
   ],
   "links": {
     "repoUrl": "https://github.com/LuckyJadhav2808/Invictus-The-OmniTracker",
@@ -41,6 +41,6 @@
     "nodeVersion": "v24.12.0",
     "platform": "win32",
     "arch": "x64",
-    "generatedAt": "2026-12-23T17:18:41.575Z"
+    "generatedAt": "2026-12-23T17:23:36.442Z"
   }
 }
