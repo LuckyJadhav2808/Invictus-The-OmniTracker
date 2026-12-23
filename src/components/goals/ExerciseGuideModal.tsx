@@ -153,7 +153,7 @@ export function ExerciseGuideModal({
         <div className="bg-[#FAF8F5] dark:bg-[#1C1A18] p-3.5 rounded-2xl border border-[#E8E5DF] dark:border-[#2A2724] shadow-xs">
           <div className="flex items-start justify-between gap-3">
             <div>
-              <span className="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-md bg-[#CEF431] text-[#161514] border border-[#161514] inline-block mb-1.5 shadow-xs">
+              <span className="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-md bg-[var(--pastel-gold)] text-[#161514] border border-[#161514] inline-block mb-1.5 shadow-xs">
                 {targetMuscle}
               </span>
               <h2 className="text-base font-black text-[#161514] dark:text-[#FAF8F5] uppercase tracking-tight leading-tight">
@@ -187,7 +187,7 @@ export function ExerciseGuideModal({
         {loading && resolvedImages.length === 0 ? (
           <div className="bg-[#161514] dark:bg-[#121110] rounded-2xl border border-[#E8E5DF] dark:border-[#2A2724] shadow-xs p-6 text-center space-y-3">
             <div className="h-44 bg-[#242220] rounded-xl flex flex-col items-center justify-center gap-3 border border-white/10">
-              <Loader2 className="h-8 w-8 text-[#CEF431] animate-spin" />
+              <Loader2 className="h-8 w-8 text-[var(--pastel-gold)] animate-spin" />
               <p className="text-xs font-black text-white uppercase tracking-wider">
                 Loading Exercise Form & Posture Animation...
               </p>
@@ -205,7 +205,7 @@ export function ExerciseGuideModal({
 
               {/* Looping Status Badge */}
               <div className="absolute top-2 left-2 bg-[#161514]/85 backdrop-blur-md px-2.5 py-1 rounded-lg border border-white/20 text-[10px] font-black text-white flex items-center gap-1.5 shadow">
-                <span className="h-2 w-2 rounded-full bg-[#CEF431] animate-pulse" />
+                <span className="h-2 w-2 rounded-full bg-[var(--pastel-gold)] animate-pulse" />
                 <span>
                   {resolvedImages.length === 1
                     ? "Posture Demonstration"
@@ -240,7 +240,7 @@ export function ExerciseGuideModal({
                     }}
                     className={cn(
                       "h-2 rounded-full transition-all cursor-pointer",
-                      activeImageIndex === idx ? "w-6 bg-[#CEF431]" : "w-2 bg-gray-600"
+                      activeImageIndex === idx ? "w-6 bg-[var(--pastel-gold)]" : "w-2 bg-gray-600"
                     )}
                   />
                 ))}
@@ -266,7 +266,7 @@ export function ExerciseGuideModal({
               <Target className="h-4 w-4 text-rose-600 dark:text-rose-400 stroke-[2.5]" />
               <span>Anatomical Muscle Activation</span>
             </div>
-            <span className="text-[10px] font-heading font-black px-2 py-0.5 rounded-md bg-[#CEF431] text-[#161514] border border-[#161514] shadow-xs">
+            <span className="text-[10px] font-heading font-black px-2 py-0.5 rounded-md bg-[var(--pastel-gold)] text-[#161514] border border-[#161514] shadow-xs">
               {anatomy.dominantName} Focus
             </span>
           </div>
@@ -326,7 +326,7 @@ export function ExerciseGuideModal({
                 key={idx}
                 className="bg-white dark:bg-[#252321] p-2.5 rounded-xl border border-[#E8E5DF] dark:border-[#2A2724] shadow-xs flex items-start gap-2.5 text-xs text-[#161514] dark:text-[#FAF8F5]"
               >
-                <div className="h-5 w-5 rounded-full bg-[#161514] dark:bg-[#FAF8F5] text-[#CEF431] dark:text-[#161514] font-black text-[10px] flex items-center justify-center shrink-0 mt-0.5">
+                <div className="h-5 w-5 rounded-full bg-[#161514] dark:bg-[#FAF8F5] text-[var(--pastel-gold)] dark:text-[#161514] font-black text-[10px] flex items-center justify-center shrink-0 mt-0.5">
                   {idx + 1}
                 </div>
                 <p className="font-semibold leading-relaxed">{step}</p>
@@ -350,7 +350,7 @@ export function ExerciseGuideModal({
         <button
           type="button"
           onClick={() => onOpenChange(false)}
-          className="w-full bg-[#CEF431] hover:bg-[#bce41e] text-[#161514] font-black text-xs uppercase tracking-wider rounded-xl py-3 border border-[#161514] shadow-xs active:translate-y-0.5 cursor-pointer transition-all flex items-center justify-center gap-2 mt-2"
+          className="w-full bg-[var(--pastel-gold)] hover:bg-[#bce41e] text-[#161514] font-black text-xs uppercase tracking-wider rounded-xl py-3 border border-[#161514] shadow-xs active:translate-y-0.5 cursor-pointer transition-all flex items-center justify-center gap-2 mt-2"
         >
           <span>Got It, Ready to Lift! 🚀</span>
         </button>

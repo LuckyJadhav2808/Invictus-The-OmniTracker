@@ -36,7 +36,7 @@ export async function initNativeStatusBar(isDark: boolean = false): Promise<void
 
     // 4. Set solid surface background color
     await StatusBar.setBackgroundColor({
-      color: isDark ? "#161514" : "#FAF8F5",
+      color: isDark ? "#111110" : "#FAF7F2",
     }).catch(() => {});
   } catch (err) {
     console.warn("[StatusBar] could not initialize native status bar:", err);

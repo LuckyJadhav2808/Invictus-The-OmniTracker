@@ -1,9 +1,5 @@
-import { TasksKanbanSkeleton } from "@/components/shared/NeobrutalistSkeleton";
+import { PastelRouteSkeleton } from "@/components/shared/PastelRouteSkeleton";
 
-/**
- * Kanban Route Loading Boundary (Zero Cumulative Layout Shift)
- * Renders the 3-column Kanban wireframe immediately during navigation.
- */
-export default function KanbanRouteLoading() {
-  return <TasksKanbanSkeleton />;
+export default function Loading() {
+  return <PastelRouteSkeleton variant="kanban" />;
 }

@@ -406,7 +406,7 @@ export function GymChoiceModal({
                           <button
                             type="button"
                             onClick={() => onSelectExerciseFromLibrary(item)}
-                            className="flex items-center gap-2.5 min-w-0 flex-1 text-left cursor-pointer rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#161514] dark:focus-visible:ring-[#CEF431]"
+                            className="flex items-center gap-2.5 min-w-0 flex-1 text-left cursor-pointer rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#161514] dark:focus-visible:ring-[var(--pastel-gold)]"
                           >
                             {thumbUrl ? (
                               <div className="h-11 w-11 rounded-lg bg-[#242220] border border-[#E8E5DF] dark:border-[#2A2724] overflow-hidden shrink-0 flex items-center justify-center">
@@ -580,7 +580,7 @@ export function GymChoiceModal({
             <button
               type="submit"
               disabled={isPending || !customName.trim()}
-              className="w-full min-h-[46px] bg-[#CEF431] hover:bg-[#D8F74E] text-[#161514] font-heading font-black text-xs uppercase tracking-wider rounded-xl py-3 border border-[#161514] shadow-xs cursor-pointer transition-all active:translate-y-0.5 disabled:opacity-50"
+              className="w-full min-h-[46px] bg-[var(--pastel-gold)] hover:bg-[#D8F74E] text-[#161514] font-heading font-black text-xs uppercase tracking-wider rounded-xl py-3 border border-[#161514] shadow-xs cursor-pointer transition-all active:translate-y-0.5 disabled:opacity-50"
             >
               Add Custom Exercise to {selectedDay} ➔
             </button>

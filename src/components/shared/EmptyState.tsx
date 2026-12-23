@@ -1,6 +1,6 @@
 "use client";
 
-import { type LucideIcon, Sparkles } from "lucide-react";
+import { type LucideIcon } from "lucide-react";
 import { StrobiCompanion, type StrobiGear } from "@/components/mascot/StrobiCompanion";
 import { cn } from "@/lib/utils";
 
@@ -20,6 +20,12 @@ interface EmptyStateProps {
   className?: string;
 }
 
+/**
+ * Reference-faithful Warm Minimal Empty State:
+ * Zero thick borders, zero hard shadows, zero neon lime.
+ * Shows tilted pastel sticker trio (or Strobi sticker), bold Anton headline,
+ * warm subtitle, and a solid charcoal pill CTA.
+ */
 export function EmptyState({
   title,
   description,
@@ -28,8 +34,8 @@ export function EmptyState({
   onCtaClick,
   secondaryCtaText,
   onSecondaryCtaClick,
-  iconBgClass = "bg-[#CEF431]",
-  iconColorClass = "text-[#161514]",
+  iconBgClass = "bg-[var(--pastel-gold)]",
+  iconColorClass = "text-[var(--ink)]",
   showMascot = false,
   mascotGear = "gladiator",
   mascotQuip,
@@ -38,70 +44,89 @@ export function EmptyState({
   return (
     <div
       className={cn(
-        "flex flex-col items-center justify-center text-center p-6 sm:p-8 bg-white dark:bg-[#1C1A18] rounded-3xl border-2 border-[#161514] dark:border-[#383531] shadow-[4px_4px_0px_0px_#161514] dark:shadow-[4px_4px_0px_0px_#000000] space-y-4 my-4 transition-colors select-none",
+        "flex flex-col items-center justify-center text-center px-6 py-10 sm:py-12 rounded-[28px] bg-[var(--surface)] space-y-5 my-2 transition-colors select-none",
         className
       )}
     >
       {showMascot ? (
-        <div className="flex flex-col items-center space-y-2">
-          {/* Strobi Companion as Interactive Guide */}
-          <div className="size-20 flex items-center justify-center">
-            <StrobiCompanion
-              size={76}
-              gear={mascotGear}
-              showGear={mascotGear !== "none"}
-            />
+        <div className="flex flex-col items-center space-y-3">
+          {/* Playful Overlapping Pastel Sticker Trio */}
+          <div className="relative flex items-center justify-center gap-2 py-2">
+            <span
+              aria-hidden="true"
+              className="size-14 rounded-[18px] bg-[var(--pastel-gold)] flex items-center justify-center -rotate-8 translate-y-2"
+            >
+              <span className="size-10 rounded-[12px] bg-white ring-[3px] ring-white sticker-cut flex items-center justify-center text-xl">
+                ☀️
+              </span>
+            </span>
+
+            <span className="relative z-10 size-18 rounded-[22px] bg-[var(--pastel-coral)] flex items-center justify-center -translate-y-2">
+              <span className="size-14 rounded-[16px] bg-white ring-[3px] ring-white sticker-cut flex items-center justify-center">
+                <StrobiCompanion
+                  size={44}
+                  gear={mascotGear}
+                  showGear={mascotGear !== "none"}
+                  showAura={false}
+                />
+              </span>
+            </span>
+
+            <span
+              aria-hidden="true"
+              className="size-14 rounded-[18px] bg-[var(--pastel-sky)] flex items-center justify-center rotate-8 translate-y-2"
+            >
+              <span className="size-10 rounded-[12px] bg-white ring-[3px] ring-white sticker-cut flex items-center justify-center text-xl">
+                🫧
+              </span>
+            </span>
           </div>
 
-          {/* Strobi Speech Bubble */}
           {mascotQuip && (
-            <div className="relative max-w-xs px-3.5 py-2 rounded-2xl bg-[#FAF8F5] dark:bg-[#252321] border-2 border-[#161514] dark:border-[#383531] shadow-[2px_2px_0px_0px_#161514] dark:shadow-[2px_2px_0px_0px_#000000] text-xs font-heading font-black text-[#161514] dark:text-[#FAF8F5] leading-snug">
-              <span>{mascotQuip}</span>
-              {/* Pointer triangle */}
-              <div className="absolute -top-1.5 left-1/2 -translate-x-1/2 w-2.5 h-2.5 bg-[#FAF8F5] dark:bg-[#252321] border-t-2 border-l-2 border-[#161514] dark:border-[#383531] rotate-45" />
-            </div>
+            <p className="max-w-xs text-[13.5px] font-medium text-[var(--ink-muted)] leading-snug">
+              {mascotQuip}
+            </p>
           )}
         </div>
       ) : Icon ? (
         <div
           className={cn(
-            "size-14 rounded-2xl border-2 border-[#161514] dark:border-[#383531] shadow-[2px_2px_0px_0px_#161514] dark:shadow-[2px_2px_0px_0px_#000000] flex items-center justify-center transition-transform hover:scale-105",
+            "size-16 rounded-[20px] flex items-center justify-center -rotate-3 sticker-cut",
             iconBgClass
           )}
         >
-          <Icon className={cn("size-7 stroke-[2.5]", iconColorClass)} />
+          <Icon className={cn("size-7 stroke-[2.2]", iconColorClass)} />
         </div>
       ) : null}
 
-      <div className="space-y-1.5 max-w-sm">
-        <h4 className="font-heading font-black text-base text-[#161514] dark:text-[#FAF8F5] tracking-tight">
+      <div className="space-y-1.5 max-w-xs">
+        <h4 className="font-heading text-[34px] leading-[0.98] tracking-[-0.02em] text-[var(--ink)]">
           {title}
         </h4>
-        <p className="text-xs font-medium text-[#6B6B6B] dark:text-[#A8A29E] leading-relaxed">
+        <p className="text-[14.5px] font-normal text-[var(--ink-muted)] leading-relaxed">
           {description}
         </p>
       </div>
 
       {(ctaText || secondaryCtaText) && (
-        <div className="flex flex-wrap items-center justify-center gap-2.5 pt-1">
-          {secondaryCtaText && onSecondaryCtaClick && (
-            <button
-              type="button"
-              onClick={onSecondaryCtaClick}
-              className="rounded-2xl bg-white dark:bg-[#252321] text-[#161514] dark:text-[#FAF8F5] font-heading font-black text-xs px-4 py-2.5 border-2 border-[#161514] dark:border-[#383531] shadow-[2px_2px_0px_0px_#161514] dark:shadow-[2px_2px_0px_0px_#000000] hover:-translate-x-0.5 hover:-translate-y-0.5 active:translate-x-0.5 active:translate-y-0.5 transition-all cursor-pointer"
-            >
-              {secondaryCtaText}
-            </button>
-          )}
-
+        <div className="flex flex-wrap items-center justify-center gap-2.5 pt-1 w-full max-w-xs">
           {ctaText && onCtaClick && (
             <button
               type="button"
               onClick={onCtaClick}
-              className="rounded-2xl bg-[#CEF431] text-[#161514] font-heading font-black text-xs px-5 py-2.5 border-2 border-[#161514] dark:border-[#383531] shadow-[3px_3px_0px_0px_#161514] dark:shadow-[3px_3px_0px_0px_#000000] hover:-translate-x-0.5 hover:-translate-y-0.5 active:translate-x-0.5 active:translate-y-0.5 transition-all cursor-pointer flex items-center gap-1.5"
+              className="w-full sm:w-auto min-w-[200px] h-13 rounded-full bg-[var(--ink)] text-[var(--canvas)] font-semibold text-[15.5px] px-7 hover:opacity-90 active:scale-[0.98] transition-all cursor-pointer flex items-center justify-center gap-2"
             >
-              <Sparkles className="size-3.5 stroke-[2.5]" />
               <span>{ctaText}</span>
+            </button>
+          )}
+
+          {secondaryCtaText && onSecondaryCtaClick && (
+            <button
+              type="button"
+              onClick={onSecondaryCtaClick}
+              className="rounded-full bg-[var(--surface-recessed)] text-[var(--ink)] font-semibold text-[14px] px-5 py-2.5 hover:bg-[var(--surface-hover)] active:scale-[0.98] transition-all cursor-pointer"
+            >
+              {secondaryCtaText}
             </button>
           )}
         </div>

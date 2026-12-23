@@ -125,10 +125,10 @@ export function InAppCicdPanel() {
   return (
     <div className="space-y-6">
       {/* Top Banner Overview */}
-      <div className="bg-white rounded-3xl p-6 border-[2.5px] border-[#161514] shadow-[4px_4px_0px_0px_#161514] space-y-4">
+      <div className="bg-white rounded-3xl p-6 border border-[#ECE7DF] dark:border-white/10 shadow-xs space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <div className="size-12 rounded-2xl bg-[#CEF431] border-2 border-[#161514] flex items-center justify-center text-[#161514] shadow-[2px_2px_0px_0px_#161514]">
+            <div className="size-12 rounded-2xl bg-[var(--pastel-lavender)] border border-[#ECE7DF] dark:border-white/10 flex items-center justify-center text-[#161514] shadow-xs">
               <Rocket className="size-6 stroke-[2.5]" />
             </div>
             <div>
@@ -149,37 +149,37 @@ export function InAppCicdPanel() {
           <button
             type="button"
             onClick={() => setIsDiagnosticsOpen(true)}
-            className="flex items-center justify-center gap-2 bg-[#161514] text-white hover:bg-[#2a2725] px-4 py-2.5 rounded-2xl border-2 border-[#161514] font-black text-xs uppercase shadow-[2px_2px_0px_0px_#CEF431] cursor-pointer transition-all active:translate-x-[1px] active:translate-y-[1px] active:shadow-none"
+            className="flex items-center justify-center gap-2 bg-[#161514] text-white hover:bg-[#2a2725] px-4 py-2.5 rounded-2xl border border-[#ECE7DF] dark:border-white/10 font-black text-xs uppercase shadow-xs cursor-pointer transition-all active:translate-x-[1px] active:translate-y-[1px] active:shadow-none"
           >
-            <Activity className="size-4 text-[#CEF431]" />
+            <Activity className="size-4 text-[var(--pastel-lavender)]" />
             <span>Open Telemetry & Diagnostics</span>
           </button>
         </div>
 
         {/* Status Metrics */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
-          <div className="p-3 bg-[#FAF8F5] rounded-2xl border-2 border-[#161514] shadow-[1.5px_1.5px_0px_0px_#161514]">
+          <div className="p-3 bg-[#FAF8F5] rounded-2xl border border-[#ECE7DF] dark:border-white/10 shadow-xs">
             <span className="text-[9px] font-black uppercase text-[#161514]/60 block">Active Manifest</span>
             <span className="text-lg font-black text-[#161514] font-heading">
               v{manifestData?.latestVersion || APP_VERSION_CONFIG.version}
             </span>
           </div>
 
-          <div className="p-3 bg-[#FAF8F5] rounded-2xl border-2 border-[#161514] shadow-[1.5px_1.5px_0px_0px_#161514]">
+          <div className="p-3 bg-[#FAF8F5] rounded-2xl border border-[#ECE7DF] dark:border-white/10 shadow-xs">
             <span className="text-[9px] font-black uppercase text-[#161514]/60 block">Build Code</span>
             <span className="text-lg font-black text-[#161514] font-heading">
               Build #{manifestData?.buildNumber || APP_VERSION_CONFIG.buildNumber}
             </span>
           </div>
 
-          <div className="p-3 bg-[#FAF8F5] rounded-2xl border-2 border-[#161514] shadow-[1.5px_1.5px_0px_0px_#161514]">
+          <div className="p-3 bg-[#FAF8F5] rounded-2xl border border-[#ECE7DF] dark:border-white/10 shadow-xs">
             <span className="text-[9px] font-black uppercase text-[#161514]/60 block">Delivery Provider</span>
             <span className="text-xs font-black text-emerald-700 bg-emerald-100 px-1.5 py-0.5 rounded border border-emerald-400 inline-block mt-1">
               {manifestData?.provider || "Self-Hosted"}
             </span>
           </div>
 
-          <div className="p-3 bg-[#FAF8F5] rounded-2xl border-2 border-[#161514] shadow-[1.5px_1.5px_0px_0px_#161514]">
+          <div className="p-3 bg-[#FAF8F5] rounded-2xl border border-[#ECE7DF] dark:border-white/10 shadow-xs">
             <span className="text-[9px] font-black uppercase text-[#161514]/60 block">Active Flags</span>
             <span className="text-lg font-black text-[#161514] font-heading">
               {Object.keys(flagsList).length} Configured
@@ -190,7 +190,7 @@ export function InAppCicdPanel() {
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Left Column: Publish Release Manifest */}
-        <div className="bg-white rounded-3xl p-6 border-[2.5px] border-[#161514] shadow-[4px_4px_0px_0px_#161514] space-y-4">
+        <div className="bg-white rounded-3xl p-6 border border-[#ECE7DF] dark:border-white/10 shadow-xs space-y-4">
           <div className="flex items-center gap-2">
             <Rocket className="size-4 text-[#161514]" />
             <h4 className="font-heading font-black text-sm uppercase text-[#161514]">
@@ -207,7 +207,7 @@ export function InAppCicdPanel() {
                   placeholder="e.g. 1.7.3"
                   value={newVersion}
                   onChange={(e) => setNewVersion(e.target.value)}
-                  className="w-full p-2.5 rounded-xl border-2 border-[#161514] bg-[#FAF8F5] focus:outline-none focus:bg-white text-xs font-bold"
+                  className="w-full p-2.5 rounded-xl border border-[#ECE7DF] dark:border-white/10 bg-[#FAF8F5] focus:outline-none focus:bg-white text-xs font-bold"
                   required
                 />
               </div>
@@ -219,7 +219,7 @@ export function InAppCicdPanel() {
                   placeholder="e.g. 24"
                   value={newBuildNumber}
                   onChange={(e) => setNewBuildNumber(e.target.value)}
-                  className="w-full p-2.5 rounded-xl border-2 border-[#161514] bg-[#FAF8F5] focus:outline-none focus:bg-white text-xs font-bold"
+                  className="w-full p-2.5 rounded-xl border border-[#ECE7DF] dark:border-white/10 bg-[#FAF8F5] focus:outline-none focus:bg-white text-xs font-bold"
                   required
                 />
               </div>
@@ -232,7 +232,7 @@ export function InAppCicdPanel() {
                 placeholder="/api/download/android or direct CDN URL"
                 value={newApkUrl}
                 onChange={(e) => setNewApkUrl(e.target.value)}
-                className="w-full p-2.5 rounded-xl border-2 border-[#161514] bg-[#FAF8F5] focus:outline-none focus:bg-white text-xs font-bold"
+                className="w-full p-2.5 rounded-xl border border-[#ECE7DF] dark:border-white/10 bg-[#FAF8F5] focus:outline-none focus:bg-white text-xs font-bold"
               />
             </div>
 
@@ -243,7 +243,7 @@ export function InAppCicdPanel() {
                 placeholder="e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
                 value={newSha256}
                 onChange={(e) => setNewSha256(e.target.value)}
-                className="w-full p-2.5 rounded-xl border-2 border-[#161514] bg-[#FAF8F5] focus:outline-none focus:bg-white text-xs font-mono"
+                className="w-full p-2.5 rounded-xl border border-[#ECE7DF] dark:border-white/10 bg-[#FAF8F5] focus:outline-none focus:bg-white text-xs font-mono"
               />
             </div>
 
@@ -254,7 +254,7 @@ export function InAppCicdPanel() {
                 placeholder="In-App CI/CD architecture activated&#10;Instant offline synchronization&#10;Rest day engine"
                 value={newChangelog}
                 onChange={(e) => setNewChangelog(e.target.value)}
-                className="w-full p-2.5 rounded-xl border-2 border-[#161514] bg-[#FAF8F5] focus:outline-none focus:bg-white text-xs font-bold"
+                className="w-full p-2.5 rounded-xl border border-[#ECE7DF] dark:border-white/10 bg-[#FAF8F5] focus:outline-none focus:bg-white text-xs font-bold"
               />
             </div>
 
@@ -274,7 +274,7 @@ export function InAppCicdPanel() {
             <button
               type="submit"
               disabled={isPublishing}
-              className="w-full py-3 bg-[#CEF431] hover:bg-[#bce023] text-[#161514] rounded-2xl border-2 border-[#161514] font-black text-xs uppercase shadow-[3px_3px_0px_0px_#161514] cursor-pointer active:translate-x-[1px] active:translate-y-[1px] active:shadow-none transition-all disabled:opacity-50"
+              className="w-full py-3 bg-[var(--pastel-lavender)] hover:opacity-90 text-[#161514] rounded-2xl border border-[#ECE7DF] dark:border-white/10 font-black text-xs uppercase shadow-xs cursor-pointer active:translate-x-[1px] active:translate-y-[1px] active:shadow-none transition-all disabled:opacity-50"
             >
               {isPublishing ? "Publishing Manifest..." : "Publish In-App Manifest"}
             </button>
@@ -282,7 +282,7 @@ export function InAppCicdPanel() {
         </div>
 
         {/* Right Column: Live Edge Feature Flags */}
-        <div className="bg-white rounded-3xl p-6 border-[2.5px] border-[#161514] shadow-[4px_4px_0px_0px_#161514] space-y-4">
+        <div className="bg-white rounded-3xl p-6 border border-[#ECE7DF] dark:border-white/10 shadow-xs space-y-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
               <Flag className="size-4 text-[#161514]" />
@@ -307,7 +307,7 @@ export function InAppCicdPanel() {
             {Object.entries(flagsList).map(([key, val]) => (
               <div
                 key={key}
-                className="flex items-center justify-between p-3 rounded-2xl bg-[#FAF8F5] border-2 border-[#161514] shadow-[1.5px_1.5px_0px_0px_#161514]"
+                className="flex items-center justify-between p-3 rounded-2xl bg-[#FAF8F5] border border-[#ECE7DF] dark:border-white/10 shadow-xs"
               >
                 <div className="min-w-0 pr-2">
                   <span className="font-mono text-xs font-black text-[#161514] block truncate">
@@ -327,7 +327,7 @@ export function InAppCicdPanel() {
                     type="button"
                     onClick={() => handleToggleFlag(key, val)}
                     className={cn(
-                      "px-3 py-1 rounded-xl font-black text-[10px] uppercase border-2 border-[#161514] transition-all cursor-pointer shadow-[1px_1px_0px_0px_#161514]",
+                      "px-3 py-1 rounded-xl font-black text-[10px] uppercase border border-[#ECE7DF] dark:border-white/10 transition-all cursor-pointer shadow-xs",
                       val
                         ? "bg-[#03D26F] text-[#161514]"
                         : "bg-rose-100 text-rose-800"

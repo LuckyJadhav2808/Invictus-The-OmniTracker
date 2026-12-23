@@ -202,7 +202,7 @@ export function TemplateSelectionModal({
                       <button
                         type="button"
                         onClick={() => handleApply(pack)}
-                        className="bg-[#CEF431] hover:bg-[#bde325] text-[#161514] border border-[#CEF431] px-3 py-1.5 rounded-lg text-xs font-heading font-black shadow-xs active:translate-y-0.5 cursor-pointer transition-all flex items-center gap-1 whitespace-nowrap shrink-0"
+                        className="bg-[var(--pastel-mint)] hover:bg-[#bde325] text-[#161514] border border-[var(--pastel-mint)] px-3 py-1.5 rounded-lg text-xs font-heading font-black shadow-xs active:translate-y-0.5 cursor-pointer transition-all flex items-center gap-1 whitespace-nowrap shrink-0"
                       >
                         <Sparkles className="size-3.5 stroke-[2.5]" />
                         <span>{isApplied ? "Re-Apply" : "Apply Pack"}</span>

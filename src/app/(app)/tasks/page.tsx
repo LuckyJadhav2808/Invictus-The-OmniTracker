@@ -1,524 +1,738 @@
 "use client";
 
-import { useState, useMemo, useEffect, useCallback } from "react";
-import { useRouter } from "next/navigation";
-import { toast } from "sonner";
+import { useState, useMemo, useEffect, useCallback, Suspense } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
 import {
   useTasks,
   useCreateTask,
   useUpdateTask,
   useDeleteTask,
-  useToggleSubtask,
 } from "@/lib/queries/tasks";
-import { TaskKanbanBoard } from "@/components/tasks/TaskKanbanBoard";
-import { EisenhowerMatrixWidget } from "@/components/tasks/EisenhowerMatrixWidget";
-import { TasksHeroPager, ProjectProgress } from "@/components/tasks/TasksHeroPager";
-import { TasksDoorTileRow } from "@/components/tasks/TasksDoorTileRow";
-import { TasksPrimaryList } from "@/components/tasks/TasksPrimaryList";
-import { MobileAppBar } from "@/components/mobile/MobileAppBar";
-import { TaskItem } from "@/types";
+import type { TaskItem } from "@/types";
 import {
-  Flame,
   Plus,
-  ArrowLeft,
-  Sparkles,
-  Send,
+  MoreHorizontal,
+  Search,
+  Check,
+  CheckCheck,
+  Zap,
   FolderKanban,
+  ListChecks,
+  Kanban,
+  Grid2x2,
+  Archive,
+  ChevronRight,
+  Target,
 } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
+import { BottomSheet } from "@/components/mobile/BottomSheet";
+import { StrobiCompanion, type StrobiState } from "@/components/mascot/StrobiCompanion";
 import { soundFX } from "@/components/shared/SoundFX";
-import { TasksCockpitSkeleton } from "@/components/shared/NeobrutalistSkeleton";
-import dynamic from "next/dynamic";
+import { strobiToast, toast } from "@/lib/utils/toasts";
+import { cn } from "@/lib/utils";
 
-const NewTaskModal = dynamic(
-  () => import("@/components/tasks/NewTaskModal").then((m) => m.NewTaskModal),
-  { ssr: false }
-);
-const DeleteConfirmationModal = dynamic(
-  () =>
-    import("@/components/shared/DeleteConfirmationModal").then(
-      (m) => m.DeleteConfirmationModal
-    ),
-  { ssr: false }
-);
+const PRIORITY_ORDER: Record<TaskItem["priority"], number> = {
+  p1: 0,
+  p2: 1,
+  p3: 2,
+  p4: 3,
+};
 
-export default function TasksPage() {
+function TasksLoadingSkeleton() {
+  return (
+    <div className="flex flex-col gap-2.5 lg:grid lg:grid-cols-2 lg:gap-3" aria-busy="true" aria-label="Loading tasks">
+      {[0, 1, 2, 3].map((i) => (
+        <div
+          key={i}
+          className="h-[72px] rounded-[22px] bg-white/75 px-4 flex items-center gap-3 animate-pulse"
+        >
+          <span className="size-6 rounded-full bg-[#EFECE6] shrink-0" />
+          <div className="flex-1 space-y-2">
+            <div className="h-3.5 w-3/5 rounded-full bg-[#EFECE6]" />
+            <div className="h-2.5 w-2/5 rounded-full bg-[#F5F2EC]" />
+          </div>
+          <span className="h-5 w-9 rounded-full bg-[#EFECE6] shrink-0" />
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function TasksPageContent() {
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const actionParam = searchParams.get("action");
+
   const { data: tasks = [], isLoading } = useTasks();
   const createTaskMutation = useCreateTask();
   const updateTaskMutation = useUpdateTask();
   const deleteTaskMutation = useDeleteTask();
-  const toggleSubtaskMutation = useToggleSubtask();
 
-  // Mobile L2 Portal sub-view state
-  const [activePortal, setActivePortal] = useState<"none" | "kanban" | "matrix" | "projects" | "archive">("none");
-
-  // Modal States
-  const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
-  const [taskToEdit, setTaskToEdit] = useState<TaskItem | null>(null);
-  const [taskToDeleteId, setTaskToDeleteId] = useState<string | null>(null);
+  const [isBoardsSheetOpen, setIsBoardsSheetOpen] = useState(false);
+  const [statusFilter, setStatusFilter] = useState<"all" | "pending" | "completed">("all");
 
   // Rapid Inline Task Capture State
   const [quickTitle, setQuickTitle] = useState("");
-  const [quickPriority, setQuickPriority] = useState<"p1" | "p2" | "p3" | "p4">("p2");
+  const [quickPriority, setQuickPriority] = useState<TaskItem["priority"]>("p2");
   const [quickTag, setQuickTag] = useState("Dev");
 
-  // Popstate history listener for native mobile back gestures + Flower Menu Listeners
+  // Deep-link action routing
   useEffect(() => {
-    const params = typeof window !== "undefined" ? new URLSearchParams(window.location.search) : null;
-    const action = params?.get("action");
-    if (action === "new-task") {
-      setTaskToEdit(null);
-      setIsCreateModalOpen(true);
-    } else if (action === "new-project") {
-      setActivePortal("projects");
-    }
+    if (actionParam === "new-task") router.push("/tasks/new");
+    else if (actionParam === "new-project") router.push("/tasks/projects");
+  }, [actionParam, router]);
 
-    const handlePopState = (e: PopStateEvent) => {
-      if (activePortal !== "none") {
-        setActivePortal("none");
-      }
-    };
+  // Global event listeners routed directly to redesigned sub-pages
+  useEffect(() => {
     const handleNewTaskEvent = () => {
       soundFX.playPop();
-      soundFX.vibrate(15);
-      setTaskToEdit(null);
-      setIsCreateModalOpen(true);
+      router.push("/tasks/new");
     };
     const handleNewProjectEvent = () => {
       soundFX.playPop();
-      soundFX.vibrate(15);
-      openMobilePortal("projects");
+      router.push("/tasks/projects");
     };
+    const handleOpenMatrixEvent = () => router.push("/tasks/matrix");
+    const handleOpenKanbanEvent = () => router.push("/tasks/kanban");
 
-    const handleQuickWaterEvent = (e: any) => {
-      const amt = e.detail?.amount || 250;
-      const todayStr = new Date().toISOString().split("T")[0];
-      try {
-        const current = Number(localStorage.getItem(`invictus_water_${todayStr}`) || 0);
-        localStorage.setItem(`invictus_water_${todayStr}`, String(current + amt));
-      } catch {}
-      soundFX.playSplash();
-      soundFX.vibrate(20);
-      toast.success(`+${amt}ml Water Logged! Hydration synced.`);
-    };
-
-    const handleOpenMatrixEvent = () => {
-      openMobilePortal("matrix");
-    };
-    const handleOpenKanbanEvent = () => {
-      openMobilePortal("kanban");
-    };
-
-    window.addEventListener("popstate", handlePopState);
     window.addEventListener("invictus:tasks-new-task", handleNewTaskEvent);
     window.addEventListener("invictus:tasks-new-project", handleNewProjectEvent);
     window.addEventListener("invictus:tasks-open-matrix", handleOpenMatrixEvent);
     window.addEventListener("invictus:tasks-open-kanban", handleOpenKanbanEvent);
-    window.addEventListener("invictus:quick-log-water", handleQuickWaterEvent);
 
     return () => {
-      window.removeEventListener("popstate", handlePopState);
       window.removeEventListener("invictus:tasks-new-task", handleNewTaskEvent);
       window.removeEventListener("invictus:tasks-new-project", handleNewProjectEvent);
       window.removeEventListener("invictus:tasks-open-matrix", handleOpenMatrixEvent);
       window.removeEventListener("invictus:tasks-open-kanban", handleOpenKanbanEvent);
-      window.removeEventListener("invictus:quick-log-water", handleQuickWaterEvent);
     };
-  }, [activePortal]);
+  }, [router]);
 
-  const openMobilePortal = (portal: "kanban" | "matrix" | "projects" | "archive") => {
-    soundFX.playPop();
-    soundFX.vibrate(15);
-    setActivePortal(portal);
-    if (typeof window !== "undefined") {
-      window.history.pushState({ portal }, "");
-    }
-  };
+  const handleToggleTask = useCallback(
+    async (task: TaskItem) => {
+      const isDone = task.status === "completed";
+      soundFX.playCompleteChime();
+      soundFX.vibrate(15);
+      try {
+        await updateTaskMutation.mutateAsync({
+          id: task.id,
+          updates: {
+            status: isDone ? "todo" : "completed",
+            completedAt: isDone ? undefined : new Date().toISOString(),
+          },
+        });
+        if (!isDone) {
+          strobiToast.tasks(`Completed "${task.title}"`, {
+            quip: "One win closer to a clear queue.",
+          });
+        } else {
+          strobiToast.tasks(`Reopened "${task.title}"`);
+        }
+      } catch {
+        strobiToast.error(`Couldn't update "${task.title}"`);
+      }
+    },
+    [updateTaskMutation]
+  );
 
-  const closeMobilePortal = useCallback(() => {
-    soundFX.playPop();
-    setActivePortal("none");
-  }, []);
-
-  const handleCreateOrUpdateTask = (data: Omit<TaskItem, "id" | "createdAt" | "updatedAt">) => {
-    if (taskToEdit) {
-      updateTaskMutation.mutate({ id: taskToEdit.id, updates: data });
-    } else {
-      createTaskMutation.mutate(data);
-    }
-    setTaskToEdit(null);
-  };
-
-  const handleEditTask = (task: TaskItem) => {
-    setTaskToEdit(task);
-    setIsCreateModalOpen(true);
-  };
-
-  const handleDeleteTask = (id: string) => {
-    setTaskToDeleteId(id);
-  };
-
-  const confirmDelete = () => {
-    if (taskToDeleteId) {
-      deleteTaskMutation.mutate(taskToDeleteId);
-      setTaskToDeleteId(null);
-    }
-  };
-
-  const handleToggleSubtask = (taskId: string, subtaskId: string) => {
-    toggleSubtaskMutation.mutate({ taskId, subtaskId });
-  };
-
-  const handleQuickTaskSubmit = (e: React.FormEvent) => {
+  const handleQuickTaskSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!quickTitle.trim()) return;
+    const title = quickTitle.trim();
+    if (!title) return;
     soundFX.playPop();
     soundFX.vibrate(20);
-    createTaskMutation.mutate({
-      title: quickTitle.trim(),
-      priority: quickPriority,
-      projectTag: quickTag,
-      status: "todo",
-      subtasks: [],
-    });
-    setQuickTitle("");
+    try {
+      await createTaskMutation.mutateAsync({
+        title,
+        priority: quickPriority,
+        projectTag: quickTag,
+        status: "todo",
+        subtasks: [],
+      });
+      setQuickTitle("");
+      strobiToast.tasks(`Added "${title}"`, {
+        description: `${quickPriority.toUpperCase()} · #${quickTag}`,
+      });
+    } catch {
+      strobiToast.error(`Couldn't add "${title}"`);
+    }
   };
 
-  // Stats calculation
   const totalTasks = tasks.length;
   const inProgressTasks = tasks.filter((t) => t.status === "in_progress").length;
   const completedTasks = tasks.filter((t) => t.status === "completed").length;
-  const p1UrgentTasks = tasks.filter((t) => t.priority === "p1" && t.status !== "completed").length;
-  const p2ScheduleTasks = tasks.filter((t) => t.priority === "p2" && t.status !== "completed").length;
+  const pendingTasks = tasks.filter((t) => t.status !== "completed");
+  const p1UrgentTasks = tasks.filter(
+    (t) => t.priority === "p1" && t.status !== "completed"
+  ).length;
+  const velocityPct = totalTasks > 0 ? Math.round((completedTasks / totalTasks) * 100) : 0;
+  const isAllCompleted = totalTasks > 0 && pendingTasks.length === 0;
 
-  // Project progress breakdown
-  const projectSummaries = useMemo<ProjectProgress[]>(() => {
-    const map = new Map<string, { total: number; completed: number }>();
-    tasks.forEach((t) => {
-      const tag = t.projectTag || "General";
-      const current = map.get(tag) || { total: 0, completed: 0 };
-      current.total += 1;
-      if (t.status === "completed") current.completed += 1;
-      map.set(tag, current);
-    });
+  const handleCheckAll = useCallback(async () => {
+    if (totalTasks === 0) return;
+    soundFX.playPop();
+    soundFX.vibrate(20);
 
-    const colors = ["bg-sky-500", "bg-purple-500", "bg-emerald-500", "bg-amber-500", "bg-rose-500"];
-    let idx = 0;
-    return Array.from(map.entries()).map(([name, stats]) => ({
-      name,
-      total: stats.total,
-      completed: stats.completed,
-      color: colors[idx++ % colors.length],
-    }));
-  }, [tasks]);
+    if (isAllCompleted) {
+      try {
+        await Promise.all(
+          tasks.map((t) =>
+            updateTaskMutation.mutateAsync({
+              id: t.id,
+              updates: { status: "todo", completedAt: undefined },
+            })
+          )
+        );
+        strobiToast.tasks(`Reopened ${tasks.length} tasks`);
+      } catch {
+        strobiToast.error("Couldn't reset tasks");
+      }
+      return;
+    }
 
-  if (isLoading) {
-    return <TasksCockpitSkeleton />;
-  }
+    try {
+      await Promise.all(
+        pendingTasks.map((t) =>
+          updateTaskMutation.mutateAsync({
+            id: t.id,
+            updates: { status: "completed", completedAt: new Date().toISOString() },
+          })
+        )
+      );
+      soundFX.playCompleteChime();
+      strobiToast.tasks(`All ${totalTasks} tasks completed`, {
+        quip: "Queue cleared. Great momentum.",
+      });
+    } catch {
+      strobiToast.error("Couldn't complete all tasks");
+    }
+  }, [totalTasks, isAllCompleted, tasks, pendingTasks, updateTaskMutation]);
 
-  // =========================================================================
-  // MOBILE L2 PORTAL VIEW (When user clicks a Door Tile on mobile)
-  // =========================================================================
-  if (activePortal !== "none") {
-    return (
-      <div className="w-full max-w-xl mx-auto min-h-screen px-2.5 py-3 safe-top-pad space-y-4 pb-[calc(5.5rem+env(safe-area-inset-bottom))] select-none">
-        {/* L2 Portal Header with back button */}
-        <div className="flex items-center justify-between gap-2 p-2.5 bg-card border border-border rounded-2xl shadow-2xs">
+  const sortedTasks = useMemo(() => {
+    return [...tasks]
+      .filter((t) => {
+        if (statusFilter === "pending") return t.status !== "completed";
+        if (statusFilter === "completed") return t.status === "completed";
+        return true;
+      })
+      .sort((a, b) => {
+        const aDone = a.status === "completed" ? 1 : 0;
+        const bDone = b.status === "completed" ? 1 : 0;
+        if (aDone !== bDone) return aDone - bDone;
+        return (PRIORITY_ORDER[a.priority] ?? 2) - (PRIORITY_ORDER[b.priority] ?? 2);
+      });
+  }, [tasks, statusFilter]);
+
+  const prioPillClass = (p: TaskItem["priority"], isDone: boolean) => {
+    if (isDone) return "bg-[#F0ECE6] text-[#8E877E]";
+    if (p === "p1") return "bg-[#F2A79A] text-[#1B1917]";
+    if (p === "p2") return "bg-[#E6BA62] text-[#1B1917]";
+    if (p === "p3") return "bg-[#67C7E4] text-[#1B1917]";
+    return "bg-[#F0ECE6] text-[#57524C]";
+  };
+
+  const strobiState: StrobiState = isAllCompleted
+    ? "celebrate"
+    : p1UrgentTasks > 0
+    ? "focus"
+    : "idle";
+
+  return (
+    <div className="min-h-[100dvh] w-full bg-[var(--pastel-coral)] text-[#1B1917] pb-28 lg:pb-12">
+      <div className="mx-auto w-full max-w-[1040px] px-5 sm:px-8 pt-4 flex flex-col gap-6">
+        {/* Top Bar */}
+        <header className="flex items-center justify-between gap-3">
           <button
             type="button"
-            onClick={closeMobilePortal}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-muted hover:bg-muted/80 text-foreground text-xs font-heading font-black cursor-pointer transition-all active:scale-95 shadow-2xs"
+            onClick={() => {
+              soundFX.playPop();
+              router.push("/profile");
+            }}
+            aria-label="Open profile"
+            className="flex lg:hidden size-10 rounded-full bg-white items-center justify-center shadow-[0_2px_8px_rgba(23,21,19,0.06)] active:scale-95 transition-transform cursor-pointer overflow-hidden"
           >
-            <ArrowLeft className="size-4" />
-            <span>Tasks</span>
+            <StrobiCompanion
+              size={28}
+              state={strobiState}
+              gear="tasks"
+              variant="minimal"
+              interactive={false}
+            />
+          </button>
+          <div className="hidden lg:block" />
+
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => {
+                soundFX.playPop();
+                window.dispatchEvent(new CustomEvent("invictus:open-command-palette"));
+              }}
+              className="hidden lg:inline-flex items-center gap-2 h-10 px-4 rounded-full bg-white text-[#1B1917] font-mono text-[12px] font-medium hover:opacity-90 active:scale-95 transition-all cursor-pointer"
+            >
+              <Search className="size-3.5 text-[#57524C]" />
+              <span>⌘K Search</span>
+            </button>
+
+            <button
+              type="button"
+              aria-label="Boards and views"
+              onClick={() => {
+                soundFX.playPop();
+                setIsBoardsSheetOpen(true);
+              }}
+              className="size-10 rounded-full bg-white flex items-center justify-center shadow-[0_2px_8px_rgba(23,21,19,0.06)] active:scale-95 transition-transform cursor-pointer"
+            >
+              <MoreHorizontal className="size-5 text-[#1B1917] stroke-[2.2]" />
+            </button>
+          </div>
+        </header>
+
+        {/* Hero Heading + Live Strobi Sticker */}
+        <section className="flex items-start justify-between gap-4">
+          <div className="space-y-2 min-w-0">
+            <h1 className="font-heading text-[48px] sm:text-[56px] leading-[0.95] tracking-[-0.02em] text-[#1B1917]">
+              <span className="lg:hidden">Tasks</span>
+              <span className="hidden lg:inline">Tasks &amp; Projects</span>
+            </h1>
+            <div className="flex flex-wrap items-center gap-2 text-[13.5px] font-medium text-[#1B1917]/80">
+              <span className="size-2 rounded-full bg-[#1B1917]" aria-hidden="true" />
+              <span>
+                {completedTasks} of {totalTasks} completed ·{" "}
+                {p1UrgentTasks === 0 ? "All clear" : `${p1UrgentTasks} urgent`}
+              </span>
+              <span className="px-2.5 py-0.5 rounded-full bg-white font-mono text-[11.5px] font-semibold text-[#1B1917]">
+                {totalTasks} Total
+              </span>
+            </div>
+          </div>
+
+          <div className="rotate-6 shrink-0">
+            <StrobiCompanion
+              size={68}
+              state={strobiState}
+              gear="tasks"
+              title="Strobi — Tap for a focus nudge"
+            />
+          </div>
+        </section>
+
+        {/* Hero Stat Cards (2 on mobile, 3 on laptop) */}
+        <section className="grid grid-cols-2 lg:grid-cols-3 gap-3.5">
+          {/* Card 1: Velocity (Gold) */}
+          <button
+            type="button"
+            onClick={() => {
+              soundFX.playPop();
+              router.push("/tasks/kanban");
+            }}
+            className="relative rounded-[24px] bg-[var(--pastel-gold)] p-4 sm:p-5 text-left flex flex-col justify-between gap-4 transition-transform duration-150 hover:-translate-y-0.5 active:scale-[0.98] cursor-pointer"
+          >
+            <span className="absolute -top-3 right-2.5 size-10 rounded-full bg-white flex items-center justify-center shadow-[0_2px_8px_rgba(23,21,19,0.1)]">
+              <span className="size-8 rounded-full bg-[var(--pastel-mint)] flex items-center justify-center">
+                <Check className="size-4 text-[#1B1917] stroke-[2.8]" />
+              </span>
+            </span>
+            <div className="pr-8">
+              <p className="text-[16px] font-semibold text-[#1B1917] leading-tight">
+                <span className="lg:hidden">Resolved</span>
+                <span className="hidden lg:inline">Tasks velocity</span>
+              </p>
+              <p className="text-[12.5px] text-[#1B1917]/70 mt-0.5">
+                {completedTasks}/{totalTasks} resolved · {inProgressTasks} in progress
+              </p>
+            </div>
+            <div>
+              <p className="font-heading text-[36px] sm:text-[40px] leading-none text-[#1B1917] tabular-nums">
+                {velocityPct}%
+              </p>
+              <span className="text-[12.5px] text-[#1B1917]/70">
+                {totalTasks === 0 ? "queue is clear" : `${totalTasks - completedTasks} remaining`}
+              </span>
+            </div>
           </button>
 
-          <span className="font-heading font-black text-xs text-foreground uppercase tracking-wider">
-            {activePortal === "kanban" && "📋 Kanban Board"}
-            {activePortal === "matrix" && "🔥 Eisenhower Matrix"}
-            {activePortal === "projects" && "🎯 Project Deliverables"}
-            {activePortal === "archive" && "✅ Task History"}
-          </span>
-
-          <Button
-            size="sm"
+          {/* Card 2: Boards & views (White, laptop center) */}
+          <button
+            type="button"
             onClick={() => {
-              setTaskToEdit(null);
-              setIsCreateModalOpen(true);
+              soundFX.playPop();
+              setIsBoardsSheetOpen(true);
             }}
-            className="h-8 px-2.5 rounded-xl bg-[#CEF431] text-[#161514] font-heading font-black text-[11px] border border-[#CEF431] shadow-2xs cursor-pointer"
+            className="hidden lg:flex relative rounded-[24px] bg-white p-5 text-left flex-col justify-between gap-4 transition-transform duration-150 hover:-translate-y-0.5 active:scale-[0.98] cursor-pointer"
           >
-            <Plus className="size-3.5 stroke-[3]" />
-            <span>New</span>
-          </Button>
-        </div>
+            <span className="absolute -top-3 right-2.5 size-10 rounded-full bg-white flex items-center justify-center shadow-[0_2px_8px_rgba(23,21,19,0.1)]">
+              <span className="size-8 rounded-full bg-[var(--pastel-sky)] flex items-center justify-center">
+                <Kanban className="size-4 text-[#1B1917] stroke-[2.2]" />
+              </span>
+            </span>
+            <div className="pr-8">
+              <p className="text-[16px] font-semibold text-[#1B1917] leading-tight">Boards &amp; views</p>
+              <p className="text-[12.5px] text-[#57524C] mt-0.5">Kanban, Matrix &amp; Projects</p>
+            </div>
+            <div>
+              <p className="font-heading text-[40px] leading-none text-[#1B1917] tabular-nums">4</p>
+              <span className="text-[12.5px] text-[#57524C]">views ready</span>
+            </div>
+          </button>
 
-        {/* Portal Body */}
-        {activePortal === "kanban" && (
-          <TaskKanbanBoard
-            tasks={tasks}
-            onUpdateTask={(id, updates) => updateTaskMutation.mutate({ id, updates })}
-            onDeleteTask={handleDeleteTask}
-            onToggleSubtask={handleToggleSubtask}
-            onEditTask={handleEditTask}
-            onOpenCreateModal={() => {
-              setTaskToEdit(null);
-              setIsCreateModalOpen(true);
+          {/* Card 3: P1 Urgent (White on mobile, Sky on laptop) */}
+          <button
+            type="button"
+            onClick={() => {
+              soundFX.playPop();
+              router.push("/tasks/matrix");
             }}
-          />
-        )}
+            className="relative rounded-[24px] bg-white lg:bg-[var(--pastel-sky)] p-4 sm:p-5 text-left flex flex-col justify-between gap-4 transition-transform duration-150 hover:-translate-y-0.5 active:scale-[0.98] cursor-pointer"
+          >
+            <span className="absolute -top-3 right-2.5 size-10 rounded-full bg-white flex items-center justify-center shadow-[0_2px_8px_rgba(23,21,19,0.1)]">
+              <span className="size-8 rounded-full bg-[var(--pastel-coral)] flex items-center justify-center">
+                <Zap className="size-4 text-[#1B1917] stroke-[2.2]" />
+              </span>
+            </span>
+            <div className="pr-8">
+              <p className="text-[16px] font-semibold text-[#1B1917] leading-tight">P1 Urgent</p>
+              <p className="text-[12.5px] text-[#1B1917]/70 mt-0.5">
+                {p1UrgentTasks} tags active
+              </p>
+            </div>
+            <div>
+              <p className="font-heading text-[36px] sm:text-[40px] leading-none text-[#1B1917] tabular-nums">
+                {p1UrgentTasks}
+              </p>
+              <span className="text-[12.5px] text-[#1B1917]/70">prioritize ruthlessly</span>
+            </div>
+          </button>
+        </section>
 
-        {activePortal === "matrix" && (
-          <EisenhowerMatrixWidget
-            tasks={tasks}
-            onUpdateTask={(id, updates) => updateTaskMutation.mutate({ id, updates })}
-            onOpenCreateModal={() => {
-              setTaskToEdit(null);
-              setIsCreateModalOpen(true);
-            }}
-          />
-        )}
+        {/* Loading Skeleton OR Empty State OR Populated Task Stream */}
+        {isLoading ? (
+          <TasksLoadingSkeleton />
+        ) : tasks.length === 0 ? (
+          <section className="flex-1 flex flex-col items-center justify-center text-center py-10 sm:py-16 gap-5">
+            <div className="flex items-center justify-center gap-1.5">
+              <span className="size-14 rounded-[18px] bg-white ring-[4px] ring-white sticker-cut flex items-center justify-center -rotate-6 translate-y-1">
+                <ListChecks className="size-6 text-[#1B1917] stroke-[2.1]" />
+              </span>
+              <span className="relative z-10 size-16 rounded-[20px] bg-[var(--pastel-gold)] ring-[4px] ring-white sticker-cut flex items-center justify-center -translate-y-1">
+                <Zap className="size-7 text-[#1B1917] stroke-[2.1]" />
+              </span>
+              <span className="size-14 rounded-[18px] bg-[var(--pastel-sky)] ring-[4px] ring-white sticker-cut flex items-center justify-center rotate-6 translate-y-1">
+                <FolderKanban className="size-6 text-[#1B1917] stroke-[2.1]" />
+              </span>
+            </div>
 
-        {activePortal === "projects" && (
-          <div className="space-y-3">
-            <div className="p-4 rounded-2xl bg-card border border-border shadow-2xs space-y-3">
-              <h3 className="font-heading font-black text-sm text-foreground uppercase tracking-wider flex items-center gap-2">
-                <FolderKanban className="size-4 text-sky-500" /> Project Streams
-              </h3>
-              <div className="space-y-2.5">
-                {projectSummaries.map((p) => {
-                  const pct = p.total > 0 ? Math.round((p.completed / p.total) * 100) : 0;
+            <div className="space-y-1.5 max-w-sm">
+              <h2 className="font-heading text-[40px] sm:text-[48px] leading-[0.98] tracking-[-0.02em] text-[#1B1917]">
+                Queue is clear.
+              </h2>
+              <p className="text-[15px] text-[#1B1917]/75">
+                Capture your #1 priority for today to get into flow state.
+              </p>
+            </div>
+
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-2.5 w-full max-w-xs sm:max-w-none pt-1">
+              <button
+                type="button"
+                onClick={() => {
+                  soundFX.playPop();
+                  router.push("/tasks/new");
+                }}
+                className="h-13 sm:h-12 px-7 rounded-full bg-[#1B1917] text-[#FAF7F2] text-[14.5px] font-semibold inline-flex items-center justify-center gap-2 transition-transform active:scale-95 cursor-pointer"
+              >
+                <Plus className="size-4.5 stroke-[2.4]" />
+                <span>Capture first task</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  soundFX.playPop();
+                  router.push("/tasks/kanban");
+                }}
+                className="h-13 sm:h-12 px-7 rounded-full bg-white text-[#1B1917] text-[14.5px] font-semibold inline-flex items-center justify-center gap-2 transition-transform active:scale-95 cursor-pointer"
+              >
+                <Kanban className="size-4.5 stroke-[2.2]" />
+                <span>Kanban &amp; Matrix</span>
+              </button>
+            </div>
+          </section>
+        ) : (
+          <div className="space-y-4">
+            {/* Quick Capture Dock */}
+            <form
+              onSubmit={handleQuickTaskSubmit}
+              className="rounded-[24px] bg-white p-3.5 sm:p-4 flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 shadow-[0_2px_10px_rgba(23,21,19,0.04)]"
+            >
+              <input
+                type="text"
+                aria-label="New task title"
+                value={quickTitle}
+                onChange={(e) => setQuickTitle(e.target.value)}
+                placeholder="What needs to get done next?"
+                className="flex-1 h-11 rounded-full bg-[#F7F4EF] px-4 text-[14.5px] font-medium text-[#1B1917] placeholder:text-[#8E877E] outline-none"
+              />
+              <div className="flex items-center justify-between sm:justify-end gap-1.5 shrink-0">
+                <div className="flex items-center gap-1">
+                  {(["p1", "p2", "p3", "p4"] as const).map((p) => (
+                    <button
+                      key={p}
+                      type="button"
+                      onClick={() => {
+                        soundFX.playPop();
+                        setQuickPriority(p);
+                      }}
+                      className={cn(
+                        "h-8 px-2.5 rounded-full font-mono text-[11px] font-semibold uppercase cursor-pointer transition-colors",
+                        quickPriority === p
+                          ? "bg-[#1B1917] text-white"
+                          : "bg-[#F2EEE8] text-[#57524C] hover:bg-[#E7E1D8]"
+                      )}
+                    >
+                      {p}
+                    </button>
+                  ))}
+                </div>
+                <select
+                  aria-label="Task tag"
+                  value={quickTag}
+                  onChange={(e) => setQuickTag(e.target.value)}
+                  className="h-8 px-2.5 rounded-full bg-[#F2EEE8] font-mono text-[11px] font-semibold text-[#1B1917] outline-none cursor-pointer"
+                >
+                  <option value="Dev">#Dev</option>
+                  <option value="Study">#Study</option>
+                  <option value="Life">#Life</option>
+                  <option value="Work">#Work</option>
+                </select>
+                <button
+                  type="submit"
+                  disabled={!quickTitle.trim() || createTaskMutation.isPending}
+                  className="h-9 px-4 rounded-full bg-[#1B1917] text-white text-[13px] font-semibold disabled:opacity-40 cursor-pointer active:scale-95 transition-transform"
+                >
+                  Add
+                </button>
+              </div>
+            </form>
+
+            {/* Section Header + Pills */}
+            <div className="flex items-center justify-between gap-2 flex-wrap">
+              <h2 className="font-heading text-[22px] sm:text-[24px] leading-tight text-[#1B1917]">
+                Active queue
+              </h2>
+              <div className="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => router.push("/tasks/kanban")}
+                  className="h-9 px-3.5 rounded-full bg-white text-[#1B1917] text-[12.5px] font-semibold cursor-pointer"
+                >
+                  Kanban
+                </button>
+                <button
+                  type="button"
+                  onClick={() => router.push("/tasks/matrix")}
+                  className="h-9 px-3.5 rounded-full bg-white text-[#1B1917] text-[12.5px] font-semibold cursor-pointer hidden sm:inline-flex items-center"
+                >
+                  Matrix
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    soundFX.playPop();
+                    router.push("/tasks/new");
+                  }}
+                  className="h-9 px-3.5 rounded-full bg-[#1B1917] text-white text-[12.5px] font-semibold inline-flex items-center gap-1 cursor-pointer"
+                >
+                  <Plus className="size-3.5 stroke-[2.5]" />
+                  <span>Task</span>
+                </button>
+              </div>
+            </div>
+
+            {/* Filter Pills (All / Due / Done) + Bulk Check All */}
+            <div className="flex items-center justify-between gap-2 flex-wrap">
+              <div className="inline-flex items-center gap-1 p-1 rounded-full bg-white/55">
+                {(
+                  [
+                    { id: "all", label: "All", count: totalTasks },
+                    { id: "pending", label: "Due", count: pendingTasks.length },
+                    { id: "completed", label: "Done", count: completedTasks },
+                  ] as const
+                ).map((tab) => {
+                  const active = statusFilter === tab.id;
+                  return (
+                    <button
+                      key={tab.id}
+                      type="button"
+                      onClick={() => {
+                        soundFX.playPop();
+                        setStatusFilter(tab.id);
+                      }}
+                      className={cn(
+                        "h-8 px-3 rounded-full text-[12px] font-semibold transition-all cursor-pointer inline-flex items-center gap-1",
+                        active
+                          ? "bg-[#1B1917] text-[#FAF7F2]"
+                          : "text-[#1B1917]/70 hover:text-[#1B1917]"
+                      )}
+                    >
+                      <span>{tab.label}</span>
+                      <span className="font-mono text-[11px] opacity-80 tabular-nums">
+                        {tab.count}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              <button
+                type="button"
+                onClick={handleCheckAll}
+                className="h-8 px-3 rounded-full bg-white/75 hover:bg-white text-[#1B1917] text-[12px] font-semibold inline-flex items-center gap-1.5 active:scale-95 transition-all cursor-pointer"
+              >
+                <CheckCheck className="size-3.5" />
+                <span>{isAllCompleted ? "Reopen all" : "Check all"}</span>
+              </button>
+            </div>
+
+            {/* Filtered Empty State */}
+            {sortedTasks.length === 0 ? (
+              <div className="rounded-[24px] bg-white/80 p-7 text-center space-y-2">
+                <Target className="size-6 text-[#6F6A62] mx-auto" />
+                <p className="text-[14px] font-medium text-[#1B1917]">
+                  {statusFilter === "pending"
+                    ? "All caught up! Nothing left due."
+                    : "No completed tasks yet."}
+                </p>
+                <button
+                  type="button"
+                  onClick={() => setStatusFilter("all")}
+                  className="text-[12.5px] font-semibold text-[#1B1917] underline underline-offset-2 cursor-pointer"
+                >
+                  Show all tasks
+                </button>
+              </div>
+            ) : (
+              /* Split-Interactive Task Cards: Circle toggles done, Body opens /tasks/[taskId] */
+              <div className="flex flex-col gap-2.5 lg:grid lg:grid-cols-2 lg:gap-3">
+                {sortedTasks.map((task) => {
+                  const isDone = task.status === "completed";
                   return (
                     <div
-                      key={p.name}
-                      className="p-3 rounded-xl bg-muted/40 border border-border/60 space-y-1.5"
+                      key={task.id}
+                      className={cn(
+                        "rounded-[22px] px-4 py-3.5 flex items-center justify-between gap-3 transition-all",
+                        isDone
+                          ? "bg-white/65"
+                          : "bg-white shadow-[0_2px_8px_rgba(23,21,19,0.04)]"
+                      )}
                     >
-                      <div className="flex items-center justify-between text-xs font-bold">
-                        <span className="text-foreground">#{p.name}</span>
-                        <span className="font-mono text-muted-foreground">
-                          {p.completed}/{p.total} ({pct}%)
+                      <button
+                        type="button"
+                        aria-label={isDone ? `Mark "${task.title}" incomplete` : `Complete "${task.title}"`}
+                        onClick={() => handleToggleTask(task)}
+                        className={cn(
+                          "size-7 rounded-full flex items-center justify-center shrink-0 cursor-pointer transition-all active:scale-90",
+                          isDone
+                            ? "bg-[#1B1917] text-white"
+                            : "border-2 border-[#1B1917]/30 hover:border-[#1B1917]"
+                        )}
+                      >
+                        {isDone && <Check className="size-3.5 stroke-[2.8]" />}
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={() => {
+                          soundFX.playPop();
+                          router.push(`/tasks/${task.id}`);
+                        }}
+                        className="min-w-0 flex-1 flex items-center justify-between gap-2.5 text-left cursor-pointer group"
+                      >
+                        <span className="min-w-0">
+                          <span
+                            className={cn(
+                              "block text-[15.5px] font-semibold leading-tight truncate",
+                              isDone ? "text-[#57524C] line-through" : "text-[#1B1917]"
+                            )}
+                          >
+                            {task.title}
+                          </span>
+                          <span className="block text-[12.5px] text-[#57524C] mt-0.5 truncate">
+                            #{task.projectTag || "General"} ·{" "}
+                            {task.status === "in_progress"
+                              ? "In progress"
+                              : isDone
+                              ? "Done"
+                              : "To do"}
+                          </span>
                         </span>
-                      </div>
-                      <div className="w-full h-2 rounded-full bg-muted overflow-hidden">
-                        <div
-                          style={{ width: `${pct}%` }}
-                          className={cn("h-full rounded-full transition-all duration-500", p.color || "bg-sky-500")}
-                        />
-                      </div>
+
+                        <span className="flex items-center gap-1.5 shrink-0">
+                          <span
+                            className={cn(
+                              "px-2.5 py-0.5 rounded-full font-mono text-[11px] font-semibold uppercase",
+                              prioPillClass(task.priority, isDone)
+                            )}
+                          >
+                            {task.priority}
+                          </span>
+                          <ChevronRight className="size-4 text-[#A39D94] group-hover:text-[#1B1917] transition-colors" />
+                        </span>
+                      </button>
                     </div>
                   );
                 })}
               </div>
-            </div>
-
-            <TasksPrimaryList
-              tasks={tasks}
-              onUpdateTask={(id, updates) => updateTaskMutation.mutate({ id, updates })}
-              onDeleteTask={handleDeleteTask}
-              onToggleSubtask={handleToggleSubtask}
-              onEditTask={handleEditTask}
-              showAllByDefault={true}
-            />
+            )}
           </div>
         )}
-
-        {activePortal === "archive" && (
-          <div className="space-y-3">
-            <div className="p-3.5 rounded-2xl bg-card border border-border shadow-2xs">
-              <span className="font-heading font-black text-xs uppercase tracking-wider text-muted-foreground">
-                Archived & Completed ({completedTasks})
-              </span>
-            </div>
-            <TasksPrimaryList
-              tasks={tasks.filter((t) => t.status === "completed")}
-              onUpdateTask={(id, updates) => updateTaskMutation.mutate({ id, updates })}
-              onDeleteTask={handleDeleteTask}
-              onToggleSubtask={handleToggleSubtask}
-              onEditTask={handleEditTask}
-              showAllByDefault={true}
-            />
-          </div>
-        )}
-
-        {/* Modals */}
-        <NewTaskModal
-          open={isCreateModalOpen}
-          onOpenChange={setIsCreateModalOpen}
-          taskToEdit={taskToEdit}
-          onSubmit={handleCreateOrUpdateTask}
-        />
-        <DeleteConfirmationModal
-          open={!!taskToDeleteId}
-          onOpenChange={(open) => !open && setTaskToDeleteId(null)}
-          onConfirm={confirmDelete}
-          title="Delete Task"
-          description="Are you sure you want to delete this task? This action cannot be undone."
-        />
-      </div>
-    );
-  }
-
-  // =========================================================================
-  // MAIN VIEW: UNIFIED STUDIO COCKPIT FLOW
-  // =========================================================================
-  return (
-    <div className="w-full max-w-xl lg:max-w-4xl xl:max-w-5xl mx-auto px-2 sm:px-4 py-2 sm:py-4 space-y-3 sm:space-y-4 pb-[calc(5.5rem+env(safe-area-inset-bottom))] select-none overflow-x-hidden">
-      {/* ================= SLOT 1: UNIFIED APP BAR ================= */}
-      <div className="-mx-2 -mt-2 sm:-mx-4 sm:-mt-4">
-        <MobileAppBar
-          title="Tasks"
-          dueCount={p1UrgentTasks}
-          dateShortLabel={`${completedTasks}/${totalTasks}`}
-          onCheckAllDue={() => {
-            soundFX.playPop();
-            soundFX.vibrate(25);
-            // Mark all pending tasks as completed
-            tasks.forEach((t) => {
-              if (t.status !== "completed") {
-                updateTaskMutation.mutate({
-                  id: t.id,
-                  updates: { status: "completed", completedAt: new Date().toISOString() },
-                });
-              }
-            });
-          }}
-          isAllDueCompleted={totalTasks > 0 && completedTasks === totalTasks}
-        />
       </div>
 
-      {/* ================= UNIFIED STUDIO FLOW (Universal Mobile & Desktop) ================= */}
-      <div className="space-y-3 sm:space-y-4">
-        {/* SLOT 3: BORDERLESS HERO CAROUSEL */}
-        <TasksHeroPager
-          completedCount={completedTasks}
-          totalCount={totalTasks}
-          p1UrgentCount={p1UrgentTasks}
-          p2ScheduleCount={p2ScheduleTasks}
-          inProgressCount={inProgressTasks}
-          projects={projectSummaries}
-          strobiState={
-            p1UrgentTasks > 0
-              ? "focus"
-              : totalTasks > 0 && completedTasks === totalTasks
-              ? "celebrate"
-              : "idle"
-          }
-          onOpenNewTask={() => {
-            setTaskToEdit(null);
-            setIsCreateModalOpen(true);
-          }}
-        />
-
-        {/* SLOT 4: DOOR TILE ROW (Universal 4 Tiles to Dedicated Subpages) */}
-        <TasksDoorTileRow
-          totalCount={totalTasks}
-          completedCount={completedTasks}
-          p1UrgentCount={p1UrgentTasks}
-          projectsCount={projectSummaries.length}
-          onOpenKanban={() => router.push("/tasks/kanban")}
-          onOpenMatrix={() => router.push("/tasks/matrix")}
-          onOpenProjects={() => router.push("/tasks/projects")}
-          onOpenArchive={() => router.push("/tasks/archive")}
-        />
-
-        {/* RAPID INLINE TASK DOCK (Studio-Grade Linear style) */}
-        <div className="p-3 sm:p-4 rounded-2xl bg-card border border-border space-y-2.5">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-heading font-bold text-muted-foreground flex items-center gap-1.5">
-              <Sparkles className="size-3.5 text-amber-500" /> Rapid Task Dock
-            </span>
-            <span className="text-[11px] font-mono text-muted-foreground">↵ Enter to add</span>
-          </div>
-
-          <form onSubmit={handleQuickTaskSubmit} className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
-            <input
-              type="text"
-              aria-label="New task title"
-              value={quickTitle}
-              onChange={(e) => setQuickTitle(e.target.value)}
-              placeholder="What needs to get done next?"
-              className="flex-1 bg-[#FAF8F5] dark:bg-[#141312] rounded-xl px-3.5 py-2 text-xs font-semibold text-foreground border border-[#161514]/15 dark:border-[#2A2724] placeholder:text-muted-foreground focus:outline-none focus-visible:ring-2 focus-visible:ring-[#161514] dark:focus-visible:ring-[#CEF431] transition-colors"
-            />
-
-            <div className="flex items-center justify-between sm:justify-start gap-1.5 shrink-0">
-              <div className="flex items-center gap-1">
-                {(["p1", "p2", "p3", "p4"] as const).map((prio) => (
-                  <button
-                    key={prio}
-                    type="button"
-                    onClick={() => {
-                      soundFX.playPop();
-                      setQuickPriority(prio);
-                    }}
-                    className={cn(
-                      "px-2.5 py-1 rounded-lg text-[11px] font-mono font-bold border cursor-pointer transition-all uppercase",
-                      quickPriority === prio
-                        ? "bg-[#161514] text-[#CEF431] dark:bg-[#CEF431] dark:text-[#161514] border-[#161514] dark:border-[#CEF431]"
-                        : "bg-secondary text-muted-foreground border-border hover:bg-muted/80"
-                    )}
-                  >
-                    {prio}
-                  </button>
-                ))}
-              </div>
-
-              <select
-                aria-label="Task tag"
-                value={quickTag}
-                onChange={(e) => setQuickTag(e.target.value)}
-                className="h-8 px-2 text-[11px] font-mono font-bold bg-[#FAF8F5] dark:bg-[#252220] border border-[#161514]/15 dark:border-[#2A2724] rounded-lg text-foreground focus:outline-none focus-visible:ring-2 focus-visible:ring-[#161514] dark:focus-visible:ring-[#CEF431] cursor-pointer"
-              >
-                <option value="Dev">#Dev</option>
-                <option value="Study">#Study</option>
-                <option value="Life">#Life</option>
-                <option value="Work">#Work</option>
-              </select>
-
+      {/* Boards & Views Bottom Sheet */}
+      <BottomSheet
+        open={isBoardsSheetOpen}
+        onOpenChange={setIsBoardsSheetOpen}
+        title="Boards & views"
+      >
+        <div className="divide-y divide-[#F0ECE6] py-1">
+          {[
+            { label: "Kanban board", sub: "To Do, Doing, Review & Done", icon: Kanban, bg: "bg-[var(--pastel-gold)]", href: "/tasks/kanban" },
+            { label: "Priority matrix", sub: "Eisenhower urgency vs impact", icon: Grid2x2, bg: "bg-[var(--pastel-coral)]", href: "/tasks/matrix" },
+            { label: "Project streams", sub: "Group deliverables by tag", icon: FolderKanban, bg: "bg-[var(--pastel-sky)]", href: "/tasks/projects" },
+            { label: "Completed archive", sub: `${completedTasks} finished tasks`, icon: Archive, bg: "bg-[var(--pastel-mint)]", href: "/tasks/archive" },
+          ].map((item) => {
+            const Icon = item.icon;
+            return (
               <button
-                type="submit"
-                disabled={!quickTitle.trim()}
-                className="h-8 px-3 rounded-lg bg-[#CEF431] hover:bg-[#bce028] text-[#161514] text-xs font-heading font-black border-2 border-[#161514] shadow-[1.5px_1.5px_0px_0px_#161514] active:translate-x-0.5 active:translate-y-0.5 active:shadow-none cursor-pointer disabled:opacity-40 transition-all flex items-center gap-1"
+                key={item.label}
+                type="button"
+                onClick={() => {
+                  soundFX.playPop();
+                  setIsBoardsSheetOpen(false);
+                  router.push(item.href);
+                }}
+                className="w-full py-3.5 flex items-center justify-between gap-3 text-left cursor-pointer hover:opacity-80"
               >
-                <Send className="size-3 stroke-[2.5]" />
-                <span>Add</span>
+                <span className="flex items-center gap-3">
+                  <span className={cn("size-10 rounded-full flex items-center justify-center shrink-0", item.bg)}>
+                    <Icon className="size-4.5 text-[#1B1917] stroke-[2.2]" />
+                  </span>
+                  <span>
+                    <span className="block text-[15px] font-semibold text-[#1B1917]">{item.label}</span>
+                    <span className="block text-[12.5px] text-[#57524C] mt-0.5">{item.sub}</span>
+                  </span>
+                </span>
+                <ChevronRight className="size-4.5 text-[#A39D94]" />
               </button>
-            </div>
-          </form>
+            );
+          })}
         </div>
-
-        {/* SLOT 5: PRIMARY TASK CHECKLIST */}
-        <TasksPrimaryList
-          tasks={tasks}
-          onUpdateTask={(id, updates) => updateTaskMutation.mutate({ id, updates })}
-          onDeleteTask={handleDeleteTask}
-          onToggleSubtask={handleToggleSubtask}
-          onEditTask={handleEditTask}
-          onOpenCreateModal={() => {
-            setTaskToEdit(null);
-            setIsCreateModalOpen(true);
-          }}
-          showAllByDefault={false}
-        />
-      </div>
-
-      {/* Task Creation & Editing Modal */}
-      <NewTaskModal
-        open={isCreateModalOpen}
-        onOpenChange={setIsCreateModalOpen}
-        taskToEdit={taskToEdit}
-        onSubmit={handleCreateOrUpdateTask}
-      />
-
-      {/* Delete Confirmation Modal */}
-      <DeleteConfirmationModal
-        open={!!taskToDeleteId}
-        onOpenChange={(open) => !open && setTaskToDeleteId(null)}
-        onConfirm={confirmDelete}
-        title="Delete Task"
-        description="Are you sure you want to delete this task? This action cannot be undone."
-      />
+      </BottomSheet>
     </div>
+  );
+}
+
+export default function TasksPage() {
+  return (
+    <Suspense fallback={<div className="min-h-[100dvh] w-full bg-[var(--pastel-coral)]" />}>
+      <TasksPageContent />
+    </Suspense>
   );
 }

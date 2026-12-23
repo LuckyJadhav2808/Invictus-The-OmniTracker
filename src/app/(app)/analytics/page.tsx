@@ -1,387 +1,328 @@
 "use client";
 
-import { useState, useEffect, useMemo } from "react";
-import Link from "next/link";
+import { useState, useMemo, Suspense } from "react";
+import { useRouter } from "next/navigation";
+import { ArrowLeft, BarChart2, Flame, ArrowRight, Loader2 } from "lucide-react";
 import { useHabits, useStreaks } from "@/lib/queries/goals";
 import { useCategories, useTransactions } from "@/lib/queries/money";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Calendar, Wallet, Flame, Trophy, BarChart2 } from "lucide-react";
-import { format } from "date-fns";
-import { BarChart, Bar, XAxis, YAxis, ResponsiveContainer, Tooltip, Legend, PieChart, Pie, Cell } from "recharts";
-import { useUIStore } from "@/store/ui-store";
-import { YearlyActivityMatrix } from "@/components/profile/YearlyActivityMatrix";
 import { useAuth } from "@/components/shared/AuthProvider";
-import { MobileAppBar } from "@/components/mobile/MobileAppBar";
+import { getCurrencySymbol } from "@/lib/utils/currency";
+import { StrobiCompanion } from "@/components/mascot/StrobiCompanion";
+import { useMascotStore } from "@/store/mascot-store";
+import { YearlyActivityMatrix } from "@/components/profile/YearlyActivityMatrix";
+import { soundFX } from "@/components/shared/SoundFX";
+import { cn } from "@/lib/utils";
+import {
+  ResponsiveContainer,
+  BarChart,
+  Bar,
+  XAxis,
+  YAxis,
+  Tooltip,
+  PieChart,
+  Pie,
+  Cell,
+} from "recharts";
 
-// Custom Tactile Neobrutalist Chart Tooltip
-function NeobrutalistTooltip({ active, payload, label, unit = "" }: any) {
-  if (!active || !payload || !payload.length) return null;
-  return (
-    <div className="bg-[#FAF8F5] dark:bg-[#1C1A18] border-2 border-[#161514] dark:border-[#383531] rounded-xl p-2.5 shadow-[3px_3px_0px_#161514] dark:shadow-[3px_3px_0px_#000000] text-xs font-heading space-y-1.5 z-40 select-none min-w-[120px]">
-      {label && (
-        <p className="font-heading font-black text-[#161514] dark:text-[#FAF8F5] text-[11px] uppercase tracking-wider border-b-2 border-[#161514]/15 dark:border-[#FAF8F5]/15 pb-1">
-          {label}
-        </p>
-      )}
-      <div className="space-y-1">
-        {payload.map((item: any, idx: number) => {
-          const color = item.color || item.fill || item.stroke || "#161514";
-          return (
-            <div key={idx} className="flex items-center justify-between gap-3 text-[11px] font-bold">
-              <span className="flex items-center gap-1.5 text-[#161514] dark:text-[#FAF8F5]">
-                <span className="size-2 rounded-full border border-[#161514] dark:border-[#383531] shrink-0" style={{ backgroundColor: color }} />
-                <span>{item.name}:</span>
-              </span>
-              <span className="font-mono font-black text-[#161514] dark:text-[#FAF8F5]">
-                {item.value}
-                {unit}
-              </span>
-            </div>
-          );
-        })}
-      </div>
-    </div>
-  );
-}
+const PIE_COLORS = ["#67C7E4", "#F2A79A", "#E6BA62", "#8FD1A2", "#C5B4E3", "#EFA8C4"];
 
-export default function AnalyticsHubPage() {
+function AnalyticsHubContent() {
+  const router = useRouter();
   const { user } = useAuth();
-  const { activeTracker } = useUIStore();
-  const [activeTab, setActiveTab] = useState(activeTracker === "life" ? "goals" : activeTracker);
-  const [currency, setCurrency] = useState("INR");
+  const currencySymbol = getCurrencySymbol(user?.currency || "INR");
+  const storeColor = useMascotStore((s) => s.colorTheme);
+  const storeExpr = useMascotStore((s) => s.expression);
 
-  // Load currency preferences
-  useEffect(() => {
-    if (user?.currency) {
-      setCurrency(user.currency);
-    } else if (typeof window !== "undefined") {
-      const profileStr = localStorage.getItem("invictus_user_profile");
-      if (profileStr) {
-        try {
-          const profile = JSON.parse(profileStr);
-          if (profile.currency) setCurrency(profile.currency);
-        } catch {
-          // ignore
-        }
-      }
-    }
-  }, [user]);
-
-  const currencySymbol = useMemo(() => {
-    switch (currency) {
-      case "USD": return "$";
-      case "EUR": return "€";
-      case "GBP": return "£";
-      case "JPY": return "¥";
-      default: return "₹";
-    }
-  }, [currency]);
-
-  // Synchronize tab when space is toggled
-  useEffect(() => {
-    setActiveTab(activeTracker === "life" ? "goals" : activeTracker);
-  }, [activeTracker]);
-
-  // Load All Data
   const { data: habits = [] } = useHabits();
   const { data: streaks = {} } = useStreaks();
   const { data: categories = [] } = useCategories();
   const { data: transactions = [] } = useTransactions();
 
-  // --- GOALS ANALYTICS ---
-  const activeHabits = habits.filter((h) => !h.archived);
-  const totalHabits = activeHabits.length;
+  const [activeTab, setActiveTab] = useState<"goals" | "money" | "matrix">("goals");
 
-  // Streak details
-  const maxStreak = Object.values(streaks).reduce((max, s) => Math.max(max, s.currentStreak), 0);
-  const longestStreakOverall = Object.values(streaks).reduce((max, s) => Math.max(max, s.longestStreak), 0);
+  const streakValues = Object.values(streaks);
+  const activeStreak = streakValues.reduce((m, s) => Math.max(m, s?.currentStreak || 0), 0);
+  const recordStreak = streakValues.reduce((m, s) => Math.max(m, s?.longestStreak || 0), 0);
 
-  const habitsChartData = activeHabits.map((h) => {
-    const streak = streaks[h.id];
-    return {
-      name: h.title,
-      Streak: streak?.currentStreak || 0,
-      Record: streak?.longestStreak || 0,
-    };
-  });
+  const totalIncome = transactions
+    .filter((t) => t.type === "income")
+    .reduce((s, t) => s + Number(t.amount || 0), 0);
+  const totalSpent = transactions
+    .filter((t) => t.type === "expense")
+    .reduce((s, t) => s + Number(t.amount || 0), 0);
+  const netSavings = Math.max(0, totalIncome - totalSpent);
 
-  // --- MONEY ANALYTICS ---
-  const currentMonthStr = format(new Date(), "yyyy-MM");
-  const totalIncome = transactions.filter((t) => t.type === "income").reduce((sum, t) => sum + t.amount, 0);
-  const totalExpense = transactions.filter((t) => t.type === "expense").reduce((sum, t) => sum + t.amount, 0);
-  const netBalance = totalIncome - totalExpense;
+  const habitChartData = useMemo(() => {
+    return habits.slice(0, 6).map((h) => ({
+      name: h.title.slice(0, 10),
+      streak: streaks[h.id]?.currentStreak || 0,
+    }));
+  }, [habits, streaks]);
 
-  const colorMap: Record<string, string> = {
-    amber: "#F5B942",
-    orange: "#F0824A",
-    mint: "#7CC3A2",
-    lavender: "#C9BEEA",
-    coral: "#F2A6A0",
-  };
-
-  const expensePieData = categories
-    .filter((c) => c.type === "expense")
-    .map((c) => ({
-      name: c.name,
-      value: transactions
-        .filter((t) => t.categoryId === c.id && t.type === "expense" && t.date.startsWith(currentMonthStr))
-        .reduce((sum, t) => sum + t.amount, 0),
-      color: colorMap[c.color] || "#F5B942",
-    }))
-    .filter((d) => d.value > 0);
-
-  const moneyBarData = [
-    { name: "Financial comparison", Income: totalIncome, Expense: totalExpense },
-  ];
+  const categoryChartData = useMemo(() => {
+    const map = new Map<string, number>();
+    transactions
+      .filter((t) => t.type === "expense")
+      .forEach((t) => {
+        map.set(t.categoryId, (map.get(t.categoryId) || 0) + Number(t.amount || 0));
+      });
+    return Array.from(map.entries())
+      .map(([catId, value]) => ({
+        name: categories.find((c) => c.id === catId)?.name || "Other",
+        value: Math.round(value),
+      }))
+      .sort((a, b) => b.value - a.value)
+      .slice(0, 6);
+  }, [transactions, categories]);
 
   return (
-    <div className="w-full max-w-xl lg:max-w-5xl xl:max-w-6xl mx-auto px-2 sm:px-4 py-2 sm:py-4 space-y-4 pb-[calc(5.5rem+env(safe-area-inset-bottom))] select-none">
-      {/* Universal Top App Bar */}
-      <div className="-mx-2 -mt-2 sm:-mx-4 sm:-mt-4">
-        <MobileAppBar title="Analytics Hub" showDynamicIsland={true} />
-      </div>
+    <div className="min-h-[100dvh] w-full bg-[var(--pastel-lavender)] text-[#1B1917] pb-28 lg:pb-12">
+      <div className="mx-auto w-full max-w-[1040px] px-5 sm:px-8 pt-4 flex flex-col gap-6">
+        {/* Top Bar */}
+        <header className="flex items-center justify-between">
+          <button
+            type="button"
+            onClick={() => {
+              soundFX.playPop();
+              router.push("/today");
+            }}
+            className="h-10 px-4 rounded-full bg-white text-[#1B1917] text-[13.5px] font-semibold inline-flex items-center gap-2 shadow-[0_2px_8px_rgba(23,21,19,0.06)] active:scale-95 transition-transform cursor-pointer"
+          >
+            <ArrowLeft className="size-4 stroke-[2.3]" />
+            <span className="hidden sm:inline">Back to Today Overview</span>
+            <span className="sm:hidden">Today</span>
+          </button>
 
-      <div className="space-y-4">
-        {/* Clean Neobrutalist Analytics Header Card */}
-        <div className="neo-card p-5 bg-white dark:bg-[#1C1A18] border-2 border-[#161514] dark:border-[#383531] shadow-[4px_4px_0px_0px_#161514] dark:shadow-[4px_4px_0px_0px_#000000] rounded-3xl flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div className="space-y-1">
-            <div className="flex items-center gap-2">
-              <span className="text-[10px] font-heading font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full border-2 border-[#161514] dark:border-[#383531] bg-[#7DD3FC] dark:bg-[#0284C7] text-[#161514] dark:text-white shadow-[1.5px_1.5px_0px_0px_#161514] dark:shadow-[1.5px_1.5px_0px_0px_#000000] flex items-center gap-1">
-                <BarChart2 className="size-3 stroke-[2.5]" />
-                <span>Analytics & Insights</span>
-              </span>
+          <span className="lg:hidden size-10 rounded-full bg-white flex items-center justify-center shadow-[0_2px_8px_rgba(23,21,19,0.06)]">
+            <BarChart2 className="size-4.5 text-[#1B1917]" />
+          </span>
+        </header>
+
+        {/* Hero Heading + Tab Switcher */}
+        <section className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+          <div className="flex items-start justify-between gap-3">
+            <div className="space-y-1.5">
+              <h1 className="font-heading text-[44px] sm:text-[56px] leading-[0.95] tracking-[-0.02em] text-[#1B1917]">
+                <span className="lg:hidden">Life Momentum</span>
+                <span className="hidden lg:inline">Life Momentum Hub</span>
+              </h1>
+              <p className="text-[13.5px] font-mono font-medium text-[#1B1917]/75 flex items-center gap-2">
+                <span className="size-2 rounded-full bg-[#1B1917]" aria-hidden="true" />
+                <span>Habits {habits.length} · Savings {currencySymbol}{Math.round(netSavings).toLocaleString("en-IN")}</span>
+              </p>
             </div>
-            <h1 className="text-xl sm:text-2xl font-heading font-black text-[#161514] dark:text-[#FAF8F5] tracking-tight">
-              Life Momentum Hub
-            </h1>
-            <p className="text-xs font-medium text-[#161514]/70 dark:text-[#FAF8F5]/70 max-w-lg">
-              Cross-module tracking metrics, habit consistency, and financial performance.
-            </p>
+            <div className="lg:hidden rotate-6 shrink-0">
+              <StrobiCompanion
+                size={52}
+                gear="none"
+                showGear={false}
+                showAura={false}
+                colorTheme={storeColor}
+                expression={storeExpr}
+                interactive={false}
+              />
+            </div>
           </div>
 
-          {/* Quick Metrics */}
-          <div className="flex flex-wrap items-center gap-2 sm:gap-3">
-            <div className="px-3 py-2 rounded-xl border border-border bg-card text-center min-w-[74px]">
-              <span className="text-[11px] font-heading font-bold text-muted-foreground block leading-tight">Habits</span>
-              <span className="text-sm font-heading font-black tabular-nums text-foreground">{totalHabits}</span>
-            </div>
-            <div className="px-3 py-2 rounded-xl border border-emerald-500/25 bg-emerald-50 dark:bg-emerald-950/35 text-center min-w-[74px]">
-              <span className="text-[11px] font-heading font-bold text-emerald-800 dark:text-emerald-300 block leading-tight">Savings</span>
-              <span className="text-sm font-heading font-black tabular-nums text-emerald-950 dark:text-emerald-200 flex items-center justify-center gap-1">
-                <Wallet className="size-3 text-emerald-700 dark:text-emerald-400" />
-                {currencySymbol}{netBalance.toLocaleString()}
-              </span>
-            </div>
+          <div className="grid grid-cols-3 rounded-full bg-white p-1 lg:w-[280px]">
+            {(["goals", "money", "matrix"] as const).map((tab) => (
+              <button
+                key={tab}
+                type="button"
+                onClick={() => {
+                  soundFX.playPop();
+                  setActiveTab(tab);
+                }}
+                className={cn(
+                  "h-9 rounded-full text-[13px] font-semibold capitalize cursor-pointer transition-colors",
+                  activeTab === tab ? "bg-[#1B1917] text-white" : "text-[#57524C] hover:text-[#1B1917]"
+                )}
+              >
+                {tab}
+              </button>
+            ))}
           </div>
-        </div>
+        </section>
 
-        {/* Tab Controls */}
-        <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-          <TabsList className="bg-secondary rounded-full p-1 flex w-full max-w-[460px] mb-6 gap-1 overflow-x-auto no-scrollbar">
-            <TabsTrigger
-              value="goals"
-              className="flex-1 min-h-[36px] rounded-full text-xs font-heading font-bold px-3 transition-all cursor-pointer text-muted-foreground data-[state=active]:bg-[#161514] dark:data-[state=active]:bg-[#CEF431] data-[state=active]:text-[#CEF431] dark:data-[state=active]:text-[#161514] flex items-center justify-center gap-1.5"
-            >
-              <Flame className="size-3.5" />
-              <span>Goals</span>
-            </TabsTrigger>
-            <TabsTrigger
-              value="money"
-              className="flex-1 min-h-[36px] rounded-full text-xs font-heading font-bold px-3 transition-all cursor-pointer text-muted-foreground data-[state=active]:bg-[#161514] dark:data-[state=active]:bg-[#CEF431] data-[state=active]:text-[#CEF431] dark:data-[state=active]:text-[#161514] flex items-center justify-center gap-1.5"
-            >
-              <Wallet className="size-3.5" />
-              <span>Money</span>
-            </TabsTrigger>
-            <TabsTrigger
-              value="matrix"
-              className="flex-1 min-h-[36px] rounded-full text-xs font-heading font-bold px-3 transition-all cursor-pointer text-muted-foreground data-[state=active]:bg-[#CEF431] data-[state=active]:text-[#161514] flex items-center justify-center gap-1.5"
-            >
-              <Calendar className="size-3.5" />
-              <span>Matrix</span>
-            </TabsTrigger>
-          </TabsList>
-
-          {/* Goals Tab */}
-          <TabsContent id="goals-analytics" value="goals" className="space-y-6 scroll-mt-24">
-            <div className="neo-card p-5 sm:p-6">
-              <div className="grid grid-cols-3 gap-4 sm:gap-6">
-                <div className="min-w-0">
-                  <div className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
-                    <Flame className="size-3.5 text-amber-500 shrink-0" />
-                    <span>Active Streak</span>
-                  </div>
-                  <p className="text-2xl sm:text-[28px] font-black tabular-nums text-foreground mt-1 font-heading leading-none">
-                    {maxStreak}<span className="text-sm font-semibold text-muted-foreground ml-1">d</span>
-                  </p>
-                </div>
-
-                <div className="min-w-0">
-                  <div className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
-                    <Trophy className="size-3.5 text-[#03D26F] shrink-0" />
-                    <span>Record Streak</span>
-                  </div>
-                  <p className="text-2xl sm:text-[28px] font-black tabular-nums text-foreground mt-1 font-heading leading-none">
-                    {longestStreakOverall}<span className="text-sm font-semibold text-muted-foreground ml-1">d</span>
-                  </p>
-                </div>
-
-                <div className="min-w-0">
-                  <div className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
-                    <Calendar className="size-3.5 text-[#C084FC] shrink-0" />
-                    <span>Active Habits</span>
-                  </div>
-                  <p className="text-2xl sm:text-[28px] font-black tabular-nums text-foreground mt-1 font-heading leading-none">
-                    {totalHabits}
-                  </p>
-                </div>
-              </div>
+        {/* Stat Trio */}
+        {activeTab === "money" ? (
+          <section className="grid grid-cols-3 gap-3">
+            <div className="rounded-[24px] bg-white p-4 sm:p-5">
+              <p className="text-[12.5px] font-medium text-[#57524C]">Income</p>
+              <p className="font-heading text-[28px] sm:text-[38px] leading-none text-[#167A45] mt-1 tabular-nums">
+                {currencySymbol}{Math.round(totalIncome).toLocaleString("en-IN")}
+              </p>
             </div>
-
-            {habitsChartData.length > 0 ? (
-              <div className="neo-card p-5 sm:p-6 space-y-4">
-                <h3 className="font-black text-xs sm:text-sm text-[#161514] dark:text-[#FAF8F5] uppercase tracking-wider font-heading">
-                  Streaks comparison per habit
-                </h3>
-                <div className="h-64 w-full">
-                  <ResponsiveContainer width="100%" height="100%">
-                    <BarChart data={habitsChartData} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
-                      <XAxis dataKey="name" stroke="#888888" fontSize={11} fontWeight={700} tickLine={false} axisLine={{ stroke: "#888888", strokeWidth: 1.5 }} />
-                      <YAxis stroke="#888888" fontSize={11} fontWeight={700} tickLine={false} axisLine={{ stroke: "#888888", strokeWidth: 1.5 }} />
-                      <Tooltip content={<NeobrutalistTooltip unit=" days" />} />
-                      <Legend />
-                      <Bar dataKey="Streak" fill="#F59E0B" stroke="#161514" strokeWidth={1.5} radius={[6, 6, 0, 0]} />
-                      <Bar dataKey="Record" fill="#C084FC" stroke="#161514" strokeWidth={1.5} radius={[6, 6, 0, 0]} />
-                    </BarChart>
-                  </ResponsiveContainer>
-                </div>
-              </div>
-            ) : (
-              <div className="neo-card p-8 text-center space-y-3">
-                <div className="size-12 rounded-2xl bg-amber-100 dark:bg-amber-950/60 border border-amber-500/25 flex items-center justify-center mx-auto text-xl">
-                  🔥
-                </div>
-                <div className="space-y-1 max-w-sm mx-auto">
-                  <h4 className="font-heading font-black text-sm text-foreground">
-                    No Habit Streaks Recorded Yet
-                  </h4>
-                  <p className="text-xs text-muted-foreground font-medium">
-                    Check off your daily habits in the Today Cockpit or Goals Space to illuminate your streak consistency matrix.
-                  </p>
-                </div>
-                <Link
-                  href="/goals"
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#03D26F] hover:bg-[#02b861] text-[#161514] font-heading font-black text-xs border-2 border-[#161514] shadow-[2px_2px_0px_#161514] active:translate-y-0.5 transition-all"
-                >
-                  <span>Open Habits Hub</span>
-                  <span>→</span>
-                </Link>
-              </div>
-            )}
-          </TabsContent>
-
-          {/* Money Tab */}
-          <TabsContent id="money-analytics" value="money" className="space-y-6 scroll-mt-24">
-            <div className="neo-card p-5 sm:p-6">
-              <div className="grid grid-cols-2 gap-4 sm:gap-6">
-                <div className="min-w-0">
-                  <div className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
-                    <Wallet className="size-3.5 text-[#03D26F] shrink-0" />
-                    <span>Total Income</span>
-                  </div>
-                  <p className="text-2xl sm:text-[28px] font-black tabular-nums text-[#03D26F] mt-1 font-heading leading-none">
-                    {currencySymbol}{totalIncome.toLocaleString()}
-                  </p>
-                </div>
-
-                <div className="min-w-0">
-                  <div className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
-                    <Wallet className="size-3.5 text-rose-500 shrink-0" />
-                    <span>Total Expense</span>
-                  </div>
-                  <p className="text-2xl sm:text-[28px] font-black tabular-nums text-rose-600 dark:text-rose-400 mt-1 font-heading leading-none">
-                    {currencySymbol}{totalExpense.toLocaleString()}
-                  </p>
-                </div>
-              </div>
+            <div className="rounded-[24px] bg-white p-4 sm:p-5">
+              <p className="text-[12.5px] font-medium text-[#57524C]">Spent</p>
+              <p className="font-heading text-[28px] sm:text-[38px] leading-none text-[#1B1917] mt-1 tabular-nums">
+                {currencySymbol}{Math.round(totalSpent).toLocaleString("en-IN")}
+              </p>
             </div>
+            <div className="rounded-[24px] bg-white p-4 sm:p-5">
+              <p className="text-[12.5px] font-medium text-[#57524C]">Entries</p>
+              <p className="font-heading text-[28px] sm:text-[38px] leading-none text-[#1B1917] mt-1 tabular-nums">
+                {transactions.length}
+              </p>
+            </div>
+          </section>
+        ) : (
+          <section className="grid grid-cols-3 gap-3">
+            <div className="rounded-[24px] bg-white p-4 sm:p-5">
+              <p className="text-[12.5px] font-medium text-[#57524C]">
+                <span className="sm:hidden">Active</span>
+                <span className="hidden sm:inline">Active Streak</span>
+              </p>
+              <p className="font-heading text-[32px] sm:text-[42px] leading-none text-[#1B1917] mt-1 tabular-nums">
+                {activeStreak}d
+              </p>
+            </div>
+            <div className="rounded-[24px] bg-white p-4 sm:p-5">
+              <p className="text-[12.5px] font-medium text-[#57524C]">
+                <span className="sm:hidden">Record</span>
+                <span className="hidden sm:inline">Record Streak</span>
+              </p>
+              <p className="font-heading text-[32px] sm:text-[42px] leading-none text-[#1B1917] mt-1 tabular-nums">
+                {recordStreak}d
+              </p>
+            </div>
+            <div className="rounded-[24px] bg-white p-4 sm:p-5">
+              <p className="text-[12.5px] font-medium text-[#57524C]">
+                <span className="sm:hidden">Habits</span>
+                <span className="hidden sm:inline">Active Habits</span>
+              </p>
+              <p className="font-heading text-[32px] sm:text-[42px] leading-none text-[#1B1917] mt-1 tabular-nums">
+                {habits.length}
+              </p>
+            </div>
+          </section>
+        )}
 
-            {expensePieData.length > 0 ? (
-              <div className="neo-card p-5 sm:p-6 space-y-4">
-                <h3 className="font-black text-xs sm:text-sm text-[#161514] dark:text-[#FAF8F5] uppercase tracking-wider font-heading">
-                  Expense Share per Category
-                </h3>
-                <div className="h-64 w-full flex items-center justify-center">
-                  <ResponsiveContainer width="100%" height="100%">
-                    <PieChart>
-                      <Pie
-                        data={expensePieData}
-                        cx="50%"
-                        cy="50%"
-                        innerRadius={55}
-                        outerRadius={80}
-                        paddingAngle={4}
-                        dataKey="value"
-                        stroke="#161514"
-                        strokeWidth={2}
-                      >
-                        {expensePieData.map((entry, index) => (
-                          <Cell key={`cell-${index}`} fill={entry.color} />
-                        ))}
-                      </Pie>
-                      <Tooltip content={<NeobrutalistTooltip unit="" />} />
-                      <Legend verticalAlign="bottom" height={36} />
-                    </PieChart>
-                  </ResponsiveContainer>
-                </div>
-              </div>
-            ) : (
-              <div className="neo-card p-8 text-center space-y-3">
-                <div className="size-12 rounded-2xl bg-emerald-100 dark:bg-emerald-950/60 border border-emerald-500/25 flex items-center justify-center mx-auto text-xl">
-                  💰
-                </div>
-                <div className="space-y-1 max-w-sm mx-auto">
-                  <h4 className="font-heading font-black text-sm text-foreground">
-                    No Expenses Recorded This Month
-                  </h4>
-                  <p className="text-xs text-muted-foreground font-medium">
-                    Log expenses into category envelopes to see your spend distribution pie chart and cashflow comparison.
-                  </p>
-                </div>
-                <Link
-                  href="/money?action=add_tx"
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#CEF431] hover:bg-[#b8dc22] text-[#161514] font-heading font-black text-xs border-2 border-[#161514] shadow-[2px_2px_0px_#161514] active:translate-y-0.5 transition-all"
-                >
-                  <span>Log First Expense</span>
-                  <span>→</span>
-                </Link>
-              </div>
-            )}
-
-            <div className="neo-card p-5 sm:p-6 space-y-4">
-              <h3 className="font-black text-xs sm:text-sm text-[#161514] dark:text-[#FAF8F5] uppercase tracking-wider font-heading">
-                Income vs Expense Bar
-              </h3>
-              <div className="h-64 w-full">
+        {/* Content Body */}
+        {activeTab === "goals" && (
+          habits.length === 0 ? (
+            <section className="flex-1 flex flex-col items-center justify-center text-center py-14 gap-3.5">
+              <span className="size-12 rounded-full bg-white flex items-center justify-center shadow-[0_2px_10px_rgba(23,21,19,0.06)]">
+                <Flame className="size-5 text-[#1B1917]" />
+              </span>
+              <h2 className="text-[20px] font-semibold text-[#1B1917]">No Habit Streaks Recorded Yet</h2>
+              <p className="text-[14.5px] text-[#1B1917]/75 max-w-sm">
+                Check off your daily habits in Today Overview or Habits &amp; Health to illuminate your streak consistency matrix.
+              </p>
+              <button
+                type="button"
+                onClick={() => router.push("/goals")}
+                className="mt-1 h-11 px-6 rounded-full bg-[#1B1917] text-white text-[14px] font-semibold inline-flex items-center gap-2 cursor-pointer"
+              >
+                <span>Open Habits Hub</span>
+                <ArrowRight className="size-4" />
+              </button>
+            </section>
+          ) : (
+            <section className="rounded-[24px] bg-white p-5 space-y-3">
+              <h2 className="text-[16px] font-semibold text-[#1B1917]">Current Streaks</h2>
+              <div className="h-[220px] w-full">
                 <ResponsiveContainer width="100%" height="100%">
-                  <BarChart data={moneyBarData} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
-                    <XAxis dataKey="name" stroke="#888888" fontSize={11} fontWeight={700} tickLine={false} axisLine={{ stroke: "#888888", strokeWidth: 1.5 }} />
-                    <YAxis stroke="#888888" fontSize={11} fontWeight={700} tickLine={false} axisLine={{ stroke: "#888888", strokeWidth: 1.5 }} />
-                    <Tooltip content={<NeobrutalistTooltip unit="" />} />
-                    <Legend />
-                    <Bar dataKey="Income" fill="#03D26F" stroke="#161514" strokeWidth={1.5} radius={[6, 6, 0, 0]} />
-                    <Bar dataKey="Expense" fill="#FB7185" stroke="#161514" strokeWidth={1.5} radius={[6, 6, 0, 0]} />
+                  <BarChart data={habitChartData}>
+                    <XAxis dataKey="name" tick={{ fontSize: 12, fill: "#57524C" }} axisLine={false} tickLine={false} />
+                    <YAxis tick={{ fontSize: 11, fill: "#8E877E" }} axisLine={false} tickLine={false} />
+                    <Tooltip contentStyle={{ borderRadius: 14, border: "none" }} />
+                    <Bar dataKey="streak" fill="#C5B4E3" radius={[10, 10, 4, 4]} />
                   </BarChart>
                 </ResponsiveContainer>
               </div>
-            </div>
-          </TabsContent>
+            </section>
+          )
+        )}
 
-          {/* 365-Day Activity Matrix Tab */}
-          <TabsContent id="matrix-analytics" value="matrix" className="space-y-6 scroll-mt-24">
-            <YearlyActivityMatrix title="365-DAY LIFE MOMENTUM HEATMAP MATRIX" />
-          </TabsContent>
-        </Tabs>
+        {activeTab === "money" && (
+          <section className="rounded-[24px] bg-white p-5 sm:p-6 space-y-4">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <h2 className="text-[18px] font-semibold text-[#1B1917]">Spend Breakdown</h2>
+                <p className="text-[13.5px] text-[#57524C]">
+                  Top expense categories across your ledger.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => router.push("/money/analytics")}
+                className="h-10 px-5 rounded-full bg-[#1B1917] text-white text-[13px] font-semibold inline-flex items-center justify-center gap-2 cursor-pointer shrink-0"
+              >
+                <span>Deep Analytics</span>
+                <ArrowRight className="size-3.5" />
+              </button>
+            </div>
+
+            {categoryChartData.length === 0 ? (
+              <p className="text-[14px] text-[#57524C] py-8 text-center">
+                No expenses recorded yet. Log your first entry in Money.
+              </p>
+            ) : (
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 items-center">
+                <div className="h-[220px] w-full">
+                  <ResponsiveContainer width="100%" height="100%">
+                    <PieChart>
+                      <Pie
+                        data={categoryChartData}
+                        dataKey="value"
+                        nameKey="name"
+                        innerRadius={52}
+                        outerRadius={84}
+                        paddingAngle={3}
+                      >
+                        {categoryChartData.map((entry, idx) => (
+                          <Cell key={entry.name} fill={PIE_COLORS[idx % PIE_COLORS.length]} />
+                        ))}
+                      </Pie>
+                      <Tooltip
+                        formatter={(val) => `${currencySymbol}${Number(val || 0).toLocaleString("en-IN")}`}
+                        contentStyle={{ borderRadius: 14, border: "none" }}
+                      />
+                    </PieChart>
+                  </ResponsiveContainer>
+                </div>
+                <div className="space-y-2">
+                  {categoryChartData.map((entry, idx) => (
+                    <div key={entry.name} className="flex items-center justify-between text-[13.5px]">
+                      <span className="inline-flex items-center gap-2 text-[#1B1917]">
+                        <span
+                          className="size-2.5 rounded-full shrink-0"
+                          style={{ backgroundColor: PIE_COLORS[idx % PIE_COLORS.length] }}
+                        />
+                        <span className="truncate">{entry.name}</span>
+                      </span>
+                      <span className="font-mono font-medium text-[#57524C] tabular-nums">
+                        {currencySymbol}{entry.value.toLocaleString("en-IN")}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+          </section>
+        )}
+
+        {activeTab === "matrix" && (
+          <section className="rounded-[24px] bg-white p-4 sm:p-5 overflow-hidden">
+            <YearlyActivityMatrix initialRange="3m" title="Consistency Matrix" />
+          </section>
+        )}
       </div>
     </div>
+  );
+}
+
+export default function AnalyticsPage() {
+  return (
+    <Suspense
+      fallback={
+        <div className="min-h-[100dvh] w-full bg-[var(--pastel-lavender)] flex items-center justify-center">
+          <Loader2 className="size-7 text-[#1B1917] animate-spin" />
+        </div>
+      }
+    >
+      <AnalyticsHubContent />
+    </Suspense>
   );
 }

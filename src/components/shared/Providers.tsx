@@ -18,6 +18,7 @@ import {
   attachQueryCachePersister,
 } from "@/lib/offline/query-cache-persister";
 import { NuqsAdapter } from "nuqs/adapters/next/app";
+import { StrobiCompanion } from "@/components/mascot/StrobiCompanion";
 
 // Suppress React 19 false-positive script warning during development
 if (typeof window !== "undefined" && process.env.NODE_ENV === "development") {
@@ -121,7 +122,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
           position="top-center"
           expand={true}
           visibleToasts={3}
-          gap={8}
+          gap={10}
           offset={16}
           mobileOffset={{
             top: "calc(env(safe-area-inset-top, 0px) + 54px)",
@@ -130,19 +131,51 @@ export function Providers({ children }: { children: React.ReactNode }) {
             right: "12px",
           }}
           swipeDirections={["top", "left", "right", "bottom"]}
-          richColors
           closeButton={false}
           duration={3000}
-          theme="system"
+          theme="light"
+          icons={{
+            success: (
+              <StrobiCompanion
+                size={26}
+                state="celebrate"
+                gear="gladiator"
+                variant="minimal"
+                interactive={false}
+              />
+            ),
+            info: (
+              <StrobiCompanion
+                size={26}
+                state="idle"
+                gear="gladiator"
+                variant="minimal"
+                interactive={false}
+              />
+            ),
+            warning: (
+              <StrobiCompanion
+                size={26}
+                state="fire"
+                gear="gladiator"
+                variant="minimal"
+                interactive={false}
+              />
+            ),
+            error: (
+              <StrobiCompanion
+                size={26}
+                state="sleep"
+                gear="none"
+                variant="minimal"
+                interactive={false}
+              />
+            ),
+          }}
           toastOptions={{
             duration: 3000,
             style: {
-              borderRadius: "1rem",
               fontFamily: "var(--font-sans)",
-              width: "auto",
-              minWidth: "280px",
-              maxWidth: "min(calc(100vw - 24px), 420px)",
-              margin: "0 auto",
             },
           }}
         />

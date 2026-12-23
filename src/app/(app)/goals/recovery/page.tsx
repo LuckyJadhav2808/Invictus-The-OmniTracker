@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { Moon, Plus } from "lucide-react";
 import { SubpageLayout } from "@/components/shared/SubpageLayout";
 import { SubpageTwoTabs } from "@/components/shared/SubpageTwoTabs";
@@ -54,18 +55,17 @@ export default function RecoveryPage() {
       subtitle="Sleep quality, circadian productivity rhythms & hydration pacing"
       icon={Moon}
       rightAction={
-        <button
-          type="button"
+        <Link
+          href="/goals/water"
           onClick={() => {
             soundFX.playPop();
             soundFX.vibrate(15);
-            window.dispatchEvent(new CustomEvent("invictus:open-water-modal"));
           }}
-          className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border-2 border-[#161514] bg-[#38BDF8] text-[#161514] font-heading font-black text-xs shadow-[2px_2px_0px_0px_#161514] active:translate-x-0.5 active:translate-y-0.5 active:shadow-none cursor-pointer"
+          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[var(--pastel-sky)] text-[#141210] font-semibold text-xs active:scale-95 transition-transform"
         >
-          <Plus className="size-3.5 stroke-[3]" />
-          <span>+ Water</span>
-        </button>
+          <Plus className="size-3.5 stroke-[2.5]" />
+          <span>Water</span>
+        </Link>
       }
     >
       {/* 2-Tab Navigation */}

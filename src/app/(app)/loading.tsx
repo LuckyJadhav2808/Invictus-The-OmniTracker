@@ -1,11 +1,5 @@
-import { TodayCockpitSkeleton } from "@/components/shared/NeobrutalistSkeleton";
+import { PastelRouteSkeleton } from "@/components/shared/PastelRouteSkeleton";
 
-/**
- * App Route Loading Boundary
- * The user is navigating between known Spaces (Today, Money, Habits, Study, Tasks, Settings).
- * Renders the structural TodayCockpitSkeleton with dual-theme Neobrutalist wireframes,
- * guaranteeing zero Cumulative Layout Shift (CLS = 0).
- */
-export default function AppRouteLoading() {
-  return <TodayCockpitSkeleton />;
+export default function Loading() {
+  return <PastelRouteSkeleton />;
 }

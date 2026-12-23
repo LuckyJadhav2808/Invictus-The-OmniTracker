@@ -361,7 +361,7 @@ export function DynamicIslandDock({
       {isExpanded && (
         <div
           data-slot="dynamic-island-hud"
-          className="absolute top-full mt-2 left-1/2 -translate-x-1/2 w-[390px] max-w-[92vw] sm:max-w-md bg-white dark:bg-[#1C1A18] rounded-2xl border-2 border-[#161514] dark:border-[#38332E] shadow-[4px_4px_0px_0px_#161514] dark:shadow-[4px_4px_0px_0px_#000000] p-4 sm:p-5 space-y-3.5 animate-in fade-in-0 zoom-in-95 duration-200 z-50"
+          className="absolute top-full mt-2 left-1/2 -translate-x-1/2 w-[390px] max-w-[92vw] sm:max-w-md bg-white dark:bg-[#1C1A18] rounded-2xl border border-[#ECE7DF] dark:border-white/10 shadow-xs dark:shadow-xs p-4 sm:p-5 space-y-3.5 animate-in fade-in-0 zoom-in-95 duration-200 z-50"
         >
           {/* Header Bar */}
           <div className="flex items-center justify-between border-b border-[#E8E5DF] dark:border-[#383531] pb-2.5">
@@ -502,7 +502,7 @@ export function DynamicIslandDock({
                   setIsExpanded(false);
                   router.push("/goals/gym");
                 }}
-                className="w-full bg-[#161514] dark:bg-[#CEF431] hover:bg-neutral-800 dark:hover:bg-[#b8dc2d] text-white dark:text-[#161514] font-medium text-xs py-2.5 rounded-lg shadow-xs flex items-center justify-center gap-1.5 cursor-pointer transition-colors font-heading font-black"
+                className="w-full bg-[#161514] dark:bg-[var(--pastel-mint)] hover:bg-neutral-800 dark:hover:bg-[#b8dc2d] text-white dark:text-[#161514] font-medium text-xs py-2.5 rounded-lg shadow-xs flex items-center justify-center gap-1.5 cursor-pointer transition-colors font-heading font-black"
               >
                 <span>Jump to Workout Routine</span>
                 <ArrowUpRight className="size-3.5 stroke-[1.75]" />
@@ -607,7 +607,7 @@ export function DynamicIslandDock({
                     setIsExpanded(false);
                     router.push("/money");
                   }}
-                  className="bg-[#FAF8F5] dark:bg-[#252321] hover:bg-[#F1EFEA] dark:hover:bg-[#2A2724] p-3 rounded-xl border-2 border-[#161514]/15 dark:border-white/15 text-left transition-all active:scale-[0.98] cursor-pointer group"
+                  className="bg-[#FAF8F5] dark:bg-[#252321] hover:bg-[#F1EFEA] dark:hover:bg-[#2A2724] p-3 rounded-xl border border-[#ECE7DF] dark:border-white/10/15 dark:border-white/15 text-left transition-all active:scale-[0.98] cursor-pointer group"
                 >
                   <div className="flex items-center justify-between text-[#8C8882] dark:text-[#A8A29E] mb-0.5">
                     <span className="text-[10px] font-mono font-bold uppercase tracking-wider">
@@ -633,7 +633,7 @@ export function DynamicIslandDock({
                     setIsExpanded(false);
                     router.push("/goals");
                   }}
-                  className="bg-[#FAF8F5] dark:bg-[#252321] hover:bg-[#F1EFEA] dark:hover:bg-[#2A2724] p-3 rounded-xl border-2 border-[#161514]/15 dark:border-white/15 text-left transition-all active:scale-[0.98] cursor-pointer group"
+                  className="bg-[#FAF8F5] dark:bg-[#252321] hover:bg-[#F1EFEA] dark:hover:bg-[#2A2724] p-3 rounded-xl border border-[#ECE7DF] dark:border-white/10/15 dark:border-white/15 text-left transition-all active:scale-[0.98] cursor-pointer group"
                 >
                   <div className="flex items-center justify-between text-[#8C8882] dark:text-[#A8A29E] mb-0.5">
                     <span className="text-[10px] font-mono font-bold uppercase tracking-wider">
@@ -666,7 +666,7 @@ export function DynamicIslandDock({
                         description: "Live activity docked in Dynamic Island.",
                       });
                     }}
-                    className="bg-white dark:bg-[#252321] hover:bg-[#F1EFEA] dark:hover:bg-[#2A2724] text-[#161514] dark:text-[#FAF8F5] font-heading font-black text-xs py-2.5 px-3 rounded-xl border-2 border-[#161514]/20 dark:border-white/20 shadow-xs flex items-center justify-center gap-2 cursor-pointer transition-all active:scale-95"
+                    className="bg-white dark:bg-[#252321] hover:bg-[#F1EFEA] dark:hover:bg-[#2A2724] text-[#161514] dark:text-[#FAF8F5] font-heading font-black text-xs py-2.5 px-3 rounded-xl border border-[#ECE7DF] dark:border-white/10/20 dark:border-white/20 shadow-xs flex items-center justify-center gap-2 cursor-pointer transition-all active:scale-95"
                   >
                     <Clock className="size-4 text-[#C084FC] stroke-[2]" />
                     <span>25m Focus</span>
@@ -681,7 +681,7 @@ export function DynamicIslandDock({
                         description: "Live recovery timer docked in Dynamic Island.",
                       });
                     }}
-                    className="bg-white dark:bg-[#252321] hover:bg-[#F1EFEA] dark:hover:bg-[#2A2724] text-[#161514] dark:text-[#FAF8F5] font-heading font-black text-xs py-2.5 px-3 rounded-xl border-2 border-[#161514]/20 dark:border-white/20 shadow-xs flex items-center justify-center gap-2 cursor-pointer transition-all active:scale-95"
+                    className="bg-white dark:bg-[#252321] hover:bg-[#F1EFEA] dark:hover:bg-[#2A2724] text-[#161514] dark:text-[#FAF8F5] font-heading font-black text-xs py-2.5 px-3 rounded-xl border border-[#ECE7DF] dark:border-white/10/20 dark:border-white/20 shadow-xs flex items-center justify-center gap-2 cursor-pointer transition-all active:scale-95"
                   >
                     <Dumbbell className="size-4 text-[#03D26F] stroke-[2]" />
                     <span>60s Rest</span>

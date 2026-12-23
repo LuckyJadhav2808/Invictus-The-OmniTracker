@@ -111,7 +111,7 @@ export function MobileAppBar({
   return (
     <header
       className={cn(
-        "sticky top-0 z-30 w-full safe-top-pad bg-[#FAF8F5]/96 dark:bg-[#161514]/96 border-b border-[#161514]/10 dark:border-white/10 select-none transition-colors",
+        "sticky top-0 z-30 w-full safe-top-pad bg-[var(--canvas)]/95 backdrop-blur-md select-none transition-colors",
         className
       )}
     >
@@ -126,19 +126,19 @@ export function MobileAppBar({
                 soundFX.playPop();
                 onBack();
               }}
-              className="size-8 rounded-lg border border-border bg-secondary hover:bg-muted text-foreground flex items-center justify-center transition-all cursor-pointer active:scale-95 shrink-0"
+              className="size-10 rounded-full bg-[var(--surface-recessed)] hover:bg-[var(--surface)] text-[var(--ink)] flex items-center justify-center transition-all cursor-pointer active:scale-95 shrink-0"
               aria-label="Back"
             >
-              <ArrowLeft className="size-4 stroke-[2.2]" />
+              <ArrowLeft className="size-4.5 stroke-[2.2]" />
             </button>
           ) : backHref ? (
             <Link
               href={backHref}
               onClick={() => soundFX.playPop()}
-              className="size-8 rounded-lg border border-border bg-secondary hover:bg-muted text-foreground flex items-center justify-center transition-all cursor-pointer active:scale-95 shrink-0"
+              className="size-10 rounded-full bg-[var(--surface-recessed)] hover:bg-[var(--surface)] text-[var(--ink)] flex items-center justify-center transition-all cursor-pointer active:scale-95 shrink-0"
               aria-label="Back"
             >
-              <ArrowLeft className="size-4 stroke-[2.2]" />
+              <ArrowLeft className="size-4.5 stroke-[2.2]" />
             </Link>
           ) : null}
 

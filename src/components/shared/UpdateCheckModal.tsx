@@ -12,10 +12,11 @@ import {
   Terminal,
 } from "lucide-react";
 import { APP_VERSION_CONFIG } from "@/config/version";
-import { toast } from "sonner";
+import { strobiToast } from "@/lib/utils/toasts";
 import { Capacitor } from "@capacitor/core";
 import { App } from "@capacitor/app";
 import { NativeAppUpdater, resolveAbsoluteApkUrl } from "@/lib/native/app-update-bridge";
+import { cn } from "@/lib/utils";
 
 interface UpdateData {
   currentVersion: string;
@@ -43,13 +44,18 @@ interface UpdateCheckModalProps {
   autoCheck?: boolean;
 }
 
-export function UpdateCheckModal({ open, onOpenChange, autoCheck = false }: UpdateCheckModalProps) {
+export function UpdateCheckModal({
+  open,
+  onOpenChange,
+  autoCheck = false,
+}: UpdateCheckModalProps) {
   const [loading, setLoading] = useState(false);
   const [data, setData] = useState<UpdateData | null>(null);
   const [lastChecked, setLastChecked] = useState<string | null>(null);
-  const [installedVersion, setInstalledVersion] = useState<string>(APP_VERSION_CONFIG.version);
+  const [installedVersion, setInstalledVersion] = useState<string>(
+    APP_VERSION_CONFIG.version
+  );
 
-  // In-app download state
   const [downloading, setDownloading] = useState(false);
   const [progress, setProgress] = useState(0);
   const [downloadedBytes, setDownloadedBytes] = useState(0);
@@ -73,21 +79,27 @@ export function UpdateCheckModal({ open, onOpenChange, autoCheck = false }: Upda
         console.warn("Could not read native app version:", err);
       }
 
-      const res = await fetch(`/api/version?installedVersion=${encodeURIComponent(currentClientVer)}`);
+      const res = await fetch(
+        `/api/version?installedVersion=${encodeURIComponent(currentClientVer)}`
+      );
       if (!res.ok) throw new Error("Failed to fetch version");
       const result: UpdateData = await res.json();
       setData(result);
-      setLastChecked(new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }));
+      setLastChecked(
+        new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
+      );
 
       if (showToastOnLatest) {
         if (result.hasUpdate) {
-          toast.success(`New update available: v${result.latestVersion}! 🚀`);
+          strobiToast.today(`Update ready: v${result.latestVersion}`, {
+            expression: "celebrate",
+          });
         } else {
-          toast.success(`You're running the latest version (v${result.currentVersion})! ✨`);
+          strobiToast.today(`You're up to date (v${result.currentVersion})`);
         }
       }
     } catch {
-      toast.error("Failed to check for updates. Please try again.");
+      strobiToast.error("Failed to check for updates. Please try again.");
     } finally {
       setLoading(false);
     }
@@ -104,14 +116,17 @@ export function UpdateCheckModal({ open, onOpenChange, autoCheck = false }: Upda
   const hasUpdate = data?.hasUpdate || false;
   const releaseNotes = data?.releaseNotes || APP_VERSION_CONFIG.changelog;
   const apkUrl = resolveAbsoluteApkUrl(data?.apkDownloadUrl);
-  const releaseUrl = data?.downloadUrl || `${APP_VERSION_CONFIG.githubRepoUrl}/releases/latest`;
+  const releaseUrl =
+    data?.downloadUrl || `${APP_VERSION_CONFIG.githubRepoUrl}/releases/latest`;
 
   const handleInAppDownload = async () => {
     if (NativeAppUpdater.isSupported()) {
       const canInstall = await NativeAppUpdater.canInstallPackages();
       if (!canInstall) {
         setPermissionNeeded(true);
-        toast.info("Please allow Invictus to install updates, then tap Download again.");
+        strobiToast.today("Install permission needed", {
+          description: "Allow Invictus to install updates, then tap Download again.",
+        });
         await NativeAppUpdater.openInstallPermissionSettings();
         return;
       }
@@ -124,7 +139,7 @@ export function UpdateCheckModal({ open, onOpenChange, autoCheck = false }: Upda
     setPermissionNeeded(false);
 
     try {
-      toast.info("Downloading APK update in-app... 🚀");
+      strobiToast.today("Downloading APK update...");
       const res = await NativeAppUpdater.downloadAndInstall(
         apkUrl,
         (evt) => {
@@ -136,10 +151,15 @@ export function UpdateCheckModal({ open, onOpenChange, autoCheck = false }: Upda
       );
 
       if (res.success) {
-        toast.success("Download complete! Launching package installer... 📦");
+        strobiToast.today("Download complete!", {
+          description: "Launching package installer.",
+          expression: "celebrate",
+        });
       }
-    } catch (err: any) {
-      toast.error(err?.message || "Failed to download update in-app.");
+    } catch (err: unknown) {
+      const msg =
+        err instanceof Error ? err.message : "Failed to download update in-app.";
+      strobiToast.error(msg);
     } finally {
       setDownloading(false);
     }
@@ -149,9 +169,9 @@ export function UpdateCheckModal({ open, onOpenChange, autoCheck = false }: Upda
     setCopyingDump(true);
     try {
       const res = await fetch("/api/version/dump");
-      let dumpObj: any = null;
+      let dumpObj: Record<string, unknown>;
       if (res.ok) {
-        dumpObj = await res.json();
+        dumpObj = (await res.json()) as Record<string, unknown>;
       } else {
         dumpObj = {
           application: "Invictus Life OS",
@@ -166,14 +186,14 @@ export function UpdateCheckModal({ open, onOpenChange, autoCheck = false }: Upda
       const text = JSON.stringify(dumpObj, null, 2);
       if (typeof navigator !== "undefined" && navigator.clipboard) {
         await navigator.clipboard.writeText(text);
-        toast.success(`Copied Invictus v${dumpObj.version} telemetry! 📋`, {
-          description: `Build ${dumpObj.buildNumber} • Channel: ${dumpObj.channel}`,
+        strobiToast.today(`Copied v${String(dumpObj.version)} telemetry`, {
+          description: `Build ${String(dumpObj.buildNumber)} · ${String(dumpObj.channel)}`,
         });
       } else {
-        toast.info(`Version: v${dumpObj.version}`);
+        strobiToast.today(`Version: v${String(dumpObj.version)}`);
       }
     } catch {
-      toast.error("Failed to copy version telemetry");
+      strobiToast.error("Failed to copy version telemetry");
     } finally {
       setCopyingDump(false);
     }
@@ -183,38 +203,46 @@ export function UpdateCheckModal({ open, onOpenChange, autoCheck = false }: Upda
     <ResponsiveFormContainer
       open={open}
       onOpenChange={onOpenChange}
-      title="App Version & Updates"
+      title="Version & Updates"
+      description="Check releases, verify checksums, and install updates."
     >
-      <div className="space-y-4 pt-2">
+      <div className="space-y-4 pt-1">
         {/* Version Status Hero Card */}
-        <div className="bg-[#FAF8F5] dark:bg-[#1C1A18] rounded-2xl p-4 border-2 border-[#161514] dark:border-[#383531] shadow-[3px_3px_0px_0px_#161514] dark:shadow-[3px_3px_0px_0px_#000000] space-y-3">
+        <div
+          className={cn(
+            "rounded-[22px] p-4 space-y-3",
+            hasUpdate
+              ? "bg-[var(--pastel-gold)]/25 dark:bg-[var(--pastel-gold)]/12"
+              : "bg-[var(--pastel-mint)]/25 dark:bg-[var(--pastel-mint)]/12"
+          )}
+        >
           <div className="flex items-center justify-between gap-3">
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-3 min-w-0">
               <div
-                className={`h-10 w-10 rounded-xl border-2 border-[#161514] dark:border-[#383531] flex items-center justify-center text-lg shadow-[1.5px_1.5px_0px_0px_#161514] dark:shadow-[1.5px_1.5px_0px_0px_#000000] ${
-                  hasUpdate ? "bg-amber-300 text-[#161514]" : "bg-[#CEF431] text-[#161514]"
-                }`}
+                className={cn(
+                  "size-11 rounded-[16px] flex items-center justify-center shrink-0 text-[#141210]",
+                  hasUpdate ? "bg-[var(--pastel-gold)]" : "bg-[var(--pastel-mint)]"
+                )}
               >
-                {hasUpdate ? "⚡" : "✨"}
+                {hasUpdate ? (
+                  <AlertCircle className="size-5 stroke-[2.2]" />
+                ) : (
+                  <Sparkles className="size-5 stroke-[2.2]" />
+                )}
               </div>
-              <div>
-                <div className="flex items-center gap-2">
-                  <h3 className="font-black text-sm text-[#161514] dark:text-[#FAF8F5] font-heading">
+              <div className="min-w-0">
+                <div className="flex items-center gap-2 flex-wrap">
+                  <h3 className="font-semibold text-[15px] text-[#1B1917] dark:text-[#F4EFE6]">
                     Invictus v{currentVer}
                   </h3>
-                  <span
-                    className={`text-[9px] font-black uppercase px-2 py-0.5 rounded-full border border-[#161514] dark:border-[#383531] ${
-                      hasUpdate ? "bg-amber-400 text-[#161514]" : "bg-[#CEF431] text-[#161514]"
-                    }`}
-                  >
-                    {hasUpdate ? `Update: v${latestVer}` : "Up to date"}
+                  <span className="text-[10px] font-mono font-semibold uppercase px-2 py-0.5 rounded-full bg-white/80 dark:bg-white/10 text-[#1B1917] dark:text-[#F4EFE6]">
+                    {hasUpdate ? `Update v${latestVer}` : "Up to date"}
                   </span>
                 </div>
-                <div className="flex items-center gap-2 text-[10px] text-[#161514]/70 dark:text-[#FAF8F5]/70 font-semibold pt-0.5 font-mono">
-                  <span>Build {data?.buildNumber || APP_VERSION_CONFIG.buildNumber}</span>
-                  <span>•</span>
-                  <span>Shell: v{installedVersion}</span>
-                </div>
+                <p className="text-[11px] font-mono text-[#57524C] dark:text-[#B3ACA2] pt-0.5">
+                  Build {data?.buildNumber || APP_VERSION_CONFIG.buildNumber} · Shell v
+                  {installedVersion}
+                </p>
               </div>
             </div>
 
@@ -222,46 +250,51 @@ export function UpdateCheckModal({ open, onOpenChange, autoCheck = false }: Upda
               type="button"
               onClick={() => fetchVersion(true)}
               disabled={loading || downloading}
-              className="px-2.5 py-1.5 rounded-xl bg-white dark:bg-[#252321] hover:bg-amber-50 dark:hover:bg-[#2A2724] border-2 border-[#161514] dark:border-[#383531] text-[#161514] dark:text-[#FAF8F5] text-[10px] font-black shadow-[1.5px_1.5px_0px_0px_#161514] dark:shadow-[1.5px_1.5px_0px_0px_#000000] hover:-translate-x-0.5 hover:-translate-y-0.5 active:translate-x-0.5 active:translate-y-0.5 active:shadow-none transition-all flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+              className="h-9 px-3 rounded-full bg-white dark:bg-[#262422] text-[#1B1917] dark:text-[#F4EFE6] text-[12px] font-semibold flex items-center gap-1.5 cursor-pointer active:scale-95 transition-transform disabled:opacity-50 shrink-0"
             >
-              <RefreshCw className={`h-3 w-3 ${loading ? "animate-spin" : ""}`} />
+              <RefreshCw className={cn("size-3.5", loading && "animate-spin")} />
               <span>{loading ? "Checking…" : "Check"}</span>
             </button>
           </div>
 
-          {/* Status Message Banner */}
-          {hasUpdate ? (
-            <div className="bg-amber-100 dark:bg-amber-950/60 rounded-xl p-2.5 border-2 border-[#161514] dark:border-amber-800 flex items-center gap-2 text-xs font-bold text-amber-950 dark:text-amber-200">
-              <AlertCircle className="h-4 w-4 text-amber-600 dark:text-amber-400 shrink-0" />
-              <span>
-                Native APK <strong>v{latestVer}</strong> available! Install to update widgets & theme engine.
-              </span>
-            </div>
-          ) : (
-            <div className="bg-emerald-50 dark:bg-emerald-950/60 rounded-xl p-2.5 border-2 border-[#161514] dark:border-emerald-800 flex items-center gap-2 text-xs font-bold text-emerald-950 dark:text-emerald-200">
-              <CheckCircle2 className="h-4 w-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
-              <span>You are running the latest v{currentVer} release with all widgets & dark mode active.</span>
-            </div>
-          )}
+          <div className="rounded-[14px] bg-white/75 dark:bg-[#1B1A18]/60 p-2.5 flex items-center gap-2 text-[12px] font-medium text-[#1B1917] dark:text-[#F4EFE6]">
+            {hasUpdate ? (
+              <>
+                <AlertCircle className="size-4 text-[#B7791F] dark:text-[#E8BE65] shrink-0" />
+                <span>
+                  Native APK <strong>v{latestVer}</strong> is ready to install.
+                </span>
+              </>
+            ) : (
+              <>
+                <CheckCircle2 className="size-4 text-[#2F855A] dark:text-[#8AD4A0] shrink-0" />
+                <span>You&apos;re running the latest release (v{currentVer}).</span>
+              </>
+            )}
+          </div>
         </div>
 
-        {/* Live Download Progress Card */}
+        {/* Live Download Progress */}
         {downloading && (
-          <div className="bg-[#161514] text-white rounded-2xl p-4 border-2 border-[#161514] shadow-[3px_3px_0px_0px_#CEF431] space-y-3 animate-in fade-in duration-200">
-            <div className="flex items-center justify-between text-xs font-black">
+          <div className="bg-[#1B1917] dark:bg-[#262422] text-[#FAF7F2] rounded-[20px] p-4 space-y-2.5">
+            <div className="flex items-center justify-between text-[12.5px] font-semibold">
               <span className="flex items-center gap-2">
-                <RefreshCw className="h-3.5 w-3.5 animate-spin text-[#CEF431]" />
-                <span>{progress >= 100 ? "Launching Android Installer..." : "Downloading APK in-app..."}</span>
+                <RefreshCw className="size-3.5 animate-spin text-[var(--pastel-mint)]" />
+                <span>
+                  {progress >= 100
+                    ? "Launching Android Installer..."
+                    : "Downloading update..."}
+                </span>
               </span>
-              <span className="font-mono text-[#CEF431] text-sm">{progress}%</span>
+              <span className="font-mono text-[var(--pastel-mint)]">{progress}%</span>
             </div>
-            <div className="w-full h-3 bg-white/20 rounded-full overflow-hidden border border-white/20 p-0.5">
+            <div className="w-full h-2 bg-white/15 rounded-full overflow-hidden">
               <div
-                className="h-full bg-[#CEF431] rounded-full transition-all duration-200"
+                className="h-full bg-[var(--pastel-mint)] rounded-full transition-all duration-200"
                 style={{ width: `${Math.max(5, progress)}%` }}
               />
             </div>
-            <div className="flex justify-between text-[10px] text-white/70 font-mono">
+            <div className="flex justify-between text-[11px] text-white/70 font-mono tabular-nums">
               <span>
                 {downloadedBytes > 0
                   ? `${(downloadedBytes / (1024 * 1024)).toFixed(1)} MB`
@@ -278,111 +311,112 @@ export function UpdateCheckModal({ open, onOpenChange, autoCheck = false }: Upda
           </div>
         )}
 
-        {/* Unknown Sources Permission Helper */}
+        {/* Permission Helper */}
         {permissionNeeded && (
-          <div className="bg-amber-100 border-2 border-[#161514] rounded-xl p-3 text-xs space-y-2 text-[#161514]">
-            <div className="font-black flex items-center gap-1.5">
-              <AlertCircle className="h-4 w-4 text-amber-700" />
-              <span>Install Permission Needed</span>
+          <div className="bg-[var(--pastel-gold)]/25 dark:bg-[var(--pastel-gold)]/12 rounded-[18px] p-3.5 space-y-2 text-[12.5px] text-[#1B1917] dark:text-[#F4EFE6]">
+            <div className="font-semibold flex items-center gap-1.5">
+              <AlertCircle className="size-4 text-[#B7791F] dark:text-[#E8BE65]" />
+              <span>Install permission needed</span>
             </div>
-            <p className="text-[11px] font-medium leading-tight">
-              Android requires permission to install updates directly inside Invictus. Tap below to enable &ldquo;Allow from this source&rdquo;, then retry.
+            <p className="text-[12px] text-[#57524C] dark:text-[#B3ACA2] leading-relaxed">
+              Enable &ldquo;Allow from this source&rdquo; in Android settings, then retry.
             </p>
             <button
               type="button"
               onClick={() => NativeAppUpdater.openInstallPermissionSettings()}
-              className="w-full py-2 rounded-xl bg-amber-400 hover:bg-amber-300 font-black text-[11px] uppercase tracking-wider border-2 border-[#161514] shadow-[2px_2px_0px_0px_#161514] active:translate-x-0.5 active:translate-y-0.5 transition-all cursor-pointer"
+              className="w-full h-10 rounded-full bg-white dark:bg-[#262422] font-semibold text-[12.5px] cursor-pointer active:scale-95 transition-transform"
             >
-              Open Android Settings ⚙️
+              Open Android Settings
             </button>
           </div>
         )}
 
-        {/* Release Notes / What's New */}
+        {/* Release Highlights */}
         <div className="space-y-2">
-          <div className="flex items-center justify-between">
-            <h4 className="text-[10px] font-black uppercase tracking-widest text-[#161514] dark:text-[#FAF8F5] flex items-center gap-1.5 font-heading">
-              <Sparkles className="h-3.5 w-3.5 text-amber-500" />
-              <span>Release Highlights (v{hasUpdate ? latestVer : currentVer})</span>
+          <div className="flex items-center justify-between px-1">
+            <h4 className="text-[11px] font-mono font-medium uppercase tracking-wider text-[#57524C] dark:text-[#B3ACA2] flex items-center gap-1.5">
+              <Sparkles className="size-3.5 text-[#D99B26]" />
+              <span>What&apos;s New (v{hasUpdate ? latestVer : currentVer})</span>
             </h4>
             {lastChecked && (
-              <span className="text-[9px] font-bold text-[#161514]/60 dark:text-[#FAF8F5]/60">
-                Checked at {lastChecked}
+              <span className="text-[10.5px] font-mono text-[#57524C] dark:text-[#B3ACA2]">
+                Checked {lastChecked}
               </span>
             )}
           </div>
 
-          <div className="bg-white dark:bg-[#1C1A18] rounded-2xl p-3.5 border-2 border-[#161514] dark:border-[#383531] shadow-[2px_2px_0px_0px_#161514] dark:shadow-[2px_2px_0px_0px_#000000] space-y-2 max-h-48 overflow-y-auto">
+          <div className="bg-[#FAF7F2] dark:bg-[#262422] rounded-[18px] p-3.5 space-y-2 max-h-48 overflow-y-auto">
             {releaseNotes.map((note, idx) => (
-              <div key={idx} className="flex items-start gap-2 text-xs text-[#161514] dark:text-[#FAF8F5] font-medium leading-tight">
-                <span className="text-amber-500 font-bold shrink-0 mt-0.5">•</span>
+              <div
+                key={idx}
+                className="flex items-start gap-2 text-[12.5px] text-[#1B1917] dark:text-[#F4EFE6] leading-relaxed"
+              >
+                <span className="size-1.5 rounded-full bg-[var(--pastel-gold)] shrink-0 mt-2" />
                 <span>{note}</span>
               </div>
             ))}
           </div>
         </div>
 
-        {/* Cryptographic SHA-256 Checksum Card */}
+        {/* SHA-256 Checksum */}
         {data?.apkSha256 && (
-          <div className="bg-white dark:bg-[#1C1A18] rounded-xl p-2.5 border border-[#161514]/20 dark:border-[#383531] flex items-center justify-between text-[9px] font-mono text-[#161514]/70 dark:text-[#FAF8F5]/70 gap-2">
-            <span className="font-bold text-[#161514] dark:text-[#FAF8F5] uppercase tracking-wide">SHA-256:</span>
-            <span className="truncate max-w-[200px] text-zinc-600 dark:text-zinc-400">{data.apkSha256}</span>
-            <span className="bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 text-[8px] font-black px-1.5 py-0.5 rounded border border-emerald-400 dark:border-emerald-700 shrink-0">
+          <div className="bg-[#FAF7F2] dark:bg-[#262422] rounded-[14px] px-3 py-2 flex items-center justify-between text-[10.5px] font-mono text-[#57524C] dark:text-[#B3ACA2] gap-2">
+            <span className="font-semibold text-[#1B1917] dark:text-[#F4EFE6]">SHA-256</span>
+            <span className="truncate max-w-[190px]">{data.apkSha256}</span>
+            <span className="px-2 py-0.5 rounded-full bg-[var(--pastel-mint)]/30 text-[#2F855A] dark:text-[#8AD4A0] font-semibold shrink-0">
               Verified
             </span>
           </div>
         )}
 
-        {/* Action Buttons */}
-        <div className="space-y-2 pt-1">
-          {hasUpdate ? (
-            <button
-              type="button"
-              onClick={handleInAppDownload}
-              disabled={downloading}
-              className="w-full py-3 rounded-2xl bg-[#CEF431] hover:bg-[#bce022] text-[#161514] font-black text-xs uppercase tracking-wider border-2 border-[#161514] dark:border-[#383531] shadow-[3px_3px_0px_0px_#161514] dark:shadow-[3px_3px_0px_0px_#000000] hover:-translate-x-0.5 hover:-translate-y-0.5 active:translate-x-0.5 active:translate-y-0.5 active:shadow-none transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 font-heading"
-            >
-              <HardDriveDownload className="h-4 w-4" />
-              <span>{downloading ? "Downloading in App..." : `Download & Install in App (v${latestVer})`}</span>
-            </button>
-          ) : (
-            <button
-              type="button"
-              onClick={handleInAppDownload}
-              disabled={downloading}
-              className="w-full py-2.5 rounded-2xl bg-[#FAF8F5] dark:bg-[#252321] hover:bg-white dark:hover:bg-[#2A2724] text-[#161514] dark:text-[#FAF8F5] font-black text-xs border-2 border-[#161514] dark:border-[#383531] shadow-[2px_2px_0px_0px_#161514] dark:shadow-[2px_2px_0px_0px_#000000] hover:-translate-x-0.5 hover:-translate-y-0.5 active:translate-x-0.5 active:translate-y-0.5 active:shadow-none transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
-            >
-              <Download className="h-3.5 w-3.5" />
-              <span>{downloading ? "Downloading..." : "Re-download APK in App"}</span>
-            </button>
-          )}
+        {/* Primary & Secondary Actions */}
+        <div className="space-y-2.5 pt-1">
+          <button
+            type="button"
+            onClick={handleInAppDownload}
+            disabled={downloading}
+            className="w-full h-12 rounded-full bg-[#1B1917] dark:bg-[#F4EFE6] text-[#FAF7F2] dark:text-[#141210] font-semibold text-[14px] active:scale-[0.98] transition-transform flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+          >
+            {hasUpdate ? (
+              <HardDriveDownload className="size-4" />
+            ) : (
+              <Download className="size-4" />
+            )}
+            <span>
+              {downloading
+                ? "Downloading..."
+                : hasUpdate
+                ? `Download & Install (v${latestVer})`
+                : "Re-download APK"}
+            </span>
+          </button>
 
-          <div className="flex items-center justify-between gap-2 pt-1.5 flex-wrap">
+          <div className="flex items-center justify-between gap-2 px-1 text-[11.5px] font-mono text-[#57524C] dark:text-[#B3ACA2] flex-wrap">
             <a
               href={apkUrl}
               download="Invictus.apk"
-              className="text-center text-[10px] font-bold text-[#161514] dark:text-[#FAF8F5]/80 underline underline-offset-2 hover:text-[#037A48] dark:hover:text-[#CEF431]"
+              className="hover:text-[#1B1917] dark:hover:text-[#F4EFE6] underline underline-offset-2"
             >
-              📥 Direct APK ↗
+              Direct APK
             </a>
 
             <button
               type="button"
               onClick={handleCopyVersionDump}
               disabled={copyingDump}
-              className="text-center text-[10px] font-bold text-[#161514] dark:text-[#FAF8F5]/80 underline underline-offset-2 hover:text-[#037A48] dark:hover:text-[#CEF431] flex items-center gap-1 cursor-pointer"
+              className="hover:text-[#1B1917] dark:hover:text-[#F4EFE6] underline underline-offset-2 inline-flex items-center gap-1 cursor-pointer"
             >
-              <Terminal className="h-2.5 w-2.5" />
-              <span>{copyingDump ? "Copying..." : "Dump Version JSON 📋"}</span>
+              <Terminal className="size-3" />
+              <span>{copyingDump ? "Copying..." : "Copy Version JSON"}</span>
             </button>
 
             <a
               href={releaseUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-center text-[10px] font-bold text-[#161514]/70 dark:text-[#FAF8F5]/60 hover:text-[#161514] dark:hover:text-[#FAF8F5] underline underline-offset-2"
+              className="hover:text-[#1B1917] dark:hover:text-[#F4EFE6] underline underline-offset-2"
             >
-              GitHub Release ↗
+              GitHub Release
             </a>
           </div>
         </div>

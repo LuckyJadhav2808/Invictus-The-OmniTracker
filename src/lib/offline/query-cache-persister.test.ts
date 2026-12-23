@@ -49,6 +49,21 @@ describe("Query Cache Persister (0ms Cold-Start Engine)", () => {
     ]);
   });
 
+  it("marks hydrated entries as stale (dataUpdatedAt: 0) so fresh local/server state always refreshes", async () => {
+    vi.spyOn(indexedDbStore, "getAllOfflineCacheItems").mockResolvedValue([
+      {
+        key: JSON.stringify(["transactions", "guest-user"]),
+        data: [],
+      },
+    ]);
+
+    await hydrateQueryCacheFromIndexedDB(queryClient);
+
+    const state = queryClient.getQueryState(["transactions", "guest-user"]);
+    expect(state?.data).toEqual([]);
+    expect(state?.dataUpdatedAt).toBe(0);
+  });
+
   it("does not overwrite already fresh in-memory data during hydration", async () => {
     queryClient.setQueryData(["habits", "user_123"], [{ id: "h1", name: "Fresh in-memory habit" }]);
 

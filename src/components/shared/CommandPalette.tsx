@@ -352,14 +352,14 @@ export function CommandPalette({ initialOpen = false }: { initialOpen?: boolean 
 
         {/* Multi-Intent Raycast-style Live Preview Chips */}
         {detectedIntents.length > 0 && (
-          <div className="px-3 py-2.5 border-b border-border bg-[#CEF431]/15 dark:bg-[#CEF431]/10 flex items-center justify-between gap-2">
+          <div className="px-3 py-2.5 border-b border-border bg-[var(--pastel-mint)]/15 dark:bg-[var(--pastel-mint)]/10 flex items-center justify-between gap-2">
             <div className="flex flex-wrap items-center gap-1.5 min-w-0 flex-1">
               {detectedIntents.map((intent, idx) => {
                 if (intent.domain === "MONEY_EXPENSE" && intent.expense) {
                   return (
                     <span
                       key={`intent-${idx}`}
-                      className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-white dark:bg-[#1C1A18] border border-[#161514] text-[11px] font-mono font-bold text-[#161514] dark:text-[#FAF8F5] shadow-[1.5px_1.5px_0px_0px_#161514]"
+                      className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-white dark:bg-[#1C1A18] border border-[#161514] text-[11px] font-mono font-bold text-[#161514] dark:text-[#FAF8F5] shadow-xs"
                     >
                       <span>💸 ₹{intent.expense.amount}</span>
                       <span className="text-[#047857] dark:text-[#03D26F]">{intent.expense.category || "Expense"}</span>
@@ -373,7 +373,7 @@ export function CommandPalette({ initialOpen = false }: { initialOpen?: boolean 
                   return (
                     <span
                       key={`intent-${idx}`}
-                      className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-white dark:bg-[#1C1A18] border border-[#161514] text-[11px] font-mono font-bold text-[#161514] dark:text-[#FAF8F5] shadow-[1.5px_1.5px_0px_0px_#161514]"
+                      className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-white dark:bg-[#1C1A18] border border-[#161514] text-[11px] font-mono font-bold text-[#161514] dark:text-[#FAF8F5] shadow-xs"
                     >
                       <span>🔥 {intent.habit.title}</span>
                       {intent.habit.reminderTime && (
@@ -385,7 +385,7 @@ export function CommandPalette({ initialOpen = false }: { initialOpen?: boolean 
                 return (
                   <span
                     key={`intent-${idx}`}
-                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-white dark:bg-[#1C1A18] border border-[#161514] text-[11px] font-mono font-bold text-[#161514] dark:text-[#FAF8F5] shadow-[1.5px_1.5px_0px_0px_#161514]"
+                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-white dark:bg-[#1C1A18] border border-[#161514] text-[11px] font-mono font-bold text-[#161514] dark:text-[#FAF8F5] shadow-xs"
                   >
                     <span>✅ {intent.task?.title || intent.rawText}</span>
                     {intent.task?.dueTime && (
@@ -399,7 +399,7 @@ export function CommandPalette({ initialOpen = false }: { initialOpen?: boolean 
               type="button"
               disabled={isCommittingIntents}
               onClick={handleCommitIntents}
-              className="shrink-0 px-2.5 py-1 rounded-lg bg-[#161514] text-[#CEF431] hover:opacity-90 border border-[#161514] text-[11px] font-heading font-black uppercase tracking-wider shadow-[2px_2px_0px_0px_#161514] active:translate-x-0.5 active:translate-y-0.5 transition-all cursor-pointer disabled:opacity-50"
+              className="shrink-0 px-2.5 py-1 rounded-lg bg-[#161514] text-[var(--pastel-mint)] hover:opacity-90 border border-[#161514] text-[11px] font-heading font-black uppercase tracking-wider shadow-xs active:translate-x-0.5 active:translate-y-0.5 transition-all cursor-pointer disabled:opacity-50"
             >
               {isCommittingIntents ? "Saving..." : `Log ${detectedIntents.length > 1 ? `All (${detectedIntents.length})` : "1-Tap"}`}
             </button>
@@ -432,7 +432,7 @@ export function CommandPalette({ initialOpen = false }: { initialOpen?: boolean 
                   className={cn(
                     "w-full text-left px-3 py-2.5 rounded-xl border flex items-center justify-between gap-3 transition-colors cursor-pointer",
                     isActive
-                      ? "bg-[#CEF431]/14 dark:bg-[#CEF431]/10 border-[#161514]/35 dark:border-[#CEF431]/70"
+                      ? "bg-[var(--pastel-mint)]/14 dark:bg-[var(--pastel-mint)]/10 border-[#161514]/35 dark:border-[var(--pastel-mint)]/70"
                       : "bg-transparent border-transparent hover:bg-secondary/60"
                   )}
                 >
@@ -441,7 +441,7 @@ export function CommandPalette({ initialOpen = false }: { initialOpen?: boolean 
                       className={cn(
                         "size-8 rounded-lg flex items-center justify-center shrink-0",
                         isActive
-                          ? "bg-[#161514] text-[#CEF431] dark:bg-[#CEF431] dark:text-[#161514]"
+                          ? "bg-[#161514] text-[var(--pastel-mint)] dark:bg-[var(--pastel-mint)] dark:text-[#161514]"
                           : "bg-secondary text-muted-foreground"
                       )}
                     >

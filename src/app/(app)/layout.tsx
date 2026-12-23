@@ -18,7 +18,7 @@ const LazyCommandPalette = dynamic(
 import { AutoUpdateBanner } from "@/components/shared/AutoUpdateBanner";
 import { APP_VERSION_CONFIG } from "@/config/version";
 import { InvictusLoadingScreen } from "@/components/shared/InvictusLoadingScreen";
-import { SpaceCockpitSkeleton } from "@/components/shared/NeobrutalistSkeleton";
+import { PastelRouteSkeleton } from "@/components/shared/PastelRouteSkeleton";
 import { getCustomSession } from "@/lib/custom-auth";
 import { safeModeWatchdog } from "@/lib/runtime/safe-mode-watchdog";
 import { SafeModeScreen } from "@/components/shared/SafeModeScreen";
@@ -127,10 +127,32 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
     return <InvictusLoadingScreen />;
   }
 
+  const getShellBg = () => {
+    if (pathname.startsWith("/today")) return "bg-[var(--pastel-gold)]";
+    if (pathname.startsWith("/goals/gym")) return "bg-[var(--pastel-gold)]";
+    if (pathname.startsWith("/goals/nutrition")) return "bg-[var(--pastel-sky)]";
+    if (pathname.startsWith("/goals/water")) return "bg-[var(--pastel-sky)]";
+    if (pathname.startsWith("/goals/new")) return "bg-[var(--pastel-sky)]";
+    if (pathname.startsWith("/goals/body")) return "bg-[var(--pastel-lavender)]";
+    if (pathname.startsWith("/goals/reminders")) return "bg-[var(--pastel-butter)]";
+    if (pathname.startsWith("/goals/streaks")) return "bg-[var(--pastel-mint)]";
+    if (pathname.startsWith("/goals/recovery")) return "bg-[var(--pastel-lavender)]";
+    if (pathname.startsWith("/goals/habits")) return "bg-[var(--pastel-sky)]";
+    if (pathname.startsWith("/goals/analytics")) return "bg-[var(--pastel-lavender)]";
+    if (pathname.startsWith("/goals/")) return "bg-[var(--pastel-gold)]";
+    if (pathname.startsWith("/goals")) return "bg-[var(--pastel-sky)]";
+    if (pathname.startsWith("/tasks")) return "bg-[var(--pastel-coral)]";
+    if (pathname.startsWith("/money")) return "bg-[var(--pastel-mint)]";
+    if (pathname.startsWith("/analytics")) return "bg-[var(--pastel-lavender)]";
+    if (pathname.startsWith("/profile")) return "bg-[var(--pastel-butter)]";
+    if (pathname.startsWith("/settings")) return "bg-[var(--pastel-butter)]";
+    return "bg-[var(--canvas)]";
+  };
+
   return (
     <div
       vaul-drawer-wrapper=""
-      className="min-h-screen flex flex-col lg:flex-row bg-[#FAF8F5] dark:bg-[#161514] text-[#161514] dark:text-[#FAF8F5] transition-colors"
+      className={`min-h-screen lg:h-[100dvh] lg:overflow-hidden flex flex-col lg:flex-row ${getShellBg()} text-[var(--ink)] transition-colors`}
     >
       {/* Native Android & Mobile Backstack Manager */}
       <NativeBackHandler />
@@ -141,7 +163,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
       {/* Main Content Viewport */}
       <main
         id="main-scroll-container"
-        className="flex-1 pb-[calc(5.5rem+env(safe-area-inset-bottom,0px))] lg:pb-0 min-h-screen relative overflow-y-visible flex flex-col w-full max-w-full overflow-x-hidden"
+        className="flex-1 min-h-screen lg:min-h-0 lg:h-[100dvh] relative overflow-y-visible lg:overflow-y-auto flex flex-col w-full max-w-full overflow-x-hidden"
       >
         {/* Proactive Auto-Update Notification Banner */}
         <AutoUpdateBanner />
@@ -150,23 +172,25 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
         <GlobalAnnouncementBanner />
 
         {/* Dynamic Route Content */}
-        <div className="flex-1 w-full max-w-6xl mx-auto">
-          <Suspense fallback={<SpaceCockpitSkeleton />}>
+        <div className="flex-1 w-full">
+          <Suspense fallback={<PastelRouteSkeleton />}>
             {children}
           </Suspense>
         </div>
 
-        {/* Minimalist Production Status Footer */}
-        <footer className="mt-auto border-t border-[#E8E5DF] dark:border-[#2A2724] py-3 px-4 sm:px-6 lg:pr-64 flex flex-col sm:flex-row items-center justify-between max-w-6xl mx-auto w-full text-[#8C8882] dark:text-[#A8A29E] text-[11px] font-medium gap-2 sm:gap-4 select-none transition-colors">
-          <div className="flex items-center justify-center sm:justify-start gap-2">
-            <span className="font-heading font-bold text-[#161514] dark:text-[#FAF8F5]">Invictus OS</span>
-            <span>•</span>
-            <span className="bg-[#F1EFEA] dark:bg-[#252321] px-2 py-0.5 rounded text-[10px] font-mono font-medium text-[#8C8882] dark:text-[#A8A29E] border border-[#E8E5DF] dark:border-[#2A2724]">
-              v{APP_VERSION_CONFIG.version} Production
-            </span>
-          </div>
+        {/* Minimalist Footer (Hidden on Stitch full-bleed pages) */}
+        {!pathname.startsWith("/today") &&
+          !pathname.startsWith("/goals") &&
+          !pathname.startsWith("/tasks") &&
+          !pathname.startsWith("/money") &&
+          !pathname.startsWith("/settings") && (
+          <footer className="hidden lg:flex mt-auto py-4 px-6 lg:pr-24 items-center justify-between w-full text-[var(--ink-tertiary)] text-[12px] font-medium gap-4 select-none transition-colors">
+            <div className="flex items-center gap-2">
+              <span className="font-semibold text-[var(--ink-muted)]">Invictus</span>
+              <span>·</span>
+              <span className="font-mono text-[11px]">v{APP_VERSION_CONFIG.version}</span>
+            </div>
 
-          <div className="flex items-center justify-center flex-wrap gap-2 sm:gap-3">
             <button
               type="button"
               onClick={() => {
@@ -174,19 +198,14 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
                   window.dispatchEvent(new CustomEvent("invictus:open-command-palette"));
                 }
               }}
-              className="bg-card border border-border px-2.5 py-1 rounded-full text-xs font-medium text-foreground flex items-center gap-1.5 hover:bg-secondary transition-colors cursor-pointer"
-              title="Open Command Palette (⌘K)"
+              className="bg-[var(--surface-recessed)] px-3 py-1 rounded-full text-[12px] font-medium text-[var(--ink)] flex items-center gap-1.5 hover:bg-[var(--surface)] transition-colors cursor-pointer"
+              title="Open Quick Search (⌘K)"
             >
-              <kbd className="hidden sm:inline-block font-mono bg-secondary px-1.5 rounded text-[11px] text-muted-foreground">⌘ K</kbd>
-              <span>Command Palette</span>
+              <kbd className="font-mono text-[10px] text-[var(--ink-muted)]">⌘K</kbd>
+              <span>Search</span>
             </button>
-            <span className="text-[#8C8882] dark:text-[#A8A29E]">•</span>
-            <span className="flex items-center gap-1.5 shrink-0">
-              <span className="size-1.5 rounded-full bg-emerald-500 shrink-0" />
-              <span>All systems healthy</span>
-            </span>
-          </div>
-        </footer>
+          </footer>
+        )}
       </main>
 
       {/* Global Modals & Background Synchronization */}

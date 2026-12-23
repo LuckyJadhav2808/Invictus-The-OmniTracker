@@ -158,7 +158,7 @@ export function ReminderManagerModal({
                   }
                 }
               }}
-              className="px-2.5 py-1 rounded-lg bg-[#CEF431] text-[#161514] font-black text-[10px] uppercase border border-[#CEF431] shadow-xs cursor-pointer shrink-0 hover:-translate-y-0.5 active:translate-y-0 transition-all"
+              className="px-2.5 py-1 rounded-lg bg-[var(--pastel-mint)] text-[#161514] font-black text-[10px] uppercase border border-[var(--pastel-mint)] shadow-xs cursor-pointer shrink-0 hover:-translate-y-0.5 active:translate-y-0 transition-all"
             >
               Enable Now
             </button>
@@ -231,7 +231,7 @@ export function ReminderManagerModal({
             className={cn(
               "flex-1 min-w-[125px] px-2.5 py-2 rounded-xl text-xs font-black border flex items-center justify-center gap-1.5 shadow-xs hover:-translate-y-0.5 active:translate-y-0 cursor-pointer transition-all",
               config.soundEnabled
-                ? "bg-[#CEF431] text-[#161514] border-[#CEF431]"
+                ? "bg-[var(--pastel-mint)] text-[#161514] border-[var(--pastel-mint)]"
                 : "bg-white dark:bg-[#252321] text-gray-500 dark:text-gray-400 border-[#E8E5DF] dark:border-[#2A2724]"
             )}
           >

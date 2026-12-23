@@ -1,15 +1,19 @@
 "use client";
 
-import { useEffect } from "react";
-import { useRouter } from "next/navigation";
-import { InvictusLoadingScreen } from "@/components/shared/InvictusLoadingScreen";
+import { Suspense } from "react";
+import { Loader2 } from "lucide-react";
+import { AuthScreen } from "@/components/auth/AuthScreen";
 
 export default function SignupPage() {
-  const router = useRouter();
-
-  useEffect(() => {
-    router.replace("/login?tab=signup");
-  }, [router]);
-
-  return <InvictusLoadingScreen />;
+  return (
+    <Suspense
+      fallback={
+        <div className="min-h-[100dvh] w-full bg-[var(--pastel-rose)] flex items-center justify-center">
+          <Loader2 className="size-7 text-[#141210] animate-spin" />
+        </div>
+      }
+    >
+      <AuthScreen defaultMode="signup" tone="rose" />
+    </Suspense>
+  );
 }

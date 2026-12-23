@@ -919,7 +919,7 @@ export function GymRoutineTracker() {
                   tabIndex={0}
                   aria-expanded={false}
                   className={cn(
-                    "bg-white dark:bg-[#1C1A18] hover:bg-[#FAF8F5] dark:hover:bg-[#23201D] rounded-2xl p-3.5 border border-[#E8E5DF] dark:border-[#2A2724] transition-colors shadow-none cursor-pointer select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#161514] dark:focus-visible:ring-[#CEF431]",
+                    "bg-white dark:bg-[#1C1A18] hover:bg-[#FAF8F5] dark:hover:bg-[#23201D] rounded-2xl p-3.5 border border-[#E8E5DF] dark:border-[#2A2724] transition-colors shadow-none cursor-pointer select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#161514] dark:focus-visible:ring-[var(--pastel-gold)]",
                     isCompleted && "bg-emerald-50/50 dark:bg-emerald-950/20 border-[#03D26F]/30"
                   )}
                   onClick={() => toggleCollapse(ex.id)}
@@ -1024,7 +1024,7 @@ export function GymRoutineTracker() {
                       type="button"
                       onClick={() => toggleCollapse(ex.id)}
                       aria-expanded={true}
-                      className="text-left cursor-pointer select-none min-w-0 flex-1 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#161514] dark:focus-visible:ring-[#CEF431]"
+                      className="text-left cursor-pointer select-none min-w-0 flex-1 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#161514] dark:focus-visible:ring-[var(--pastel-gold)]"
                       title="Click to collapse"
                     >
                       <h5 className="font-semibold text-sm sm:text-base text-[#161514] dark:text-white leading-snug break-words">
@@ -1374,15 +1374,15 @@ export function GymRoutineTracker() {
         <div
           role="region"
           aria-label="Floating Rest Timer"
-          className="fixed bottom-24 lg:bottom-8 right-3 sm:right-6 z-50 max-w-[360px] w-[calc(100%-1.5rem)] sm:w-auto bg-[#FAF8F5] border-2 border-[#161514] rounded-2xl p-3 sm:p-3.5 shadow-[4px_4px_0px_0px_#161514] animate-in slide-in-from-bottom-4 duration-200 select-none"
+          className="fixed bottom-24 lg:bottom-8 right-3 sm:right-6 z-50 max-w-[360px] w-[calc(100%-1.5rem)] sm:w-auto bg-[#FAF8F5] border border-[#ECE7DF] dark:border-white/10 rounded-2xl p-3 sm:p-3.5 shadow-xs animate-in slide-in-from-bottom-4 duration-200 select-none"
         >
           <div className="flex items-center justify-between gap-3">
             {/* Timer Icon & Title */}
             <div className="flex items-center gap-2.5 min-w-0">
               <div
                 className={cn(
-                  "size-9 rounded-xl border-2 border-[#161514] flex items-center justify-center shadow-[1.5px_1.5px_0px_0px_#161514] shrink-0 transition-colors",
-                  restSecondsLeft <= 5 ? "bg-rose-400 text-white animate-bounce" : "bg-[#CEF431] text-[#161514]"
+                  "size-9 rounded-xl border border-[#ECE7DF] dark:border-white/10 flex items-center justify-center shadow-xs shrink-0 transition-colors",
+                  restSecondsLeft <= 5 ? "bg-rose-400 text-white animate-bounce" : "bg-[var(--pastel-gold)] text-[#161514]"
                 )}
               >
                 <Timer className="size-5 stroke-[2.5]" />
@@ -1420,7 +1420,7 @@ export function GymRoutineTracker() {
                   soundFX.playPop();
                   addGymRestSeconds(-15);
                 }}
-                className="px-2 py-1.5 rounded-lg border-2 border-[#161514] bg-white hover:bg-[#FFF9EA] text-[#161514] font-heading font-black text-[10px] shadow-[1px_1px_0px_0px_#161514] active:translate-y-0.5 cursor-pointer"
+                className="px-2 py-1.5 rounded-lg border border-[#ECE7DF] dark:border-white/10 bg-white hover:bg-[#FFF9EA] text-[#161514] font-heading font-black text-[10px] shadow-xs active:translate-y-0.5 cursor-pointer"
                 title="Subtract 15s"
               >
                 -15s
@@ -1431,7 +1431,7 @@ export function GymRoutineTracker() {
                   soundFX.playPop();
                   addGymRestSeconds(30);
                 }}
-                className="px-2 py-1.5 rounded-lg border-2 border-[#161514] bg-[#CEF431] hover:bg-[#D8F74E] text-[#161514] font-heading font-black text-[10px] shadow-[1px_1px_0px_0px_#161514] active:translate-y-0.5 cursor-pointer"
+                className="px-2 py-1.5 rounded-lg border border-[#ECE7DF] dark:border-white/10 bg-[var(--pastel-gold)] hover:bg-[#D8F74E] text-[#161514] font-heading font-black text-[10px] shadow-xs active:translate-y-0.5 cursor-pointer"
                 title="Add 30s"
               >
                 +30s
@@ -1439,7 +1439,7 @@ export function GymRoutineTracker() {
               <button
                 type="button"
                 onClick={togglePauseTimer}
-                className="size-8 rounded-lg border-2 border-[#161514] bg-white hover:bg-[#FFF9EA] text-[#161514] flex items-center justify-center shadow-[1px_1px_0px_0px_#161514] active:translate-y-0.5 cursor-pointer"
+                className="size-8 rounded-lg border border-[#ECE7DF] dark:border-white/10 bg-white hover:bg-[#FFF9EA] text-[#161514] flex items-center justify-center shadow-xs active:translate-y-0.5 cursor-pointer"
                 title={isTimerPaused ? "Resume" : "Pause"}
               >
                 {isTimerPaused ? <Play className="size-3.5 fill-current" /> : <Pause className="size-3.5 fill-current" />}
@@ -1450,7 +1450,7 @@ export function GymRoutineTracker() {
                   soundFX.playPop();
                   stopGymRest();
                 }}
-                className="size-8 rounded-lg border-2 border-[#161514] bg-rose-100 hover:bg-rose-200 text-[#161514] flex items-center justify-center shadow-[1px_1px_0px_0px_#161514] active:translate-y-0.5 cursor-pointer"
+                className="size-8 rounded-lg border border-[#ECE7DF] dark:border-white/10 bg-rose-100 hover:bg-rose-200 text-[#161514] flex items-center justify-center shadow-xs active:translate-y-0.5 cursor-pointer"
                 title="Dismiss rest timer"
               >
                 <X className="size-4 stroke-[2.5]" />

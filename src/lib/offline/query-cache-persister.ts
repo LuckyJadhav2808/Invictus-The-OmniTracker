@@ -39,14 +39,14 @@ export async function hydrateQueryCacheFromIndexedDB(queryClient: QueryClient): 
         // Only hydrate if React Query does not already have data in memory
         const existing = queryClient.getQueryData(queryKey);
         if (existing === undefined) {
-          queryClient.setQueryData(queryKey, entry.data);
+          queryClient.setQueryData(queryKey, entry.data, { updatedAt: 0 });
           hydratedCount++;
         }
       } catch {
         // Non-JSON key fallback
         const existing = queryClient.getQueryData([entry.key]);
         if (existing === undefined) {
-          queryClient.setQueryData([entry.key], entry.data);
+          queryClient.setQueryData([entry.key], entry.data, { updatedAt: 0 });
           hydratedCount++;
         }
       }

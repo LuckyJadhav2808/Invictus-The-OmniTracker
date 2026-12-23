@@ -12,16 +12,16 @@ const config: CapacitorConfig = {
   plugins: {
     LocalNotifications: {
       smallIcon: "ic_stat_icon",
-      iconColor: "#CEF431",
+      iconColor: "#67C7E4",
     },
     SplashScreen: {
       launchShowDuration: 500,
       launchAutoHide: true,
-      backgroundColor: "#161514",
+      backgroundColor: "#1B1917",
       showSpinner: false,
     },
     StatusBar: {
-      backgroundColor: "#161514",
+      backgroundColor: "#1B1917",
       style: "DARK",
       overlaysWebView: false,
     },

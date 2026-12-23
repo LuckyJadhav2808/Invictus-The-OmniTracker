@@ -1,11 +1,10 @@
 "use client";
 
-import { useState, useEffect, useMemo, useRef } from "react";
+import { useState, useEffect, useMemo, useRef, useCallback } from "react";
 import { useAuth } from "@/components/shared/AuthProvider";
 import { useUIStore } from "@/store/ui-store";
 import {
   useHabits,
-  useAddHabit,
   useHabitLogs,
   useToggleHabitLog,
   useStreaks,
@@ -17,11 +16,36 @@ import {
   useHealthProfile,
 } from "@/lib/queries/goals";
 import { soundFX } from "@/components/shared/SoundFX";
-import { useTransactions, useCategories, useAddTransaction, useBudgetPreferences, useUpdateBudgetPreferences } from "@/lib/queries/money";
+import { cn } from "@/lib/utils";
+import {
+  useTransactions,
+  useCategories,
+  useAddTransaction,
+  useBudgetPreferences,
+} from "@/lib/queries/money";
 import { useTasks, useUpdateTask, useCreateTask } from "@/lib/queries/tasks";
 import { computeMonthlyBudgetStats } from "@/lib/utils/budget-rollover";
 import { toast, strobiToast } from "@/lib/utils/toasts";
-import { Shield, SunMedium, Clock, Moon, Droplet, Plus, FileText, ArrowUpRight } from "lucide-react";
+import {
+  Shield,
+  Moon,
+  Droplet,
+  Plus,
+  FileText,
+  Search,
+  MoreHorizontal,
+  ChevronDown,
+  ChevronRight,
+  Repeat,
+  Sun,
+  ListChecks,
+  Dumbbell,
+  Utensils,
+  Wallet,
+  Check,
+  Calendar,
+  SlidersHorizontal,
+} from "lucide-react";
 import dynamic from "next/dynamic";
 import { useRouter } from "next/navigation";
 import {
@@ -33,56 +57,37 @@ import {
 } from "date-fns";
 import { useQueryState, parseAsString } from "nuqs";
 
-// 5-Slot Architecture Components
-import { MobileAppBar } from "@/components/mobile/MobileAppBar";
-import { DropdownMenuItem } from "@/components/ui/dropdown-menu";
-import { SegmentedSubNav, type SubNavTab } from "@/components/mobile/SegmentedSubNav";
-import { TodayHeroPager } from "@/components/today/TodayHeroPager";
-import { HorizonWeekStrip } from "@/components/today/HorizonWeekStrip";
-import { TodayDoorTileRow } from "@/components/today/TodayDoorTileRow";
-import { TodayChronologicalAgenda } from "@/components/today/TodayChronologicalAgenda";
-import { TodayTopHabitsMomentum } from "@/components/today/TodayTopHabitsMomentum";
 import { BottomSheet } from "@/components/mobile/BottomSheet";
-import { WaterTracker } from "@/components/goals/WaterTracker";
+import { StrobiCompanion, type StrobiState } from "@/components/mascot/StrobiCompanion";
 import { computeDailyConquestScore } from "@/components/today/useTodayCockpitViewModel";
 import { useSyncNativeQuickLogs } from "@/lib/native/useSyncNativeQuickLogs";
-import type { StrobiState } from "@/components/mascot/StrobiCompanion";
 
-// Dynamic imports for heavy drawers and modals to optimize initial bundle
-const TodayQuickExpenseModal = dynamic(
-  () => import("@/components/today/TodayQuickExpenseModal").then((m) => m.TodayQuickExpenseModal),
-  { ssr: false }
-);
+// Dynamic imports for heavy drawers and celebrations
 const RetroStickyScratchpadDrawer = dynamic(
-  () => import("@/components/today/RetroStickyScratchpadDrawer").then((m) => m.RetroStickyScratchpadDrawer),
+  () =>
+    import("@/components/today/RetroStickyScratchpadDrawer").then(
+      (m) => m.RetroStickyScratchpadDrawer
+    ),
   { ssr: false }
 );
 const EveningCloseoutDrawer = dynamic(
-  () => import("@/components/today/EveningCloseoutDrawer").then((m) => m.EveningCloseoutDrawer),
-  { ssr: false }
-);
-const AllowanceSettingsModal = dynamic(
-  () => import("@/components/money/modals/AllowanceSettingsModal").then((m) => m.AllowanceSettingsModal),
-  { ssr: false }
-);
-const NewTaskModal = dynamic(
-  () => import("@/components/tasks/NewTaskModal").then((m) => m.NewTaskModal),
+  () =>
+    import("@/components/today/EveningCloseoutDrawer").then(
+      (m) => m.EveningCloseoutDrawer
+    ),
   { ssr: false }
 );
 const ConfettiCelebration = dynamic(
-  () => import("@/components/common/ConfettiCelebration").then((m) => m.ConfettiCelebration),
-  { ssr: false }
-);
-const HabitChoiceModal = dynamic(
-  () => import("@/components/goals/HabitChoiceModal").then((m) => m.HabitChoiceModal),
+  () =>
+    import("@/components/common/ConfettiCelebration").then(
+      (m) => m.ConfettiCelebration
+    ),
   { ssr: false }
 );
 
-const TODAY_DESKTOP_SUB_NAV_TABS: SubNavTab[] = [
-  { id: "overview", label: "Overview", shortLabel: "Agenda", icon: SunMedium },
-  { id: "timeline", label: "Timeline", shortLabel: "Timeline", icon: Clock },
-  { id: "review", label: "Review", shortLabel: "Review", icon: Moon },
-];
+interface StreakEntry {
+  currentStreak?: number;
+}
 
 export default function TodayPage() {
   const router = useRouter();
@@ -91,10 +96,17 @@ export default function TodayPage() {
 
   // Queries
   const { data: habits = [] } = useHabits();
-  const addHabitMutation = useAddHabit();
   const { data: logs = [] } = useHabitLogs(selectedDate);
   const { data: streaks = {} } = useStreaks();
-  const { data: streakFreeze = { userId: "", tokensAvailable: 1, lastMonthlyCredit: "", frozenDates: [], autoShieldEvent: null } } = useStreakFreeze();
+  const {
+    data: streakFreeze = {
+      userId: "",
+      tokensAvailable: 1,
+      lastMonthlyCredit: "",
+      frozenDates: [],
+      autoShieldEvent: null,
+    },
+  } = useStreakFreeze();
   const toggleHabitMutation = useToggleHabitLog();
 
   const { data: transactions = [] } = useTransactions();
@@ -109,52 +121,53 @@ export default function TodayPage() {
   const saveMoodMutation = useSaveMoodLog();
 
   // Hydration sync
-  const { data: waterLog = { id: selectedDate, date: selectedDate, amount: 0 } } = useWaterLog(selectedDate);
+  const { data: waterLog = { id: selectedDate, date: selectedDate, amount: 0 } } =
+    useWaterLog(selectedDate);
   const { data: healthProfile } = useHealthProfile();
   const logWaterMutation = useLogWater();
   const waterTarget = healthProfile?.waterGoal || 2000;
   const waterAmount = waterLog?.amount || 0;
 
-  const handleQuickLogWater = (amount = 250) => {
-    soundFX.playSplash();
-    soundFX.vibrate(15);
-    logWaterMutation.mutate({ date: selectedDate, amount });
-    strobiToast.today(`Logged +${amount}ml water! 💧`, { quip: "Vitality recharged! Keep pacing strong." });
-  };
+  const handleQuickLogWater = useCallback(
+    (amount = 250) => {
+      soundFX.playSplash();
+      soundFX.vibrate(15);
+      logWaterMutation.mutate({ date: selectedDate, amount });
+      strobiToast.today(`Logged +${amount}ml water! 💧`, {
+        quip: "Vitality recharged! Keep pacing strong.",
+      });
+    },
+    [logWaterMutation, selectedDate]
+  );
 
   // User Cloud Budget Preferences
   const { data: cloudBudgetPrefs } = useBudgetPreferences();
-  const updateBudgetMutation = useUpdateBudgetPreferences();
 
-  // 🛡️ Android Hardware Back-Button & URL Modal State Sync (nuqs)
+  // Android Hardware Back-Button & URL Drawer State Sync (nuqs)
   const [activeModal, setActiveModal] = useQueryState(
     "modal",
     parseAsString.withOptions({ history: "push", shallow: true })
   );
 
-  const isDailyLimitModalOpen = activeModal === "daily-limit";
+  const isMenuOpen = activeModal === "menu";
   const isCloseoutDrawerOpen = activeModal === "closeout";
   const isScratchpadDrawerOpen = activeModal === "scratchpad";
-  const isWaterSheetOpen = activeModal === "water";
-  const isNewTaskOpen = activeModal === "new-task";
-  const isNewHabitOpen = activeModal === "new-habit";
-  const isQuickExpenseOpen = activeModal === "new-expense";
+  const isWeekSheetOpen = activeModal === "week-picker";
 
-  const setModal = (name: string) => (open: boolean | ((prev: boolean) => boolean)) => {
-    const isOpen = typeof open === "function" ? open(activeModal === name) : open;
-    setActiveModal(isOpen ? name : null);
-  };
+  const setModal = useCallback(
+    (name: string) => (open: boolean | ((prev: boolean) => boolean)) => {
+      const isOpen = typeof open === "function" ? open(activeModal === name) : open;
+      setActiveModal(isOpen ? name : null);
+    },
+    [activeModal, setActiveModal]
+  );
 
-  const setIsDailyLimitModalOpen = setModal("daily-limit");
+  const setIsMenuOpen = setModal("menu");
   const setIsCloseoutDrawerOpen = setModal("closeout");
   const setIsScratchpadDrawerOpen = setModal("scratchpad");
-  const setIsWaterSheetOpen = setModal("water");
-  const setIsNewTaskOpen = setModal("new-task");
-  const setIsNewHabitOpen = setModal("new-habit");
-  const setIsQuickExpenseOpen = setModal("new-expense");
+  const setIsWeekSheetOpen = setModal("week-picker");
 
   const [showConfetti, setShowConfetti] = useState(false);
-  const [desktopActiveTab, setDesktopActiveTab] = useState("overview");
   const previousConqueredRef = useRef(false);
   const isInitialMountRef = useRef(true);
 
@@ -166,50 +179,50 @@ export default function TodayPage() {
       const stored = localStorage.getItem("invictus_user_profile");
       if (stored) {
         try {
-          const parsed = JSON.parse(stored);
+          const parsed = JSON.parse(stored) as { currency?: string };
           if (parsed.currency) setCurrency(parsed.currency);
         } catch {}
       }
     }
   }, [user]);
 
-  // Contextual Event Listeners for Flower Arc FAB
+  // Contextual Event Listeners — route creation/settings actions to redesigned sub-pages
   useEffect(() => {
     const handleOpenReflection = () => {
       soundFX.playPop();
       soundFX.vibrate(15);
-      setIsCloseoutDrawerOpen(true);
+      setActiveModal("closeout");
     };
     const handleNewTask = () => {
       soundFX.playPop();
       soundFX.vibrate(15);
-      setIsNewTaskOpen(true);
+      router.push("/tasks/new");
     };
     const handleNewExpense = () => {
       soundFX.playPop();
       soundFX.vibrate(15);
-      setIsQuickExpenseOpen(true);
+      router.push("/money/new");
     };
-    const handleQuickWater = (e: any) => {
-      const amt = e.detail?.amount || 250;
-      handleQuickLogWater(amt);
+    const handleQuickWater = (e: Event) => {
+      const custom = e as CustomEvent<{ amount?: number }>;
+      handleQuickLogWater(custom.detail?.amount || 250);
     };
     const handleOpenWaterModal = () => {
       soundFX.playPop();
       soundFX.vibrate(15);
-      setIsWaterSheetOpen(true);
+      router.push("/goals/water");
     };
     const handleOpenNewHabit = () => {
       soundFX.playPop();
       soundFX.vibrate(15);
-      setIsNewHabitOpen(true);
+      router.push("/goals/new");
     };
 
     const handleGlobalKeyDown = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "j") {
         e.preventDefault();
         soundFX.playPop();
-        setIsScratchpadDrawerOpen((prev) => !prev);
+        setActiveModal(activeModal === "scratchpad" ? null : "scratchpad");
       }
     };
 
@@ -230,21 +243,29 @@ export default function TodayPage() {
       window.removeEventListener("invictus:open-water-modal", handleOpenWaterModal);
       window.removeEventListener("invictus:open-new-habit", handleOpenNewHabit);
     };
-  }, [handleQuickLogWater]);
+  }, [activeModal, handleQuickLogWater, router, setActiveModal]);
 
   const currencySymbol = useMemo(() => {
     switch (currency) {
-      case "USD": return "$";
-      case "EUR": return "€";
-      case "GBP": return "£";
-      case "JPY": return "¥";
-      default: return "₹";
+      case "USD":
+        return "$";
+      case "EUR":
+        return "€";
+      case "GBP":
+        return "£";
+      case "JPY":
+        return "¥";
+      default:
+        return "₹";
     }
   }, [currency]);
 
-  // 🛡️ Autonomous Streak Freeze Shield Notification
+  // Autonomous Streak Freeze Shield Notification
   useEffect(() => {
-    if (streakFreeze?.autoShieldEvent?.shielded && streakFreeze.autoShieldEvent.newlyFrozenDates?.length) {
+    if (
+      streakFreeze?.autoShieldEvent?.shielded &&
+      streakFreeze.autoShieldEvent.newlyFrozenDates?.length
+    ) {
       const datesList = streakFreeze.autoShieldEvent.newlyFrozenDates.join(", ");
       const toastKey = `invictus_streak_shield_alert_${datesList}`;
       if (typeof window !== "undefined" && sessionStorage.getItem(toastKey)) return;
@@ -257,21 +278,21 @@ export default function TodayPage() {
 
       toast.custom(
         () => (
-          <div className="bg-white dark:bg-[#161514] border border-[#E8E5DF] dark:border-[#2A2724] p-3.5 rounded-xl shadow-md flex items-center gap-3 w-full max-w-sm">
-            <div className="size-8 rounded-lg bg-[#DCFAE5] dark:bg-[#03D26F]/20 flex items-center justify-center shrink-0">
-              <Shield className="size-4 text-[#047857] dark:text-[#03D26F] stroke-[1.5]" />
+          <div className="bg-white dark:bg-[#24211E] p-4 rounded-[20px] shadow-[0_8px_24px_rgba(27,25,23,0.1)] flex items-center gap-3 w-full max-w-sm">
+            <div className="size-9 rounded-full bg-[var(--pastel-mint)] flex items-center justify-center shrink-0">
+              <Shield className="size-4 text-[#1B1917] stroke-[2]" />
             </div>
             <div className="min-w-0 flex-1">
               <div className="flex items-center gap-1.5">
-                <span className="font-semibold text-xs text-[#161514] dark:text-[#FAF8F5]">
+                <span className="font-semibold text-[13px] text-[#1B1917] dark:text-[#FAF7F2]">
                   Streak Protected
                 </span>
-                <span className="bg-[#DCFAE5] dark:bg-[#03D26F]/20 text-[#04250e] dark:text-[#03D26F] font-medium text-xs px-1.5 py-0.5 rounded">
+                <span className="bg-[var(--pastel-mint)] text-[#1B1917] font-medium text-[11px] px-2 py-0.5 rounded-full">
                   Saved
                 </span>
               </div>
-              <p className="text-xs text-[#6B6B6B] dark:text-[#A8A29E] leading-tight mt-0.5">
-                Protected {datesList} ({streakFreeze.tokensAvailable}/2 tokens remaining)
+              <p className="text-[12px] text-[#6F6A62] dark:text-[#A39D94] leading-tight mt-0.5">
+                Protected {datesList} ({streakFreeze.tokensAvailable}/2 tokens left)
               </p>
             </div>
           </div>
@@ -292,37 +313,28 @@ export default function TodayPage() {
 
   const isCurrentDayToday = checkIsToday(currentDateObj);
 
-  const handlePrevDay = () => {
-    const prev = subDays(currentDateObj, 1);
-    setSelectedDate(format(prev, "yyyy-MM-dd"));
-  };
-
-  const handleNextDay = () => {
-    const next = addDays(currentDateObj, 1);
-    setSelectedDate(format(next, "yyyy-MM-dd"));
-  };
-
-  const handleJumpToToday = () => {
-    setSelectedDate(format(new Date(), "yyyy-MM-dd"));
-  };
-
   // Habit metrics
   const activeHabits = useMemo(() => habits.filter((h) => !h.archived), [habits]);
-  const activeHabitIds = useMemo(() => new Set(activeHabits.map((h) => h.id)), [activeHabits]);
+  const activeHabitIds = useMemo(
+    () => new Set(activeHabits.map((h) => h.id)),
+    [activeHabits]
+  );
   const completedHabitLogs = useMemo(
     () => logs.filter((l) => activeHabitIds.has(l.habitId) && l.completed),
     [logs, activeHabitIds]
   );
   const totalHabitsCount = activeHabits.length;
   const completedHabitsCount = completedHabitLogs.length;
-  const allHabitsConquered = totalHabitsCount > 0 && completedHabitsCount === totalHabitsCount;
+  const allHabitsConquered =
+    totalHabitsCount > 0 && completedHabitsCount === totalHabitsCount;
 
-  // Task metrics for Today's Executive Telemetry - synchronized with agenda
+  // Task metrics
   const todayTasks = useMemo(() => {
     return tasks.filter((t) => {
       if (t.dueDate) {
         if (t.dueDate === selectedDate) return true;
-        if (isCurrentDayToday && t.dueDate < selectedDate && t.status !== "completed") return true;
+        if (isCurrentDayToday && t.dueDate < selectedDate && t.status !== "completed")
+          return true;
         return false;
       }
       if (isCurrentDayToday) {
@@ -332,9 +344,11 @@ export default function TodayPage() {
       return false;
     });
   }, [tasks, selectedDate, isCurrentDayToday]);
-  const completedTasksCount = useMemo(() => {
-    return todayTasks.filter((t) => t.status === "completed").length;
-  }, [todayTasks]);
+
+  const completedTasksCount = useMemo(
+    () => todayTasks.filter((t) => t.status === "completed").length,
+    [todayTasks]
+  );
   const totalTasksCount = todayTasks.length;
   const totalItemsCount = totalHabitsCount + totalTasksCount;
   const completedItemsCount = completedHabitsCount + completedTasksCount;
@@ -353,14 +367,18 @@ export default function TodayPage() {
     }
 
     const celebrationKey = `invictus_celebrated_${selectedDate}`;
-    const alreadyCelebrated = typeof window !== "undefined" && sessionStorage.getItem(celebrationKey) === "true";
+    const alreadyCelebrated =
+      typeof window !== "undefined" &&
+      sessionStorage.getItem(celebrationKey) === "true";
 
     if (allHabitsConquered && !previousConqueredRef.current && !alreadyCelebrated) {
       if (typeof window !== "undefined") {
         sessionStorage.setItem(celebrationKey, "true");
       }
       setShowConfetti(true);
-      strobiToast.habits("All daily habits conquered! 🏆", { quip: "Gladiator mindset! Streak blazing 🔥" });
+      strobiToast.habits("All daily habits conquered! 🏆", {
+        quip: "Gladiator mindset! Streak blazing 🔥",
+      });
     }
     previousConqueredRef.current = allHabitsConquered;
   }, [allHabitsConquered, selectedDate]);
@@ -368,7 +386,8 @@ export default function TodayPage() {
   // Streak days max
   const streakDays = useMemo(() => {
     return Object.values(streaks).reduce(
-      (max: number, s: any) => Math.max(max, s?.currentStreak || 0),
+      (max: number, s: StreakEntry | undefined) =>
+        Math.max(max, s?.currentStreak || 0),
       0
     );
   }, [streaks]);
@@ -386,19 +405,34 @@ export default function TodayPage() {
     [todayTransactions]
   );
 
-  const localUpiBudget = typeof window !== "undefined" ? Number(localStorage.getItem("invictus_monthly_upi_budget")) : 0;
-  const localCashBudget = typeof window !== "undefined" ? Number(localStorage.getItem("invictus_monthly_cash_budget")) : 0;
+  const localUpiBudget =
+    typeof window !== "undefined"
+      ? Number(localStorage.getItem("invictus_monthly_upi_budget"))
+      : 0;
+  const localCashBudget =
+    typeof window !== "undefined"
+      ? Number(localStorage.getItem("invictus_monthly_cash_budget"))
+      : 0;
 
-  const baseUpiBudget = (cloudBudgetPrefs?.upiBudget && cloudBudgetPrefs.upiBudget > 0)
-    ? cloudBudgetPrefs.upiBudget
-    : (localUpiBudget > 0 ? localUpiBudget : 8000);
+  const baseUpiBudget =
+    cloudBudgetPrefs?.upiBudget && cloudBudgetPrefs.upiBudget > 0
+      ? cloudBudgetPrefs.upiBudget
+      : localUpiBudget > 0
+      ? localUpiBudget
+      : 8000;
 
-  const baseCashBudget = (cloudBudgetPrefs?.cashBudget !== undefined && cloudBudgetPrefs.cashBudget > 0)
-    ? cloudBudgetPrefs.cashBudget
-    : (localCashBudget > 0 ? localCashBudget : 2000);
+  const baseCashBudget =
+    cloudBudgetPrefs?.cashBudget !== undefined && cloudBudgetPrefs.cashBudget > 0
+      ? cloudBudgetPrefs.cashBudget
+      : localCashBudget > 0
+      ? localCashBudget
+      : 2000;
 
-  const enableRollover = cloudBudgetPrefs?.enableRollover ?? (typeof window !== "undefined" ? localStorage.getItem("invictus_budget_rollover_enabled") === "true" : false);
-  const customDailyBudget = cloudBudgetPrefs?.customDailyBudget ?? (typeof window !== "undefined" && localStorage.getItem("invictus_custom_daily_budget") ? Number(localStorage.getItem("invictus_custom_daily_budget")) : null);
+  const enableRollover =
+    cloudBudgetPrefs?.enableRollover ??
+    (typeof window !== "undefined"
+      ? localStorage.getItem("invictus_budget_rollover_enabled") === "true"
+      : false);
 
   const budgetStats = useMemo(() => {
     const currentMonthKey = format(currentDateObj, "yyyy-MM");
@@ -411,9 +445,17 @@ export default function TodayPage() {
       enableRollover,
       currencySymbol,
     });
-  }, [transactions, categories, currentDateObj, baseUpiBudget, baseCashBudget, enableRollover, currencySymbol]);
+  }, [
+    transactions,
+    categories,
+    currentDateObj,
+    baseUpiBudget,
+    baseCashBudget,
+    enableRollover,
+    currencySymbol,
+  ]);
 
-  // ⚡ Bi-Directional Native Android Ambient Quick-Log Sync
+  // Bi-Directional Native Android Ambient Quick-Log Sync
   useSyncNativeQuickLogs(budgetStats.dailySafeToSpend);
 
   // Derived Daily Conquest Telemetry
@@ -433,66 +475,34 @@ export default function TodayPage() {
     currencySymbol,
   ]);
 
-  const handleSaveDailyLimit = async (payload: {
-    upiBudget: number;
-    cashBudget: number;
-    customDailyBudget: number | null;
-    enableRollover: boolean;
-  }) => {
-    if (typeof window !== "undefined") {
-      try {
-        localStorage.setItem("invictus_monthly_upi_budget", String(payload.upiBudget));
-        localStorage.setItem("invictus_monthly_cash_budget", String(payload.cashBudget));
-        if (payload.customDailyBudget !== null) {
-          localStorage.setItem("invictus_custom_daily_budget", String(payload.customDailyBudget));
-        } else {
-          localStorage.removeItem("invictus_custom_daily_budget");
-        }
-        localStorage.setItem("invictus_budget_rollover_enabled", String(payload.enableRollover));
-      } catch {}
-    }
-    try {
-      await updateBudgetMutation.mutateAsync({
-        upiBudget: payload.upiBudget,
-        cashBudget: payload.cashBudget,
-        customDailyBudget: payload.customDailyBudget,
-        enableRollover: payload.enableRollover,
-      });
-      toast.success(
-        `Daily limit set to ${currencySymbol}${payload.customDailyBudget || 500}/day 🎯`
-      );
-    } catch {
-      toast.success(
-        `Daily limit saved locally: ${currencySymbol}${payload.customDailyBudget || 500}/day 🎯`
-      );
-    }
-  };
-
-  // Quick Expense Modal state
-  const [isSavingExpense, setIsSavingExpense] = useState(false);
-
-  const handleAddExpense = async (amount: number, categoryId: string, note: string) => {
-    setIsSavingExpense(true);
+  const handleAddExpenseFromNote = async (
+    amount: number,
+    categoryId: string,
+    note: string
+  ) => {
     const cat = categories.find((c) => c.id === categoryId);
     const label = note.trim() || cat?.name || "Expense";
     try {
       await addTransactionMutation.mutateAsync({
         amount,
         type: "expense",
-        categoryId: categoryId || (categories.find((c) => c.type === "expense")?.id || "cat-food"),
+        categoryId:
+          categoryId ||
+          categories.find((c) => c.type === "expense")?.id ||
+          "cat-food",
         date: selectedDate,
         paymentMethod: "upi",
         note: note.trim() || "Quick expense",
         isRecurring: false,
       });
-      strobiToast.money(`Recorded ${currencySymbol}${amount.toLocaleString()} for ${label}! 💰`, {
-        quip: "Disciplined spend! Wallet in check 💰",
-      });
-      setIsQuickExpenseOpen(false);
+      strobiToast.money(
+        `Recorded ${currencySymbol}${amount.toLocaleString()} for ${label}! 💰`,
+        {
+          quip: "Disciplined spend! Wallet in check 💰",
+        }
+      );
     } catch {
-      toast.error(`Could not record ${currencySymbol}${amount} for ${label}`);
-    } finally {
-      setIsSavingExpense(false);
+      strobiToast.error(`Could not record ${currencySymbol}${amount} for ${label}`);
     }
   };
 
@@ -518,256 +528,773 @@ export default function TodayPage() {
         energy: 4,
         note: reflectionNote.trim(),
       });
-      strobiToast.today("Mindset reflection saved! 🧠", { quip: "Introspection builds unshakeable clarity." });
+      strobiToast.today("Mindset reflection saved! 🧠", {
+        quip: "Introspection builds unshakeable clarity.",
+      });
     } catch {
-      toast.error("Could not save reflection.");
+      strobiToast.error("Could not save reflection.");
     } finally {
       setIsSavingMood(false);
     }
   };
 
-  // Habit creation handlers for Today page HabitChoiceModal
-  const handleSaveHabit = async (
-    habitData: {
-      title: string;
-      icon?: string;
-      color?: string;
-      frequency?: any;
-      frequencyType?: string;
-      reminderTime?: string;
-      allowGraceSkip?: boolean;
-      goalTarget?: number;
-      goalUnit?: string;
-    },
-    successQuip: string
-  ) => {
-    try {
-      await addHabitMutation.mutateAsync({
-        title: habitData.title,
-        icon: habitData.icon || "Target",
-        color: habitData.color || "amber",
-        frequency: habitData.frequency || { type: habitData.frequencyType || "daily", targetPerDay: 1 },
-        reminderTime: habitData.reminderTime || "",
-        allowGraceSkip: habitData.allowGraceSkip ?? false,
-        isGoalStyle: !!habitData.goalTarget,
-        goalTarget: habitData.goalTarget,
-        goalUnit: habitData.goalUnit,
-      });
-      soundFX.playCompleteChime();
-      strobiToast.habits(`Crushed habit creation: "${habitData.title}"! 🔥`, {
-        quip: successQuip,
-      });
-      setIsNewHabitOpen(false);
-    } catch {
-      toast.error(`Failed to create habit "${habitData.title}"`);
-    }
-  };
-
-  const handleSelectHabitPreset = (preset: any) =>
-    handleSaveHabit(preset, "Small atomic habits forge unstoppable gladiators ⚔️");
-
-  const handleAddCustomHabit = (customHabit: any) =>
-    handleSaveHabit(
-      { ...customHabit, allowGraceSkip: customHabit.allowGraceSkip ?? true },
-      "Locked into your daily ritual. No excuses!"
-    );
-
-  const handleApplyHabitPack = (pack: any) => {
-    pack.items.forEach((item: any) => {
-      addHabitMutation.mutate({
-        title: item.title,
-        icon: "Target",
-        color: "amber",
-        frequency: { type: "daily", targetPerDay: 1 },
-        allowGraceSkip: true,
-        isGoalStyle: false,
-      });
-    });
-    soundFX.playCompleteChime();
-    strobiToast.habits(`Applied '${pack.name}' protocol! 🏆`, {
-      quip: "All protocol routines locked into your daily agenda 🛡️",
-    });
-    setIsNewHabitOpen(false);
-  };
-
   // Tomorrow pending tasks preview for night closeout
-  const tomorrowDateStr = useMemo(() => format(addDays(currentDateObj, 1), "yyyy-MM-dd"), [currentDateObj]);
+  const tomorrowDateStr = useMemo(
+    () => format(addDays(currentDateObj, 1), "yyyy-MM-dd"),
+    [currentDateObj]
+  );
   const tomorrowPendingTasksCount = useMemo(() => {
-    return tasks.filter((t) => (t.dueDate === tomorrowDateStr || (t as any).date === tomorrowDateStr) && t.status !== "completed").length;
+    return tasks.filter(
+      (t) => t.dueDate === tomorrowDateStr && t.status !== "completed"
+    ).length;
   }, [tasks, tomorrowDateStr]);
 
-  // Strobi state
-  const getStrobiState = (): StrobiState => {
-    if (allHabitsConquered && totalHabitsCount > 0) return "celebrate";
-    const hour = new Date().getHours();
-    if (hour >= 23 || hour < 5) return "sleep";
-    if (streakDays >= 3) return "fire";
-    return "idle";
-  };
-  const strobiState = getStrobiState();
+  const remainingSafeToSpend = Math.round(
+    budgetStats.dailySafeToSpend - spentToday
+  );
+  const isEmptyToday = totalHabitsCount === 0 && todayTasks.length === 0;
 
-  const handleDesktopTabChange = (val: string) => {
-    soundFX.playPop();
-    setDesktopActiveTab(val);
-    if (val === "review") {
-      setIsCloseoutDrawerOpen(true);
-    }
-  };
+  const strobiState: StrobiState =
+    allHabitsConquered && totalHabitsCount > 0
+      ? "celebrate"
+      : streakDays >= 3
+      ? "fire"
+      : new Date().getHours() >= 23 || new Date().getHours() < 5
+      ? "sleep"
+      : "idle";
 
   return (
-    <div className="w-full max-w-xl lg:max-w-5xl xl:max-w-6xl mx-auto select-none space-y-3 sm:space-y-4 px-1 sm:px-3 pb-[calc(5.5rem+env(safe-area-inset-bottom))]">
-      {/* ================= SLOT 1: MOBILE APP BAR (Mobile Only) ================= */}
-      <MobileAppBar
-        title="Today"
-        selectedDate={selectedDate || format(currentDateObj, "yyyy-MM-dd")}
-        onSelectDate={setSelectedDate}
-        dateShortLabel={isCurrentDayToday ? undefined : format(currentDateObj, "MMM d")}
-        calendarTooltip="Jump to Today"
-        showDynamicIsland={true}
-        customMenuItems={
-          <>
-            <DropdownMenuItem
-              onClick={() => {
-                soundFX.playPop();
-                setIsScratchpadDrawerOpen(true);
-              }}
-              className="flex items-center gap-2 px-2.5 py-2 rounded-xl text-xs font-heading font-black cursor-pointer hover:bg-secondary focus:bg-secondary"
-            >
-              <span>Desk Notes</span>
-            </DropdownMenuItem>
-            <DropdownMenuItem
-              onClick={() => {
-                soundFX.playPop();
-                setIsCloseoutDrawerOpen(true);
-              }}
-              className="flex items-center gap-2 px-2.5 py-2 rounded-xl text-xs font-heading font-black cursor-pointer hover:bg-secondary focus:bg-secondary"
-            >
-              <span>Night Closeout</span>
-            </DropdownMenuItem>
-            <DropdownMenuItem
-              onClick={() => {
-                soundFX.playPop();
-                setIsDailyLimitModalOpen(true);
-              }}
-              className="flex items-center gap-2 px-2.5 py-2 rounded-xl text-xs font-heading font-black cursor-pointer hover:bg-secondary focus:bg-secondary"
-            >
-              <span>Daily Limit</span>
-            </DropdownMenuItem>
-          </>
-        }
+    <div className="min-h-[100dvh] w-full bg-[var(--pastel-gold)] text-[#1B1917] select-none pb-28 lg:pb-12 transition-colors">
+      {/* Milestone Confetti Celebration */}
+      <ConfettiCelebration
+        active={showConfetti}
+        onComplete={() => setShowConfetti(false)}
       />
 
-      {/* Milestone Confetti Celebration */}
-      <ConfettiCelebration active={showConfetti} onComplete={() => setShowConfetti(false)} />
-
-      {/* ================= UNIFIED 5-SLOT COCKPIT FLOW (Universal Mobile & Desktop) ================= */}
-      <div className="px-1.5 sm:px-3.5 space-y-3">
-        {/* SLOT 3: ONE BORDERLESS HERO CAROUSEL SLOT */}
-        <TodayHeroPager
-          userName={user?.displayName}
-          completionPercent={completionPercent}
-          completedCount={completedItemsCount}
-          totalCount={totalItemsCount}
-          streakDays={streakDays}
-          streakFreezeTokens={streakFreeze.tokensAvailable || 0}
-          allHabitsConquered={allHabitsConquered}
-          remainingSafeToSpend={budgetStats.dailySafeToSpend - spentToday}
-          spentToday={spentToday}
-          dailySafeToSpend={budgetStats.dailySafeToSpend}
-          currencySymbol={currencySymbol}
-          strobiState={strobiState}
-          onOpenQuickExpense={() => setIsQuickExpenseOpen(true)}
-          onOpenShieldInfo={() => setIsCloseoutDrawerOpen(true)}
-        />
-
-        {/* 7-Day Horizon Scrubber (Unboxed hairline strip) */}
-        <div className="py-0.5">
-          <HorizonWeekStrip
-            currentDateObj={currentDateObj}
-            selectedDate={selectedDate || format(currentDateObj, "yyyy-MM-dd")}
-            isToday={isCurrentDayToday}
-            onSelectDate={setSelectedDate}
-            onPrevDay={handlePrevDay}
-            onNextDay={handleNextDay}
-            onJumpToToday={handleJumpToToday}
+      {/* ================= CLEAN STITCH TOP UTILITY BAR ================= */}
+      <header className="w-full max-w-[1040px] mx-auto px-5 sm:px-8 pt-4 pb-2 flex items-center justify-between lg:justify-end gap-2.5">
+        {/* Mobile left Strobi pill */}
+        <button
+          type="button"
+          onClick={() => {
+            soundFX.playPop();
+            router.push("/profile");
+          }}
+          aria-label="Open profile"
+          className="lg:hidden size-10 rounded-full bg-white flex items-center justify-center shrink-0 active:scale-95 transition-transform cursor-pointer overflow-hidden"
+        >
+          <StrobiCompanion
+            size={28}
+            state={strobiState}
+            streakDays={streakDays}
+            gear="gladiator"
+            variant="minimal"
+            interactive={false}
           />
-        </div>
+        </button>
 
-        {/* SLOT 4: ONE UNIFIED CHRONOLOGICAL DAY AGENDA (Directly above the fold) */}
-        <div id="agenda-section">
-          <TodayChronologicalAgenda
-            habits={habits}
-            logs={logs}
-            streaks={streaks}
-            tasks={tasks}
-            selectedDate={selectedDate}
-            isToday={isCurrentDayToday}
-            onToggleHabit={(habitId, completed) => {
-              toggleHabitMutation.mutate({
-                habitId,
-                date: selectedDate,
-                completed,
-              });
+        {/* Desktop Search Pill */}
+        <button
+          type="button"
+          onClick={() => {
+            if (typeof window !== "undefined") {
+              window.dispatchEvent(
+                new CustomEvent("invictus:open-command-palette")
+              );
+            }
+          }}
+          className="hidden lg:inline-flex items-center gap-2 h-10 px-4 rounded-full bg-white text-[#1B1917] font-mono text-[12px] font-medium hover:opacity-90 active:scale-95 transition-all cursor-pointer"
+        >
+          <Search className="size-3.5 text-[#57524C]" />
+          <span>⌘K Search</span>
+        </button>
+
+        {/* Overflow Quick Menu Button (always 1 tap away, even on an empty day) */}
+        <button
+          type="button"
+          aria-label="Open quick menu"
+          onClick={() => {
+            soundFX.playPop();
+            setIsMenuOpen(true);
+          }}
+          className="size-10 rounded-full bg-white text-[#1B1917] flex items-center justify-center shrink-0 active:scale-95 transition-transform cursor-pointer"
+        >
+          <MoreHorizontal className="size-5 stroke-[2.2]" />
+        </button>
+      </header>
+
+      {/* ================= MAIN BREATHABLE CONTENT ================= */}
+      <main className="w-full max-w-[1040px] mx-auto px-5 sm:px-8 py-3 flex flex-col gap-7">
+        {/* Hero Header */}
+        <section className="flex items-center justify-between gap-4">
+          <div className="flex flex-col gap-1.5">
+            <h1 className="font-heading text-[48px] sm:text-[54px] leading-[0.95] tracking-[-0.02em] text-[#1B1917]">
+              Today
+            </h1>
+            <button
+              type="button"
+              onClick={() => {
+                soundFX.playPop();
+                setIsWeekSheetOpen(true);
+              }}
+              className="inline-flex items-center gap-1.5 text-[14.5px] font-medium text-[#1B1917]/85 hover:text-[#1B1917] w-fit cursor-pointer"
+            >
+              <span className="size-2 rounded-full bg-[#1B1917] shrink-0" />
+              <span>{format(currentDateObj, "d MMM · EEEE")}</span>
+              <ChevronDown className="size-4" />
+            </button>
+          </div>
+
+          <div className="rotate-6 shrink-0">
+            <StrobiCompanion
+              size={72}
+              state={strobiState}
+              streakDays={streakDays}
+              gear="gladiator"
+              title="Strobi — Tap for a daily nudge"
+            />
+          </div>
+        </section>
+
+        {/* 3-Up (Laptop) / 2-Up (Mobile) Lively Sticker Cards */}
+        <section
+          aria-label="Today snapshot"
+          className="grid grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 pt-1"
+        >
+          {/* Card 1: Safe Today (Mint) -> routes to /money/allowance */}
+          <button
+            type="button"
+            onClick={() => {
+              soundFX.playPop();
+              router.push("/money/allowance");
             }}
-            onToggleTask={(taskId, completed) => {
-              updateTaskMutation.mutate({
-                id: taskId,
-                updates: { status: completed ? "completed" : "todo" },
-              });
-            }}
-          />
-        </div>
+            className="relative rounded-[24px] bg-[var(--pastel-mint)] p-4 sm:p-5 text-left flex flex-col justify-between gap-4 transition-transform duration-150 hover:-translate-y-0.5 active:scale-[0.98] cursor-pointer"
+          >
+            <span
+              className="absolute -top-3.5 -right-1.5 rotate-6 pointer-events-none"
+              aria-hidden="true"
+            >
+              <svg width="46" height="46" viewBox="0 0 64 64" fill="none">
+                <circle cx="32" cy="32" r="24" fill="#FFFFFF" />
+                <circle cx="32" cy="32" r="19" fill="#E6BA62" />
+                <text
+                  x="32"
+                  y="39"
+                  textAnchor="middle"
+                  fontFamily="Anton, sans-serif"
+                  fontSize="22"
+                  fill="#1B1917"
+                >
+                  {currencySymbol}
+                </text>
+              </svg>
+            </span>
+            <div className="pr-7">
+              <p className="text-[16px] font-semibold text-[#1B1917] leading-tight">
+                Safe today
+              </p>
+              <p className="text-[12.5px] text-[#1B1917]/70 mt-0.5">
+                {currencySymbol}
+                {Math.round(spentToday)} spent
+              </p>
+            </div>
+            <div className="flex flex-col gap-0.5">
+              <p className="font-heading text-[34px] sm:text-[38px] text-[#1B1917] tabular-nums leading-none">
+                {currencySymbol}
+                {remainingSafeToSpend}
+              </p>
+              <span className="text-[12.5px] text-[#1B1917]/70">
+                on daily pace
+              </span>
+            </div>
+          </button>
 
-        {/* SLOT 5: ONE DOOR TILE ROW (Max 4 Doorway Cards to L2: Task, Habit, Money, Profile) */}
-        <div className="py-1">
-          <TodayDoorTileRow
-            taskCount={todayTasks.length}
-            completedTasksCount={completedTasksCount}
-            habitCount={totalHabitsCount}
-            completedHabitsCount={completedHabitsCount}
-            remainingSafeToSpend={budgetStats.dailySafeToSpend - spentToday}
-            dailySafeToSpend={budgetStats.dailySafeToSpend}
-            currencySymbol={currencySymbol}
-            onOpenTasks={() => router.push("/tasks")}
-            onOpenHabits={() => router.push("/goals")}
-            onOpenMoney={() => router.push("/money")}
-            onOpenProfile={() => router.push("/profile")}
-            waterAmount={waterAmount}
-            waterTarget={waterTarget}
-            onOpenScratchpad={() => setIsScratchpadDrawerOpen(true)}
-            onOpenCloseout={() => setIsCloseoutDrawerOpen(true)}
-            onOpenWater={() => setIsWaterSheetOpen(true)}
-            onOpenDailyLimit={() => setIsDailyLimitModalOpen(true)}
-            onQuickLogWater={() => handleQuickLogWater(250)}
-          />
-        </div>
-      </div>
+          {/* Card 2: Daily Progress (Desktop Only — Mobile shows Streak in slot 2) */}
+          <div className="hidden lg:flex relative rounded-[24px] bg-white p-5 flex-col justify-between gap-4">
+            <span
+              className="absolute -top-3.5 -right-1.5 rotate-6 pointer-events-none"
+              aria-hidden="true"
+            >
+              <svg width="46" height="46" viewBox="0 0 64 64" fill="none">
+                <circle cx="32" cy="32" r="24" fill="#FFFFFF" />
+                <circle
+                  cx="32"
+                  cy="32"
+                  r="14"
+                  fill="#F3D87B"
+                  stroke="#1B1917"
+                  strokeWidth="2"
+                />
+                <path
+                  d="M32 12V15M32 49V52M12 32H15M49 32H52M18 18L20.5 20.5M43.5 43.5L46 46M46 18L43.5 20.5M20.5 43.5L18 46"
+                  stroke="#1B1917"
+                  strokeWidth="2.2"
+                  strokeLinecap="round"
+                />
+              </svg>
+            </span>
+            <div className="pr-7">
+              <p className="text-[16px] font-semibold text-[#1B1917] leading-tight">
+                Daily progress
+              </p>
+              <p className="text-[12.5px] text-[#1B1917]/70 mt-0.5">
+                {completedItemsCount} of {totalItemsCount} done today
+              </p>
+            </div>
+            <div className="flex flex-col gap-0.5">
+              <p className="font-heading text-[38px] text-[#1B1917] tabular-nums leading-none">
+                {totalItemsCount === 0 ? "100%" : `${completionPercent}%`}
+              </p>
+              <span className="text-[12.5px] text-[#1B1917]/70">
+                {totalItemsCount === 0
+                  ? "ready to start"
+                  : allHabitsConquered
+                  ? "all done!"
+                  : "keep going"}
+              </span>
+            </div>
+          </div>
+
+          {/* Card 3: Streak (White on mobile, Sky on laptop) */}
+          <button
+            type="button"
+            onClick={() => {
+              soundFX.playPop();
+              setIsCloseoutDrawerOpen(true);
+            }}
+            className="relative rounded-[24px] bg-white lg:bg-[var(--pastel-sky)] p-4 sm:p-5 text-left flex flex-col justify-between gap-4 transition-transform duration-150 hover:-translate-y-0.5 active:scale-[0.98] cursor-pointer"
+          >
+            <span
+              className="absolute -top-3.5 -right-1.5 rotate-6 pointer-events-none"
+              aria-hidden="true"
+            >
+              <svg width="46" height="46" viewBox="0 0 64 64" fill="none">
+                <circle cx="32" cy="32" r="24" fill="#FFFFFF" />
+                <circle cx="32" cy="32" r="19" fill="#F2A79A" />
+                <path
+                  d="M33 17C33 17 41 24 41 32C41 37.5 37 41 32 41C27 41 23 37.5 23 32C23 27.5 25.5 24 27.5 22C27.5 22 28.5 25.5 30.5 25.5C32.5 25.5 33 22.5 33 17Z"
+                  fill="#E6BA62"
+                  stroke="#1B1917"
+                  strokeWidth="2.2"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </span>
+            <div className="pr-7">
+              <p className="text-[16px] font-semibold text-[#1B1917] leading-tight">
+                Streak
+              </p>
+              <p className="text-[12.5px] text-[#1B1917]/70 mt-0.5">
+                <span className="lg:hidden">
+                  {completedItemsCount} of {totalItemsCount} done
+                </span>
+                <span className="hidden lg:inline">
+                  {streakFreeze.tokensAvailable || 0}/2 savers · Tap to wrap up
+                </span>
+              </p>
+            </div>
+            <div className="flex flex-col gap-0.5">
+              <p className="font-heading text-[34px] sm:text-[38px] text-[#1B1917] tabular-nums leading-none">
+                {streakDays}d
+              </p>
+              <span className="text-[12.5px] text-[#1B1917]/70">
+                <span className="lg:hidden">
+                  {streakFreeze.tokensAvailable || 0}/2 savers left
+                </span>
+                <span className="hidden lg:inline">evening closeout</span>
+              </span>
+            </div>
+          </button>
+        </section>
+
+        {/* ================= EMPTY STATE (STITCH EXACT) OR LIVE AGENDA ================= */}
+        {isEmptyToday ? (
+          <section className="flex-1 flex flex-col items-center justify-center text-center py-10 sm:py-16 gap-5">
+            {/* Overlapping 3-Sticker Trio */}
+            <div className="flex items-center justify-center gap-1.5">
+              <span className="size-14 rounded-[18px] bg-white ring-[4px] ring-white sticker-cut flex items-center justify-center -rotate-6 translate-y-1">
+                <Sun className="size-6 text-[#1B1917] stroke-[2]" />
+              </span>
+              <span className="relative z-10 size-16 rounded-[20px] bg-[var(--pastel-coral)] ring-[4px] ring-white sticker-cut flex items-center justify-center -translate-y-1">
+                <ListChecks className="size-7 text-[#1B1917] stroke-[2]" />
+              </span>
+              <span className="size-14 rounded-[18px] bg-[var(--pastel-sky)] ring-[4px] ring-white sticker-cut flex items-center justify-center rotate-6 translate-y-1">
+                <Dumbbell className="size-6 text-[#1B1917] stroke-[2]" />
+              </span>
+            </div>
+
+            <div className="space-y-1.5 max-w-sm">
+              <h2 className="font-heading text-[40px] sm:text-[46px] leading-[0.98] tracking-[-0.02em] text-[#1B1917]">
+                Nothing here yet.
+              </h2>
+              <p className="text-[15px] text-[#1B1917]/75">
+                Add a task or habit and check it off as you go.
+              </p>
+            </div>
+
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-2.5 w-full max-w-xs sm:max-w-none pt-1">
+              <button
+                type="button"
+                onClick={() => {
+                  soundFX.playPop();
+                  router.push("/tasks/new");
+                }}
+                className="h-13 sm:h-12 px-7 rounded-full bg-[#1B1917] text-[#FAF7F2] text-[14.5px] font-semibold inline-flex items-center justify-center gap-2 transition-transform active:scale-95 cursor-pointer"
+              >
+                <Plus className="size-4.5 stroke-[2.2]" />
+                <span>New task</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  soundFX.playPop();
+                  router.push("/goals/new");
+                }}
+                className="h-13 sm:h-12 px-7 rounded-full bg-white text-[#1B1917] text-[14.5px] font-semibold inline-flex items-center justify-center gap-2 transition-transform active:scale-95 cursor-pointer"
+              >
+                <Repeat className="size-4 stroke-[2.2]" />
+                <span>New habit</span>
+              </button>
+            </div>
+          </section>
+        ) : (
+          <div className="flex flex-col lg:grid lg:grid-cols-12 gap-6 lg:gap-7 items-start">
+            {/* LEFT / MAIN: Today's Routines & Tasks */}
+            <section
+              aria-label="Today routines and tasks"
+              className="w-full lg:col-span-7 flex flex-col gap-3"
+            >
+              <div className="flex items-center justify-between gap-2">
+                <h2 className="font-heading text-[22px] sm:text-[24px] leading-tight text-[#1B1917]">
+                  Today&apos;s routines &amp; tasks
+                </h2>
+                <button
+                  type="button"
+                  onClick={() => {
+                    soundFX.playPop();
+                    router.push("/goals/new");
+                  }}
+                  className="h-9 px-3.5 rounded-full bg-[#1B1917] text-[#FAF7F2] text-[12.5px] font-semibold inline-flex items-center gap-1 transition-transform active:scale-95 cursor-pointer"
+                >
+                  <Plus className="size-3.5 stroke-[2.5]" />
+                  <span>Add</span>
+                </button>
+              </div>
+
+              <div className="flex flex-col gap-2.5">
+                {[
+                  ...todayTasks
+                    .filter((t) => t.status !== "completed")
+                    .map((t) => ({ kind: "task" as const, data: t, done: false })),
+                  ...habits
+                    .filter((h) => !logs.some((l) => l.habitId === h.id && l.completed))
+                    .map((h) => ({ kind: "habit" as const, data: h, done: false })),
+                  ...habits
+                    .filter((h) => logs.some((l) => l.habitId === h.id && l.completed))
+                    .map((h) => ({ kind: "habit" as const, data: h, done: true })),
+                  ...todayTasks
+                    .filter((t) => t.status === "completed")
+                    .map((t) => ({ kind: "task" as const, data: t, done: true })),
+                ].map((entry, idx) => {
+                  if (entry.kind === "task") {
+                    const task = entry.data;
+                    const isDone = entry.done;
+                    const pLabel = (task.priority || "p2").toUpperCase();
+                    return (
+                      <button
+                        key={`task-${task.id}`}
+                        type="button"
+                        onClick={() => {
+                          soundFX.playPop();
+                          soundFX.vibrate(14);
+                          updateTaskMutation.mutate({
+                            id: task.id,
+                            updates: { status: isDone ? "todo" : "completed" },
+                          });
+                        }}
+                        className={cn(
+                          "w-full rounded-[20px] px-4 py-3.5 flex items-center justify-between gap-3 text-left transition-all active:scale-[0.99] cursor-pointer",
+                          isDone ? "bg-white/75" : "bg-white hover:bg-white/95"
+                        )}
+                      >
+                        <span className="flex items-center gap-3 min-w-0">
+                          <span
+                            className={cn(
+                              "size-6 rounded-full flex items-center justify-center shrink-0 transition-colors",
+                              isDone
+                                ? "bg-[#1B1917] text-[#FAF7F2]"
+                                : "border-2 border-[#1B1917]/30 bg-transparent"
+                            )}
+                          >
+                            {isDone && <Check className="size-3.5 stroke-[2.8]" />}
+                          </span>
+                          <span className="min-w-0">
+                            <span
+                              className={cn(
+                                "block text-[15.5px] font-semibold leading-tight truncate",
+                                isDone
+                                  ? "text-[#57524C] line-through"
+                                  : "text-[#1B1917]"
+                              )}
+                            >
+                              {task.title}
+                            </span>
+                            <span className="block text-[12.5px] text-[#57524C] leading-tight mt-0.5 truncate">
+                              Task · Priority {pLabel} ·{" "}
+                              {isDone ? "Done" : "Due today"}
+                            </span>
+                          </span>
+                        </span>
+                        <span
+                          className={cn(
+                            "px-2.5 py-0.5 rounded-full text-[12px] font-semibold shrink-0",
+                            isDone
+                              ? "bg-[#EFECE6] text-[#57524C]"
+                              : pLabel === "P1"
+                              ? "bg-[var(--pastel-coral)] text-[#1B1917]"
+                              : "bg-[var(--pastel-butter)] text-[#1B1917]"
+                          )}
+                        >
+                          {isDone ? "Done" : pLabel}
+                        </span>
+                      </button>
+                    );
+                  }
+
+                  const habit = entry.data;
+                  const isDone = entry.done;
+                  const streakCount = streaks[habit.id]?.currentStreak || 0;
+                  const badgeTone =
+                    idx % 2 === 0
+                      ? "bg-[var(--pastel-sky)]"
+                      : "bg-[var(--pastel-mint)]";
+
+                  return (
+                    <button
+                      key={`habit-${habit.id}`}
+                      type="button"
+                      onClick={() => {
+                        soundFX.playPop();
+                        soundFX.vibrate(14);
+                        toggleHabitMutation.mutate({
+                          habitId: habit.id,
+                          date: selectedDate,
+                          completed: !isDone,
+                        });
+                      }}
+                      className={cn(
+                        "w-full rounded-[20px] px-4 py-3.5 flex items-center justify-between gap-3 text-left transition-all active:scale-[0.99] cursor-pointer",
+                        isDone ? "bg-white/75" : "bg-white hover:bg-white/95"
+                      )}
+                    >
+                      <span className="flex items-center gap-3 min-w-0">
+                        <span
+                          className={cn(
+                            "size-6 rounded-full flex items-center justify-center shrink-0 transition-colors",
+                            isDone
+                              ? "bg-[#1B1917] text-[#FAF7F2]"
+                              : "border-2 border-[#1B1917]/30 bg-transparent"
+                          )}
+                        >
+                          {isDone && <Check className="size-3.5 stroke-[2.8]" />}
+                        </span>
+                        <span className="min-w-0">
+                          <span
+                            className={cn(
+                              "block text-[15.5px] font-semibold leading-tight truncate",
+                              isDone
+                                ? "text-[#57524C] line-through"
+                                : "text-[#1B1917]"
+                            )}
+                          >
+                            {habit.title}
+                          </span>
+                          <span className="block text-[12.5px] text-[#57524C] leading-tight mt-0.5 truncate">
+                            Habit · {habit.reminderTime || "Daily"} ·{" "}
+                            {isDone ? "Done" : "Daily"}
+                          </span>
+                        </span>
+                      </span>
+                      <span
+                        className={cn(
+                          "px-2.5 py-0.5 rounded-full font-mono text-[12px] font-medium tabular-nums shrink-0",
+                          isDone
+                            ? "bg-[#EFECE6] text-[#57524C]"
+                            : `${badgeTone} text-[#1B1917]`
+                        )}
+                      >
+                        {streakCount > 0 ? `${streakCount}d` : "Today"}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            </section>
+
+            {/* RIGHT / BOTTOM: Today's Activity Strip (no quick tools bar in any state) */}
+            <section
+              aria-label="Today activity"
+              className="w-full lg:col-span-5 flex flex-col gap-3"
+            >
+              <h2 className="font-heading text-[22px] sm:text-[24px] leading-tight text-[#1B1917]">
+                Today&apos;s activity
+              </h2>
+
+              <div className="flex flex-col gap-2.5">
+                <button
+                  type="button"
+                  onClick={() => {
+                    soundFX.playPop();
+                    router.push("/goals/gym");
+                  }}
+                  className="w-full rounded-[20px] bg-white p-3.5 flex items-center justify-between gap-3 text-left transition-transform active:scale-[0.99] cursor-pointer"
+                >
+                  <span className="flex items-center gap-3 min-w-0">
+                    <span className="size-9 rounded-full bg-[var(--pastel-gold)] flex items-center justify-center shrink-0">
+                      <Dumbbell className="size-4.5 text-[#1B1917] stroke-[2.1]" />
+                    </span>
+                    <span className="min-w-0">
+                      <span className="block text-[15px] font-semibold text-[#1B1917] leading-tight truncate">
+                        Gym &amp; training
+                      </span>
+                      <span className="block text-[12.5px] text-[#57524C] leading-tight mt-0.5">
+                        View today&apos;s workout
+                      </span>
+                    </span>
+                  </span>
+                  <ChevronRight className="size-4.5 text-[#57524C] shrink-0" />
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    soundFX.playPop();
+                    router.push("/goals/water");
+                  }}
+                  className="w-full rounded-[20px] bg-white p-3.5 flex items-center justify-between gap-3 text-left transition-transform active:scale-[0.99] cursor-pointer"
+                >
+                  <span className="flex items-center gap-3 min-w-0">
+                    <span className="size-9 rounded-full bg-[var(--pastel-sky)] flex items-center justify-center shrink-0">
+                      <Utensils className="size-4.5 text-[#1B1917] stroke-[2.1]" />
+                    </span>
+                    <span className="min-w-0">
+                      <span className="block text-[15px] font-semibold text-[#1B1917] leading-tight truncate">
+                        Water &amp; meals
+                      </span>
+                      <span className="block text-[12.5px] text-[#57524C] leading-tight mt-0.5">
+                        {waterAmount} / {waterTarget} ml logged
+                      </span>
+                    </span>
+                  </span>
+                  <ChevronRight className="size-4.5 text-[#57524C] shrink-0" />
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    soundFX.playPop();
+                    router.push("/money");
+                  }}
+                  className="w-full rounded-[20px] bg-white p-3.5 flex items-center justify-between gap-3 text-left transition-transform active:scale-[0.99] cursor-pointer"
+                >
+                  <span className="flex items-center gap-3 min-w-0">
+                    <span className="size-9 rounded-full bg-[var(--pastel-mint)] flex items-center justify-center shrink-0">
+                      <Wallet className="size-4.5 text-[#1B1917] stroke-[2.1]" />
+                    </span>
+                    <span className="min-w-0">
+                      <span className="block text-[15px] font-semibold text-[#1B1917] leading-tight truncate">
+                        Spent today
+                      </span>
+                      <span className="block text-[12.5px] text-[#57524C] leading-tight mt-0.5">
+                        Tap to view ledger
+                      </span>
+                    </span>
+                  </span>
+                  <span className="font-mono text-[13px] font-medium text-[#1B1917] tabular-nums shrink-0">
+                    {spentToday > 0
+                      ? `-${currencySymbol}${Math.round(spentToday)}`
+                      : `${currencySymbol}0`}
+                  </span>
+                </button>
+              </div>
+            </section>
+          </div>
+        )}
+      </main>
 
       {/* ================= L2/L3 DRAWERS & BOTTOM SHEETS ================= */}
 
-      {/* 1. Daily Hydration Bottom Sheet */}
+      {/* 0. Quick Menu Sheet (⋯ button — always 1 tap away even on an empty day) */}
       <BottomSheet
-        open={isWaterSheetOpen}
-        onOpenChange={setIsWaterSheetOpen}
-        title="Daily Hydration"
-        description="Fast vessel logging & target management"
+        open={isMenuOpen}
+        onOpenChange={setIsMenuOpen}
+        title="Quick menu"
       >
-        <div className="py-2">
-          <WaterTracker
-            amount={waterAmount}
-            targetAmount={waterTarget}
-            onLogWater={handleQuickLogWater}
-            onSetWater={async (amt, target) => {
-              await logWaterMutation.mutateAsync({
-                date: selectedDate,
-                amount: amt,
-              });
+        <div className="flex flex-col gap-1.5 py-1">
+          <button
+            type="button"
+            onClick={() => {
+              soundFX.playPop();
+              setActiveModal("scratchpad");
             }}
-          />
+            className="w-full rounded-[20px] bg-white dark:bg-[#24211E] px-4 py-3.5 flex items-center justify-between gap-3 text-left hover:bg-[#F5F2EC] dark:hover:bg-[#2E2A26] active:scale-[0.99] transition-all cursor-pointer"
+          >
+            <span className="flex items-center gap-3 min-w-0">
+              <span className="size-10 rounded-[14px] bg-[var(--pastel-butter)] flex items-center justify-center text-[#1B1917] shrink-0">
+                <FileText className="size-4.5 stroke-[2]" />
+              </span>
+              <span className="min-w-0">
+                <span className="block text-[15px] font-semibold text-[#1B1917] dark:text-[#FAF7F2] leading-tight">
+                  Desk Notes
+                </span>
+                <span className="block text-[12.5px] text-[#6F6A62] dark:text-[#A39D94] leading-tight mt-0.5">
+                  Sticky scratchpad · ⌘J
+                </span>
+              </span>
+            </span>
+            <ChevronRight className="size-4 text-[#A39D94] shrink-0" />
+          </button>
+
+          <button
+            type="button"
+            onClick={() => {
+              soundFX.playPop();
+              setActiveModal("closeout");
+            }}
+            className="w-full rounded-[20px] bg-white dark:bg-[#24211E] px-4 py-3.5 flex items-center justify-between gap-3 text-left hover:bg-[#F5F2EC] dark:hover:bg-[#2E2A26] active:scale-[0.99] transition-all cursor-pointer"
+          >
+            <span className="flex items-center gap-3 min-w-0">
+              <span className="size-10 rounded-[14px] bg-[var(--pastel-lavender)] flex items-center justify-center text-[#1B1917] shrink-0">
+                <Moon className="size-4.5 stroke-[2]" />
+              </span>
+              <span className="min-w-0">
+                <span className="block text-[15px] font-semibold text-[#1B1917] dark:text-[#FAF7F2] leading-tight">
+                  Night Closeout
+                </span>
+                <span className="block text-[12.5px] text-[#6F6A62] dark:text-[#A39D94] leading-tight mt-0.5">
+                  Wrap up &amp; reflect on today
+                </span>
+              </span>
+            </span>
+            <ChevronRight className="size-4 text-[#A39D94] shrink-0" />
+          </button>
+
+          <button
+            type="button"
+            onClick={() => {
+              soundFX.playPop();
+              setActiveModal(null);
+              router.push("/money/allowance");
+            }}
+            className="w-full rounded-[20px] bg-white dark:bg-[#24211E] px-4 py-3.5 flex items-center justify-between gap-3 text-left hover:bg-[#F5F2EC] dark:hover:bg-[#2E2A26] active:scale-[0.99] transition-all cursor-pointer"
+          >
+            <span className="flex items-center gap-3 min-w-0">
+              <span className="size-10 rounded-[14px] bg-[var(--pastel-mint)] flex items-center justify-center text-[#1B1917] shrink-0">
+                <SlidersHorizontal className="size-4.5 stroke-[2]" />
+              </span>
+              <span className="min-w-0">
+                <span className="block text-[15px] font-semibold text-[#1B1917] dark:text-[#FAF7F2] leading-tight">
+                  Daily Limit
+                </span>
+                <span className="block text-[12.5px] text-[#6F6A62] dark:text-[#A39D94] leading-tight mt-0.5">
+                  Adjust spending allowance
+                </span>
+              </span>
+            </span>
+            <ChevronRight className="size-4 text-[#A39D94] shrink-0" />
+          </button>
+
+          <button
+            type="button"
+            onClick={() => {
+              soundFX.playPop();
+              setActiveModal(null);
+              router.push("/goals/water");
+            }}
+            className="w-full rounded-[20px] bg-white dark:bg-[#24211E] px-4 py-3.5 flex items-center justify-between gap-3 text-left hover:bg-[#F5F2EC] dark:hover:bg-[#2E2A26] active:scale-[0.99] transition-all cursor-pointer"
+          >
+            <span className="flex items-center gap-3 min-w-0">
+              <span className="size-10 rounded-[14px] bg-[var(--pastel-sky)] flex items-center justify-center text-[#1B1917] shrink-0">
+                <Droplet className="size-4.5 stroke-[2]" />
+              </span>
+              <span className="min-w-0">
+                <span className="block text-[15px] font-semibold text-[#1B1917] dark:text-[#FAF7F2] leading-tight">
+                  Water Tracker
+                </span>
+                <span className="block text-[12.5px] text-[#6F6A62] dark:text-[#A39D94] leading-tight mt-0.5">
+                  {waterAmount} / {waterTarget} ml today
+                </span>
+              </span>
+            </span>
+            <ChevronRight className="size-4 text-[#A39D94] shrink-0" />
+          </button>
+
+          <button
+            type="button"
+            onClick={() => {
+              soundFX.playPop();
+              setActiveModal("week-picker");
+            }}
+            className="w-full rounded-[20px] bg-white dark:bg-[#24211E] px-4 py-3.5 flex items-center justify-between gap-3 text-left hover:bg-[#F5F2EC] dark:hover:bg-[#2E2A26] active:scale-[0.99] transition-all cursor-pointer"
+          >
+            <span className="flex items-center gap-3 min-w-0">
+              <span className="size-10 rounded-[14px] bg-[var(--pastel-coral)] flex items-center justify-center text-[#1B1917] shrink-0">
+                <Calendar className="size-4.5 stroke-[2]" />
+              </span>
+              <span className="min-w-0">
+                <span className="block text-[15px] font-semibold text-[#1B1917] dark:text-[#FAF7F2] leading-tight">
+                  Pick a day
+                </span>
+                <span className="block text-[12.5px] text-[#6F6A62] dark:text-[#A39D94] leading-tight mt-0.5">
+                  Viewing {format(currentDateObj, "d MMM · EEEE")}
+                </span>
+              </span>
+            </span>
+            <ChevronRight className="size-4 text-[#A39D94] shrink-0" />
+          </button>
         </div>
       </BottomSheet>
 
-      {/* 2. On-Demand Slide-Over Desk Scratchpad Drawer */}
+      {/* 1. Pick a Day Bottom Sheet */}
+      <BottomSheet
+        open={isWeekSheetOpen}
+        onOpenChange={setIsWeekSheetOpen}
+        title="Pick a day"
+      >
+        <div className="grid grid-cols-7 gap-1.5 text-center py-2">
+          {Array.from({ length: 7 }).map((_, i) => {
+            const d = addDays(subDays(currentDateObj, 3), i);
+            const dateStr = format(d, "yyyy-MM-dd");
+            const isSelected = dateStr === selectedDate;
+            return (
+              <button
+                key={dateStr}
+                type="button"
+                onClick={() => {
+                  soundFX.playPop();
+                  setSelectedDate(dateStr);
+                  setIsWeekSheetOpen(false);
+                }}
+                className={cn(
+                  "py-2.5 rounded-full flex flex-col items-center justify-center transition-all cursor-pointer active:scale-95",
+                  isSelected
+                    ? "bg-[#1B1917] text-[#FAF7F2]"
+                    : "text-[#57524C] hover:bg-[#EFECE6]"
+                )}
+              >
+                <span className="text-[11px] font-medium leading-none">
+                  {format(d, "EEE").slice(0, 3)}
+                </span>
+                <span className="font-mono text-[13px] font-semibold mt-1 tabular-nums leading-none">
+                  {format(d, "d")}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+      </BottomSheet>
+
+      {/* 2. On-Demand Slide-Over Desk Notes Drawer */}
       <RetroStickyScratchpadDrawer
         open={isScratchpadDrawerOpen}
         onOpenChange={setIsScratchpadDrawerOpen}
@@ -778,13 +1305,13 @@ export default function TodayPage() {
             title: task.title,
             priority: task.priority || "p2",
             status: "todo",
-            date: task.date || selectedDate,
-            category: task.category || "Quick Thought",
+            dueDate: task.date || selectedDate,
+            projectTag: task.category || "Quick Thought",
             subtasks: [],
-          } as any);
+          });
         }}
         onConvertToExpense={(expense) => {
-          handleAddExpense(
+          handleAddExpenseFromNote(
             expense.amount,
             expense.categoryId || "",
             expense.note
@@ -792,8 +1319,16 @@ export default function TodayPage() {
         }}
         onConvertToHabit={(habit) => {
           const targetDate = habit.date || selectedDate;
-          if (/water|hydrate|hydration/i.test(habit.title) || habit.unit === "ml" || habit.unit === "l") {
-            const ml = habit.value ? (habit.unit === "l" ? habit.value * 1000 : habit.value) : 250;
+          if (
+            /water|hydrate|hydration/i.test(habit.title) ||
+            habit.unit === "ml" ||
+            habit.unit === "l"
+          ) {
+            const ml = habit.value
+              ? habit.unit === "l"
+                ? habit.value * 1000
+                : habit.value
+              : 250;
             handleQuickLogWater(ml);
             return;
           }
@@ -801,7 +1336,9 @@ export default function TodayPage() {
           if (!matchedHabit && habit.title) {
             const lower = habit.title.toLowerCase();
             matchedHabit = habits.find(
-              (item) => item.title.toLowerCase().includes(lower) || lower.includes(item.title.toLowerCase())
+              (item) =>
+                item.title.toLowerCase().includes(lower) ||
+                lower.includes(item.title.toLowerCase())
             );
           }
           if (matchedHabit) {
@@ -813,12 +1350,12 @@ export default function TodayPage() {
               note: habit.title,
             });
             soundFX.playCompleteChime();
-            toast.success(`⚡ Crushed Habit: "${matchedHabit.title}"!`, {
+            strobiToast.today(`Completed "${matchedHabit.title}"`, {
               description: `Recorded for ${targetDate}`,
             });
           } else {
             soundFX.playCompleteChime();
-            toast.success(`⚡ Completed: "${habit.title}"!`, {
+            strobiToast.today(`Completed "${habit.title}"`, {
               description: `Activity recorded on ${targetDate}`,
             });
           }
@@ -829,18 +1366,26 @@ export default function TodayPage() {
               title: t.title,
               priority: t.priority || "p2",
               status: "todo",
-              date: t.date || selectedDate,
-              category: t.category || "Quick Thought",
+              dueDate: t.date || selectedDate,
+              projectTag: t.category || "Quick Thought",
               subtasks: [],
-            } as any);
+            });
           });
           batchExpenses.forEach((e) => {
-            handleAddExpense(e.amount, e.categoryId || "", e.note);
+            handleAddExpenseFromNote(e.amount, e.categoryId || "", e.note);
           });
           batchHabits?.forEach((h) => {
             const targetDate = h.date || selectedDate;
-            if (/water|hydrate|hydration/i.test(h.title) || h.unit === "ml" || h.unit === "l") {
-              const ml = h.value ? (h.unit === "l" ? h.value * 1000 : h.value) : 250;
+            if (
+              /water|hydrate|hydration/i.test(h.title) ||
+              h.unit === "ml" ||
+              h.unit === "l"
+            ) {
+              const ml = h.value
+                ? h.unit === "l"
+                  ? h.value * 1000
+                  : h.value
+                : 250;
               handleQuickLogWater(ml);
               return;
             }
@@ -848,7 +1393,9 @@ export default function TodayPage() {
             if (!matchedHabit && h.title) {
               const lower = h.title.toLowerCase();
               matchedHabit = habits.find(
-                (item) => item.title.toLowerCase().includes(lower) || lower.includes(item.title.toLowerCase())
+                (item) =>
+                  item.title.toLowerCase().includes(lower) ||
+                  lower.includes(item.title.toLowerCase())
               );
             }
             if (matchedHabit) {
@@ -880,62 +1427,6 @@ export default function TodayPage() {
         onChangeNote={setReflectionNote}
         onSaveMood={handleSaveMood}
         isSavingMood={isSavingMood}
-      />
-
-      {/* 4. Daily Spending Limit & Allowances Modal */}
-      <AllowanceSettingsModal
-        open={isDailyLimitModalOpen}
-        onOpenChange={setIsDailyLimitModalOpen}
-        currencySymbol={currencySymbol}
-        defaultUpiBudget={baseUpiBudget}
-        defaultCashBudget={baseCashBudget}
-        defaultCustomDailyBudget={customDailyBudget}
-        defaultEnableRollover={enableRollover}
-        dailySafeToSpend={budgetStats.dailySafeToSpend}
-        onSave={handleSaveDailyLimit}
-      />
-
-      {/* 5. 3-Second Quick Expense Modal */}
-      <TodayQuickExpenseModal
-        open={isQuickExpenseOpen}
-        onOpenChange={setIsQuickExpenseOpen}
-        currencySymbol={currencySymbol}
-        categories={categories}
-        onAddExpense={handleAddExpense}
-        isSaving={isSavingExpense}
-      />
-
-      {/* 6. Quick Task Creation Modal */}
-      <NewTaskModal
-        open={isNewTaskOpen}
-        onOpenChange={setIsNewTaskOpen}
-        onSubmit={async (data) => {
-          try {
-            await createTaskMutation.mutateAsync({
-              title: data.title,
-              priority: data.priority || "p2",
-              status: "todo",
-              dueDate: data.dueDate || selectedDate,
-              projectTag: data.projectTag || "Life",
-              description: data.description,
-              subtasks: data.subtasks || [],
-            } as any);
-            strobiToast.tasks(`Created task "${data.title}"! ⚡`, { quip: "Top priority locked in. Flow state awaits!" });
-            setIsNewTaskOpen(false);
-          } catch {
-            toast.error(`Failed to create task "${data.title}"`);
-          }
-        }}
-      />
-
-      {/* 7. Quick Habit Creation Modal (Atomic Presets, Custom, Protocols) */}
-      <HabitChoiceModal
-        open={isNewHabitOpen}
-        onOpenChange={setIsNewHabitOpen}
-        onSelectPreset={handleSelectHabitPreset}
-        onAddCustomHabit={handleAddCustomHabit}
-        onApplyPresetPack={handleApplyHabitPack}
-        isPending={addHabitMutation.isPending}
       />
     </div>
   );

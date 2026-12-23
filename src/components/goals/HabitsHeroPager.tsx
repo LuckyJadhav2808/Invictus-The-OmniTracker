@@ -1,11 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import { Flame, ShieldCheck, TrendingUp } from "lucide-react";
+import { Flame, ShieldCheck } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { soundFX } from "@/components/shared/SoundFX";
-import { Hero, HeroSlide, HeroStatItem } from "@/components/shared/Hero";
-import { BeadedAmphitheaterArcGauge } from "./BeadedAmphitheaterArcGauge";
+import { PastelCard } from "@/components/design";
 import { StrobiCompanion } from "@/components/mascot/StrobiCompanion";
 
 export interface HabitsHeroPagerProps {
@@ -29,178 +28,183 @@ export interface HabitsHeroPagerProps {
 
 export function HabitsHeroPager({
   dailyCompletionPercent = 0,
-  weeklyAveragePercent = 85,
+  weeklyAveragePercent = 0,
   longestStreakValue = 0,
   streakTarget = 14,
   streakFreeze,
   completedCount = 0,
   dueCount = 0,
   userLevel = 1,
-  totalXP = 100,
+  totalXP = 0,
   onOpenShieldInfo,
   className,
 }: HabitsHeroPagerProps) {
   const [activeSlide, setActiveSlide] = useState(0);
-
-  const streakPercent = Math.min(100, Math.round((longestStreakValue / streakTarget) * 100));
   const isConquered = dueCount > 0 && completedCount >= dueCount;
 
-  // Top Left Chip: Lvl + XP
-  const topLeft = (
-    <div className="flex items-center gap-1.5">
-      <span className="text-[10px] font-mono font-black uppercase px-2 py-0.5 rounded-md bg-[#161514] text-[#CEF431] dark:bg-[#CEF431] dark:text-[#161514] shadow-xs">
-        Lvl {userLevel}
-      </span>
-      <span className="text-[10px] font-mono font-bold text-muted-foreground">
-        {totalXP} XP
-      </span>
-    </div>
-  );
-
-  // Top Right Group: Shields Pill + Strobi Companion Avatar
-  const topRight = (
-    <div className="flex items-center gap-2">
-      <button
-        type="button"
-        onClick={() => {
-          soundFX.playPop();
-          onOpenShieldInfo();
-        }}
-        className={cn(
-          "px-2 py-0.5 rounded-md border text-[10px] font-mono font-black flex items-center gap-1 cursor-pointer transition-all active:scale-95 shadow-xs",
-          streakFreeze.tokensAvailable > 0
-            ? "bg-[#DCFAE5] text-[#047857] border-[#047857]/30 dark:bg-[#03D26F]/20 dark:text-[#03D26F]"
-            : "bg-amber-100 text-amber-900 border-amber-500/30 dark:bg-amber-950/40 dark:text-amber-300"
-        )}
-        title="Cryo-Shield Vault details"
-        aria-label={`Cryo-Shield Vault: ${streakFreeze.tokensAvailable} of 2 shields available`}
-      >
-        <ShieldCheck className="size-3 stroke-[2.2]" />
-        <span>{streakFreeze.tokensAvailable}/2 Shields</span>
-      </button>
-
-      {/* Strobi Companion Avatar in Corner (Avatar size, does NOT overlap arc) */}
-      <StrobiCompanion
-        state={isConquered ? "celebrate" : longestStreakValue >= 3 ? "fire" : "idle"}
-        gear="fitness"
-        size={26}
-        streakDays={longestStreakValue}
-        className="cursor-pointer active:scale-90 transition-transform shrink-0"
-      />
-    </div>
-  );
-
-  // Slide 0: Today Beaded Arc Gauge (Full-width, large, focal point)
-  const slideGauge = (
-    <div className="w-full flex flex-col items-center justify-center">
-      <BeadedAmphitheaterArcGauge
-        todayPercent={dailyCompletionPercent}
-        weekPercent={weeklyAveragePercent}
-        streakPercent={streakPercent}
-      />
-    </div>
-  );
-
-  // Slide 1: Weekly Consistency & Velocity (Full-width, borderless)
-  const slideWeek = (
-    <div className="w-full flex flex-col items-center justify-center py-2 space-y-2 select-none">
-      <div className="text-center">
-        <div className="text-5xl sm:text-6xl font-mono font-black tracking-tight text-[#03D26F]">
-          {weeklyAveragePercent}%
-        </div>
-        <div className="text-[11px] font-mono font-black uppercase tracking-widest text-[#8C8882] dark:text-[#A8A29E] mt-1">
-          WEEKLY VELOCITY
-        </div>
-      </div>
-
-      {/* 7 Day Velocity Bars */}
-      <div className="w-full max-w-[280px] grid grid-cols-7 gap-1.5 pt-1.5">
-        {Array.from({ length: 7 }).map((_, idx) => {
-          const isFilled = idx < Math.round((weeklyAveragePercent / 100) * 7);
-          const dayLabels = ["M", "T", "W", "T", "F", "S", "S"];
-          return (
-            <div key={`hero-week-bar-${idx}`} className="flex flex-col items-center gap-1">
-              <div
-                className={cn(
-                  "w-full h-8 rounded-sm border transition-all duration-300",
-                  isFilled
-                    ? "bg-[#03D26F] border-[#161514] dark:border-black"
-                    : "bg-secondary dark:bg-[#252321] border-border"
-                )}
-              />
-              <span className="text-[9px] font-mono font-bold text-muted-foreground">
-                {dayLabels[idx]}
-              </span>
-            </div>
-          );
-        })}
-      </div>
-    </div>
-  );
-
-  // Slide 2: Active Streak & Protection (Full-width, borderless)
-  const slideStreak = (
-    <div className="w-full flex flex-col items-center justify-center py-2 space-y-2 select-none">
-      <div className="text-center">
-        <div className="text-5xl sm:text-6xl font-mono font-black tracking-tight text-amber-500 flex items-center justify-center gap-1">
-          <span>{longestStreakValue}</span>
-          <span className="text-2xl sm:text-3xl font-heading font-black text-foreground">DAYS</span>
-        </div>
-        <div className="text-[11px] font-mono font-black uppercase tracking-widest text-[#8C8882] dark:text-[#A8A29E] mt-1">
-          ACTIVE DISCIPLINE STREAK
-        </div>
-      </div>
-
-      <div className="flex items-center gap-4 pt-1">
-        <div className="flex items-center gap-1.5 text-xs font-mono font-bold text-muted-foreground">
-          <Flame className="size-4 text-amber-500 fill-amber-500 shrink-0" />
-          <span>Target: {streakTarget} Days</span>
-        </div>
-        <span className="text-muted-foreground">•</span>
-        <div className="flex items-center gap-1.5 text-xs font-mono font-bold text-muted-foreground">
-          <ShieldCheck className="size-4 text-[#03D26F] shrink-0" />
-          <span>{streakFreeze.tokensAvailable}/2 Cryo Armed</span>
-        </div>
-      </div>
-    </div>
-  );
-
-  const slides: HeroSlide[] = [
-    { id: "today-gauge", title: "Today Arc Gauge", content: slideGauge },
-    { id: "week-bars", title: "Weekly Velocity", content: slideWeek },
-    { id: "streak-shield", title: "Streak Momentum", content: slideStreak },
+  const slides = [
+    { id: "today", label: "Today" },
+    { id: "week", label: "Week" },
+    { id: "streak", label: "Streak" },
   ];
 
-  // Stats Row: 2 columns separated by hairline vertical divider, no cards
-  const stats: HeroStatItem[] = [
-    {
-      id: "stat-week",
-      icon: <TrendingUp className="size-3.5 text-[#03D26F]" />,
-      label: "THIS WEEK",
-      value: `${weeklyAveragePercent}% avg`,
-      progressPercent: weeklyAveragePercent,
-      progressColor: "bg-[#03D26F]",
-    },
-    {
-      id: "stat-streak",
-      icon: <Flame className="size-3.5 text-amber-500 fill-amber-500" />,
-      label: "STREAK",
-      value: `${longestStreakValue}d streak`,
-      progressPercent: streakPercent,
-      progressColor: "bg-[#F59E0B]",
-    },
-  ];
+  const dayLabels = ["M", "T", "W", "T", "F", "S", "S"];
 
   return (
-    <Hero
-      variant="gauge"
-      slides={slides}
-      stats={stats}
-      topLeft={topLeft}
-      topRight={topRight}
-      activeSlideIndex={activeSlide}
-      onSlideChange={setActiveSlide}
-      className={className}
-    />
+    <PastelCard
+      tone="mint"
+      stickerTilt={7}
+      className={cn("overflow-visible pt-5 pb-4 px-5 select-none", className)}
+      sticker={
+        <div className="size-16 rounded-[20px] bg-white ring-[4px] ring-white sticker-cut flex items-center justify-center pointer-events-auto">
+          <StrobiCompanion
+            state={isConquered ? "celebrate" : longestStreakValue >= 3 ? "fire" : "idle"}
+            gear="fitness"
+            size={48}
+            streakDays={longestStreakValue}
+            showAura={false}
+          />
+        </div>
+      }
+    >
+      {/* Top Meta Pills (Calm white translucent chips) */}
+      <div className="flex items-center gap-2 pr-16 mb-3">
+        <span className="text-[12px] font-semibold px-2.5 py-1 rounded-full bg-white/75 text-[var(--ink)]">
+          Lvl {userLevel} · {totalXP} XP
+        </span>
+        <button
+          type="button"
+          onClick={() => {
+            soundFX.playPop();
+            onOpenShieldInfo();
+          }}
+          className="text-[12px] font-semibold px-2.5 py-1 rounded-full bg-white/75 hover:bg-white text-[var(--ink)] flex items-center gap-1 transition-colors cursor-pointer active:scale-95"
+          title="Streak savers"
+          aria-label={`${streakFreeze.tokensAvailable} streak savers left`}
+        >
+          <ShieldCheck className="size-3.5 stroke-[2.2]" />
+          <span>
+            {streakFreeze.tokensAvailable}{" "}
+            {streakFreeze.tokensAvailable === 1 ? "saver" : "savers"}
+          </span>
+        </button>
+      </div>
+
+      {/* Active Slide Content */}
+      <div className="min-h-[112px] flex flex-col justify-center">
+        {activeSlide === 0 && (
+          <div className="space-y-3">
+            <div className="flex items-end justify-between gap-4">
+              <div>
+                <div className="font-heading text-[60px] leading-[0.9] tracking-[-0.02em] text-[var(--ink)] tabular-nums">
+                  {dailyCompletionPercent}%
+                </div>
+                <p className="text-[14.5px] font-medium text-[var(--ink)]/75 mt-1.5">
+                  {dueCount === 0
+                    ? "No habits scheduled today."
+                    : isConquered
+                    ? "All done for today. Nice work!"
+                    : `${completedCount} of ${dueCount} done today`}
+                </p>
+              </div>
+              <div className="text-right pb-1 hidden sm:block">
+                <div className="text-[12px] font-medium text-[var(--ink)]/60">This week</div>
+                <div className="font-mono text-[15px] font-semibold text-[var(--ink)] tabular-nums">
+                  {weeklyAveragePercent}% avg
+                </div>
+              </div>
+            </div>
+
+            {/* Clean capsule progress track */}
+            <div className="w-full h-3 rounded-full bg-white/55 overflow-hidden">
+              <div
+                className="h-full rounded-full bg-[var(--ink)] transition-all duration-300 ease-out"
+                style={{ width: `${Math.max(dailyCompletionPercent > 0 ? 4 : 0, Math.min(100, dailyCompletionPercent))}%` }}
+              />
+            </div>
+          </div>
+        )}
+
+        {activeSlide === 1 && (
+          <div className="space-y-3">
+            <div className="flex items-baseline justify-between">
+              <div className="font-heading text-[52px] leading-[0.9] text-[var(--ink)] tabular-nums">
+                {weeklyAveragePercent}%
+              </div>
+              <span className="text-[13.5px] font-medium text-[var(--ink)]/70">
+                weekly average
+              </span>
+            </div>
+            <div className="grid grid-cols-7 gap-2 items-end h-11">
+              {dayLabels.map((lbl, idx) => {
+                const isFilled = idx < Math.round((weeklyAveragePercent / 100) * 7);
+                return (
+                  <div key={`week-${idx}`} className="flex flex-col items-center gap-1 h-full justify-end">
+                    <div
+                      className={cn(
+                        "w-full rounded-full transition-all duration-300",
+                        isFilled ? "h-6 bg-[var(--ink)]" : "h-3 bg-white/55"
+                      )}
+                    />
+                    <span className="text-[11px] font-medium text-[var(--ink)]/70 leading-none">
+                      {lbl}
+                    </span>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        )}
+
+        {activeSlide === 2 && (
+          <div className="space-y-2.5">
+            <div className="flex items-baseline gap-2.5">
+              <span className="font-heading text-[56px] leading-[0.9] text-[var(--ink)] tabular-nums">
+                {longestStreakValue}
+              </span>
+              <span className="font-heading text-[26px] leading-none text-[var(--ink)]/75">
+                days
+              </span>
+            </div>
+            <div className="flex items-center gap-3 text-[13.5px] font-medium text-[var(--ink)]/75 flex-wrap">
+              <span className="inline-flex items-center gap-1">
+                <Flame className="size-4 text-[#E85A34] fill-[#E85A34]" />
+                Best streak · goal {streakTarget}d
+              </span>
+              <span className="opacity-40">·</span>
+              <span>{streakFreeze.tokensAvailable} savers ready</span>
+            </div>
+          </div>
+        )}
+      </div>
+
+      {/* Bottom Slide Switcher Pills */}
+      <div className="flex items-center justify-between pt-3 mt-1 border-t border-[var(--ink)]/10">
+        <div className="flex items-center gap-1.5">
+          {slides.map((s, idx) => (
+            <button
+              key={s.id}
+              type="button"
+              onClick={() => {
+                soundFX.playPop();
+                setActiveSlide(idx);
+              }}
+              className={cn(
+                "px-2.5 py-1 rounded-full text-[12px] font-semibold transition-all cursor-pointer",
+                activeSlide === idx
+                  ? "bg-[var(--ink)] text-[var(--canvas)]"
+                  : "text-[var(--ink)]/60 hover:text-[var(--ink)] hover:bg-white/40"
+              )}
+            >
+              {s.label}
+            </button>
+          ))}
+        </div>
+
+        <span className="text-[12px] font-medium text-[var(--ink)]/65 tabular-nums">
+          {longestStreakValue > 0 ? `🔥 ${longestStreakValue}d best` : "Start today"}
+        </span>
+      </div>
+    </PastelCard>
   );
 }

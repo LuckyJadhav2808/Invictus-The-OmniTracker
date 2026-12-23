@@ -1,122 +1,129 @@
 "use client";
 
-import { CheckSquare, RotateCcw, Trash2, CheckCircle2 } from "lucide-react";
-import { SubpageLayout } from "@/components/shared/SubpageLayout";
-import { NeobrutalistEmptyCard } from "@/components/shared/NeobrutalistEmptyCard";
+import { Suspense } from "react";
+import { useRouter } from "next/navigation";
+import { ChevronLeft, RotateCcw, Trash2, Check } from "lucide-react";
 import { useTasks, useUpdateTask, useDeleteTask } from "@/lib/queries/tasks";
 import { soundFX } from "@/components/shared/SoundFX";
-import { toast } from "sonner";
+import { strobiToast } from "@/lib/utils/toasts";
 import { format } from "date-fns";
 
-export default function TasksArchivePage() {
+function ArchivePageContent() {
+  const router = useRouter();
   const { data: tasks = [] } = useTasks();
   const updateTaskMutation = useUpdateTask();
   const deleteTaskMutation = useDeleteTask();
 
   const completedTasks = tasks
     .filter((t) => t.status === "completed")
-    .sort((a, b) => new Date(b.completedAt || b.createdAt || 0).getTime() - new Date(a.completedAt || a.createdAt || 0).getTime());
+    .sort(
+      (a, b) =>
+        new Date(b.completedAt || b.createdAt || 0).getTime() -
+        new Date(a.completedAt || a.createdAt || 0).getTime()
+    );
 
-  const handleRestore = (id: string) => {
-    const task = completedTasks.find((t) => t.id === id);
-    const title = task ? `"${task.title}"` : "Task";
+  const handleRestore = (id: string, title: string) => {
     soundFX.playPop();
-    soundFX.vibrate(15);
     updateTaskMutation.mutate({
       id,
       updates: { status: "todo", completedAt: undefined },
     });
-    toast.success(`Restored ${title} to active workflow! 📋`);
+    strobiToast.tasks(`Restored "${title}"`);
   };
 
-  const handleDelete = (id: string) => {
-    const task = completedTasks.find((t) => t.id === id);
-    const title = task ? `"${task.title}"` : "Task";
+  const handleDelete = (id: string, title: string) => {
     soundFX.playPop();
     deleteTaskMutation.mutate(id);
-    toast.info(`Permanently removed ${title} from archive.`);
+    strobiToast.tasks(`Removed "${title}"`);
   };
 
   return (
-    <SubpageLayout
-      appBarTitle="Archive"
-      backHref="/tasks"
-      backLabel="Tasks"
-      title="Completed History & Archive"
-      badge="Task Vault"
-      badgeColorClass="bg-emerald-400/20 text-emerald-700 dark:text-[#03D26F] border-emerald-500/30"
-      subtitle="Review finished accomplishments, restore archived tasks or purge records"
-      icon={CheckSquare}
-      rightAction={
-        <div className="flex items-center gap-1.5 px-3 py-1 rounded-xl bg-card border border-border font-mono text-xs font-bold text-foreground">
-          <CheckCircle2 className="size-3.5 text-[#03D26F]" />
-          <span>{completedTasks.length} DONE</span>
-        </div>
-      }
-    >
-      {/* Archive Stream */}
-      <div className="bg-card rounded-2xl p-4 sm:p-5 border border-border shadow-xs space-y-3">
-        <div className="flex items-center justify-between">
-          <h3 className="font-heading font-black text-xs sm:text-sm uppercase tracking-wider text-foreground">
-            Finished Accomplishments ({completedTasks.length})
-          </h3>
-          <span className="text-[11px] font-mono text-muted-foreground">
-            Ordered latest first
-          </span>
-        </div>
+    <div className="min-h-[100dvh] w-full bg-[var(--pastel-coral)] text-[#1B1917] pb-28 lg:pb-12">
+      <div className="mx-auto w-full max-w-[760px] px-5 sm:px-8 pt-4 space-y-6">
+        <header className="flex items-center justify-between">
+          <button
+            type="button"
+            onClick={() => {
+              soundFX.playPop();
+              router.push("/tasks");
+            }}
+            aria-label="Back to Tasks"
+            className="size-11 rounded-full bg-white flex items-center justify-center shadow-[0_2px_8px_rgba(23,21,19,0.06)] active:scale-95 transition-transform cursor-pointer"
+          >
+            <ChevronLeft className="size-5 text-[#1B1917] stroke-[2.4]" />
+          </button>
+        </header>
+
+        <section className="flex items-start justify-between gap-4">
+          <div className="space-y-2 min-w-0">
+            <h1 className="font-heading text-[52px] sm:text-[60px] leading-[0.95] tracking-[-0.02em] text-[#1B1917]">
+              Archive
+            </h1>
+            <p className="text-[14px] font-medium text-[#1B1917]/75">
+              {completedTasks.length} completed {completedTasks.length === 1 ? "task" : "tasks"}
+            </p>
+          </div>
+
+          <div className="rotate-6 shrink-0" aria-hidden="true">
+            <svg width="82" height="76" viewBox="0 0 86 78" fill="none" className="drop-shadow-[0_3px_6px_rgba(23,21,19,0.12)]">
+              <rect x="10" y="14" width="66" height="50" rx="14" fill="#FFFFFF" stroke="#FFFFFF" strokeWidth="10" />
+              <rect x="12" y="26" width="62" height="36" rx="12" fill="#8FD1A2" stroke="#1B1917" strokeWidth="2.4" />
+              <rect x="8" y="14" width="70" height="16" rx="8" fill="#FAF7F2" stroke="#1B1917" strokeWidth="2.4" />
+              <rect x="33" y="38" width="20" height="6" rx="3" fill="#1B1917" />
+            </svg>
+          </div>
+        </section>
 
         {completedTasks.length === 0 ? (
-          <NeobrutalistEmptyCard
-            icon={CheckSquare}
-            title="Archive is empty"
-            description="Completed tasks from your checklist will automatically land here."
-            actionHref="/tasks"
-            actionLabel="Return to Tasks"
-          />
+          <div className="rounded-[26px] bg-white p-8 text-center space-y-3">
+            <p className="font-heading text-[32px] leading-none text-[#1B1917]">Nothing archived yet</p>
+            <p className="text-[14.5px] text-[#57524C]">
+              Completed tasks from your queue will automatically land here.
+            </p>
+            <button
+              type="button"
+              onClick={() => router.push("/tasks")}
+              className="mt-2 h-11 px-6 rounded-full bg-[#1B1917] text-white text-[14px] font-semibold cursor-pointer"
+            >
+              Back to Tasks
+            </button>
+          </div>
         ) : (
-          <div className="divide-y divide-border">
+          <div className="space-y-2.5">
             {completedTasks.map((t) => (
               <div
                 key={t.id}
-                className="py-3 flex items-center justify-between gap-3 hover:bg-muted/30 px-2 rounded-xl transition-all"
+                className="rounded-[22px] bg-white px-4 py-3.5 flex items-center justify-between gap-3"
               >
-                <div className="flex items-center gap-2.5 min-w-0">
-                  <div className="size-5 rounded-md bg-[#03D26F]/20 text-[#03D26F] flex items-center justify-center shrink-0">
-                    <CheckCircle2 className="size-3.5" />
-                  </div>
+                <div className="flex items-center gap-3 min-w-0">
+                  <span className="size-8 rounded-full bg-[#E5F7EB] text-[#167A45] flex items-center justify-center shrink-0">
+                    <Check className="size-4 stroke-[2.6]" />
+                  </span>
                   <div className="min-w-0">
-                    <h4 className="font-heading font-bold text-xs sm:text-sm text-foreground line-through opacity-85 truncate">
-                      {t.title}
-                    </h4>
-                    <div className="flex items-center gap-2 mt-0.5">
-                      {t.projectTag && (
-                        <span className="text-[9px] font-mono font-bold px-1.5 py-0.2 rounded bg-muted text-muted-foreground uppercase">
-                          {t.projectTag}
-                        </span>
-                      )}
-                      <span className="text-[10px] font-mono text-muted-foreground">
-                        {t.completedAt ? format(new Date(t.completedAt), "MMM d, h:mm a") : "Completed"}
-                      </span>
-                    </div>
+                    <p className="text-[15px] font-semibold text-[#57524C] line-through truncate">{t.title}</p>
+                    <p className="text-[12px] text-[#8E877E] mt-0.5">
+                      #{t.projectTag || "General"} ·{" "}
+                      {t.completedAt ? format(new Date(t.completedAt), "MMM d, h:mm a") : "Completed"}
+                    </p>
                   </div>
                 </div>
 
                 <div className="flex items-center gap-1.5 shrink-0">
                   <button
                     type="button"
-                    onClick={() => handleRestore(t.id)}
-                    className="p-1.5 rounded-lg border border-border bg-background hover:bg-muted text-muted-foreground hover:text-foreground cursor-pointer transition-all"
-                    title="Restore to active checklist"
+                    aria-label="Restore task"
+                    onClick={() => handleRestore(t.id, t.title)}
+                    className="size-9 rounded-full bg-[#F2EEE8] hover:bg-[#E7E1D8] flex items-center justify-center cursor-pointer"
                   >
-                    <RotateCcw className="size-3.5" />
+                    <RotateCcw className="size-4 text-[#1B1917]" />
                   </button>
                   <button
                     type="button"
-                    onClick={() => handleDelete(t.id)}
-                    className="p-1.5 rounded-lg border border-border bg-background hover:bg-rose-500/10 text-muted-foreground hover:text-rose-500 cursor-pointer transition-all"
-                    title="Permanently delete"
+                    aria-label="Delete task"
+                    onClick={() => handleDelete(t.id, t.title)}
+                    className="size-9 rounded-full bg-[#FDECEC] hover:bg-[#FBD5D5] flex items-center justify-center cursor-pointer"
                   >
-                    <Trash2 className="size-3.5" />
+                    <Trash2 className="size-4 text-[#B42318]" />
                   </button>
                 </div>
               </div>
@@ -124,6 +131,14 @@ export default function TasksArchivePage() {
           </div>
         )}
       </div>
-    </SubpageLayout>
+    </div>
+  );
+}
+
+export default function TasksArchivePage() {
+  return (
+    <Suspense fallback={<div className="min-h-[100dvh] w-full bg-[var(--pastel-coral)]" />}>
+      <ArchivePageContent />
+    </Suspense>
   );
 }

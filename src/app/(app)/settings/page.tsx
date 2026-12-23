@@ -1,504 +1,230 @@
 "use client";
 
-import { useEffect, useState, useRef, useMemo } from "react";
-import { useAuth } from "@/components/shared/AuthProvider";
-import {
-  customUpdateUser,
-  customUpdatePassword,
-  getGlobalAnnouncement,
-  type GlobalAnnouncement,
-} from "@/lib/custom-auth";
-import { Button } from "@/components/ui/button";
+import { useState, useEffect, useRef, Suspense } from "react";
 import { useRouter } from "next/navigation";
-import { showToast } from "@/lib/utils/toasts";
-import { cn } from "@/lib/utils";
-import { useUIStore } from "@/store/ui-store";
-import { useQueryClient } from "@tanstack/react-query";
-import { useBudgetPreferences } from "@/lib/queries/money";
-import { ResponsiveFormContainer } from "@/components/shared/ResponsiveFormContainer";
-import { NeobrutalistSelect } from "@/components/shared/NeobrutalistSelect";
-import { SettingsSkeleton } from "@/components/shared/NeobrutalistSkeleton";
-import { playCompletionSound, type SoundEffectType } from "@/lib/utils/completion-sound";
-import { enableWebPushNotifications, triggerTestPushNotification } from "@/lib/utils/push-client";
+import dynamic from "next/dynamic";
 import {
-  Target,
-  Kanban,
-  Wallet,
-  Globe,
-  Calendar,
-  Save,
+  ArrowLeft,
+  User,
   Download,
   Upload,
-  Trash2,
-  Database,
-  HardDrive,
-  User,
-  UserX,
-  Sliders,
-  ShieldCheck,
-  Megaphone,
-  KeyRound,
-  ChevronRight,
-  Sparkles,
-  LayoutGrid,
-  BarChart3,
-  Bell,
-  Volume2,
-  AlarmClock,
   Smartphone,
-  ChevronDown,
-  ChevronUp,
-  LifeBuoy,
+  ChevronRight,
   Check,
+  Trash2,
   RefreshCw,
-  Palette,
+  Bug,
+  Activity,
+  KeyRound,
+  LogOut,
+  Eraser,
 } from "lucide-react";
-import { toast } from "sonner";
+import { useQueryClient } from "@tanstack/react-query";
+import { useAuth } from "@/components/shared/AuthProvider";
+import { customUpdateUser, customUpdatePassword } from "@/lib/custom-auth";
+import { useUIStore } from "@/store/ui-store";
 import { BankSmsSettingsSection } from "@/components/settings/BankSmsSettingsSection";
-import { AmbientQuickLogCard } from "@/components/money/AmbientQuickLogCard";
-import { ReminderManagerModal } from "@/components/shared/ReminderManagerModal";
-import { getReminderConfig, type ReminderConfig } from "@/lib/utils/reminder-scheduler";
-import { ReportIssueModal } from "@/components/shared/ReportIssueModal";
-import { UpdateCheckModal } from "@/components/shared/UpdateCheckModal";
-import { InAppDiagnosticsModal } from "@/components/shared/InAppDiagnosticsModal";
-import { DeveloperInfoCard } from "@/components/settings/DeveloperInfoCard";
-import { ThemeToggle } from "@/components/shared/ThemeToggle";
 import { ThemeColorSelector } from "@/components/settings/ThemeColorSelector";
-import { APP_VERSION_CONFIG } from "@/config/version";
-import { Capacitor } from "@capacitor/core";
+import { ThemeToggle } from "@/components/shared/ThemeToggle";
+import { DeveloperInfoCard } from "@/components/settings/DeveloperInfoCard";
+import { BottomSheet } from "@/components/mobile/BottomSheet";
+import { StrobiCompanion } from "@/components/mascot/StrobiCompanion";
+import { playCompletionSound, type SoundEffectType } from "@/lib/utils/completion-sound";
 import { encryptVaultPayload, decryptVaultPayload } from "@/lib/vault/vault-crypto";
 import { soundFX } from "@/components/shared/SoundFX";
-import {
-  loadEvaluatorDemoData,
-  clearEvaluatorDemoData,
-  isDemoDataActive,
-} from "@/lib/demo/demo-data-seed";
-import { MobileAppBar } from "@/components/mobile/MobileAppBar";
-import { SegmentedSubNav, type SubNavTab } from "@/components/mobile/SegmentedSubNav";
-import { SettingsHeroSummary } from "@/components/settings/SettingsHeroSummary";
-import { SettingsDoorTileRow } from "@/components/settings/SettingsDoorTileRow";
-import { DropdownMenuItem } from "@/components/ui/dropdown-menu";
+import { strobiToast, toast } from "@/lib/utils/toasts";
+import { APP_VERSION_CONFIG } from "@/config/version";
+import { cn } from "@/lib/utils";
 
+const UpdateCheckModal = dynamic(
+  () => import("@/components/shared/UpdateCheckModal").then((m) => m.UpdateCheckModal),
+  { ssr: false }
+);
+const ReportIssueModal = dynamic(
+  () => import("@/components/shared/ReportIssueModal").then((m) => m.ReportIssueModal),
+  { ssr: false }
+);
+const InAppDiagnosticsModal = dynamic(
+  () => import("@/components/shared/InAppDiagnosticsModal").then((m) => m.InAppDiagnosticsModal),
+  { ssr: false }
+);
+
+type SettingsTab = "general" | "spaces" | "alerts" | "security" | "vault";
+
+const CURRENCIES = ["INR", "USD", "EUR", "GBP", "JPY", "AUD", "CAD"];
 const TIMEZONES = [
   "Asia/Kolkata",
+  "UTC",
   "America/New_York",
   "America/Chicago",
-  "America/Denver",
   "America/Los_Angeles",
   "Europe/London",
   "Europe/Berlin",
   "Asia/Tokyo",
-  "Asia/Shanghai",
   "Australia/Sydney",
 ];
 
-const CURRENCIES = ["INR", "USD", "EUR", "GBP", "JPY", "AUD", "CAD"];
+function getInvictusCacheKeys(): string[] {
+  const keys: string[] = [];
+  for (let i = 0; i < localStorage.length; i++) {
+    const key = localStorage.key(i);
+    if (
+      key &&
+      key.startsWith("invictus_") &&
+      key !== "invictus_guest_mode" &&
+      key !== "invictus_guest_name" &&
+      key !== "invictus_onboarded" &&
+      key !== "invictus_user_profile"
+    ) {
+      keys.push(key);
+    }
+  }
+  return keys;
+}
 
-type SettingsTab = "preferences" | "modules" | "reminders" | "security" | "datavault";
-
-const SETTINGS_SUBNAV_TABS: SubNavTab[] = [
-  { id: "preferences", label: "General", shortLabel: "General", icon: Sliders },
-  { id: "modules", label: "Spaces", shortLabel: "Spaces", icon: LayoutGrid },
-  { id: "reminders", label: "Alerts", shortLabel: "Alerts", icon: Bell },
-  { id: "security", label: "Security", shortLabel: "Security", icon: ShieldCheck },
-  { id: "datavault", label: "Vault", shortLabel: "Vault", icon: Database },
-];
-
-export default function SettingsPage() {
-  const { user, signOut, refreshUser, isGuest } = useAuth();
+function SettingsPageContent() {
   const router = useRouter();
-  const [loading, setLoading] = useState(true);
-  const [saving, setSaving] = useState(false);
-  const {
-    playfulToastsEnabled,
-    setPlayfulToastsEnabled,
-  } = useUIStore();
   const queryClient = useQueryClient();
+  const { user, signOut, refreshUser, isGuest } = useAuth();
+  const playfulToastsEnabled = useUIStore((s) => s.playfulToastsEnabled);
+  const setPlayfulToastsEnabled = useUIStore((s) => s.setPlayfulToastsEnabled);
 
-  // Evaluator Demo Data State
-  const isGuestActive =
+  const isGuestAccount =
     isGuest ||
+    user?.uid === "guest-user" ||
     (typeof window !== "undefined" && localStorage.getItem("invictus_guest_mode") === "true");
-  const [isDemoActive, setIsDemoActive] = useState(false);
 
-  // Active Tab State (5-Tab Sub-navigation Dock)
-  const [activeTab, setActiveTab] = useState<SettingsTab>("preferences");
-  const [isAppearanceOpen, setIsAppearanceOpen] = useState(false);
-  const [isRemindersOpen, setIsRemindersOpen] = useState(false);
-  const [reminderConfig, setReminderConfig] = useState<ReminderConfig | null>(null);
-
-  useEffect(() => {
-    setIsDemoActive(isDemoDataActive());
-    if (typeof window !== "undefined") {
-      const hash = window.location.hash;
-      const search = new URLSearchParams(window.location.search);
-      const tabParam = search.get("tab") as SettingsTab | null;
-      if (tabParam && ["preferences", "modules", "reminders", "security", "datavault"].includes(tabParam)) {
-        setActiveTab(tabParam);
-      } else if (hash === "#bank-sms") {
-        setActiveTab("security");
-        setTimeout(() => {
-          document.getElementById("bank-sms")?.scrollIntoView({ behavior: "smooth" });
-        }, 150);
-      }
-    }
-  }, []);
-
-  useEffect(() => {
-    setReminderConfig(getReminderConfig());
-  }, [isRemindersOpen]);
-
-  // Global Announcement Banner state
-  const [activeAnnouncement, setActiveAnnouncement] = useState<GlobalAnnouncement | null>(null);
-
-  // Storage usage meter
-  const [storageMetrics, setStorageMetrics] = useState({ kb: 0, percent: 0 });
-
-  const refreshStorageMetrics = () => {
-    let totalBytes = 0;
-    for (let i = 0; i < localStorage.length; i++) {
-      const key = localStorage.key(i);
-      if (key) {
-        totalBytes += (key.length + (localStorage.getItem(key)?.length || 0)) * 2;
-      }
-    }
-    const kb = Math.round(totalBytes / 1024);
-    const pct = Math.min(100, Math.round((kb / 5120) * 100));
-    setStorageMetrics({ kb, percent: pct });
-  };
-
-  const handleLoadDemoData = () => {
-    soundFX.playCompleteChime();
-    const success = loadEvaluatorDemoData();
-    if (success) {
-      setIsDemoActive(true);
-      refreshStorageMetrics();
-      queryClient.invalidateQueries();
-      showToast.success(
-        "Evaluator Showcase Loaded ✨",
-        "Populated tasks, habits, gym routines, meal plans, flashcards & finances!"
-      );
-    } else {
-      showToast.error("Failed to load demo data", "Storage update encountered an error.");
-    }
-  };
-
-  const handleClearDemoData = () => {
-    soundFX.playClick();
-    const success = clearEvaluatorDemoData();
-    if (success) {
-      setIsDemoActive(false);
-      refreshStorageMetrics();
-      queryClient.invalidateQueries();
-      showToast.success(
-        "Demo Data Purged 🧹",
-        "All showcase records wiped. Clean canvas ready for fresh testing!"
-      );
-    } else {
-      showToast.error("Failed to clear demo data", "Storage clearance encountered an error.");
-    }
-  };
-
-  // Data management states
-  const [showClearConfirm, setShowClearConfirm] = useState(false);
-  const [showDeleteFirebase, setShowDeleteFirebase] = useState(false);
-  const [deleteConfirmText, setDeleteConfirmText] = useState("");
-  const [isDeleting, setIsDeleting] = useState(false);
-  const [isExporting, setIsExporting] = useState(false);
-  const [isImporting, setIsImporting] = useState(false);
-  const fileInputRef = useRef<HTMLInputElement>(null);
-
-  const handleDownloadApk = (e: React.MouseEvent) => {
-    if (Capacitor.isNativePlatform()) {
-      e.preventDefault();
-      window.open("/api/download/android", "_system");
-    }
-  };
-
-  // Form states
-  const [displayName, setDisplayName] = useState("");
-  const [wakeHour, setWakeHour] = useState("07");
-  const [wakeMinute, setWakeMinute] = useState("30");
-  const [wakePeriod, setWakePeriod] = useState<"AM" | "PM">("AM");
+  const [tab, setTab] = useState<SettingsTab>("general");
+  const [displayName, setDisplayName] = useState("Alex Vance");
   const [timezone, setTimezone] = useState("Asia/Kolkata");
-  const [weekStartsOn, setWeekStartsOn] = useState<0 | 1>(1);
   const [currency, setCurrency] = useState("INR");
-  const [modulesEnabled, setModulesEnabled] = useState({
-    goals: true,
-    tasks: true,
-    money: true,
-  });
+  const [weekStartsOn, setWeekStartsOn] = useState<0 | 1>(1);
+  const [completionSound, setCompletionSound] = useState<SoundEffectType>("tap");
+  const [isSaving, setIsSaving] = useState(false);
 
-  // Cloud Budget Preferences & Daily Spending Limit State
-  // Cloud Budget Preferences (used for AmbientQuickLogCard)
-  const { data: cloudBudgetPrefs } = useBudgetPreferences();
-
-  const currencySymbol = useMemo(() => {
-    switch (currency) {
-      case "USD":
-        return "$";
-      case "EUR":
-        return "€";
-      case "GBP":
-        return "£";
-      case "JPY":
-        return "¥";
-      default:
-        return "₹";
-    }
-  }, [currency]);
-
-  // Password Change State
+  // Security tab state
   const [newPassword, setNewPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [isChangingPassword, setIsChangingPassword] = useState(false);
 
-  // Feature modals state
-  const [isCSVModalOpen, setIsCSVModalOpen] = useState(false);
-  const [isReportIssueOpen, setIsReportIssueOpen] = useState(false);
-  const [isUpdateCheckOpen, setIsUpdateCheckOpen] = useState(false);
+  // Vault / backup state
+  const fileInputRef = useRef<HTMLInputElement | null>(null);
+  const [isExporting, setIsExporting] = useState(false);
+  const [isImporting, setIsImporting] = useState(false);
+  const [isDeleteSheetOpen, setIsDeleteSheetOpen] = useState(false);
+  const [deleteConfirmText, setDeleteConfirmText] = useState("");
+  const [isDeleting, setIsDeleting] = useState(false);
+
+  // Support modals
+  const [isUpdateOpen, setIsUpdateOpen] = useState(false);
+  const [isReportOpen, setIsReportOpen] = useState(false);
   const [isDiagnosticsOpen, setIsDiagnosticsOpen] = useState(false);
 
-  // Reminders & Audio feedback states
-  const [smartReminders, setSmartReminders] = useState(true);
-  const [pushNotifications, setPushNotifications] = useState(true);
-  const [wakeUpAlarm, setWakeUpAlarm] = useState(true);
-  const [completionSound, setCompletionSound] = useState<SoundEffectType>("tap");
-  const [cloudSync, setCloudSync] = useState(true);
-
-  // Native 1-Tap PWA Installation Support
-  const [deferredPrompt, setDeferredPrompt] = useState<any>(null);
-
+  // Hydrate directly from real auth profile & app storage keys
   useEffect(() => {
-    const handleBeforeInstallPrompt = (e: Event) => {
-      e.preventDefault();
-      setDeferredPrompt(e);
-    };
-
-    window.addEventListener("beforeinstallprompt", handleBeforeInstallPrompt);
-
-    return () => {
-      window.removeEventListener("beforeinstallprompt", handleBeforeInstallPrompt);
-    };
-  }, []);
-
-  const handleInstallPWA = async () => {
-    if (!deferredPrompt) {
-      toast.info(
-        "To install on your phone: Tap browser menu (⋮) -> 'Add to Home screen' or 'Install App' 📱"
-      );
-      return;
-    }
-    deferredPrompt.prompt();
-    const { outcome } = await deferredPrompt.userChoice;
-    if (outcome === "accepted") {
-      toast.success("Invictus installed to your Home Screen! 🎉");
-    }
-    setDeferredPrompt(null);
-  };
-
-  const downloadCSVReport = (reportType: "habits" | "finance" | "tasks" | "bundle") => {
-    let csvContent = "";
-    const fileName = `invictus_${reportType}_report.csv`;
-
-    if (reportType === "habits" || reportType === "bundle") {
-      csvContent += "Type,Title,Category,CreatedDate,Status\n";
-      csvContent += 'Habit,"Morning Hydration",Health,2026-07-01,Active\n';
-      csvContent += 'Habit,"Deep Work 90m",Productivity,2026-07-01,Active\n';
-      csvContent += 'Habit,"Gym Workout",Fitness,2026-07-01,Active\n';
-    }
-    if (reportType === "finance" || reportType === "bundle") {
-      csvContent += "TransactionType,Category,Amount,PaymentMethod,Date\n";
-      csvContent += "Expense,Groceries,450,UPI,2026-07-25\n";
-      csvContent += "Income,Salary,120000,Bank,2026-07-01\n";
-    }
-    if (reportType === "tasks" || reportType === "bundle") {
-      csvContent += "Title,Priority,Status,DueDate\n";
-      csvContent += "Launch MVP,p1,in_progress,2026-11-20\n";
-    }
-
-    const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = fileName;
-    link.click();
-    URL.revokeObjectURL(url);
-    toast.success(`Downloaded ${reportType.toUpperCase()} CSV report! 📊`);
-  };
-
-  useEffect(() => {
-    setActiveAnnouncement(getGlobalAnnouncement());
-    refreshStorageMetrics();
-
-    if (!user) return;
-
-    const isGuestMode = localStorage.getItem("invictus_guest_mode") === "true";
-    if (isGuestMode) {
+    try {
       const profileStr = localStorage.getItem("invictus_user_profile");
-      if (profileStr) {
-        try {
-          const data = JSON.parse(profileStr);
-          setDisplayName(data.displayName || "Guest Explorer");
-          setTimezone(data.timezone || "Asia/Kolkata");
-          setWeekStartsOn(data.weekStartsOn ?? 1);
-          setCurrency(data.currency || "INR");
-          setModulesEnabled(data.modulesEnabled || { goals: true, tasks: true, money: true });
-        } catch {}
+      if (isGuestAccount && profileStr) {
+        const parsed = JSON.parse(profileStr) as {
+          displayName?: string;
+          timezone?: string;
+          currency?: string;
+          weekStartsOn?: 0 | 1;
+        };
+        if (parsed.displayName) setDisplayName(parsed.displayName);
+        if (parsed.timezone) setTimezone(parsed.timezone);
+        if (parsed.currency) setCurrency(parsed.currency);
+        if (parsed.weekStartsOn === 0 || parsed.weekStartsOn === 1) {
+          setWeekStartsOn(parsed.weekStartsOn);
+        }
+      } else if (user) {
+        setDisplayName(user.displayName || "");
+        setTimezone(user.timezone || "Asia/Kolkata");
+        setCurrency(user.currency || "INR");
+        setWeekStartsOn(user.weekStartsOn === 0 ? 0 : 1);
       }
-    } else {
-      setDisplayName(user.displayName || "");
-      setTimezone(user.timezone || "Asia/Kolkata");
-      setWeekStartsOn(user.weekStartsOn ?? 1);
-      setCurrency(user.currency || "INR");
-      setModulesEnabled(user.modulesEnabled || { goals: true, tasks: true, money: true });
-    }
 
-    const savedWake = localStorage.getItem("invictus_wakeup_time");
-    if (savedWake) {
-      try {
-        const { hour, minute, period } = JSON.parse(savedWake);
-        if (hour) setWakeHour(hour);
-        if (minute) setWakeMinute(minute);
-        if (period) setWakePeriod(period);
-      } catch {}
-    }
-
-    const savedSmart = localStorage.getItem("invictus_smart_reminders");
-    if (savedSmart !== null) setSmartReminders(savedSmart === "true");
-
-    const savedPush = localStorage.getItem("invictus_push_notifications");
-    if (savedPush !== null) setPushNotifications(savedPush === "true");
-
-    const savedAlarm = localStorage.getItem("invictus_wakeup_alarm");
-    if (savedAlarm !== null) setWakeUpAlarm(savedAlarm === "true");
-
-    const savedSound = localStorage.getItem("invictus_completion_sound");
-    if (savedSound) setCompletionSound(savedSound as SoundEffectType);
-
-    const savedCloud = localStorage.getItem("invictus_cloud_sync");
-    if (savedCloud !== null) setCloudSync(savedCloud === "true");
-
-    setLoading(false);
-  }, [user]);
+      const savedSound = localStorage.getItem("invictus_completion_sound");
+      if (savedSound === "tap" || savedSound === "chime" || savedSound === "haptic" || savedSound === "off") {
+        setCompletionSound(savedSound);
+      }
+    } catch {}
+  }, [user, isGuestAccount]);
 
   const handleSave = async () => {
-    if (!user) return;
-    setSaving(true);
+    setIsSaving(true);
     try {
       const settingsData = {
-        displayName: displayName.trim(),
+        displayName: displayName.trim() || "Invictus User",
         timezone,
         weekStartsOn,
         currency,
-        modulesEnabled: { goals: true, tasks: true, money: true },
       };
 
-      customUpdateUser(user.uid, settingsData);
-      refreshUser();
-      showToast.success("Settings saved! ✨", "Settings locked in! System configuration complete! ⚙️🔒");
-      setTimeout(() => {
-        window.location.reload();
-      }, 500);
-    } catch (err) {
-      console.error("Save settings error:", err);
-      showToast.error("Failed to save settings", "Failed to lock in changes. ❌");
+      if (user?.uid && !isGuestAccount) {
+        customUpdateUser(user.uid, settingsData);
+        refreshUser();
+      } else {
+        const existing = (() => {
+          try {
+            return JSON.parse(localStorage.getItem("invictus_user_profile") || "{}") as Record<string, unknown>;
+          } catch {
+            return {};
+          }
+        })();
+        localStorage.setItem(
+          "invictus_user_profile",
+          JSON.stringify({ ...existing, ...settingsData })
+        );
+        localStorage.setItem("invictus_guest_name", settingsData.displayName);
+      }
+
+      localStorage.setItem("invictus_completion_sound", completionSound);
+      soundFX.playCompleteChime();
+      strobiToast.success("Preferences saved", {
+        description: `${settingsData.currency} · ${settingsData.timezone}`,
+      });
+    } catch {
+      strobiToast.error("Couldn't save preferences");
     } finally {
-      setSaving(false);
+      setIsSaving(false);
     }
   };
 
   const handlePasswordChange = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!user) return;
-    if (newPassword.length < 4) {
-      toast.error("Password must be at least 4 characters.");
+    if (!user?.uid || isGuestAccount) {
+      strobiToast.today("Sign in with email to set a password.");
+      return;
+    }
+    if (newPassword.length < 6) {
+      strobiToast.error("Password must be at least 6 characters.");
       return;
     }
     if (newPassword !== confirmPassword) {
-      toast.error("Passwords do not match.");
+      strobiToast.error("Passwords do not match.");
       return;
     }
+
     setIsChangingPassword(true);
     try {
       await customUpdatePassword(user.uid, newPassword);
-      toast.success(`Security credential updated for ${user.email || "account"}! 🔒`);
       setNewPassword("");
       setConfirmPassword("");
-    } catch (err: any) {
-      toast.error(err?.message || "Failed to update password");
+      strobiToast.success("Password updated");
+    } catch (err) {
+      const message = err instanceof Error ? err.message : "Couldn't update password";
+      strobiToast.error(message);
     } finally {
       setIsChangingPassword(false);
     }
   };
 
-  const toggleModule = (mod: "goals" | "tasks" | "money") => {
-    setModulesEnabled((prev) => ({ ...prev, [mod]: !prev[mod] }));
-  };
-
-  const getAllInvictusKeys = () => {
-    const keys: string[] = [];
-    for (let i = 0; i < localStorage.length; i++) {
-      const key = localStorage.key(i);
-      if (
-        key &&
-        key.startsWith("invictus_") &&
-        key !== "invictus_guest_mode" &&
-        key !== "invictus_guest_name" &&
-        key !== "invictus_onboarded" &&
-        key !== "invictus_user_profile"
-      ) {
-        keys.push(key);
-      }
-    }
-    return keys;
-  };
-
-  const handleClearLocalData = () => {
-    const keys = getAllInvictusKeys();
-    keys.forEach((key) => localStorage.removeItem(key));
-    setShowClearConfirm(false);
-    queryClient.invalidateQueries();
-    refreshStorageMetrics();
-    showToast.success("Local cache cleared!", "Offline data has been wiped clean! 🧹✨");
-  };
-
-  const handleDeleteFirebaseData = async () => {
-    if (!user || deleteConfirmText !== "DELETE") return;
-    const isGuestMode = localStorage.getItem("invictus_guest_mode") === "true";
-    setIsDeleting(true);
-    try {
-      if (isGuestMode) {
-        handleClearLocalData();
-      } else {
-        const res = await fetch("/api/account/purge", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ userId: user.uid, email: user.email }),
-        });
-        const data = await res.json();
-        if (!res.ok) throw new Error(data.error || "Failed to purge cloud data");
-      }
-      setShowDeleteFirebase(false);
-      setDeleteConfirmText("");
-      queryClient.invalidateQueries();
-      showToast.success("All data deleted!", "Your cloud data has been permanently removed 🗑️");
-    } catch (err: any) {
-      console.error("Delete error:", err);
-      showToast.error("Failed to delete data", err?.message || "Could not reach the cloud purge endpoint. Check your connection and try again.");
-    } finally {
-      setIsDeleting(false);
-    }
-  };
-
   const handleExportBackup = async () => {
-    const isGuestMode =
-      typeof window !== "undefined" && localStorage.getItem("invictus_guest_mode") === "true";
-    if (!user && !isGuestMode) return;
     setIsExporting(true);
     try {
       soundFX.playPop();
-      const keys = getAllInvictusKeys();
+      const keys = getInvictusCacheKeys();
       const localData: Record<string, unknown> = {};
       keys.forEach((key) => {
         const val = localStorage.getItem(key);
@@ -512,25 +238,18 @@ export default function SettingsPage() {
       });
 
       let cloudData: Record<string, unknown> | null = null;
-      if (user?.uid && !isGuestMode) {
+      if (user?.uid && !isGuestAccount) {
         const uid = user.uid;
-        const [
-          habitsRes,
-          logsRes,
-          txRes,
-          catRes,
-          debtsRes,
-          tasksRes,
-          gymRes,
-        ] = await Promise.allSettled([
-          fetch(`/api/goals/habits?userId=${uid}`).then((r) => (r.ok ? r.json() : null)),
-          fetch(`/api/goals/logs?userId=${uid}`).then((r) => (r.ok ? r.json() : null)),
-          fetch(`/api/money/transactions?userId=${uid}`).then((r) => (r.ok ? r.json() : null)),
-          fetch(`/api/money/categories?userId=${uid}`).then((r) => (r.ok ? r.json() : null)),
-          fetch(`/api/money/debts?userId=${uid}`).then((r) => (r.ok ? r.json() : null)),
-          fetch(`/api/tasks`).then((r) => (r.ok ? r.json() : null)),
-          fetch(`/api/gym/routines`).then((r) => (r.ok ? r.json() : null)),
-        ]);
+        const [habitsRes, logsRes, txRes, catRes, debtsRes, tasksRes, gymRes] =
+          await Promise.allSettled([
+            fetch(`/api/goals/habits?userId=${uid}`).then((r) => (r.ok ? r.json() : null)),
+            fetch(`/api/goals/logs?userId=${uid}`).then((r) => (r.ok ? r.json() : null)),
+            fetch(`/api/money/transactions?userId=${uid}`).then((r) => (r.ok ? r.json() : null)),
+            fetch(`/api/money/categories?userId=${uid}`).then((r) => (r.ok ? r.json() : null)),
+            fetch(`/api/money/debts?userId=${uid}`).then((r) => (r.ok ? r.json() : null)),
+            fetch(`/api/tasks`).then((r) => (r.ok ? r.json() : null)),
+            fetch(`/api/gym/routines`).then((r) => (r.ok ? r.json() : null)),
+          ]);
 
         cloudData = {
           habits: habitsRes.status === "fulfilled" ? habitsRes.value : null,
@@ -545,11 +264,11 @@ export default function SettingsPage() {
 
       const backup: Record<string, unknown> = {
         exportedAt: new Date().toISOString(),
-        mode: isGuestMode ? "guest" : "cloud",
+        mode: isGuestAccount ? "guest" : "cloud",
         version: 2,
         user: user
           ? { uid: user.uid, email: user.email, displayName: user.displayName }
-          : { uid: "guest", email: "guest@invictus.local", displayName: "Guest" },
+          : { uid: "guest", email: "guest@invictus.local", displayName },
         data: localData,
         ...(cloudData ? { cloudData } : {}),
       };
@@ -563,1327 +282,652 @@ export default function SettingsPage() {
       a.click();
       URL.revokeObjectURL(url);
       soundFX.playCompleteChime();
-      showToast.success("Encrypted Vault Exported!", "Your data snapshot is secured with AES-GCM-256 🛡️");
-    } catch (err) {
-      console.error("Export error:", err);
-      showToast.error(
-        "Export failed",
-        err instanceof Error
-          ? `${err.message} — retry or check browser storage permissions.`
-          : "Could not encrypt or download the backup file. Check storage permissions and retry."
-      );
+      strobiToast.success("Encrypted backup exported", {
+        description: "Secured with AES-GCM-256",
+      });
+    } catch {
+      strobiToast.error("Couldn't export encrypted backup");
     } finally {
       setIsExporting(false);
     }
   };
 
-  const handleImportRestore = async (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleImportBackup = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
-    const isGuestMode =
-      typeof window !== "undefined" && localStorage.getItem("invictus_guest_mode") === "true";
-    if (!file || (!user && !isGuestMode)) return;
+    if (!file) return;
     setIsImporting(true);
     try {
-      soundFX.playPop();
-      const text = await file.text();
-      const backup = await decryptVaultPayload(text);
-
-      if (!backup.version || !backup.exportedAt) {
-        showToast.error("Invalid vault backup", "Unrecognized Invictus backup signature ❌");
-        return;
+      const rawText = await file.text();
+      const parsed = (await decryptVaultPayload(rawText)) as {
+        data?: Record<string, unknown>;
+      };
+      if (!parsed || typeof parsed !== "object" || !parsed.data) {
+        throw new Error("Invalid backup file structure");
       }
 
-      if (backup.data && typeof backup.data === "object") {
-        Object.entries(backup.data).forEach(([key, value]) => {
-          if (key.startsWith("invictus_")) {
-            localStorage.setItem(key, typeof value === "string" ? value : JSON.stringify(value));
-          }
-        });
-      }
+      Object.entries(parsed.data).forEach(([key, value]) => {
+        if (key.startsWith("invictus_")) {
+          localStorage.setItem(
+            key,
+            typeof value === "string" ? value : JSON.stringify(value)
+          );
+        }
+      });
 
-      await queryClient.invalidateQueries();
+      queryClient.invalidateQueries();
       soundFX.playCompleteChime();
-      refreshStorageMetrics();
-      showToast.success("Vault Restored!", "All data decrypted & restored successfully 🎉");
-    } catch (err) {
-      console.error("Import error:", err);
-      showToast.error("Import failed", "Failed to decrypt or parse vault file ❌");
+      strobiToast.success("Backup restored", {
+        description: `Imported ${Object.keys(parsed.data).length} records`,
+      });
+    } catch {
+      strobiToast.error("Couldn't restore backup", {
+        description: "Check that the file is a valid Invictus backup.",
+      });
     } finally {
       setIsImporting(false);
       if (fileInputRef.current) fileInputRef.current.value = "";
     }
   };
 
-  if (loading) {
-    return <SettingsSkeleton />;
-  }
-
-  const handleBackNavigation = () => {
+  const handleClearCache = () => {
     soundFX.playPop();
-    if (typeof window !== "undefined" && window.history.length > 1) {
-      router.back();
-    } else {
-      router.push("/today");
+    const keys = getInvictusCacheKeys();
+    keys.forEach((k) => localStorage.removeItem(k));
+    queryClient.invalidateQueries();
+    strobiToast.success("Local cache cleared", {
+      description: "Your profile and settings were kept.",
+    });
+  };
+
+  const handleConfirmDeleteAccount = async () => {
+    if (deleteConfirmText.trim().toUpperCase() !== "DELETE") return;
+    setIsDeleting(true);
+    try {
+      if (user?.uid && !isGuestAccount) {
+        const res = await fetch("/api/account/delete", { method: "DELETE" });
+        if (!res.ok) {
+          throw new Error("Cloud deletion failed. Please try again.");
+        }
+      }
+
+      Object.keys(localStorage)
+        .filter((k) => k.startsWith("invictus_"))
+        .forEach((k) => localStorage.removeItem(k));
+
+      queryClient.clear();
+      setIsDeleteSheetOpen(false);
+      setDeleteConfirmText("");
+      strobiToast.today("Data deleted");
+      router.push("/onboarding");
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : "Couldn't delete account data";
+      strobiToast.error(msg);
+    } finally {
+      setIsDeleting(false);
     }
   };
 
   return (
-    <div className="w-full max-w-xl lg:max-w-6xl mx-auto px-2 sm:px-4 py-2 sm:py-4 space-y-3 sm:space-y-4 pb-[calc(5.5rem+env(safe-area-inset-bottom))] select-none max-w-full overflow-x-hidden">
-      {/* ================= SLOT 1: UNIFIED APP BAR ================= */}
-      <div className="-mx-2 -mt-2 sm:-mx-4 sm:-mt-4">
-        <MobileAppBar
-          title="Settings"
-          onBack={handleBackNavigation}
-          dateShortLabel={`v${APP_VERSION_CONFIG.version}`}
-          showDynamicIsland={false}
-          customMenuItems={
-            <>
-              <DropdownMenuItem
-                onClick={() => {
-                  soundFX.playPop();
-                  setActiveTab("datavault");
-                }}
-                className="flex items-center justify-between px-2.5 py-2 rounded-xl text-xs font-heading font-black cursor-pointer hover:bg-secondary focus:bg-secondary"
-              >
-                <span className="flex items-center gap-2">
-                  <Database className="size-3.5 stroke-[2] text-amber-500" />
-                  Data Vault & Cloud Purge
-                </span>
-              </DropdownMenuItem>
-              <DropdownMenuItem
-                onClick={() => {
-                  soundFX.playPop();
-                  handleExportBackup();
-                }}
-                className="flex items-center justify-between px-2.5 py-2 rounded-xl text-xs font-heading font-black cursor-pointer hover:bg-secondary focus:bg-secondary"
-              >
-                <span className="flex items-center gap-2">
-                  <Download className="size-3.5 stroke-[2]" />
-                  Export Vault Backup
-                </span>
-              </DropdownMenuItem>
-              <DropdownMenuItem
-                onClick={() => {
-                  soundFX.playPop();
-                  setIsDiagnosticsOpen(true);
-                }}
-                className="flex items-center justify-between px-2.5 py-2 rounded-xl text-xs font-heading font-black cursor-pointer hover:bg-secondary focus:bg-secondary"
-              >
-                <span className="flex items-center gap-2">
-                  <ShieldCheck className="size-3.5 stroke-[2]" />
-                  System Diagnostics
-                </span>
-              </DropdownMenuItem>
-              <DropdownMenuItem
-                onClick={() => {
-                  soundFX.playPop();
-                  setIsUpdateCheckOpen(true);
-                }}
-                className="flex items-center justify-between px-2.5 py-2 rounded-xl text-xs font-heading font-black cursor-pointer hover:bg-secondary focus:bg-secondary"
-              >
-                <span className="flex items-center gap-2">
-                  <RefreshCw className="size-3.5 stroke-[2]" />
-                  Check Updates
-                </span>
-              </DropdownMenuItem>
-              <DropdownMenuItem
+    <div className="min-h-[100dvh] w-full bg-[var(--pastel-butter)] text-[#1B1917] pb-28 lg:pb-12">
+      <div className="mx-auto w-full max-w-[960px] px-5 sm:px-8 pt-4 flex flex-col gap-6">
+        {/* Top Bar */}
+        <header className="flex items-center justify-between">
+          <div className="flex items-center gap-3">
+            <button
+              type="button"
+              onClick={() => {
+                soundFX.playPop();
+                router.push("/today");
+              }}
+              aria-label="Back to Today"
+              className="size-10 rounded-full bg-white flex items-center justify-center shadow-[0_2px_8px_rgba(23,21,19,0.06)] active:scale-95 transition-transform cursor-pointer"
+            >
+              <ArrowLeft className="size-4.5 stroke-[2.3]" />
+            </button>
+
+            <div className="hidden sm:block">
+              <h1 className="font-heading text-[44px] leading-[0.9] tracking-[-0.02em] text-[#1B1917]">
+                Settings
+              </h1>
+              <p className="font-mono text-[12px] text-[#1B1917]/70 mt-1">
+                Local-First · v{APP_VERSION_CONFIG.version.split(".").slice(0, 2).join(".")}
+              </p>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => router.push("/profile")}
+            aria-label="Open profile"
+            className="sm:hidden size-10 rounded-full bg-white flex items-center justify-center shadow-[0_2px_8px_rgba(23,21,19,0.06)] cursor-pointer"
+          >
+            <User className="size-4.5" />
+          </button>
+
+          <div className="hidden sm:block rotate-6">
+            <StrobiCompanion size={58} gear="gladiator" title="Strobi — Settings" />
+          </div>
+        </header>
+
+        {/* Mobile Title */}
+        <div className="sm:hidden flex items-start justify-between">
+          <div>
+            <h1 className="font-heading text-[48px] leading-[0.95] tracking-[-0.02em] text-[#1B1917]">
+              Settings
+            </h1>
+            <p className="font-mono text-[12px] text-[#1B1917]/70 mt-1">
+              Local-First · v{APP_VERSION_CONFIG.version.split(".").slice(0, 2).join(".")}
+            </p>
+          </div>
+          <div className="rotate-6">
+            <StrobiCompanion size={52} gear="gladiator" title="Strobi — Settings" />
+          </div>
+        </div>
+
+        {/* 5-Pill Tabs */}
+        <nav className="flex items-center gap-1 rounded-full bg-white p-1 overflow-x-auto no-scrollbar sm:w-fit">
+          {(["general", "spaces", "alerts", "security", "vault"] as const).map((t) => (
+            <button
+              key={t}
+              type="button"
+              onClick={() => {
+                soundFX.playPop();
+                setTab(t);
+              }}
+              className={cn(
+                "h-9 px-4 rounded-full text-[13px] font-semibold capitalize cursor-pointer transition-colors shrink-0",
+                tab === t ? "bg-[#1B1917] text-white" : "text-[#57524C] hover:text-[#1B1917]"
+              )}
+            >
+              {t}
+            </button>
+          ))}
+        </nav>
+
+        {/* ================= GENERAL TAB ================= */}
+        {tab === "general" && (
+          <section className="rounded-[26px] bg-white p-5 sm:p-6 space-y-5">
+            {/* Appearance: Light / Dark / System */}
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#F0ECE6]">
+              <div>
+                <p className="text-[15px] font-semibold text-[#1B1917]">Appearance</p>
+                <p className="text-[12.5px] text-[#57524C]">Switch between sunlit light and velvet obsidian dark</p>
+              </div>
+              <ThemeToggle variant="segmented" />
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+              <div className="space-y-1.5">
+                <label htmlFor="pref-name" className="text-[12.5px] font-medium text-[#57524C]">
+                  Display Name
+                </label>
+                <input
+                  id="pref-name"
+                  type="text"
+                  value={displayName}
+                  onChange={(e) => setDisplayName(e.target.value)}
+                  className="w-full h-11 rounded-[14px] bg-[#F7F4EF] px-3.5 text-[14.5px] font-medium text-[#1B1917] outline-none"
+                />
+              </div>
+
+              <div className="space-y-1.5">
+                <label htmlFor="pref-tz" className="text-[12.5px] font-medium text-[#57524C]">
+                  Timezone
+                </label>
+                <select
+                  id="pref-tz"
+                  value={timezone}
+                  onChange={(e) => setTimezone(e.target.value)}
+                  className="w-full h-11 rounded-[14px] bg-[#F7F4EF] px-3.5 text-[14.5px] font-medium text-[#1B1917] outline-none cursor-pointer"
+                >
+                  {TIMEZONES.map((tz) => (
+                    <option key={tz} value={tz}>{tz}</option>
+                  ))}
+                </select>
+              </div>
+
+              <div className="space-y-1.5">
+                <label htmlFor="pref-curr" className="text-[12.5px] font-medium text-[#57524C]">
+                  Currency
+                </label>
+                <select
+                  id="pref-curr"
+                  value={currency}
+                  onChange={(e) => setCurrency(e.target.value)}
+                  className="w-full h-11 rounded-[14px] bg-[#F7F4EF] px-3.5 text-[14.5px] font-medium text-[#1B1917] outline-none cursor-pointer"
+                >
+                  {CURRENCIES.map((c) => (
+                    <option key={c} value={c}>{c}</option>
+                  ))}
+                </select>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="space-y-1.5">
+                <p className="text-[12.5px] font-medium text-[#57524C]">Week Starts On</p>
+                <div className="grid grid-cols-2 rounded-full bg-[#F7F4EF] p-1">
+                  {([
+                    { id: 1 as const, label: "Monday" },
+                    { id: 0 as const, label: "Sunday" },
+                  ]).map((w) => (
+                    <button
+                      key={w.id}
+                      type="button"
+                      onClick={() => setWeekStartsOn(w.id)}
+                      className={cn(
+                        "h-9 rounded-full text-[13px] font-semibold cursor-pointer",
+                        weekStartsOn === w.id ? "bg-[#1B1917] text-white" : "text-[#57524C]"
+                      )}
+                    >
+                      {w.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div className="space-y-1.5">
+                <p className="text-[12.5px] font-medium text-[#57524C]">Habit Sound</p>
+                <div className="grid grid-cols-4 rounded-full bg-[#F7F4EF] p-1">
+                  {([
+                    { id: "tap" as const, label: "Pop" },
+                    { id: "chime" as const, label: "Chords" },
+                    { id: "haptic" as const, label: "Thud" },
+                    { id: "off" as const, label: "Mute" },
+                  ]).map((s) => (
+                    <button
+                      key={s.id}
+                      type="button"
+                      onClick={() => {
+                        setCompletionSound(s.id);
+                        localStorage.setItem("invictus_completion_sound", s.id);
+                        playCompletionSound(s.id);
+                      }}
+                      className={cn(
+                        "h-9 rounded-full text-[12px] font-semibold cursor-pointer",
+                        completionSound === s.id ? "bg-[#1B1917] text-white" : "text-[#57524C]"
+                      )}
+                    >
+                      {s.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            <div className="pt-3 border-t border-[#F0ECE6] flex items-center justify-between gap-4">
+              <div>
+                <p className="text-[15px] font-semibold text-[#1B1917]">Playful Toasts</p>
+                <p className="text-[12.5px] text-[#57524C]">Celebrate streaks and logged wins with Strobi</p>
+              </div>
+              <button
+                type="button"
+                aria-label="Toggle playful toasts"
                 onClick={() => {
                   soundFX.playPop();
                   setPlayfulToastsEnabled(!playfulToastsEnabled);
                 }}
-                className="flex items-center justify-between px-2.5 py-2 rounded-xl text-xs font-heading font-black cursor-pointer hover:bg-secondary focus:bg-secondary"
+                className={cn(
+                  "w-12 h-7 rounded-full p-0.5 transition-colors flex items-center cursor-pointer shrink-0",
+                  playfulToastsEnabled ? "bg-[#1B1917] justify-end" : "bg-[#E7E1D8] justify-start"
+                )}
               >
-                <span className="flex items-center gap-2">
-                  <Sparkles className="size-3.5 stroke-[2]" />
-                  Playful Toasts
-                </span>
-                <span className="text-[10px] font-mono text-muted-foreground">
-                  {playfulToastsEnabled ? "ON" : "OFF"}
-                </span>
-              </DropdownMenuItem>
-            </>
-          }
-        />
-      </div>
-
-      {/* Global Announcement Banner if active */}
-      {activeAnnouncement && (
-        <div className="bg-amber-100 dark:bg-amber-950/40 text-[#161514] dark:text-amber-200 rounded-2xl p-3 sm:p-4 shadow-xs flex items-start gap-3 border border-amber-300 dark:border-amber-800/50">
-          <Megaphone className="size-4 shrink-0 mt-0.5 text-amber-600 dark:text-amber-400" />
-          <div className="min-w-0">
-            <p className="text-[10px] font-mono font-bold uppercase tracking-wider text-amber-800 dark:text-amber-300">
-              System Announcement
-            </p>
-            <p className="text-xs font-medium mt-0.5">{activeAnnouncement.message}</p>
-          </div>
-        </div>
-      )}
-
-      {/* ================= SLOT 2: SEGMENTED SUBNAV ================= */}
-      <SegmentedSubNav
-        tabs={SETTINGS_SUBNAV_TABS}
-        value={activeTab}
-        onValueChange={(val) => setActiveTab(val as SettingsTab)}
-        sticky={false}
-      />
-
-      {/* ================= MAIN CONTENT: UNIFIED STUDIO CANVAS ================= */}
-      <div className="space-y-4">
-          {/* ================= SLOT 3: BORDERLESS HERO SUMMARY ================= */}
-          <SettingsHeroSummary
-            displayName={displayName}
-            isGuest={isGuestActive}
-            userEmail={user?.email}
-            storageKb={storageMetrics.kb}
-            currency={currency}
-            timezone={timezone}
-            version={APP_VERSION_CONFIG.version}
-            onSelectTab={(tab) => setActiveTab(tab)}
-          />
-
-          {/* ================= SLOT 4: DOOR TILE ROW ================= */}
-          <SettingsDoorTileRow
-            storageKb={storageMetrics.kb}
-            onOpenReminders={() => setIsRemindersOpen(true)}
-            onOpenTheme={() => {
-              setActiveTab("preferences");
-              setIsAppearanceOpen(true);
-              setTimeout(() => {
-                document.getElementById("theme-settings")?.scrollIntoView({ behavior: "smooth" });
-              }, 100);
-            }}
-            onOpenBackup={handleExportBackup}
-            onOpenDiagnostics={() => setIsDiagnosticsOpen(true)}
-          />
-
-          {/* ================= SLOT 5: ACTIVE TAB CONFIGURATION CANVAS ================= */}
-          {/* TAB 1: GENERAL PREFERENCES */}
-          {activeTab === "preferences" && (
-            <div className="space-y-4">
-              <div className="bg-white dark:bg-[#161514] rounded-3xl p-4 sm:p-6 border border-[#E8E5DF] dark:border-[#2A2724] shadow-xs space-y-5">
-              <div className="flex items-center justify-between border-b border-[#E8E5DF] dark:border-[#2A2724] pb-3">
-                <div className="flex items-center gap-2">
-                  <User className="size-4 text-amber-500 stroke-[2.5]" />
-                  <h2 className="text-xs font-black uppercase tracking-wider text-[#161514]/70 dark:text-[#FAF8F5]/60 font-heading">
-                    Account & Regional Preferences
-                  </h2>
-                </div>
-                <span className="text-[10px] font-mono font-bold text-muted-foreground uppercase">
-                  General
-                </span>
-              </div>
-
-              <div className="space-y-4">
-                {/* Display Name Input */}
-                <div className="space-y-1.5">
-                  <label
-                    htmlFor="display-name"
-                    className="text-xs font-black uppercase tracking-wider text-[#161514]/70 dark:text-[#FAF8F5]/60 font-heading"
-                  >
-                    Name / Nickname
-                  </label>
-                  <input
-                    id="display-name"
-                    type="text"
-                    value={displayName}
-                    onChange={(e) => setDisplayName(e.target.value)}
-                    placeholder="e.g. Lucky Manoj"
-                    className="w-full rounded-xl border border-[#E8E5DF] dark:border-[#2A2724] bg-[#FAF8F5] dark:bg-[#1C1A18] py-2.5 px-4 text-xs font-bold text-[#161514] dark:text-[#FAF8F5] outline-none focus:border-[#161514] dark:focus:border-white transition-all shadow-xs"
-                  />
-                </div>
-
-                {/* Timezone & Currency Grid */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div className="space-y-1.5">
-                    <label
-                      htmlFor="timezone"
-                      className="text-xs font-black uppercase tracking-wider text-[#161514]/70 dark:text-[#FAF8F5]/60 flex items-center gap-1 font-heading"
-                    >
-                      <Globe className="h-3 w-3 stroke-[2.5]" /> Timezone
-                    </label>
-                    <NeobrutalistSelect
-                      value={timezone}
-                      onChange={setTimezone}
-                      options={TIMEZONES.map((tz) => ({
-                        value: tz,
-                        label: tz,
-                        icon: "🌐",
-                      }))}
-                      placeholder="Select Timezone"
-                    />
-                  </div>
-
-                  <div className="space-y-1.5">
-                    <label
-                      htmlFor="currency"
-                      className="text-xs font-black uppercase tracking-wider text-[#161514]/70 dark:text-[#FAF8F5]/60 font-heading"
-                    >
-                      Currency Symbol
-                    </label>
-                    <NeobrutalistSelect
-                      value={currency}
-                      onChange={setCurrency}
-                      options={CURRENCIES.map((c) => ({
-                        value: c,
-                        label: c,
-                        icon: "💰",
-                      }))}
-                      placeholder="Select Currency"
-                    />
-                  </div>
-                </div>
-
-                {/* Week Starts On */}
-                <div className="space-y-1.5 pt-1">
-                  <label className="text-xs font-black uppercase tracking-wider text-[#161514]/70 dark:text-[#FAF8F5]/60 flex items-center gap-1 font-heading">
-                    <Calendar className="h-3 w-3 stroke-[2.5]" /> Week Starts On
-                  </label>
-                  <div className="flex gap-2.5">
-                    {[
-                      { label: "Monday", value: 1 as const },
-                      { label: "Sunday", value: 0 as const },
-                    ].map((opt) => (
-                      <button
-                        key={opt.value}
-                        type="button"
-                        onClick={() => {
-                          soundFX.playPop();
-                          setWeekStartsOn(opt.value);
-                        }}
-                        className={cn(
-                          "flex-1 rounded-xl border py-2 text-xs font-black uppercase tracking-wider transition-all cursor-pointer shadow-xs",
-                          weekStartsOn === opt.value
-                            ? "bg-[#161514] text-white dark:bg-white dark:text-[#161514] border-[#161514] dark:border-white"
-                            : "border-[#E8E5DF] dark:border-[#2A2724] bg-[#FAF8F5] dark:bg-[#1C1A18] text-[#161514]/70 dark:text-[#FAF8F5]/60 hover:bg-white dark:hover:bg-[#252220]"
-                        )}
-                      >
-                        {opt.label}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Interface Theme & Appearance */}
-                <div id="theme-settings" className="border-t border-[#E8E5DF] dark:border-[#2A2724] pt-4 space-y-4">
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                    <div>
-                      <span className="text-xs font-black uppercase tracking-wider text-[#161514] dark:text-[#FAF8F5] block font-heading">
-                        Interface Theme & Appearance
-                      </span>
-                    </div>
-                    <ThemeToggle variant="segmented" />
-                  </div>
-
-                  {/* Color Palette & Action Punch Theme Selector */}
-                  <ThemeColorSelector className="pt-2 border-t border-[#E8E5DF]/60 dark:border-[#2A2724]/60" />
-
-                  {/* Completion Sound Selector */}
-                  <div className="space-y-2 border-t border-[#E8E5DF] dark:border-[#2A2724] pt-4">
-                    <div className="flex items-center justify-between">
-                      <div>
-                        <span className="text-xs font-black uppercase tracking-wider text-[#161514] dark:text-[#FAF8F5] flex items-center gap-1.5 font-heading">
-                          <Volume2 className="h-3.5 w-3.5 stroke-[2.5]" /> Habit Audio Feedback
-                        </span>
-                      </div>
-                    </div>
-
-                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1">
-                      {[
-                        { type: "tap" as const, label: "Crisp Pop", icon: "🎵" },
-                        { type: "chime" as const, label: "Chords", icon: "🎶" },
-                        { type: "haptic" as const, label: "Thud", icon: "🥊" },
-                        { type: "off" as const, label: "Mute", icon: "🔇" },
-                      ].map((snd) => (
-                        <button
-                          key={snd.type}
-                          type="button"
-                          onClick={() => {
-                            setCompletionSound(snd.type);
-                            localStorage.setItem("invictus_completion_sound", snd.type);
-                            playCompletionSound(snd.type);
-                            toast.success(`Sound feedback: ${snd.label}`);
-                          }}
-                          className={cn(
-                            "p-2.5 rounded-xl border text-center transition-all cursor-pointer shadow-xs flex flex-col items-center gap-1",
-                            completionSound === snd.type
-                              ? "bg-[#161514] text-white dark:bg-white dark:text-[#161514] border-[#161514] dark:border-white"
-                              : "border-[#E8E5DF] dark:border-[#2A2724] bg-[#FAF8F5] dark:bg-[#1C1A18] text-[#161514]/70 dark:text-[#FAF8F5]/60 hover:bg-white dark:hover:bg-[#252220]"
-                          )}
-                        >
-                          <span className="text-base">{snd.icon}</span>
-                          <span className="text-[10px] font-black uppercase tracking-tight">{snd.label}</span>
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-
-                {/* Playful Toast Feedback Toggle */}
-                <div className="space-y-1.5 flex items-center justify-between border-t border-[#E8E5DF] dark:border-[#2A2724] pt-4">
-                  <div>
-                    <span className="text-xs font-black uppercase tracking-wider text-[#161514] dark:text-[#FAF8F5] block font-heading">
-                      Playful Toast Feedback
-                    </span>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      soundFX.playPop();
-                      setPlayfulToastsEnabled(!playfulToastsEnabled);
-                    }}
-                    className={cn(
-                      "px-3.5 py-1.5 rounded-xl text-xs font-black uppercase tracking-wider border transition-all cursor-pointer shadow-xs",
-                      playfulToastsEnabled
-                        ? "bg-[#CEF431] text-[#161514] border-[#161514]"
-                        : "border-[#E8E5DF] dark:border-[#2A2724] bg-[#FAF8F5] dark:bg-[#1C1A18] text-[#161514]/60 dark:text-[#FAF8F5]/50"
-                    )}
-                  >
-                    {playfulToastsEnabled ? "Fun Mode On 🎉" : "Standard Mode"}
-                  </button>
-                </div>
-              </div>
-
-              <Button
-                onClick={() => {
-                  soundFX.playPop();
-                  handleSave();
-                }}
-                disabled={saving}
-                className="w-full bg-[var(--btn-primary-bg)] hover:bg-[var(--btn-primary-hover)] text-[var(--btn-primary-fg)] font-black rounded-2xl py-3.5 border-2 border-[var(--btn-primary-border)] shadow-[3px_3px_0px_0px_var(--btn-primary-shadow)] hover:-translate-y-0.5 active:translate-y-0 cursor-pointer transition-all uppercase tracking-wider"
-              >
-                <Save className="h-4 w-4 mr-2 stroke-[2.5]" />
-                {saving ? "Saving Preferences…" : "Save Preferences"}
-              </Button>
+                <span className="size-6 rounded-full bg-white shadow-xs" />
+              </button>
             </div>
 
-            {/* System Diagnostics & Engine Update Deck */}
-            <div className="neo-card rounded-3xl p-4 sm:p-6 space-y-4">
-              <div className="flex items-center justify-between border-b border-[#161514]/15 dark:border-[#38332E] pb-3">
-                <div className="flex items-center gap-2">
-                  <ShieldCheck className="size-4 text-sky-500 stroke-[2.5]" />
-                  <h3 className="font-heading font-black text-xs uppercase tracking-wider text-[#161514] dark:text-[#FAF8F5]">
-                    System Diagnostics & Updates
-                  </h3>
-                </div>
-                <span className="text-[10px] font-mono font-bold text-emerald-500 bg-emerald-500/10 px-2.5 py-0.5 rounded-full border border-emerald-500/20">
-                  100% Operational
-                </span>
-              </div>
-
-              {/* Action buttons (full width, zero clipping) */}
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-                <Button
-                  variant="outline"
-                  onClick={() => {
-                    soundFX.playPop();
-                    setIsDiagnosticsOpen(true);
-                  }}
-                  className="w-full justify-between rounded-xl border-2 border-[#161514] dark:border-[#38332E] hover:bg-secondary text-xs font-heading font-black uppercase p-3 h-auto"
-                >
-                  <span className="flex items-center gap-2">
-                    <ShieldCheck className="size-4 text-sky-500 shrink-0" />
-                    Diagnostics
-                  </span>
-                  <ChevronRight className="size-4 text-muted-foreground shrink-0" />
-                </Button>
-
-                <Button
-                  variant="outline"
-                  onClick={() => {
-                    soundFX.playPop();
-                    setIsUpdateCheckOpen(true);
-                  }}
-                  className="w-full justify-between rounded-xl border-2 border-[#161514] dark:border-[#38332E] hover:bg-secondary text-xs font-heading font-black uppercase p-3 h-auto"
-                >
-                  <span className="flex items-center gap-2">
-                    <RefreshCw className="size-4 text-amber-500 shrink-0" />
-                    Check Updates
-                  </span>
-                  <ChevronRight className="size-4 text-muted-foreground shrink-0" />
-                </Button>
-
-                <Button
-                  variant="outline"
-                  onClick={() => {
-                    soundFX.playPop();
-                    setIsReportIssueOpen(true);
-                  }}
-                  className="w-full justify-between rounded-xl border-2 border-[#161514] dark:border-[#38332E] hover:bg-secondary text-xs font-heading font-black uppercase p-3 h-auto"
-                >
-                  <span className="flex items-center gap-2">
-                    <LifeBuoy className="size-4 text-rose-500 shrink-0" />
-                    Report Issue
-                  </span>
-                  <ChevronRight className="size-4 text-muted-foreground shrink-0" />
-                </Button>
-              </div>
-
-              {/* Install PWA & Native Android (clean, full width) */}
-              <div className="pt-2 border-t border-[#161514]/15 dark:border-[#38332E] flex flex-col sm:flex-row items-center justify-between gap-3">
-                <div className="flex items-center gap-2.5">
-                  <div className="size-9 rounded-xl bg-[#CEF431] border-2 border-[#161514] flex items-center justify-center text-[#161514] shadow-[1.5px_1.5px_0px_0px_#161514] shrink-0">
-                    <Smartphone className="size-4 stroke-[2.5]" />
-                  </div>
-                  <div>
-                    <h4 className="font-heading font-black text-xs uppercase text-[#161514] dark:text-[#FAF8F5]">
-                      Install Invictus App
-                    </h4>
-                    <span className="text-[10px] font-mono text-muted-foreground">
-                      v{APP_VERSION_CONFIG.version} Production Build
-                    </span>
-                  </div>
-                </div>
-
-                <div className="flex items-center gap-2 w-full sm:w-auto">
-                  <button
-                    type="button"
-                    onClick={handleInstallPWA}
-                    className="flex-1 sm:flex-none bg-[#CEF431] hover:bg-[#bce028] text-[#161514] font-black text-xs uppercase py-2 px-3.5 rounded-xl border-2 border-[#161514] shadow-[1.5px_1.5px_0px_0px_#161514] cursor-pointer transition-all flex items-center justify-center gap-1.5"
-                  >
-                    <Smartphone className="size-3.5" />
-                    <span>Install PWA</span>
-                  </button>
-
-                  <a
-                    href="/api/download/android"
-                    onClick={handleDownloadApk}
-                    className="flex-1 sm:flex-none bg-white dark:bg-[#252220] hover:bg-neutral-50 text-[#161514] dark:text-[#FAF8F5] font-black text-xs uppercase py-2 px-3.5 rounded-xl border-2 border-[#161514] dark:border-[#38332E] shadow-[1.5px_1.5px_0px_0px_#161514] cursor-pointer transition-all flex items-center justify-center gap-1.5"
-                  >
-                    <Download className="size-3.5" />
-                    <span>Download APK (v{APP_VERSION_CONFIG.version})</span>
-                  </a>
-                </div>
-              </div>
+            <div className="flex justify-end">
+              <button
+                type="button"
+                disabled={isSaving}
+                onClick={handleSave}
+                className="w-full sm:w-auto h-11 px-6 rounded-full bg-[#1B1917] text-white text-[14px] font-semibold inline-flex items-center justify-center gap-2 cursor-pointer active:scale-95 transition-transform disabled:opacity-50"
+              >
+                <Check className="size-4 stroke-[2.5]" />
+                <span>{isSaving ? "Saving…" : "Save Preferences"}</span>
+              </button>
             </div>
+          </section>
+        )}
 
-            {/* Developer & Founder Info Card */}
-            <DeveloperInfoCard />
+        {/* ================= SPACES TAB ================= */}
+        {tab === "spaces" && (
+          <div className="space-y-4">
+            <section className="rounded-[26px] bg-white p-5 sm:p-6 space-y-3">
+              <div>
+                <p className="text-[16px] font-semibold text-[#1B1917]">Color Persona</p>
+                <p className="text-[12.5px] text-[#57524C] mt-0.5">Personalize your accent palette across spaces</p>
+              </div>
+              <ThemeColorSelector />
+            </section>
+
+            <section className="rounded-[26px] bg-white divide-y divide-[#F0ECE6] overflow-hidden">
+              {[
+                { name: "Today Overview", sub: "Gold · Daily focus & agenda", href: "/today" },
+                { name: "Habits & Health", sub: "Sky · Routines, Gym & Water", href: "/goals" },
+                { name: "Tasks & Projects", sub: "Coral · Kanban, Matrix & Streams", href: "/tasks" },
+                { name: "Money & Ledger", sub: "Mint · Budgets, Envelopes & IOUs", href: "/money" },
+              ].map((sp) => (
+                <button
+                  key={sp.name}
+                  type="button"
+                  onClick={() => router.push(sp.href)}
+                  className="w-full px-5 py-4 flex items-center justify-between text-left hover:bg-[#FAF7F2]/60 cursor-pointer"
+                >
+                  <div>
+                    <p className="text-[15px] font-semibold text-[#1B1917]">{sp.name}</p>
+                    <p className="text-[12.5px] text-[#57524C] mt-0.5">{sp.sub}</p>
+                  </div>
+                  <ChevronRight className="size-4.5 text-[#A39D94]" />
+                </button>
+              ))}
+            </section>
           </div>
         )}
 
-          {/* TAB 2: SPACES & WORKSPACES */}
-          {activeTab === "modules" && (
-            <div className="bg-white dark:bg-[#161514] rounded-3xl p-4 sm:p-6 border border-[#E8E5DF] dark:border-[#2A2724] shadow-xs space-y-5">
-              <div className="flex items-center justify-between border-b border-[#E8E5DF] dark:border-[#2A2724] pb-3">
-                <div className="flex items-center gap-2">
-                  <LayoutGrid className="size-4 text-amber-500 stroke-[2.5]" />
-                  <h2 className="text-xs font-black uppercase tracking-wider text-[#161514]/70 dark:text-[#FAF8F5]/60 font-heading">
-                    Active Spaces & Workspaces
-                  </h2>
-                </div>
-                <span className="text-[10px] font-mono font-bold text-muted-foreground uppercase">
-                  Workspaces
-                </span>
+        {/* ================= ALERTS TAB ================= */}
+        {tab === "alerts" && (
+          <div className="space-y-4">
+            <section className="rounded-[26px] bg-white p-6 flex items-center justify-between gap-4">
+              <div>
+                <p className="text-[16px] font-semibold text-[#1B1917]">Habit Reminders &amp; Alerts</p>
+                <p className="text-[13px] text-[#57524C] mt-0.5">Configure per-habit notification times</p>
               </div>
-
-              {/* Permanent Core Pillars (Honors: preference to save spaces (money , task , life) we should keep all 3) */}
-              <div className="space-y-3">
-                {[
-                  { key: "goals" as const, label: "Goals & Habits Space (Life)", desc: "Habit streaks, workout anatomy & nutrition telemetry", Icon: Target },
-                  { key: "tasks" as const, label: "Tasks & Projects Space", desc: "Kanban board, P1 matrix & focused project streams", Icon: Kanban },
-                  { key: "money" as const, label: "Money & Ledger Space", desc: "Expense tracking, daily limits & SMS telemetry", Icon: Wallet },
-                ].map(({ key, label, desc, Icon }) => (
-                  <div
-                    key={key}
-                    className="w-full text-left p-3.5 rounded-2xl border border-border bg-secondary/50 dark:bg-[#1C1A18] flex items-center justify-between gap-3"
-                  >
-                    <div className="flex items-center gap-3 min-w-0">
-                      <div className="size-10 rounded-xl border border-[#161514]/20 bg-[#CEF431] text-[#161514] flex items-center justify-center shrink-0">
-                        <Icon className="size-5 stroke-[2.2]" />
-                      </div>
-                      <div className="min-w-0 flex-1">
-                        <h4 className="font-heading font-black text-xs text-[#161514] dark:text-[#FAF8F5] uppercase tracking-wide leading-tight">
-                          {label}
-                        </h4>
-                        <p className="text-[10px] text-[#8C8882] dark:text-[#A8A29E] font-medium mt-0.5">
-                          {desc}
-                        </p>
-                      </div>
-                    </div>
-                    <div className="flex items-center gap-2 shrink-0">
-                      <span className="text-[9px] font-mono font-black uppercase px-2 py-0.5 rounded-full bg-[#03D26F]/20 text-[#03D26F] border border-[#03D26F]/30">
-                        Active Pillar
-                      </span>
-                      <div className="size-5 rounded-full border-2 border-[#161514] bg-[#161514] text-white dark:bg-white dark:border-white dark:text-[#161514] flex items-center justify-center">
-                        <Check className="size-3 stroke-[3]" />
-                      </div>
-                    </div>
-                  </div>
-                ))}
-              </div>
-
-              {/* Ambient Zero-App Quick-Log & Pull-Down Notification Shade Configuration */}
-              <div className="border-t border-[#E8E5DF] dark:border-[#2A2724] pt-4">
-                <AmbientQuickLogCard
-                  safeDailyPace={cloudBudgetPrefs?.customDailyBudget || 657}
-                  currencySymbol={currencySymbol}
-                />
-              </div>
-
-              <Button
-                onClick={() => {
-                  soundFX.playPop();
-                  handleSave();
-                }}
-                disabled={saving}
-                className="w-full bg-[var(--btn-primary-bg)] hover:bg-[var(--btn-primary-hover)] text-[var(--btn-primary-fg)] font-black rounded-2xl py-3.5 border-2 border-[var(--btn-primary-border)] shadow-[3px_3px_0px_0px_var(--btn-primary-shadow)] hover:-translate-y-0.5 active:translate-y-0 cursor-pointer transition-all uppercase tracking-wider"
+              <button
+                type="button"
+                onClick={() => router.push("/goals/reminders")}
+                className="h-10 px-5 rounded-full bg-[#1B1917] text-white text-[13.5px] font-semibold cursor-pointer shrink-0"
               >
-                <Save className="h-4 w-4 mr-2 stroke-[2.5]" />
-                {saving ? "Saving Configuration…" : "Save Workspace Configuration"}
-              </Button>
-            </div>
-          )}
+                Manage
+              </button>
+            </section>
 
-          {/* TAB 3: ALERTS & SCHEDULE */}
-          {activeTab === "reminders" && (
-            <div className="bg-white dark:bg-[#161514] rounded-3xl p-4 sm:p-6 border border-[#E8E5DF] dark:border-[#2A2724] shadow-xs space-y-5">
-              <div className="flex items-center justify-between border-b border-[#E8E5DF] dark:border-[#2A2724] pb-3">
-                <div className="flex items-center gap-2">
-                  <Bell className="size-4 text-amber-500 stroke-[2.5]" />
-                  <h2 className="text-xs font-black uppercase tracking-wider text-[#161514]/70 dark:text-[#FAF8F5]/60 font-heading">
-                    Alerts & Daily Schedule
-                  </h2>
-                </div>
-                <span className="text-[10px] font-mono font-bold text-muted-foreground uppercase">
-                  Alerts
+            <section className="rounded-[26px] bg-white p-4 sm:p-5 overflow-hidden">
+              <BankSmsSettingsSection />
+            </section>
+          </div>
+        )}
+
+        {/* ================= SECURITY TAB ================= */}
+        {tab === "security" && (
+          <div className="space-y-4">
+            <section className="rounded-[26px] bg-white p-5 sm:p-6 space-y-4">
+              <div className="flex items-center gap-3">
+                <span className="size-10 rounded-full bg-[#F2EEE8] flex items-center justify-center shrink-0">
+                  <KeyRound className="size-4.5 text-[#1B1917]" />
                 </span>
-              </div>
-
-              {/* GLOBAL WAKE-UP CARD */}
-              <div className="bg-[#FAF8F5] dark:bg-[#1C1A18] rounded-2xl p-4 sm:p-5 border border-[#E8E5DF] dark:border-[#2A2724] shadow-xs space-y-4">
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-2.5">
-                    <div className="size-9 rounded-xl bg-amber-400 border border-[#161514] flex items-center justify-center text-[#161514] shadow-xs">
-                      <AlarmClock className="size-4 stroke-[2.5]" />
-                    </div>
-                    <div>
-                      <h3 className="font-heading font-black text-xs uppercase tracking-wider text-[#161514] dark:text-[#FAF8F5]">
-                        Global Wake-Up Schedule
-                      </h3>
-                    </div>
-                  </div>
-
-                  <button
-                    type="button"
-                    onClick={() => {
-                      const nextVal = !wakeUpAlarm;
-                      setWakeUpAlarm(nextVal);
-                      localStorage.setItem("invictus_wakeup_alarm", String(nextVal));
-                      toast.success(`Wake-Up Alarm ${nextVal ? "ACTIVE ⏰" : "MUTED"}`);
-                    }}
-                    className={cn(
-                      "px-3 py-1.5 rounded-xl text-xs font-black uppercase tracking-wider border transition-all cursor-pointer shadow-xs",
-                      wakeUpAlarm
-                        ? "bg-[#CEF431] text-[#161514] border-[#161514]"
-                        : "border-[#E8E5DF] dark:border-[#2A2724] bg-white dark:bg-[#252220] text-[#161514]/60 dark:text-[#FAF8F5]/50"
-                    )}
-                  >
-                    {wakeUpAlarm ? "Alarm ON" : "Alarm OFF"}
-                  </button>
-                </div>
-
-                {/* Time Input Row */}
-                <div className="flex items-center justify-center gap-3 pt-2">
-                  <div className="bg-white dark:bg-[#161514] rounded-xl border border-[#E8E5DF] dark:border-[#2A2724] shadow-xs p-2.5 min-w-[65px]">
-                    <input
-                      type="text"
-                      aria-label="Wake-up hour"
-                      maxLength={2}
-                      value={wakeHour}
-                      onChange={(e) => setWakeHour(e.target.value.padStart(2, "0").slice(-2))}
-                      className="w-full text-center text-2xl font-black text-[#161514] dark:text-[#FAF8F5] bg-transparent outline-none focus-visible:ring-2 focus-visible:ring-[#161514] dark:focus-visible:ring-[#CEF431] rounded-md font-mono"
-                    />
-                  </div>
-                  <span className="text-2xl font-black text-[#161514] dark:text-[#FAF8F5]">:</span>
-                  <div className="bg-white dark:bg-[#161514] rounded-xl border border-[#E8E5DF] dark:border-[#2A2724] shadow-xs p-2.5 min-w-[65px]">
-                    <input
-                      type="text"
-                      aria-label="Wake-up minute"
-                      maxLength={2}
-                      value={wakeMinute}
-                      onChange={(e) => setWakeMinute(e.target.value.padStart(2, "0").slice(-2))}
-                      className="w-full text-center text-2xl font-black text-[#161514] dark:text-[#FAF8F5] bg-transparent outline-none focus-visible:ring-2 focus-visible:ring-[#161514] dark:focus-visible:ring-[#CEF431] rounded-md font-mono"
-                    />
-                  </div>
-
-                  <div className="flex flex-col gap-1">
-                    <button
-                      type="button"
-                      onClick={() => setWakePeriod("AM")}
-                      className={cn(
-                        "text-[10px] font-black px-2.5 py-1 rounded-lg border transition-all cursor-pointer shadow-xs",
-                        wakePeriod === "AM"
-                          ? "bg-[#161514] text-white dark:bg-white dark:text-[#161514] border-[#161514] dark:border-white"
-                          : "border-[#E8E5DF] dark:border-[#2A2724] bg-white dark:bg-[#252220] text-[#161514]/60 dark:text-[#FAF8F5]/50"
-                      )}
-                    >
-                      AM
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setWakePeriod("PM")}
-                      className={cn(
-                        "text-[10px] font-black px-2.5 py-1 rounded-lg border transition-all cursor-pointer shadow-xs",
-                        wakePeriod === "PM"
-                          ? "bg-[#161514] text-white dark:bg-white dark:text-[#161514] border-[#161514] dark:border-white"
-                          : "border-[#E8E5DF] dark:border-[#2A2724] bg-white dark:bg-[#252220] text-[#161514]/60 dark:text-[#FAF8F5]/50"
-                      )}
-                    >
-                      PM
-                    </button>
-                  </div>
-                </div>
-
-                <button
-                  type="button"
-                  onClick={() => {
-                    localStorage.setItem(
-                      "invictus_wakeup_time",
-                      JSON.stringify({ hour: wakeHour, minute: wakeMinute, period: wakePeriod })
-                    );
-                    soundFX.playCompleteChime();
-                    toast.success(`Global Wake-Up updated to ${wakeHour}:${wakeMinute} ${wakePeriod}! ⏰`);
-                  }}
-                  className="w-full bg-[#161514] dark:bg-white text-white dark:text-[#161514] hover:bg-[#2a2725] dark:hover:bg-neutral-100 font-black text-xs uppercase tracking-widest py-3 px-4 rounded-xl border border-[#161514] dark:border-white shadow-xs hover:-translate-y-0.5 active:translate-y-0 cursor-pointer transition-all"
-                >
-                  Update Wake-Up Schedule
-                </button>
-              </div>
-
-              {/* Daily Log Reminders Manager Trigger */}
-              <div className="bg-[#FAF8F5] dark:bg-[#1C1A18] rounded-2xl p-4 border border-[#E8E5DF] dark:border-[#2A2724] shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <div className="flex items-center gap-3 min-w-0">
-                  <div className="size-10 rounded-xl bg-purple-100 dark:bg-purple-950/40 border border-purple-200 dark:border-purple-800/40 flex items-center justify-center text-purple-700 dark:text-purple-400 shadow-xs shrink-0">
-                    <Bell className="size-5 stroke-[2.5]" />
-                  </div>
-                  <div className="min-w-0 flex-1">
-                    <h4 className="font-heading font-black text-xs uppercase tracking-wider text-[#161514] dark:text-[#FAF8F5] leading-snug break-words">
-                      Daily Log Reminders Manager
-                    </h4>
-                    <div className="flex flex-wrap items-center gap-1.5 pt-1">
-                      {reminderConfig?.habitsEnabled && (
-                        <span className="px-2 py-0.5 bg-white dark:bg-[#252220] border border-[#E8E5DF] dark:border-[#2A2724] rounded-md text-[9px] font-black uppercase text-[#161514] dark:text-[#FAF8F5]">
-                          Habits: {reminderConfig.habitsTime}
-                        </span>
-                      )}
-                      {reminderConfig?.moneyEnabled && (
-                        <span className="px-2 py-0.5 bg-white dark:bg-[#252220] border border-[#E8E5DF] dark:border-[#2A2724] rounded-md text-[9px] font-black uppercase text-[#161514] dark:text-[#FAF8F5]">
-                          Money: {reminderConfig.moneyTime}
-                        </span>
-                      )}
-                      {(!reminderConfig ||
-                        (!reminderConfig.habitsEnabled &&
-                          !reminderConfig.moneyEnabled)) && (
-                        <span className="text-[10px] text-[#8C8882] dark:text-[#A8A29E] font-medium">
-                          No reminders active • Tap to set times
-                        </span>
-                      )}
-                    </div>
-                  </div>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => {
-                    soundFX.playPop();
-                    setIsRemindersOpen(true);
-                  }}
-                  className="w-full sm:w-auto px-3 py-1.5 rounded-xl border border-[#161514] dark:border-white bg-[#161514] dark:bg-white text-white dark:text-[#161514] font-black text-xs uppercase shadow-xs hover:-translate-y-0.5 active:translate-y-0 cursor-pointer shrink-0 text-center"
-                >
-                  Configure
-                </button>
-              </div>
-
-              {/* Notification & Sync Toggles */}
-              <div className="space-y-3 border-t border-[#E8E5DF] dark:border-[#2A2724] pt-4">
-                {/* Push Notifications */}
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between p-3.5 rounded-2xl border border-[#E8E5DF] dark:border-[#2A2724] bg-[#FAF8F5] dark:bg-[#1C1A18] shadow-xs gap-3">
-                  <div className="min-w-0">
-                    <h4 className="font-heading font-black text-xs text-[#161514] dark:text-[#FAF8F5] uppercase">
-                      Web Push Notifications
-                    </h4>
-                  </div>
-                  <div className="flex items-center gap-2 shrink-0">
-                    {pushNotifications && (
-                      <button
-                        type="button"
-                        onClick={() => {
-                          soundFX.playPop();
-                          triggerTestPushNotification(user?.uid);
-                        }}
-                        className="bg-white dark:bg-[#252220] text-[#161514] dark:text-[#FAF8F5] font-black text-[10px] uppercase px-2.5 py-1.5 rounded-xl border border-[#E8E5DF] dark:border-[#2A2724] shadow-xs hover:-translate-y-0.5 active:translate-y-0 cursor-pointer transition-all"
-                      >
-                        Test Ping
-                      </button>
-                    )}
-                    <button
-                      type="button"
-                      onClick={() => {
-                        soundFX.playPop();
-                        const nextVal = !pushNotifications;
-                        setPushNotifications(nextVal);
-                        localStorage.setItem("invictus_push_notifications", String(nextVal));
-                        if (nextVal) enableWebPushNotifications(user?.uid);
-                        toast.success(`Push Notifications ${nextVal ? "ENABLED 🔔" : "MUTED"}`);
-                      }}
-                      className={cn(
-                        "font-black text-xs px-3.5 py-1.5 rounded-xl border transition-all cursor-pointer shadow-xs",
-                        pushNotifications
-                          ? "bg-[#CEF431] text-[#161514] border-[#161514]"
-                          : "border-[#E8E5DF] dark:border-[#2A2724] bg-white dark:bg-[#252220] text-[#161514]/60 dark:text-[#FAF8F5]/50"
-                      )}
-                    >
-                      {pushNotifications ? "ON" : "OFF"}
-                    </button>
-                  </div>
-                </div>
-
-                {/* Smart Reminders */}
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between p-3.5 rounded-2xl border border-[#E8E5DF] dark:border-[#2A2724] bg-[#FAF8F5] dark:bg-[#1C1A18] shadow-xs gap-3">
-                  <div className="min-w-0">
-                    <h4 className="font-heading font-black text-xs text-[#161514] dark:text-[#FAF8F5] uppercase">
-                      Smart Daily Reminders
-                    </h4>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      soundFX.playPop();
-                      const nextVal = !smartReminders;
-                      setSmartReminders(nextVal);
-                      localStorage.setItem("invictus_smart_reminders", String(nextVal));
-                      toast.success(`Smart Reminders ${nextVal ? "ENABLED ⚡" : "DISABLED"}`);
-                    }}
-                    className={cn(
-                      "font-black text-xs px-3.5 py-1.5 rounded-xl border transition-all cursor-pointer shadow-xs shrink-0",
-                      smartReminders
-                        ? "bg-[#CEF431] text-[#161514] border-[#161514]"
-                        : "border-[#E8E5DF] dark:border-[#2A2724] bg-white dark:bg-[#252220] text-[#161514]/60 dark:text-[#FAF8F5]/50"
-                    )}
-                  >
-                    {smartReminders ? "ON" : "OFF"}
-                  </button>
-                </div>
-
-                {/* Cloud Sync */}
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between p-3.5 rounded-2xl border border-[#E8E5DF] dark:border-[#2A2724] bg-[#FAF8F5] dark:bg-[#1C1A18] shadow-xs gap-3">
-                  <div className="min-w-0">
-                    <h4 className="font-heading font-black text-xs text-[#161514] dark:text-[#FAF8F5] uppercase">
-                      Cloud Vault Synchronization
-                    </h4>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      soundFX.playPop();
-                      const nextVal = !cloudSync;
-                      setCloudSync(nextVal);
-                      localStorage.setItem("invictus_cloud_sync", String(nextVal));
-                      toast.success(`Cloud Sync ${nextVal ? "ENABLED (Connected) ☁️" : "DISABLED"}`);
-                    }}
-                    className={cn(
-                      "font-black text-xs px-3.5 py-1.5 rounded-xl border transition-all cursor-pointer shadow-xs shrink-0",
-                      cloudSync
-                        ? "bg-[#CEF431] text-[#161514] border-[#161514]"
-                        : "border-[#E8E5DF] dark:border-[#2A2724] bg-white dark:bg-[#252220] text-[#161514]/60 dark:text-[#FAF8F5]/50"
-                    )}
-                  >
-                    {cloudSync ? "ON" : "OFF"}
-                  </button>
-                </div>
-              </div>
-            </div>
-          )}
-
-          {/* TAB 4: SECURITY & AUTH */}
-          {activeTab === "security" && (
-            <div className="bg-white dark:bg-[#161514] rounded-3xl p-4 sm:p-6 border border-[#E8E5DF] dark:border-[#2A2724] shadow-xs space-y-5">
-              <div className="flex items-center justify-between border-b border-[#E8E5DF] dark:border-[#2A2724] pb-3">
-                <div className="flex items-center gap-2">
-                  <ShieldCheck className="size-4 text-amber-500 stroke-[2.5]" />
-                  <h2 className="text-xs font-black uppercase tracking-wider text-[#161514]/70 dark:text-[#FAF8F5]/60 font-heading">
-                    Security & Session Management
-                  </h2>
-                </div>
-                <span className="text-[10px] font-mono font-bold text-muted-foreground uppercase">
-                  Security
-                </span>
-              </div>
-
-              {/* Session Card */}
-              <div className="bg-[#FAF8F5] dark:bg-[#1C1A18] rounded-2xl p-4 border border-[#E8E5DF] dark:border-[#2A2724] shadow-xs space-y-2">
-                <div className="flex items-center justify-between">
-                  <span className="text-[10px] font-black uppercase tracking-widest text-[#161514]/70 dark:text-[#FAF8F5]/60">
-                    Active Account Email
-                  </span>
-                  <span className="text-xs font-black text-[#161514] dark:text-[#FAF8F5] font-mono">
-                    {user?.email || (isGuestActive ? "Guest Explorer (Offline Sandbox)" : "Guest")}
-                  </span>
-                </div>
-                <div className="flex items-center justify-between">
-                  <span className="text-[10px] font-black uppercase tracking-widest text-[#161514]/70 dark:text-[#FAF8F5]/60">
-                    Cryptographic Engine
-                  </span>
-                  <span className="text-[10px] font-black text-emerald-950 dark:text-emerald-300 bg-emerald-200 dark:bg-emerald-950/60 px-2 py-0.5 rounded-md border border-emerald-400/50">
-                    SHA-256 Auth & AES-256 Vault
-                  </span>
-                </div>
-              </div>
-
-              {/* Password Change Form or Guest Prompt */}
-              {isGuestActive ? (
-                <div className="p-4 rounded-2xl border border-amber-300 dark:border-amber-800/40 bg-amber-50 dark:bg-amber-950/30 text-xs font-medium text-amber-800 dark:text-amber-200 space-y-1">
-                  <p className="font-heading font-black uppercase tracking-wider">Guest Session Active</p>
-                  <p className="text-[11px] text-amber-700 dark:text-amber-300">
-                    You are exploring Invictus in air-gapped guest mode. Register an account to enable password-protected cloud synchronization!
+                <div>
+                  <p className="text-[16px] font-semibold text-[#1B1917]">Change Password</p>
+                  <p className="text-[12.5px] text-[#57524C]">
+                    {isGuestAccount
+                      ? "You're in guest mode — sign in to manage a password."
+                      : `Signed in as ${user?.email || "your account"}`}
                   </p>
                 </div>
-              ) : user ? (
-                <form onSubmit={handlePasswordChange} className="space-y-4 pt-2 border-t border-[#E8E5DF] dark:border-[#2A2724]">
-                  <h3 className="text-xs font-black uppercase tracking-wider text-[#161514] dark:text-[#FAF8F5] flex items-center gap-1.5 font-heading">
-                    <KeyRound className="h-3.5 w-3.5 text-amber-500 stroke-[2.5]" /> Change Account Password
-                  </h3>
-                  <div className="space-y-3">
-                    <div className="space-y-1.5">
-                      <label htmlFor="settings-new-password" className="text-[10px] font-black uppercase tracking-widest text-[#161514]/70 dark:text-[#FAF8F5]/60">
-                        New Password
-                      </label>
-                      <input
-                        id="settings-new-password"
-                        type="password"
-                        autoComplete="new-password"
-                        value={newPassword}
-                        onChange={(e) => setNewPassword(e.target.value)}
-                        placeholder="Min 4 characters"
-                        className="w-full bg-[#FAF8F5] dark:bg-[#1C1A18] rounded-xl border border-[#E8E5DF] dark:border-[#2A2724] px-4 py-2.5 text-xs text-[#161514] dark:text-[#FAF8F5] outline-none focus-visible:ring-2 focus-visible:ring-[#161514] dark:focus-visible:ring-[#CEF431] font-bold transition-colors shadow-xs"
-                        required
-                      />
-                    </div>
-                    <div className="space-y-1.5">
-                      <label htmlFor="settings-confirm-password" className="text-[10px] font-black uppercase tracking-widest text-[#161514]/70 dark:text-[#FAF8F5]/60">
-                        Confirm Password
-                      </label>
-                      <input
-                        id="settings-confirm-password"
-                        type="password"
-                        autoComplete="new-password"
-                        value={confirmPassword}
-                        onChange={(e) => setConfirmPassword(e.target.value)}
-                        placeholder="Repeat new password"
-                        className="w-full bg-[#FAF8F5] dark:bg-[#1C1A18] rounded-xl border border-[#E8E5DF] dark:border-[#2A2724] px-4 py-2.5 text-xs text-[#161514] dark:text-[#FAF8F5] outline-none focus-visible:ring-2 focus-visible:ring-[#161514] dark:focus-visible:ring-[#CEF431] font-bold transition-colors shadow-xs"
-                        required
-                      />
-                    </div>
-                  </div>
-                  <Button
-                    type="submit"
-                    disabled={isChangingPassword}
-                    className="w-full bg-[#161514] dark:bg-white text-white dark:text-[#161514] hover:bg-[#2a2725] dark:hover:bg-neutral-100 font-black uppercase tracking-wider rounded-2xl py-3 border border-[#161514] dark:border-white shadow-xs hover:-translate-y-0.5 active:translate-y-0 cursor-pointer transition-all"
-                  >
-                    {isChangingPassword ? "Updating Password…" : "Update Password"}
-                  </Button>
-                </form>
-              ) : null}
-
-              {/* Bank SMS Telemetry & Engine Section */}
-              <div id="bank-sms" className="border-t border-[#E8E5DF] dark:border-[#2A2724] pt-4">
-                <BankSmsSettingsSection />
               </div>
 
-              {/* Danger Zone: Sign Out & Clear/Delete Account */}
-              <div className="space-y-3 pt-3 border-t border-rose-200 dark:border-rose-900/40">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-                  <div className="min-w-0">
-                    <h4 className="font-heading font-black text-xs text-rose-600 dark:text-rose-400 uppercase">
-                      Session Control
-                    </h4>
-                  </div>
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    onClick={() => {
-                      soundFX.playPop();
-                      signOut();
-                    }}
-                    className="w-full sm:w-auto rounded-xl border border-rose-300 dark:border-rose-800 text-rose-600 dark:text-rose-400 bg-white dark:bg-[#252220] hover:bg-rose-50 shadow-xs cursor-pointer gap-1.5 text-xs font-black uppercase tracking-wider transition-all shrink-0"
-                  >
-                    <UserX className="size-3.5 stroke-[2.5]" />
-                    Sign Out
-                  </Button>
-                </div>
-
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between pt-2 border-t border-rose-100 dark:border-rose-950/40 gap-3">
-                  <div className="min-w-0">
-                    <h4 className="font-heading font-black text-xs text-rose-600 dark:text-rose-400 uppercase">
-                      {isGuestActive ? "Purge Guest Session" : "Delete Cloud Data & Account"}
-                    </h4>
-                  </div>
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    onClick={() => {
-                      soundFX.playPop();
-                      setShowDeleteFirebase(true);
-                    }}
-                    className="w-full sm:w-auto rounded-xl bg-rose-600 hover:bg-rose-700 text-white border border-rose-600 shadow-xs cursor-pointer gap-1.5 text-xs font-black uppercase tracking-wider transition-all shrink-0"
-                  >
-                    <Trash2 className="size-3.5 stroke-[2.5]" />
-                    {isGuestActive ? "Clear Guest" : "Delete Cloud Data"}
-                  </Button>
-                </div>
-              </div>
-            </div>
-          )}
-
-          {/* TAB 5: DATA VAULT & BACKUPS */}
-          {activeTab === "datavault" && (
-            <div className="bg-white dark:bg-[#161514] rounded-3xl p-4 sm:p-6 border border-[#E8E5DF] dark:border-[#2A2724] shadow-xs space-y-5">
-              <div className="flex items-center justify-between border-b border-[#E8E5DF] dark:border-[#2A2724] pb-3">
-                <div className="flex items-center gap-2">
-                  <Database className="size-4 text-amber-500 stroke-[2.5]" />
-                  <h2 className="text-xs font-black uppercase tracking-wider text-[#161514]/70 dark:text-[#FAF8F5]/60 font-heading">
-                    Data Vault & Snapshots
-                  </h2>
-                </div>
-                <span className="text-[10px] font-mono font-bold text-muted-foreground uppercase">
-                  Vault
-                </span>
-              </div>
-
-              {/* Storage Allocation Meter */}
-              <div className="space-y-1.5">
-                <div className="flex items-center justify-between text-xs font-bold text-[#161514] dark:text-[#FAF8F5]">
-                  <span className="flex items-center gap-1.5">
-                    <HardDrive className="size-3.5 text-amber-500 stroke-[2.5]" /> Local Vault Storage
-                  </span>
-                  <span className="font-mono text-[11px] text-[#8C8882] dark:text-[#A8A29E]">
-                    {storageMetrics.kb} KB / 5120 KB ({storageMetrics.percent}%)
-                  </span>
-                </div>
-                <div className="h-2.5 w-full bg-[#FAF8F5] dark:bg-[#1C1A18] rounded-full overflow-hidden border border-[#E8E5DF] dark:border-[#2A2724]">
-                  <div
-                    className="h-full bg-amber-400 rounded-full transition-all"
-                    style={{ width: `${Math.max(2, storageMetrics.percent)}%` }}
-                  />
-                </div>
-              </div>
-
-              {/* Evaluator Demo Data Showcase (Exclusively for Guests & Evaluators) */}
-              {isGuestActive && (
-                <div className="bg-[#FAF8F5] dark:bg-[#1C1A18] rounded-2xl p-4 border border-[#E8E5DF] dark:border-[#2A2724] shadow-xs space-y-3">
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-2">
-                      <Sparkles className="size-4 text-amber-500 stroke-[2.5]" />
-                      <p className="text-xs font-black uppercase tracking-wider text-[#161514] dark:text-[#FAF8F5] font-heading">
-                        Evaluator Showcase & Demo Data
-                      </p>
-                    </div>
-                    <span
-                      className={cn(
-                        "text-[9px] font-black uppercase px-2 py-0.5 rounded-full border flex items-center gap-1",
-                        isDemoActive
-                          ? "bg-[#03D26F] text-[#161514] border-[#161514]"
-                          : "bg-white dark:bg-[#252220] text-[#161514]/70 dark:text-[#FAF8F5]/60 border-[#E8E5DF] dark:border-[#2A2724]"
-                      )}
-                    >
-                      <span className={cn("size-1.5 rounded-full", isDemoActive ? "bg-[#161514]" : "bg-neutral-400")} />
-                      {isDemoActive ? "Showcase Loaded" : "Blank Canvas"}
-                    </span>
-                  </div>
-                  <div className="flex items-center gap-2 pt-1 flex-wrap">
-                    <Button
-                      variant="outline"
-                      size="sm"
-                      onClick={handleClearDemoData}
-                      className="rounded-xl border border-rose-300 dark:border-rose-800 text-rose-600 dark:text-rose-400 bg-white dark:bg-[#252220] hover:bg-rose-50 shadow-xs cursor-pointer gap-1.5 text-xs font-black uppercase tracking-wider transition-all"
-                    >
-                      <Trash2 className="size-3.5 stroke-[2.5]" />
-                      Delete Demo Data
-                    </Button>
-                    <Button
-                      size="sm"
-                      onClick={handleLoadDemoData}
-                      className="rounded-xl bg-[#CEF431] hover:bg-[#bce028] text-[#161514] border border-[#161514] shadow-xs cursor-pointer gap-1.5 text-xs font-black uppercase tracking-wider transition-all"
-                    >
-                      <Sparkles className="size-3.5 stroke-[2.5]" />
-                      {isDemoActive ? "Reload Showcase" : "Load Evaluator Showcase"}
-                    </Button>
-                  </div>
-                </div>
-              )}
-
-              {/* Encrypted Vault Snapshot (Export & Restore) */}
-              <div className="space-y-3 border-t border-[#E8E5DF] dark:border-[#2A2724] pt-4">
-                <span className="text-[10px] font-black text-[#161514]/70 dark:text-[#FAF8F5]/60 uppercase tracking-widest font-heading">
-                  Encrypted Vault Snapshots (AES-GCM-256)
-                </span>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  {/* Export */}
-                  <div className="p-4 rounded-2xl border border-[#E8E5DF] dark:border-[#2A2724] bg-[#FAF8F5] dark:bg-[#1C1A18] shadow-xs flex flex-col justify-between space-y-3">
-                    <div>
-                      <h4 className="font-heading font-black text-xs text-[#161514] dark:text-[#FAF8F5] uppercase">
-                        Export Encrypted Vault
-                      </h4>
-                    </div>
-                    <Button
-                      variant="outline"
-                      size="sm"
-                      disabled={isExporting}
-                      onClick={handleExportBackup}
-                      className="w-full rounded-xl bg-[#161514] dark:bg-white text-white dark:text-[#161514] hover:bg-[#2a2725] dark:hover:bg-neutral-100 shadow-xs cursor-pointer gap-1.5 text-xs font-black uppercase tracking-wider transition-all"
-                    >
-                      <Download className="size-3.5 stroke-[2.5]" />
-                      {isExporting ? "Exporting…" : "Export Vault (.invictus.json)"}
-                    </Button>
-                  </div>
-
-                  {/* Restore */}
-                  <div className="p-4 rounded-2xl border border-[#E8E5DF] dark:border-[#2A2724] bg-[#FAF8F5] dark:bg-[#1C1A18] shadow-xs flex flex-col justify-between space-y-3">
-                    <div>
-                      <h4 className="font-heading font-black text-xs text-[#161514] dark:text-[#FAF8F5] uppercase">
-                        Restore from Vault
-                      </h4>
-                    </div>
-                    <Button
-                      variant="outline"
-                      size="sm"
-                      disabled={isImporting}
-                      onClick={() => fileInputRef.current?.click()}
-                      className="w-full rounded-xl border border-[#161514] dark:border-white text-[#161514] dark:text-[#FAF8F5] bg-white dark:bg-[#252220] hover:bg-neutral-50 shadow-xs cursor-pointer gap-1.5 text-xs font-black uppercase tracking-wider transition-all"
-                    >
-                      <Upload className="size-3.5 stroke-[2.5]" />
-                      {isImporting ? "Restoring…" : "Restore Vault"}
-                    </Button>
+              {!isGuestAccount && (
+                <form onSubmit={handlePasswordChange} className="space-y-3">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <input
-                      ref={fileInputRef}
-                      type="file"
-                      accept=".json,.invictus.json"
-                      className="hidden"
-                      onChange={handleImportRestore}
+                      type="password"
+                      value={newPassword}
+                      onChange={(e) => setNewPassword(e.target.value)}
+                      placeholder="New password (min 6 chars)"
+                      className="w-full h-11 rounded-[14px] bg-[#F7F4EF] px-3.5 text-[14px] text-[#1B1917] outline-none"
+                    />
+                    <input
+                      type="password"
+                      value={confirmPassword}
+                      onChange={(e) => setConfirmPassword(e.target.value)}
+                      placeholder="Confirm new password"
+                      className="w-full h-11 rounded-[14px] bg-[#F7F4EF] px-3.5 text-[14px] text-[#1B1917] outline-none"
                     />
                   </div>
-                </div>
-              </div>
-
-              {/* Data Export (CSV) */}
-              <div className="space-y-2 border-t border-[#E8E5DF] dark:border-[#2A2724] pt-4">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between p-3.5 rounded-2xl border border-[#E8E5DF] dark:border-[#2A2724] bg-[#FAF8F5] dark:bg-[#1C1A18] shadow-xs gap-3">
-                  <div className="flex items-center gap-3 min-w-0">
-                    <div className="size-9 rounded-xl bg-amber-400 border border-[#161514] flex items-center justify-center text-[#161514] shadow-xs shrink-0">
-                      <BarChart3 className="size-4 stroke-[2.5]" />
-                    </div>
-                    <div className="min-w-0">
-                      <h4 className="font-heading font-black text-xs text-[#161514] dark:text-[#FAF8F5] uppercase">
-                        Spreadsheet Export (CSV)
-                      </h4>
-                    </div>
-                  </div>
                   <button
+                    type="submit"
+                    disabled={isChangingPassword || !newPassword}
+                    className="h-10 px-5 rounded-full bg-[#1B1917] text-white text-[13.5px] font-semibold cursor-pointer disabled:opacity-40"
+                  >
+                    {isChangingPassword ? "Updating…" : "Update Password"}
+                  </button>
+                </form>
+              )}
+            </section>
+
+            <section className="rounded-[26px] bg-white p-5 sm:p-6 flex items-center justify-between gap-4">
+              <div>
+                <p className="text-[16px] font-semibold text-[#1B1917]">Sign Out</p>
+                <p className="text-[12.5px] text-[#57524C]">End your current session on this device</p>
+              </div>
+              <button
+                type="button"
+                onClick={async () => {
+                  soundFX.playPop();
+                  await signOut();
+                  router.push("/login");
+                }}
+                className="h-10 px-5 rounded-full bg-[#F2EEE8] text-[#1B1917] text-[13.5px] font-semibold inline-flex items-center gap-2 cursor-pointer shrink-0"
+              >
+                <LogOut className="size-4" />
+                <span>Sign out</span>
+              </button>
+            </section>
+          </div>
+        )}
+
+        {/* ================= VAULT TAB ================= */}
+        {tab === "vault" && (
+          <div className="space-y-4">
+            <section className="rounded-[26px] bg-white divide-y divide-[#F0ECE6] overflow-hidden">
+              <input
+                ref={fileInputRef}
+                type="file"
+                accept=".json"
+                className="hidden"
+                onChange={handleImportBackup}
+              />
+
+              <button
+                type="button"
+                disabled={isExporting}
+                onClick={handleExportBackup}
+                className="w-full px-5 py-4 flex items-center justify-between text-left hover:bg-[#FAF7F2]/60 cursor-pointer disabled:opacity-50"
+              >
+                <span className="flex items-center gap-3.5">
+                  <span className="size-10 rounded-full bg-[var(--pastel-mint)] flex items-center justify-center shrink-0">
+                    <Download className="size-4.5 text-[#1B1917]" />
+                  </span>
+                  <span>
+                    <span className="block text-[15px] font-semibold text-[#1B1917]">
+                      {isExporting ? "Encrypting…" : "Export Encrypted Backup"}
+                    </span>
+                    <span className="block text-[12.5px] text-[#57524C] mt-0.5">
+                      AES-GCM-256 snapshot (local &amp; cloud)
+                    </span>
+                  </span>
+                </span>
+                <ChevronRight className="size-4.5 text-[#A39D94]" />
+              </button>
+
+              <button
+                type="button"
+                disabled={isImporting}
+                onClick={() => fileInputRef.current?.click()}
+                className="w-full px-5 py-4 flex items-center justify-between text-left hover:bg-[#FAF7F2]/60 cursor-pointer disabled:opacity-50"
+              >
+                <span className="flex items-center gap-3.5">
+                  <span className="size-10 rounded-full bg-[var(--pastel-sky)] flex items-center justify-center shrink-0">
+                    <Upload className="size-4.5 text-[#1B1917]" />
+                  </span>
+                  <span>
+                    <span className="block text-[15px] font-semibold text-[#1B1917]">
+                      {isImporting ? "Restoring…" : "Import / Restore Backup"}
+                    </span>
+                    <span className="block text-[12.5px] text-[#57524C] mt-0.5">
+                      Restore from an .invictus.json file
+                    </span>
+                  </span>
+                </span>
+                <ChevronRight className="size-4.5 text-[#A39D94]" />
+              </button>
+
+              {[
+                { label: "Check for Updates", sub: `Current version v${APP_VERSION_CONFIG.version}`, icon: RefreshCw, action: () => setIsUpdateOpen(true) },
+                { label: "Report a Bug or Idea", sub: "Send feedback straight to the builder", icon: Bug, action: () => setIsReportOpen(true) },
+                { label: "Runtime Diagnostics", sub: "Inspect logs, offline queue & health", icon: Activity, action: () => setIsDiagnosticsOpen(true) },
+              ].map((item) => {
+                const Icon = item.icon;
+                return (
+                  <button
+                    key={item.label}
                     type="button"
                     onClick={() => {
                       soundFX.playPop();
-                      setIsCSVModalOpen(true);
+                      item.action();
                     }}
-                    className="w-full sm:w-auto px-3 py-1.5 rounded-xl border border-[#161514] dark:border-white bg-[#161514] dark:bg-white text-white dark:text-[#161514] font-black text-xs uppercase shadow-xs hover:-translate-y-0.5 active:translate-y-0 cursor-pointer shrink-0 text-center"
+                    className="w-full px-5 py-4 flex items-center justify-between text-left hover:bg-[#FAF7F2]/60 cursor-pointer"
                   >
-                    Export CSV
-                  </button>
-                </div>
-              </div>
-
-              {/* Clear Local Cache */}
-              <div className="space-y-2 border-t border-[#E8E5DF] dark:border-[#2A2724] pt-4">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between p-3.5 rounded-2xl border border-[#E8E5DF] dark:border-[#2A2724] bg-[#FAF8F5] dark:bg-[#1C1A18] shadow-xs gap-3">
-                  <div className="min-w-0">
-                    <h4 className="font-heading font-black text-xs text-[#161514] dark:text-[#FAF8F5] uppercase">
-                      Local Offline Cache
-                    </h4>
-                  </div>
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    onClick={() => {
-                      soundFX.playPop();
-                      setShowClearConfirm(true);
-                    }}
-                    className="w-full sm:w-auto rounded-xl border border-rose-300 dark:border-rose-800 text-rose-600 dark:text-rose-400 bg-white dark:bg-[#252220] hover:bg-rose-50 shadow-xs cursor-pointer gap-1.5 text-xs font-black uppercase tracking-wider transition-all shrink-0"
-                  >
-                    <Trash2 className="size-3.5 stroke-[2.5]" />
-                    Clear Cache
-                  </Button>
-                </div>
-              </div>
-
-              {/* Danger Zone: Cloud Database Purge */}
-              <div className="space-y-2 border-t border-rose-200 dark:border-rose-900/40 pt-4">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between p-3.5 rounded-2xl border border-rose-300 dark:border-rose-900/60 bg-rose-50/60 dark:bg-rose-950/20 shadow-xs gap-3">
-                  <div className="min-w-0">
-                    <div className="flex items-center gap-2">
-                      <Trash2 className="size-4 text-rose-600 dark:text-rose-400 stroke-[2.5]" />
-                      <h4 className="font-heading font-black text-xs text-rose-600 dark:text-rose-400 uppercase">
-                        Delete Cloud Data for User
-                      </h4>
-                      <span className="text-[9px] font-mono font-bold bg-rose-100 dark:bg-rose-950/80 text-rose-700 dark:text-rose-300 px-1.5 py-0.5 rounded border border-rose-200 dark:border-rose-900">
-                        IRREVERSIBLE
+                    <span className="flex items-center gap-3.5">
+                      <span className="size-10 rounded-full bg-[#F2EEE8] flex items-center justify-center shrink-0">
+                        <Icon className="size-4.5 text-[#1B1917]" />
                       </span>
-                    </div>
-                  </div>
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    onClick={() => {
-                      soundFX.playPop();
-                      setShowDeleteFirebase(true);
-                    }}
-                    className="w-full sm:w-auto rounded-xl border border-rose-400 dark:border-rose-800 text-white bg-rose-600 hover:bg-rose-700 shadow-xs cursor-pointer gap-1.5 text-xs font-black uppercase tracking-wider transition-all shrink-0"
-                  >
-                    <Trash2 className="size-3.5 stroke-[2.5]" />
-                    Delete Cloud Data
-                  </Button>
-                </div>
+                      <span>
+                        <span className="block text-[15px] font-semibold text-[#1B1917]">{item.label}</span>
+                        <span className="block text-[12.5px] text-[#57524C] mt-0.5">{item.sub}</span>
+                      </span>
+                    </span>
+                    <ChevronRight className="size-4.5 text-[#A39D94]" />
+                  </button>
+                );
+              })}
+            </section>
+
+            <section className="rounded-[26px] bg-white p-4 sm:p-5 overflow-hidden">
+              <DeveloperInfoCard />
+            </section>
+
+            <section className="rounded-[26px] bg-white p-6 space-y-3">
+              <p className="text-[16px] font-semibold text-[#1B1917]">Storage &amp; Danger Zone</p>
+              <p className="text-[13px] text-[#57524C]">
+                Clear local cache safely, or permanently delete all data on this device and account.
+              </p>
+              <div className="flex flex-wrap gap-2.5">
+                <button
+                  type="button"
+                  onClick={handleClearCache}
+                  className="h-11 px-5 rounded-full bg-[#F2EEE8] text-[#1B1917] text-[13.5px] font-semibold inline-flex items-center gap-2 cursor-pointer"
+                >
+                  <Eraser className="size-4" />
+                  <span>Clear cache</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setDeleteConfirmText("");
+                    setIsDeleteSheetOpen(true);
+                  }}
+                  className="h-11 px-5 rounded-full bg-[#FDECEC] text-[#B42318] text-[13.5px] font-semibold inline-flex items-center gap-2 cursor-pointer"
+                >
+                  <Trash2 className="size-4" />
+                  <span>Delete my data</span>
+                </button>
               </div>
-            </div>
-          )}
-        </div>
-
-      {/* ================= MODALS & CONFIRMATION DIALOGS ================= */}
-      {/* Clear Cache Confirmation Dialog */}
-      <ResponsiveFormContainer
-        open={showClearConfirm}
-        onOpenChange={setShowClearConfirm}
-        title="⚠️ Clear Local Cache?"
-      >
-        <div className="space-y-4 pt-2">
-          <p className="text-xs text-muted-foreground leading-relaxed">
-            Purge offline cache on this browser? Your cloud database records remain intact.
-          </p>
-          <div className="flex gap-2 justify-end">
-            <Button
-              variant="outline"
-              onClick={() => setShowClearConfirm(false)}
-              className="rounded-xl font-heading font-black text-xs uppercase"
-            >
-              Cancel
-            </Button>
-            <Button
-              onClick={handleClearLocalData}
-              className="rounded-xl bg-rose-500 hover:bg-rose-600 text-white font-heading font-black text-xs uppercase"
-            >
-              Confirm Clear
-            </Button>
+            </section>
           </div>
-        </div>
-      </ResponsiveFormContainer>
+        )}
 
-      {/* Delete Account & Cloud Data Confirmation Dialog */}
-      <ResponsiveFormContainer
-        open={showDeleteFirebase}
-        onOpenChange={setShowDeleteFirebase}
-        title="🚨 Delete Cloud Data & Account"
+        {/* Quick Export & Updates Footer Row */}
+        <section className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <button
+            type="button"
+            disabled={isExporting}
+            onClick={handleExportBackup}
+            className="rounded-[24px] bg-white p-5 flex items-center justify-between text-left active:scale-[0.985] transition-transform cursor-pointer disabled:opacity-50"
+          >
+            <span className="flex items-center gap-3.5">
+              <span className="size-10 rounded-full bg-[#F2EEE8] flex items-center justify-center shrink-0">
+                <Download className="size-4.5 text-[#1B1917]" />
+              </span>
+              <span>
+                <span className="block text-[15px] font-semibold text-[#1B1917]">Export Backup</span>
+                <span className="block font-mono text-[11.5px] text-[#57524C]">AES-256 encrypted JSON</span>
+              </span>
+            </span>
+            <ChevronRight className="size-4.5 text-[#A39D94]" />
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setIsUpdateOpen(true)}
+            className="rounded-[24px] bg-white p-5 flex items-center justify-between text-left active:scale-[0.985] transition-transform cursor-pointer"
+          >
+            <span className="flex items-center gap-3.5">
+              <span className="size-10 rounded-full bg-[#F2EEE8] flex items-center justify-center shrink-0">
+                <Smartphone className="size-4.5 text-[#1B1917]" />
+              </span>
+              <span>
+                <span className="block text-[15px] font-semibold text-[#1B1917]">Updates &amp; App</span>
+                <span className="block text-[12px] text-[#57524C]">v{APP_VERSION_CONFIG.version}</span>
+              </span>
+            </span>
+            <ChevronRight className="size-4.5 text-[#A39D94]" />
+          </button>
+        </section>
+      </div>
+
+      {/* Safe Typed Delete Confirmation Sheet */}
+      <BottomSheet
+        open={isDeleteSheetOpen}
+        onOpenChange={setIsDeleteSheetOpen}
+        title="Delete all data"
       >
-        <div className="space-y-4 pt-2">
-          <p className="text-xs text-rose-600 dark:text-rose-400 font-bold leading-relaxed">
-            Irreversible. Permanently purges all cloud habits, finances, tasks, and workouts.
+        <div className="space-y-4 py-2">
+          <p className="text-[14px] text-[#57524C] leading-relaxed">
+            This permanently deletes your Invictus data on this device
+            {!isGuestAccount ? " and synced cloud account" : ""}. Export a backup first if you might want it later.
           </p>
           <div className="space-y-1.5">
-            <label htmlFor="settings-delete-confirm" className="text-[10px] font-mono font-bold uppercase tracking-wider text-muted-foreground">
-              Type &quot;DELETE&quot; to proceed:
+            <label htmlFor="delete-confirm" className="text-[12.5px] font-semibold text-[#1B1917]">
+              Type DELETE to confirm
             </label>
             <input
-              id="settings-delete-confirm"
+              id="delete-confirm"
               type="text"
               value={deleteConfirmText}
               onChange={(e) => setDeleteConfirmText(e.target.value)}
               placeholder="DELETE"
-              className="w-full rounded-xl border border-rose-300 dark:border-rose-900 bg-rose-50 dark:bg-rose-950/30 px-4 py-2.5 text-xs font-mono font-black text-rose-600 dark:text-rose-400 outline-none focus-visible:ring-2 focus-visible:ring-rose-600"
+              className="w-full h-11 rounded-[14px] bg-[#F7F4EF] px-4 font-mono text-[14px] text-[#1B1917] outline-none"
             />
           </div>
-          <div className="flex gap-2 justify-end">
-            <Button
-              variant="outline"
-              onClick={() => setShowDeleteFirebase(false)}
-              className="rounded-xl font-heading font-black text-xs uppercase"
-            >
-              Cancel
-            </Button>
-            <Button
-              disabled={deleteConfirmText !== "DELETE" || isDeleting}
-              onClick={handleDeleteFirebaseData}
-              className="rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-heading font-black text-xs uppercase disabled:opacity-50"
-            >
-              {isDeleting ? "Deleting…" : "Delete Cloud Data"}
-            </Button>
-          </div>
+          <button
+            type="button"
+            disabled={isDeleting || deleteConfirmText.trim().toUpperCase() !== "DELETE"}
+            onClick={handleConfirmDeleteAccount}
+            className="w-full h-12 rounded-full bg-[#B42318] text-white text-[14px] font-semibold cursor-pointer disabled:opacity-40"
+          >
+            {isDeleting ? "Deleting…" : "Permanently delete"}
+          </button>
         </div>
-      </ResponsiveFormContainer>
+      </BottomSheet>
 
-      {/* CSV Exporter Modal */}
-      <ResponsiveFormContainer
-        open={isCSVModalOpen}
-        onOpenChange={setIsCSVModalOpen}
-        title="Data Export (CSV)"
-      >
-        <div className="space-y-3 pt-2">
-          {[
-            {
-              title: "🌱 Habits & Streaks CSV Report",
-              type: "habits" as const,
-            },
-            {
-              title: "💰 Financial Ledger CSV Report",
-              type: "finance" as const,
-            },
-            {
-              title: "📋 Tasks & Projects CSV Report",
-              type: "tasks" as const,
-            },
-            {
-              title: "📦 Lifetime Master Bundle CSV",
-              type: "bundle" as const,
-            },
-          ].map((rep, idx) => (
-            <div
-              key={idx}
-              className="bg-white dark:bg-[#161514] rounded-2xl p-4 border border-[#E8E5DF] dark:border-[#2A2724] shadow-xs flex items-center justify-between gap-3"
-            >
-              <h5 className="font-heading font-black text-xs text-[#161514] dark:text-[#FAF8F5]">
-                {rep.title}
-              </h5>
-              <button
-                type="button"
-                onClick={() => downloadCSVReport(rep.type)}
-                className="bg-[#161514] dark:bg-white text-white dark:text-[#161514] font-black text-[10px] uppercase px-3 py-2 rounded-xl border border-[#161514] dark:border-white shadow-xs hover:-translate-y-0.5 active:translate-y-0 shrink-0 cursor-pointer transition-all flex items-center gap-1"
-              >
-                <Download className="h-3.5 w-3.5 stroke-[3]" /> EXPORT
-              </button>
-            </div>
-          ))}
-        </div>
-      </ResponsiveFormContainer>
-
-      {/* Daily Log Reminders Manager Modal */}
-      <ReminderManagerModal
-        open={isRemindersOpen}
-        onOpenChange={setIsRemindersOpen}
-      />
-
-      {/* User Issue & Feedback Reporting Modal */}
-      <ReportIssueModal
-        open={isReportIssueOpen}
-        onOpenChange={setIsReportIssueOpen}
-      />
-
-      {/* Update Checker Modal */}
-      <UpdateCheckModal
-        open={isUpdateCheckOpen}
-        onOpenChange={setIsUpdateCheckOpen}
-      />
-
-      {/* In-App Diagnostics & Telemetry Modal */}
-      <InAppDiagnosticsModal
-        open={isDiagnosticsOpen}
-        onOpenChange={setIsDiagnosticsOpen}
-      />
+      {isUpdateOpen && (
+        <UpdateCheckModal open={isUpdateOpen} onOpenChange={setIsUpdateOpen} autoCheck={true} />
+      )}
+      {isReportOpen && (
+        <ReportIssueModal open={isReportOpen} onOpenChange={setIsReportOpen} />
+      )}
+      {isDiagnosticsOpen && (
+        <InAppDiagnosticsModal open={isDiagnosticsOpen} onOpenChange={setIsDiagnosticsOpen} />
+      )}
     </div>
+  );
+}
+
+export default function SettingsPage() {
+  return (
+    <Suspense fallback={<div className="min-h-[100dvh] w-full bg-[var(--pastel-butter)]" />}>
+      <SettingsPageContent />
+    </Suspense>
   );
 }

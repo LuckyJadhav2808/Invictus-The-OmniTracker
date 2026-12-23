@@ -3,9 +3,9 @@ import { ResponsiveFormContainer } from "@/components/shared/ResponsiveFormConta
 import { NeobrutalistPDFStatement } from "@/components/money/NeobrutalistPDFStatement";
 import { NeobrutalistSelect } from "@/components/shared/NeobrutalistSelect";
 import { type Transaction, type Category } from "@/types";
-import { Download, Printer, CheckSquare, Square, ChevronDown, ChevronUp } from "lucide-react";
+import { Download, Printer, Check, ChevronDown, ChevronUp, Banknote } from "lucide-react";
 import { format, subDays, parseISO } from "date-fns";
-import { toast } from "sonner";
+import { strobiToast, toast } from "@/lib/utils/toasts";
 import { soundFX } from "@/components/shared/SoundFX";
 import { confettiBurst } from "@/lib/ui/confetti-burst";
 import { cn } from "@/lib/utils";
@@ -38,22 +38,19 @@ export function PDFExportModal({
   const [showAdvancedOptions, setShowAdvancedOptions] = useState(false);
   const [manualDownloadUrl, setManualDownloadUrl] = useState<string | null>(null);
 
-
-  // Cash Selection States (Feature 6)
   const [includeCashExpenses, setIncludeCashExpenses] = useState(true);
   const [selectedCashTxIds, setSelectedCashTxIds] = useState<Set<string>>(new Set());
   const [isCashListExpanded, setIsCashListExpanded] = useState(false);
 
-  // Derive statement range label and base filtered transactions
   const { filteredTxs, periodLabel } = useMemo(() => {
     const today = new Date();
-    const activeKey = currentMonthKey && currentMonthKey !== "all" ? currentMonthKey : format(today, "yyyy-MM");
+    const activeKey =
+      currentMonthKey && currentMonthKey !== "all" ? currentMonthKey : format(today, "yyyy-MM");
 
     if (rangeMode === "current_month") {
       let monthLabel = "CURRENT MONTH STATEMENT";
       try {
-        const monthObj = parseISO(`${activeKey}-01`);
-        monthLabel = format(monthObj, "MMMM yyyy").toUpperCase();
+        monthLabel = format(parseISO(`${activeKey}-01`), "MMMM yyyy").toUpperCase();
       } catch {}
       const txs = transactions.filter((t) => t.date && t.date.startsWith(activeKey));
       return { filteredTxs: txs, periodLabel: monthLabel };
@@ -71,29 +68,21 @@ export function PDFExportModal({
     return { filteredTxs: transactions, periodLabel: "FULL ALL-TIME STATEMENT" };
   }, [rangeMode, currentMonthKey, transactions]);
 
-  // Separate Cash vs Online within filtered range
-  const cashTxs = useMemo(() => {
-    return filteredTxs.filter((t) => isCashTransaction(t.paymentMethod));
-  }, [filteredTxs]);
+  const cashTxs = useMemo(
+    () => filteredTxs.filter((t) => isCashTransaction(t.paymentMethod)),
+    [filteredTxs]
+  );
+  const onlineTxs = useMemo(
+    () => filteredTxs.filter((t) => !isCashTransaction(t.paymentMethod)),
+    [filteredTxs]
+  );
 
-  const onlineTxs = useMemo(() => {
-    return filteredTxs.filter((t) => !isCashTransaction(t.paymentMethod));
-  }, [filteredTxs]);
-
-  // Sync selected cash IDs when cashTxs changes
   useEffect(() => {
-    if (cashTxs.length > 0) {
-      setSelectedCashTxIds(new Set(cashTxs.map((t) => t.id)));
-    } else {
-      setSelectedCashTxIds(new Set());
-    }
+    setSelectedCashTxIds(new Set(cashTxs.map((t) => t.id)));
   }, [cashTxs]);
 
-  // Final Transactions to Export (Only includes selected Cash items)
   const finalExportTxs = useMemo(() => {
-    if (!includeCashExpenses) {
-      return onlineTxs;
-    }
+    if (!includeCashExpenses) return onlineTxs;
     const approvedCash = cashTxs.filter((t) => selectedCashTxIds.has(t.id));
     return [...onlineTxs, ...approvedCash].sort((a, b) => (b.date || "").localeCompare(a.date || ""));
   }, [includeCashExpenses, onlineTxs, cashTxs, selectedCashTxIds]);
@@ -119,27 +108,24 @@ export function PDFExportModal({
     e.preventDefault();
     e.stopPropagation();
     setIsGenerating(true);
-    toast.info("Generating Studio PDF Statement... 📄");
+    toast.info("Generating PDF statement…");
 
-    // Allow UI thread 60ms to paint generating indicator
     await new Promise((resolve) => setTimeout(resolve, 60));
 
     const safeLabel = periodLabel.replace(/[^a-zA-Z0-9_-]/g, "_");
     const filename = `Invictus_Ledger_${safeLabel}.pdf`;
 
     try {
-      // 1. Primary engine: exportElementToPDF (original high-fidelity DOM snapshot engine)
       await exportElementToPDF("invictus-pdf-statement", filename);
       soundFX.playPop();
       confettiBurst();
-      toast.success("Studio PDF Statement downloaded! 📄✨");
+      strobiToast.money("PDF statement downloaded");
 
       setTimeout(() => {
         onOpenChange(false);
         setIsGenerating(false);
-      }, 700);
-    } catch (err) {
-      console.warn("DOM PDF export fallback to vector engine:", err);
+      }, 650);
+    } catch {
       try {
         const result = generateEnterpriseVectorPDF({
           transactions: finalExportTxs,
@@ -156,15 +142,14 @@ export function PDFExportModal({
 
         soundFX.playPop();
         confettiBurst();
-        toast.success("Enterprise Vector PDF Statement downloaded! ⚡📄");
+        strobiToast.money("PDF statement downloaded");
 
         setTimeout(() => {
           onOpenChange(false);
           setIsGenerating(false);
-        }, 700);
-      } catch (vectorErr) {
-        console.error("Vector PDF export also failed:", vectorErr);
-        toast.error("PDF export encountered an error. Use 'Print Direct' -> 'Save as PDF'.");
+        }, 650);
+      } catch {
+        strobiToast.error("Couldn't generate PDF — try Print instead.");
         setIsGenerating(false);
       }
     }
@@ -175,116 +160,118 @@ export function PDFExportModal({
     e.stopPropagation();
     toast.dismiss();
     onOpenChange(false);
-    setTimeout(() => {
-      window.print();
-    }, 150);
+    setTimeout(() => window.print(), 150);
   };
 
   return (
     <ResponsiveFormContainer
       open={open}
       onOpenChange={onOpenChange}
-      title="Export Statement (PDF)"
+      title="Export Statement"
+      description={`${finalExportTxs.length} entries ready for PDF or print`}
       maxWidth="sm:max-w-2xl"
     >
       <div className="space-y-4 pt-1">
-        {/* 1-TAP QUICK DOWNLOAD DECK (Zero Friction) */}
-        <div className="p-3.5 rounded-2xl bg-white dark:bg-[#1C1A18] border-2 border-[#161514] dark:border-[#38332E] shadow-[2.5px_2.5px_0px_0px_#161514] dark:shadow-[2.5px_2.5px_0px_0px_#000000] space-y-2.5">
+        {/* Clean 1-Tap Action Card */}
+        <div className="rounded-[24px] bg-[#FAF7F2] dark:bg-[#24211E] p-4 space-y-3">
           <div className="flex items-center justify-between">
-            <span className="text-[11px] font-heading font-black uppercase tracking-wider text-muted-foreground">
-              Instant 1-Tap Statement
+            <span className="text-[12px] font-semibold text-[#6F6A62]">
+              {periodLabel.split(" ")[0]} statement
             </span>
-            <span className="text-[10px] font-mono text-muted-foreground">
-              {finalExportTxs.length} records ready
+            <span className="px-2.5 py-0.5 rounded-full bg-white text-[#1B1917] font-mono text-[11px] font-semibold tabular-nums">
+              {finalExportTxs.length} records
             </span>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-            {/* 1-Tap Current Month Download */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             <button
               type="button"
               disabled={isGenerating}
               onClick={handleSaveAsPDF}
-              className="min-h-[46px] w-full bg-[#03D26F] hover:bg-[#02b35d] text-[#161514] font-heading font-black text-xs uppercase tracking-wider py-2.5 px-3 rounded-xl border-2 border-[#161514] shadow-[2px_2px_0px_0px_#161514] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none cursor-pointer transition-all flex items-center justify-center gap-2 disabled:opacity-50"
+              className="h-12 w-full rounded-full bg-[#1B1917] text-[#FAF7F2] text-[13.5px] font-semibold inline-flex items-center justify-center gap-2 hover:opacity-90 active:scale-[0.98] transition-all cursor-pointer disabled:opacity-50"
             >
-              <Download className="size-4 stroke-[2.5]" />
-              <span>{isGenerating ? "Generating PDF..." : `Download ${periodLabel.split(" ")[0]} PDF`}</span>
+              <Download className="size-4" />
+              <span>{isGenerating ? "Generating…" : `Download PDF`}</span>
             </button>
 
-            {/* Direct Print */}
             <button
               type="button"
               onClick={handlePrintDirect}
-              className="min-h-[46px] w-full bg-[#CEF431] hover:bg-[#bce028] text-[#161514] font-heading font-black text-xs uppercase tracking-wider py-2.5 px-3 rounded-xl border-2 border-[#161514] shadow-[2px_2px_0px_0px_#161514] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none cursor-pointer transition-all flex items-center justify-center gap-2"
+              className="h-12 w-full rounded-full bg-[var(--pastel-gold)] text-[#1B1917] text-[13.5px] font-semibold inline-flex items-center justify-center gap-2 hover:opacity-90 active:scale-[0.98] transition-all cursor-pointer"
             >
-              <Printer className="size-4 stroke-[2.5]" />
-              <span>Print Direct</span>
+              <Printer className="size-4" />
+              <span>Print direct</span>
             </button>
           </div>
 
           {manualDownloadUrl && (
-            <div className="pt-1 text-center">
+            <p className="text-center">
               <a
                 href={manualDownloadUrl}
                 download={`Invictus_Ledger_${periodLabel.replace(/[^a-zA-Z0-9_-]/g, "_")}.pdf`}
-                className="text-[11px] font-mono font-bold text-[#03D26F] underline hover:text-[#02b35d]"
+                className="text-[12px] font-semibold text-[#1B1917] underline underline-offset-2"
               >
-                Download did not start automatically? Click here to save PDF
+                Click here if the download didn&apos;t start
               </a>
-            </div>
+            </p>
           )}
         </div>
 
-        {/* Collapsible Range & Cash Filter Customizer */}
+        {/* Collapsible Range & Cash Filter */}
         <div className="space-y-3">
           <button
             type="button"
             onClick={() => {
               soundFX.playPop();
-              setShowAdvancedOptions(!showAdvancedOptions);
+              setShowAdvancedOptions((v) => !v);
             }}
-            className="w-full py-2.5 px-3.5 rounded-xl bg-[#FAF8F5] dark:bg-[#1C1A18] hover:bg-[#F2EFE9] dark:hover:bg-[#252321] text-xs font-mono font-bold text-[#161514] dark:text-[#FAF8F5] flex items-center justify-between border-2 border-[#161514] dark:border-[#38332E] shadow-[2px_2px_0px_0px_#161514] dark:shadow-[2px_2px_0px_0px_#000000] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none transition-all cursor-pointer"
+            className="w-full h-11 px-4 rounded-full bg-[#EFECE6] dark:bg-[#24211E] hover:bg-[#E7E2D9] text-[13px] font-semibold text-[#1B1917] dark:text-[#FAF7F2] flex items-center justify-between transition-colors cursor-pointer"
           >
-            <span className="text-[11px] font-heading font-black tracking-wide uppercase">
-              Filter Range &amp; Cash ({periodLabel.split(" ")[0]} · {includeCashExpenses ? "Cash Included" : "Online Only"})
+            <span>
+              Filter range &amp; cash ·{" "}
+              <span className="text-[#6F6A62] font-normal">
+                {includeCashExpenses ? "Cash included" : "Online only"}
+              </span>
             </span>
-            <span className="font-heading font-black text-xs flex items-center gap-1.5 px-2 py-0.5 rounded-lg bg-white dark:bg-[#2A2724] border border-[#161514]/30 dark:border-white/20">
-              <span>{showAdvancedOptions ? "Hide Filter" : "Filter Options"}</span>
-              {showAdvancedOptions ? <ChevronUp className="size-3.5" /> : <ChevronDown className="size-3.5" />}
-            </span>
+            {showAdvancedOptions ? (
+              <ChevronUp className="size-4 text-[#6F6A62]" />
+            ) : (
+              <ChevronDown className="size-4 text-[#6F6A62]" />
+            )}
           </button>
 
           {showAdvancedOptions && (
-            <div className="space-y-3 pt-1 animate-in fade-in zoom-in-95 duration-150">
-              {/* Export Period Selector */}
-              <div className="bg-[#FAF8F5] dark:bg-[#1C1A18] p-3 rounded-xl border-2 border-[#161514] dark:border-[#38332E] shadow-[2px_2px_0px_0px_#161514] dark:shadow-[2px_2px_0px_0px_#000000] space-y-1.5">
-                <label className="text-[11px] font-heading font-black uppercase tracking-wider text-[#161514]/80 dark:text-[#FAF8F5]/80 block">
-                  Select Statement Range
+            <div className="space-y-3 animate-in fade-in duration-150">
+              <div className="rounded-[20px] bg-[#FAF7F2] dark:bg-[#24211E] p-3.5 space-y-2">
+                <label className="text-[12px] font-semibold text-[#6F6A62] block">
+                  Statement range
                 </label>
                 <NeobrutalistSelect
                   value={rangeMode}
-                  onChange={(val) => setRangeMode(val as any)}
+                  onChange={(val) => setRangeMode(val as "current_month" | "last_30" | "all_time")}
                   options={[
-                    { value: "current_month", label: `Current Month (${currentMonthKey === "all" ? format(new Date(), "yyyy-MM") : currentMonthKey})`, icon: "📅" },
-                    { value: "last_30", label: "Last 30 Days Statement", icon: "⏱️" },
-                    { value: "all_time", label: `Full All-Time History (${transactions.length} Logs)`, icon: "♾️" },
+                    {
+                      value: "current_month",
+                      label: `Current month (${currentMonthKey === "all" ? format(new Date(), "yyyy-MM") : currentMonthKey})`,
+                    },
+                    { value: "last_30", label: "Last 30 days" },
+                    { value: "all_time", label: `All time (${transactions.length} entries)` },
                   ]}
                 />
               </div>
 
-              {/* 💵 GRANULAR CASH EXPENSES FILTER & PICKER */}
-              <div className="bg-[#FAF8F5] dark:bg-[#1C1A18] rounded-xl border-2 border-[#161514] dark:border-[#38332E] shadow-[2px_2px_0px_0px_#161514] dark:shadow-[2px_2px_0px_0px_#000000] p-3 space-y-2.5">
-                <div className="flex items-center justify-between gap-2">
+              <div className="rounded-[20px] bg-[#FAF7F2] dark:bg-[#24211E] p-3.5 space-y-3">
+                <div className="flex items-center justify-between gap-3">
                   <div className="flex items-center gap-2.5">
-                    <div className="size-8 rounded-xl bg-[#FDE68A] border-2 border-[#161514] flex items-center justify-center text-sm shrink-0 shadow-[1px_1px_0px_0px_#161514]">
-                      💵
-                    </div>
+                    <span className="size-9 rounded-full bg-[var(--pastel-mint)] flex items-center justify-center shrink-0">
+                      <Banknote className="size-4 text-[#1B1917]" />
+                    </span>
                     <div>
-                      <span className="text-xs font-heading font-black uppercase tracking-wider text-[#161514] dark:text-[#FAF8F5] block">
-                        Include Cash Expenses?
+                      <span className="text-[13.5px] font-semibold text-[#1B1917] dark:text-[#FAF7F2] block leading-tight">
+                        Include cash expenses
                       </span>
-                      <span className="text-[10px] font-mono font-bold text-[#161514]/70 dark:text-[#FAF8F5]/70 block">
-                        {cashTxs.length} Cash transactions in period
+                      <span className="text-[11.5px] font-mono text-[#6F6A62]">
+                        {cashTxs.length} cash entries in range
                       </span>
                     </div>
                   </div>
@@ -293,30 +280,35 @@ export function PDFExportModal({
                     type="button"
                     onClick={() => {
                       soundFX.playPop();
-                      setIncludeCashExpenses(!includeCashExpenses);
+                      setIncludeCashExpenses((v) => !v);
                     }}
                     className={cn(
-                      "px-3 py-1 rounded-xl text-xs font-heading font-black border-2 border-[#161514] transition-all cursor-pointer active:translate-x-[1px] active:translate-y-[1px]",
+                      "h-8 px-3.5 rounded-full text-[12px] font-semibold transition-all cursor-pointer",
                       includeCashExpenses
-                        ? "bg-[#CEF431] text-[#161514] shadow-[2px_2px_0px_0px_#161514]"
-                        : "bg-white dark:bg-[#252321] text-[#161514]/60 dark:text-[#FAF8F5]/60 shadow-[1px_1px_0px_0px_#161514]"
+                        ? "bg-[#1B1917] text-[#FAF7F2]"
+                        : "bg-white text-[#6F6A62]"
                     )}
                   >
-                    {includeCashExpenses ? "YES (Included)" : "NO (Hide Cash)"}
+                    {includeCashExpenses ? "Included" : "Hidden"}
                   </button>
                 </div>
 
-                {/* Granular Individual Cash Item Selection */}
                 {includeCashExpenses && cashTxs.length > 0 && (
-                  <div className="space-y-2 pt-2 border-t-2 border-[#161514]/15 dark:border-[#38332E]">
+                  <div className="space-y-2 pt-2 border-t border-[#EBE6DE]">
                     <div className="flex items-center justify-between">
                       <button
                         type="button"
-                        onClick={() => setIsCashListExpanded(!isCashListExpanded)}
-                        className="text-[10px] font-heading font-black uppercase tracking-wider text-[#161514] dark:text-[#FAF8F5] flex items-center gap-1 hover:underline cursor-pointer"
+                        onClick={() => setIsCashListExpanded((v) => !v)}
+                        className="text-[12px] font-semibold text-[#1B1917] inline-flex items-center gap-1 cursor-pointer"
                       >
-                        <span>Choose Cash Items ({selectedCashTxIds.size}/{cashTxs.length})</span>
-                        {isCashListExpanded ? <ChevronUp className="size-3.5" /> : <ChevronDown className="size-3.5" />}
+                        <span>
+                          Pick cash items ({selectedCashTxIds.size}/{cashTxs.length})
+                        </span>
+                        {isCashListExpanded ? (
+                          <ChevronUp className="size-3.5" />
+                        ) : (
+                          <ChevronDown className="size-3.5" />
+                        )}
                       </button>
 
                       <button
@@ -325,14 +317,14 @@ export function PDFExportModal({
                           soundFX.playPop();
                           toggleSelectAllCash();
                         }}
-                        className="text-[9px] font-heading font-black uppercase px-2 py-0.5 rounded-lg bg-white dark:bg-[#1C1A18] border-2 border-[#161514] text-[#161514] dark:text-[#FAF8F5] shadow-[1px_1px_0px_0px_#161514] cursor-pointer"
+                        className="text-[11.5px] font-semibold text-[#6F6A62] hover:text-[#1B1917] underline underline-offset-2 cursor-pointer"
                       >
-                        {selectedCashTxIds.size === cashTxs.length ? "Deselect All" : "Select All"}
+                        {selectedCashTxIds.size === cashTxs.length ? "Clear all" : "Select all"}
                       </button>
                     </div>
 
                     {isCashListExpanded && (
-                      <div className="max-h-44 overflow-y-auto space-y-1.5 p-1.5 bg-white dark:bg-[#161514] rounded-xl border-2 border-[#161514] dark:border-[#38332E]">
+                      <div className="max-h-48 overflow-y-auto space-y-1.5 pr-1">
                         {cashTxs.map((tx) => {
                           const isChecked = selectedCashTxIds.has(tx.id);
                           const cat = categories.find((c) => c.id === tx.categoryId);
@@ -346,34 +338,35 @@ export function PDFExportModal({
                               }}
                               aria-pressed={isChecked}
                               className={cn(
-                                "w-full text-left p-2 rounded-xl border-2 flex items-center justify-between gap-2 cursor-pointer transition-colors text-xs font-bold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#161514] dark:focus-visible:ring-[#CEF431]",
-                                isChecked
-                                  ? "bg-[#CEF431]/30 dark:bg-[#CEF431]/20 border-[#161514] shadow-[1.5px_1.5px_0px_0px_#161514]"
-                                  : "bg-[#FAF8F5] dark:bg-[#252321] border-[#161514]/30 dark:border-[#38332E] opacity-70"
+                                "w-full text-left px-3 py-2.5 rounded-[16px] flex items-center justify-between gap-2 cursor-pointer transition-all",
+                                isChecked ? "bg-white" : "bg-white/50 opacity-65"
                               )}
                             >
-                              <div className="flex items-center gap-2 min-w-0">
-                                <span className="p-0.5 text-[#161514] dark:text-[#FAF8F5]">
-                                  {isChecked ? <CheckSquare className="size-4 text-[#03D26F] stroke-[2.5]" /> : <Square className="size-4 text-muted-foreground stroke-[2]" />}
-                                </span>
-                                <CategoryIcon name={cat?.icon} className="size-4 shrink-0 text-[#161514] dark:text-[#FAF8F5]" />
-                                <div className="min-w-0">
-                                  <span className="text-[11px] font-heading font-black text-[#161514] dark:text-[#FAF8F5] block truncate leading-tight">
-                                    {cat?.name || "Expense"}
-                                  </span>
-                                  {tx.note && (
-                                    <span className="text-[9px] font-mono text-[#161514]/70 dark:text-[#FAF8F5]/70 block truncate leading-tight">
-                                      {tx.note}
-                                    </span>
+                              <div className="flex items-center gap-2.5 min-w-0">
+                                <span
+                                  className={cn(
+                                    "size-5 rounded-full flex items-center justify-center shrink-0 transition-colors",
+                                    isChecked
+                                      ? "bg-[#1B1917] text-[#FAF7F2]"
+                                      : "border-2 border-[#1B1917]/25"
                                   )}
-                                  <span className="text-[9px] font-mono text-[#161514]/50 dark:text-[#FAF8F5]/50 block leading-tight">
-                                    {tx.date ? format(parseISO(tx.date), "MMM d, yyyy") : ""}
+                                >
+                                  {isChecked && <Check className="size-3 stroke-[3]" />}
+                                </span>
+                                <CategoryIcon name={cat?.icon} className="size-4 shrink-0 text-[#1B1917]" />
+                                <div className="min-w-0">
+                                  <span className="text-[13px] font-semibold text-[#1B1917] block truncate leading-tight">
+                                    {tx.note || cat?.name || "Expense"}
+                                  </span>
+                                  <span className="text-[11px] font-mono text-[#6F6A62] block leading-tight">
+                                    {tx.date ? format(parseISO(tx.date), "MMM d") : ""}
                                   </span>
                                 </div>
                               </div>
 
-                              <span className="text-xs font-mono font-black text-[#161514] dark:text-[#FAF8F5] shrink-0">
-                                {currencySymbol}{Math.round(Number(tx.amount || 0)).toLocaleString()}
+                              <span className="text-[13px] font-mono font-semibold text-[#1B1917] tabular-nums shrink-0">
+                                {currencySymbol}
+                                {Math.round(Number(tx.amount || 0)).toLocaleString()}
                               </span>
                             </button>
                           );
@@ -387,20 +380,18 @@ export function PDFExportModal({
           )}
         </div>
 
-        {/* ─── LIVE STATEMENT PREVIEW (ALWAYS MOUNTED IN DOM FOR HIGH-RES SNAPSHOT) ─── */}
-        <div className="pt-1 space-y-1.5">
-          <div className="flex items-center justify-between px-0.5">
-            <span className="text-[10px] font-heading font-black uppercase tracking-wider text-[#161514]/70 dark:text-[#FAF8F5]/70">
-              Statement Preview ({finalExportTxs.length} Transactions)
-            </span>
-            <span className="text-[9px] font-mono font-bold text-[#161514]/70 dark:text-[#FAF8F5]/70">
+        {/* Live Statement Preview (mounted for crisp PDF DOM snapshot) */}
+        <div className="space-y-2">
+          <div className="flex items-center justify-between px-1 text-[11.5px] font-mono text-[#6F6A62]">
+            <span>Preview ({finalExportTxs.length})</span>
+            <span>
               {includeCashExpenses
-                ? `${onlineTxs.length} Online + ${selectedCashTxIds.size} Cash`
-                : `${onlineTxs.length} Online`}
+                ? `${onlineTxs.length} online · ${selectedCashTxIds.size} cash`
+                : `${onlineTxs.length} online`}
             </span>
           </div>
 
-          <div className="pt-1">
+          <div className="rounded-[20px] overflow-hidden shadow-[0_4px_16px_rgba(27,25,23,0.06)]">
             <NeobrutalistPDFStatement
               transactions={finalExportTxs}
               categories={categories}

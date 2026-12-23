@@ -19,10 +19,10 @@ export default function MoneyErrorBoundary({ error, reset }: ErrorProps) {
 
   return (
     <div className="min-h-[70vh] flex items-center justify-center p-4">
-      <div className="w-full max-w-lg bg-[#FFFCF8] dark:bg-[#1E1D1B] border-2 border-[#161514] dark:border-[#3D3A37] rounded-2xl p-6 sm:p-8 shadow-[6px_6px_0px_0px_#161514] dark:shadow-[6px_6px_0px_0px_#000]">
+      <div className="w-full max-w-lg bg-[#FFFCF8] dark:bg-[#1E1D1B] border border-[#ECE7DF] dark:border-white/10 dark:border-[#3D3A37] rounded-2xl p-6 sm:p-8 shadow-xs dark:shadow-xs">
         {/* Header Icon & Title */}
         <div className="flex items-center gap-3 mb-4">
-          <div className="w-12 h-12 rounded-xl bg-[#FEE2E2] dark:bg-rose-950/40 border-2 border-[#161514] dark:border-[#3D3A37] flex items-center justify-center text-rose-600 dark:text-rose-400 shadow-[2px_2px_0px_0px_#161514]">
+          <div className="w-12 h-12 rounded-xl bg-[#FEE2E2] dark:bg-rose-950/40 border border-[#ECE7DF] dark:border-white/10 dark:border-[#3D3A37] flex items-center justify-center text-rose-600 dark:text-rose-400 shadow-xs">
             <AlertTriangle className="w-6 h-6 stroke-[2.5]" />
           </div>
           <div>
@@ -46,7 +46,7 @@ export default function MoneyErrorBoundary({ error, reset }: ErrorProps) {
           <button
             type="button"
             onClick={() => reset()}
-            className="flex-1 flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-[#FF4F17] hover:bg-[#E04310] text-white font-black text-sm uppercase tracking-wide border-2 border-[#161514] shadow-[3px_3px_0px_0px_#161514] hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-[2px_2px_0px_0px_#161514] active:translate-x-[3px] active:translate-y-[3px] active:shadow-none transition-all cursor-pointer"
+            className="flex-1 flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-[#FF4F17] hover:bg-[#E04310] text-white font-black text-sm uppercase tracking-wide border border-[#ECE7DF] dark:border-white/10 shadow-xs hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-xs active:translate-x-[3px] active:translate-y-[3px] active:shadow-none transition-all cursor-pointer"
           >
             <RotateCcw className="w-4 h-4 stroke-[2.5]" />
             Retry Cockpit
@@ -54,7 +54,7 @@ export default function MoneyErrorBoundary({ error, reset }: ErrorProps) {
 
           <Link
             href="/"
-            className="flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-[#F5F2EB] dark:bg-[#2A2725] hover:bg-[#EAE5DC] dark:hover:bg-[#34302D] text-[#161514] dark:text-[#F5F2EB] font-black text-sm uppercase tracking-wide border-2 border-[#161514] dark:border-[#3D3A37] shadow-[3px_3px_0px_0px_#161514] dark:shadow-[3px_3px_0px_0px_#000] hover:translate-x-[1px] hover:translate-y-[1px] active:translate-x-[3px] active:translate-y-[3px] transition-all"
+            className="flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-[#F5F2EB] dark:bg-[#2A2725] hover:bg-[#EAE5DC] dark:hover:bg-[#34302D] text-[#161514] dark:text-[#F5F2EB] font-black text-sm uppercase tracking-wide border border-[#ECE7DF] dark:border-white/10 dark:border-[#3D3A37] shadow-xs dark:shadow-xs hover:translate-x-[1px] hover:translate-y-[1px] active:translate-x-[3px] active:translate-y-[3px] transition-all"
           >
             <Home className="w-4 h-4 stroke-[2.5]" />
             Return Home

@@ -12,7 +12,7 @@ import {
   Calendar,
   ExternalLink,
 } from "lucide-react";
-import { toast } from "sonner";
+import { strobiToast } from "@/lib/utils/toasts";
 import {
   isSmsSyncAvailable,
   syncRecentBankSms,
@@ -37,11 +37,11 @@ export function SmsSyncControlBanner({
 }: SmsSyncControlBannerProps) {
   const [isNative, setIsNative] = useState(false);
   const [hasSmsPermission, setHasSmsPermission] = useState<boolean | null>(null);
-  const [permissionDeniedPermanently, setPermissionDeniedPermanently] = useState(false);
+  const [permissionDeniedPermanently, setPermissionDeniedPermanently] =
+    useState(false);
   const [isSyncing, setIsSyncing] = useState(false);
   const [isDateFilterOpen, setIsDateFilterOpen] = useState(false);
   const [lastSyncText, setLastSyncText] = useState<string | null>(null);
-  // SMS background auto-fetch is STRICTLY toggled OFF by default for all users
   const [autoSyncEnabled, setAutoSyncEnabled] = useState(false);
 
   useEffect(() => {
@@ -58,7 +58,11 @@ export function SmsSyncControlBanner({
     if (typeof window !== "undefined") {
       localStorage.setItem("invictus_sms_auto_fetch_enabled", String(next));
     }
-    toast.info(next ? "Automatic bank SMS fetching enabled" : "Automatic bank SMS fetching disabled");
+    strobiToast.money(
+      next
+        ? "Automatic bank SMS fetching enabled"
+        : "Automatic bank SMS fetching disabled"
+    );
   };
 
   const bulkAddMutation = useBulkAddTransactions();
@@ -68,11 +72,12 @@ export function SmsSyncControlBanner({
     const savedTimestamp = getLastSmsSyncTimestamp();
     if (savedTimestamp) {
       const d = new Date(savedTimestamp);
-      setLastSyncText(d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }));
+      setLastSyncText(
+        d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
+      );
     }
   }, []);
 
-  // Check native platform & permissions on mount
   useEffect(() => {
     let mounted = true;
 
@@ -99,13 +104,11 @@ export function SmsSyncControlBanner({
     };
   }, [refreshSyncTimestamp]);
 
-  // Background Auto-Scan (STRICTLY GATED by autoSyncEnabled, which is false by default)
   useEffect(() => {
     if (!isNative || hasSmsPermission !== true || !autoSyncEnabled) return;
 
     let cancelled = false;
 
-    // Fire auto-scan for today's SMS non-blockingly
     autoScanTodayBankSms(categories, transactions, {
       addCategoryFn: addCategoryMutation.mutateAsync,
     })
@@ -115,9 +118,13 @@ export function SmsSyncControlBanner({
         if (result.transactions.length > 0) {
           soundFX.play("celebrate");
           await bulkAddMutation.mutateAsync(result.transactions);
-          toast.success(`⚡ Imported ${result.transactions.length} fresh transactions today!`, {
-            description: `Auto-scanned ${result.scannedCount} bank SMS on launch.`,
-          });
+          strobiToast.money(
+            `Imported ${result.transactions.length} fresh transactions`,
+            {
+              description: `Auto-scanned ${result.scannedCount} bank SMS on launch.`,
+              expression: "celebrate",
+            }
+          );
         }
         refreshSyncTimestamp();
       })
@@ -128,9 +135,8 @@ export function SmsSyncControlBanner({
     return () => {
       cancelled = true;
     };
-  }, [isNative, hasSmsPermission, refreshSyncTimestamp]);
+  }, [isNative, hasSmsPermission, autoSyncEnabled, refreshSyncTimestamp]);
 
-  // Request Android Runtime Permission via Native System Dialog
   const handleRequestPermission = async () => {
     soundFX.play("click");
     try {
@@ -139,11 +145,11 @@ export function SmsSyncControlBanner({
         soundFX.play("celebrate");
         setHasSmsPermission(true);
         setPermissionDeniedPermanently(false);
-        toast.success("SMS permission granted!", {
-          description: "Invictus can now automatically parse bank transaction alerts.",
+        strobiToast.money("SMS permission granted!", {
+          description: "Invictus can now parse bank transaction alerts locally.",
+          expression: "celebrate",
         });
 
-        // Trigger immediate on-launch scan since user just allowed permission
         setIsSyncing(true);
         const result = await autoScanTodayBankSms(categories, transactions, {
           forceCooldownBypass: true,
@@ -151,21 +157,25 @@ export function SmsSyncControlBanner({
         });
         if (result && result.transactions.length > 0) {
           await bulkAddMutation.mutateAsync(result.transactions);
-          toast.success(`⚡ Imported ${result.transactions.length} transactions for today!`);
+          strobiToast.money(
+            `Imported ${result.transactions.length} transactions for today`
+          );
         }
         refreshSyncTimestamp();
       } else {
         soundFX.play("error");
         setHasSmsPermission(false);
         setPermissionDeniedPermanently(true);
-        toast.error("SMS permission was not granted by Android.", {
+        strobiToast.error("SMS permission was not granted.", {
           description: "You can enable it anytime in Android App Settings.",
         });
       }
-    } catch (err: any) {
+    } catch (err: unknown) {
       soundFX.play("error");
       setPermissionDeniedPermanently(true);
-      toast.error(err.message || "Could not request Android permission");
+      const msg =
+        err instanceof Error ? err.message : "Could not request Android permission";
+      strobiToast.error(msg);
     } finally {
       setIsSyncing(false);
     }
@@ -176,7 +186,7 @@ export function SmsSyncControlBanner({
     try {
       await SmsBridge.openAppSettings();
     } catch {
-      toast.error("Could not open Android settings directly.");
+      strobiToast.error("Could not open Android settings directly.");
     }
   };
 
@@ -190,18 +200,23 @@ export function SmsSyncControlBanner({
       if (result.transactions.length > 0) {
         soundFX.play("celebrate");
         await bulkAddMutation.mutateAsync(result.transactions);
-        toast.success(`⚡ Imported ${result.transactions.length} new bank transactions!`, {
-          description: `Scanned ${result.scannedCount} SMS messages with 0 duplicates.`,
-        });
+        strobiToast.money(
+          `Imported ${result.transactions.length} new bank transactions`,
+          {
+            description: `Scanned ${result.scannedCount} SMS with 0 duplicates.`,
+            expression: "celebrate",
+          }
+        );
       } else {
-        toast.info("Ledger up to date", {
-          description: `Scanned ${result.scannedCount} SMS. No new transactions found.`,
+        strobiToast.money("Ledger up to date", {
+          description: `Scanned ${result.scannedCount} SMS. No new transactions.`,
         });
       }
       refreshSyncTimestamp();
-    } catch (err: any) {
+    } catch (err: unknown) {
       soundFX.play("error");
-      toast.error(err.message || "SMS sync failed");
+      const msg = err instanceof Error ? err.message : "SMS sync failed";
+      strobiToast.error(msg);
     } finally {
       setIsSyncing(false);
     }
@@ -209,31 +224,29 @@ export function SmsSyncControlBanner({
 
   return (
     <>
-      {/* 1. Frictionless Native Permission Banner (Shows only if on native Android without permission) */}
       {isNative && hasSmsPermission === false && (
-        <div className="bg-white dark:bg-[#1C1A18] border border-[#E8E5DF] dark:border-[#383531] rounded-xl p-4 mb-4 space-y-3 animate-in fade-in slide-in-from-top-2 duration-150">
+        <div className="bg-white dark:bg-[#1B1A18] rounded-[20px] p-4 mb-3 space-y-3 animate-in fade-in slide-in-from-top-2 duration-150">
           <div className="flex items-start gap-3">
-            <div className="size-8 rounded-lg bg-[#F1EFEA] dark:bg-[#252321] flex items-center justify-center text-[#161514] dark:text-[#CEF431] shrink-0 border border-[#E8E5DF] dark:border-[#383531]">
-              <Smartphone className="size-4 stroke-[1.5]" />
+            <div className="size-9 rounded-[12px] bg-[var(--pastel-mint)]/30 flex items-center justify-center text-[#1B1917] dark:text-[#F4EFE6] shrink-0">
+              <Smartphone className="size-4" />
             </div>
             <div className="min-w-0">
-              <h4 className="text-[13px] font-sans font-semibold text-[#161514] dark:text-[#FAF8F5] tracking-tight">
-                Enable Automatic Bank SMS Tracking
+              <h4 className="text-[13.5px] font-semibold text-[#1B1917] dark:text-[#F4EFE6]">
+                Enable Bank SMS Tracking
               </h4>
-              <p className="text-xs text-[#6B6B6B] dark:text-[#A8A29E] mt-0.5 leading-relaxed">
-                Invictus automatically captures your daily bank transactions locally on your phone.
-                Zero personal messages, chats, or OTPs are ever read or uploaded.
+              <p className="text-[12px] text-[#57524C] dark:text-[#B3ACA2] mt-0.5 leading-relaxed">
+                Captures bank alerts locally on your phone. Personal chats and OTPs are ignored.
               </p>
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2 pt-1">
+          <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
               onClick={handleRequestPermission}
-              className="px-3.5 py-1.5 rounded-lg bg-[#161514] dark:bg-[#CEF431] hover:bg-[#2A2826] dark:hover:bg-[#b5da28] text-white dark:text-[#161514] font-medium text-xs transition-colors cursor-pointer flex items-center gap-1.5 font-heading font-black"
+              className="h-9 px-4 rounded-full bg-[#1B1917] dark:bg-[#F4EFE6] text-[#FAF7F2] dark:text-[#141210] font-semibold text-[12px] transition-transform active:scale-95 cursor-pointer flex items-center gap-1.5"
             >
-              <Smartphone className="size-3.5 stroke-[1.5]" />
+              <Smartphone className="size-3.5" />
               <span>Allow SMS Access</span>
             </button>
 
@@ -241,9 +254,9 @@ export function SmsSyncControlBanner({
               <button
                 type="button"
                 onClick={handleOpenAppSettings}
-                className="px-3 py-1.5 rounded-lg border border-[#E8E5DF] dark:border-[#383531] bg-white dark:bg-[#252321] text-[#161514] dark:text-[#FAF8F5] hover:bg-[#F5F3EF] dark:hover:bg-[#2A2724] font-medium text-xs transition-colors cursor-pointer flex items-center gap-1.5"
+                className="h-9 px-3.5 rounded-full bg-[#FAF7F2] dark:bg-[#262422] text-[#1B1917] dark:text-[#F4EFE6] font-medium text-[12px] transition-colors cursor-pointer flex items-center gap-1.5"
               >
-                <ExternalLink className="size-3.5 stroke-[1.5]" />
+                <ExternalLink className="size-3.5" />
                 <span>Open App Settings</span>
               </button>
             )}
@@ -251,67 +264,56 @@ export function SmsSyncControlBanner({
         </div>
       )}
 
-      {/* 2. Main SMS Telemetry & Action Banner (Densified) */}
-      <div className="bg-white dark:bg-[#1C1A18] border border-[#E8E5DF] dark:border-[#383531] shadow-none rounded-xl p-2.5 sm:px-3 sm:py-2 mb-3">
+      <div className="bg-white dark:bg-[#1B1A18] rounded-[20px] p-3 mb-3">
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 w-full">
-          {/* Left Side: Telemetry Info */}
           <div className="flex items-start sm:items-center gap-2.5 min-w-0 flex-1">
-            <div className="size-8 rounded-lg bg-[#F1EFEA] dark:bg-[#252321] flex items-center justify-center text-[#161514] dark:text-[#CEF431] shrink-0 mt-0.5 sm:mt-0 border border-[#E8E5DF] dark:border-[#383531]">
-              <Smartphone className="size-4 stroke-[1.5]" />
+            <div className="size-9 rounded-[12px] bg-[var(--pastel-mint)]/25 flex items-center justify-center text-[#1B1917] dark:text-[#F4EFE6] shrink-0 mt-0.5 sm:mt-0">
+              <Smartphone className="size-4" />
             </div>
             <div className="min-w-0 flex-1">
               <div className="flex items-center gap-1.5 flex-wrap">
-                <span className="text-[13px] font-sans font-semibold text-[#161514] dark:text-[#FAF8F5] tracking-tight">
+                <span className="text-[13.5px] font-semibold text-[#1B1917] dark:text-[#F4EFE6]">
                   {isNative ? "Bank SMS Auto-Sync" : "Local SMS Engine"}
                 </span>
-                <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-medium bg-[#DCFAE5] dark:bg-[#03D26F]/20 text-[#047857] dark:text-[#03D26F] border border-[#03D26F]/30 shrink-0">
-                  <ShieldCheck className="size-3 stroke-[1.5]" />
+                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10.5px] font-mono font-medium bg-[var(--pastel-mint)]/25 text-[#2F855A] dark:text-[#8AD4A0] shrink-0">
+                  <ShieldCheck className="size-3" />
                   <span>On-Device</span>
                 </span>
               </div>
-              <p className="text-xs text-[#6B6B6B] dark:text-[#A8A29E] leading-relaxed break-words whitespace-normal mt-0.5">
+              <p className="text-[12px] text-[#57524C] dark:text-[#B3ACA2] leading-relaxed break-words whitespace-normal mt-0.5">
                 {isNative
-                  ? (autoSyncEnabled ? `Auto-fetch active. Last scan: ${lastSyncText || "Never"}` : "Auto-fetch off. Tap 'Scan Inbox' to sync on demand.")
-                  : "Air-gapped on-device regex. Configure learned rules in Settings."}
+                  ? autoSyncEnabled
+                    ? `Auto-fetch active · Last scan: ${lastSyncText || "Never"}`
+                    : "Auto-fetch off · Tap Scan Inbox to sync on demand."
+                  : "On-device regex parser. Tune learned rules in Settings."}
               </p>
             </div>
           </div>
 
-          {/* Right Side: Primary Actions with Zero Overlap */}
-          <div className="flex items-center gap-2 w-full sm:w-auto justify-start sm:justify-end shrink-0 flex-wrap sm:flex-nowrap pt-1 sm:pt-0">
-            {/* Auto-Fetch Toggle (Default OFF for all users) */}
+          <div className="flex items-center gap-2 w-full sm:w-auto justify-start sm:justify-end shrink-0 flex-wrap sm:flex-nowrap">
             {isNative && (
               <button
                 type="button"
                 onClick={handleToggleAutoSync}
                 className={cn(
-                  "px-2.5 py-1.5 rounded-lg border text-xs font-medium transition-colors cursor-pointer whitespace-nowrap shrink-0 flex items-center gap-1.5",
+                  "h-8 px-3 rounded-full text-[11.5px] font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0 flex items-center gap-1.5",
                   autoSyncEnabled
-                    ? "bg-[#161514] dark:bg-[#CEF431] text-white dark:text-[#161514] border-[#161514] dark:border-[#CEF431]"
-                    : "bg-white dark:bg-[#252321] text-[#161514] dark:text-[#FAF8F5] border-[#E8E5DF] dark:border-[#383531] hover:bg-[#F5F3EF] dark:hover:bg-[#2A2724]"
+                    ? "bg-[var(--pastel-mint)] text-[#141210]"
+                    : "bg-[#FAF7F2] dark:bg-[#262422] text-[#57524C] dark:text-[#B3ACA2]"
                 )}
-                title="Toggle automatic bank SMS scanning on launch (Default: Off)"
               >
-                <span>Auto-Fetch:</span>
-                <span className={cn(
-                  "px-1.5 py-0.2 rounded text-[10px] font-mono",
-                  autoSyncEnabled ? "bg-white/20 dark:bg-black/20 text-white dark:text-[#161514]" : "bg-[#F1EFEA] dark:bg-[#1C1A18] text-[#161514] dark:text-[#FAF8F5]"
-                )}>
-                  {autoSyncEnabled ? "ON" : "OFF"}
-                </span>
+                <span>Auto: {autoSyncEnabled ? "ON" : "OFF"}</span>
               </button>
             )}
 
-            {/* Quick Cash Button */}
             <button
               type="button"
               onClick={onOpenCashModal}
-              className="px-2.5 py-1.5 rounded-lg border border-[#E8E5DF] dark:border-[#383531] bg-white dark:bg-[#252321] text-[#161514] dark:text-[#FAF8F5] font-medium text-xs hover:bg-[#F5F3EF] dark:hover:bg-[#2A2724] transition-colors cursor-pointer whitespace-nowrap shrink-0"
+              className="h-8 px-3 rounded-full bg-[#FAF7F2] dark:bg-[#262422] text-[#1B1917] dark:text-[#F4EFE6] font-semibold text-[11.5px] active:scale-95 transition-transform cursor-pointer whitespace-nowrap shrink-0"
             >
-              + Log Cash
+              + Cash
             </button>
 
-            {/* Interactive Date Filter Button */}
             {isNative && (
               <button
                 type="button"
@@ -319,43 +321,36 @@ export function SmsSyncControlBanner({
                   soundFX.play("pop");
                   setIsDateFilterOpen(true);
                 }}
-                className="px-2.5 py-1.5 rounded-lg border border-[#E8E5DF] dark:border-[#383531] bg-white dark:bg-[#252321] text-[#161514] dark:text-[#FAF8F5] font-medium text-xs hover:bg-[#F5F3EF] dark:hover:bg-[#2A2724] transition-colors cursor-pointer whitespace-nowrap flex items-center gap-1.5 shrink-0"
-                title="Filter & scan SMS by date (Today, Yesterday, Custom)"
+                className="h-8 px-3 rounded-full bg-[#FAF7F2] dark:bg-[#262422] text-[#1B1917] dark:text-[#F4EFE6] font-semibold text-[11.5px] active:scale-95 transition-transform cursor-pointer whitespace-nowrap flex items-center gap-1.5 shrink-0"
               >
-                <Calendar className="size-3.5 stroke-[1.5]" />
-                <span>Filter Dates</span>
+                <Calendar className="size-3.5" />
+                <span>Dates</span>
               </button>
             )}
 
-            {/* Native Sync CTA with Fixed Minimum Width */}
             {isNative && (
               <button
                 type="button"
                 disabled={isSyncing}
                 onClick={handleSyncNow}
-                className={cn(
-                  "min-w-[110px] px-3 py-1.5 rounded-lg font-medium text-xs flex items-center justify-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap shrink-0",
-                  isSyncing ? "bg-[#F1EFEA] dark:bg-[#252321] text-[#6B6B6B] dark:text-[#A8A29E] cursor-not-allowed border border-[#E8E5DF] dark:border-[#383531]" : "bg-[#161514] dark:bg-[#CEF431] hover:bg-[#2A2826] dark:hover:bg-[#b5da28] text-white dark:text-[#161514] border border-[#161514] dark:border-[#CEF431] font-heading font-black"
-                )}
+                className="h-8 px-3.5 rounded-full bg-[#1B1917] dark:bg-[#F4EFE6] text-[#FAF7F2] dark:text-[#141210] font-semibold text-[11.5px] flex items-center justify-center gap-1.5 active:scale-95 transition-transform cursor-pointer whitespace-nowrap shrink-0 disabled:opacity-50"
               >
-                <RefreshCw className={cn("size-3.5 stroke-[1.5] shrink-0", isSyncing && "animate-spin")} />
-                <span>{isSyncing ? "Scanning..." : "Scan Inbox"}</span>
+                <RefreshCw className={cn("size-3.5 shrink-0", isSyncing && "animate-spin")} />
+                <span>{isSyncing ? "Scanning…" : "Scan Inbox"}</span>
               </button>
             )}
 
-            {/* Discrete Shortcut to Settings > Bank SMS */}
             <Link
               href="/settings#bank-sms"
-              className="size-8 rounded-lg border border-[#E8E5DF] dark:border-[#383531] bg-white dark:bg-[#252321] text-[#161514] dark:text-[#FAF8F5] hover:bg-[#F5F3EF] dark:hover:bg-[#2A2724] flex items-center justify-center transition-colors shrink-0 cursor-pointer"
-              title="Configure Bank SMS Rules & Parser Sandbox in Settings"
+              className="size-8 rounded-full bg-[#FAF7F2] dark:bg-[#262422] text-[#1B1917] dark:text-[#F4EFE6] flex items-center justify-center transition-colors shrink-0 cursor-pointer"
+              title="Configure Bank SMS Rules in Settings"
             >
-              <Sliders className="size-3.5 stroke-[1.5]" />
+              <Sliders className="size-3.5" />
             </Link>
           </div>
         </div>
       </div>
 
-      {/* Date Filter Scanner Modal */}
       <SmsDateFilterModal
         isOpen={isDateFilterOpen}
         onClose={() => setIsDateFilterOpen(false)}

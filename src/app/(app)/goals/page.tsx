@@ -1,270 +1,173 @@
 "use client";
 
 import { useState, useEffect, useMemo, useCallback, Suspense } from "react";
-import dynamic from "next/dynamic";
 import {
   useHabits,
-  useAddHabit,
-  useUpdateHabit,
-  useDeleteHabit,
   useToggleHabitLog,
   useHabitLogs,
   useMonthHabitLogs,
   useStreaks,
   useStreakFreeze,
-  useHealthProfile,
-  useUpdateHealthProfile,
   useWaterLog,
   useLogWater,
-  useSetWater,
-  useAddWorkout,
 } from "@/lib/queries/goals";
-import { useAddMealPlan } from "@/lib/queries/gym";
 import { useUserAchievements } from "@/lib/queries/achievements";
-import { HabitListRow } from "@/components/goals/HabitListRow";
-import { HabitsHeroPager } from "@/components/goals/HabitsHeroPager";
-import { HabitsDateStrip } from "@/components/goals/HabitsDateStrip";
-import { DoorTileRow } from "@/components/goals/DoorTileRow";
-import { WaterTracker } from "@/components/goals/WaterTracker";
-import { SleepAndActiveWidgets } from "@/components/goals/SleepAndActiveWidgets";
-import { MobileAppBar } from "@/components/mobile/MobileAppBar";
-import { SegmentedSubNav } from "@/components/mobile/SegmentedSubNav";
 import { BottomSheet } from "@/components/mobile/BottomSheet";
 import { HabitsCockpitSkeleton, HabitsListSkeleton } from "@/components/shared/NeobrutalistSkeleton";
+import { StrobiCompanion, type StrobiState } from "@/components/mascot/StrobiCompanion";
 import { soundFX } from "@/components/shared/SoundFX";
-import { TemplatePack } from "@/components/shared/TemplateSelectionModal";
-import type { AtomicHabitPreset } from "@/components/goals/HabitChoiceModal";
-import { Button } from "@/components/ui/button";
-import { HabitCompanionSprite } from "@/components/mascot/HabitCompanionSprite";
-import { EmptyState } from "@/components/shared/EmptyState";
-
-// Lazy-Loaded Heavy Modals (Zero TBT & Fast Initial Paint)
-const HabitChoiceModal = dynamic(
-  () => import("@/components/goals/HabitChoiceModal").then((m) => m.HabitChoiceModal),
-  { ssr: false }
-);
-const NewHabitForm = dynamic(
-  () => import("@/components/goals/NewHabitForm").then((m) => m.NewHabitForm),
-  { ssr: false }
-);
-const DeleteConfirmationModal = dynamic(
-  () => import("@/components/shared/DeleteConfirmationModal").then((m) => m.DeleteConfirmationModal),
-  { ssr: false }
-);
-const QuickWaterModal = dynamic(
-  () => import("@/components/goals/QuickWaterModal").then((m) => m.QuickWaterModal),
-  { ssr: false }
-);
-const QuickMealModal = dynamic(
-  () => import("@/components/goals/QuickMealModal").then((m) => m.QuickMealModal),
-  { ssr: false }
-);
-const QuickWorkoutModal = dynamic(
-  () => import("@/components/goals/QuickWorkoutModal").then((m) => m.QuickWorkoutModal),
-  { ssr: false }
-);
 import {
   Target,
   ShieldCheck,
-  Bot,
-  Flame,
   Moon,
-  RefreshCw,
   Bell,
-  Clock,
   ChevronDown,
   ChevronUp,
-  ArrowLeft,
+  Search,
+  MoreHorizontal,
+  Sparkles,
+  Plus,
+  Sun,
+  Dumbbell,
+  Droplet,
+  Utensils,
+  BarChart2,
+  Check,
+  CheckCheck,
+  ChevronRight,
+  User,
+  Calendar,
 } from "lucide-react";
-import { format, getDay, startOfWeek, addDays, isSameDay } from "date-fns";
+import { format, getDay, startOfWeek, addDays, subDays, parseISO } from "date-fns";
 import { toast, strobiToast } from "@/lib/utils/toasts";
 import { useUIStore } from "@/store/ui-store";
 import { cn } from "@/lib/utils";
 import { useSearchParams, useRouter } from "next/navigation";
+import type { Habit } from "@/types";
+
+interface WaterLogWithGoal {
+  id: string;
+  date: string;
+  amount: number;
+  waterGoal?: number;
+}
 
 function GoalsPageContent() {
   const { selectedDate, setSelectedDate } = useUIStore();
   const searchParams = useSearchParams();
   const router = useRouter();
   const tabParam = searchParams.get("tab");
+  const actionParam = searchParams.get("action");
   const todayStr = format(new Date(), "yyyy-MM-dd");
 
-  // Subtab & deep-link action handlers
-  const actionParam = searchParams.get("action");
+  // Sub-page & deep-link routing
   useEffect(() => {
-    if (tabParam === "gym") {
-      router.replace("/goals/gym");
-    } else if (tabParam === "nutrition") {
-      router.replace("/goals/nutrition");
-    } else if (tabParam === "calendar" || tabParam === "analytics") {
-      router.replace("/goals/analytics");
-    }
+    if (tabParam === "gym") router.replace("/goals/gym");
+    else if (tabParam === "nutrition") router.replace("/goals/nutrition");
+    else if (tabParam === "calendar" || tabParam === "analytics") router.replace("/goals/analytics");
   }, [tabParam, router]);
 
   useEffect(() => {
-    if (actionParam === "new-habit") setIsChoiceOpen(true);
-    else if (actionParam === "quick-meal") setIsQuickMealOpen(true);
-    else if (actionParam === "quick-workout") setIsQuickWorkoutOpen(true);
-    else if (actionParam === "water") setIsQuickWaterOpen(true);
-  }, [actionParam]);
+    if (actionParam === "new-habit") router.push("/goals/new");
+    else if (actionParam === "quick-meal") router.push("/goals/nutrition");
+    else if (actionParam === "quick-workout") router.push("/goals/gym");
+    else if (actionParam === "water") router.push("/goals/water");
+    else if (actionParam === "body") router.push("/goals/body");
+    else if (actionParam === "reminders") router.push("/goals/reminders");
+    else if (actionParam === "streaks") router.push("/goals/streaks");
+  }, [actionParam, router]);
 
-  // Modal / Sheet visibility states
-  const [isChoiceOpen, setIsChoiceOpen] = useState(false);
-  const [isAddOpen, setIsAddOpen] = useState(false);
-  const [isWaterSheetOpen, setIsWaterSheetOpen] = useState(false);
-  const [isProfileOpen, setIsProfileOpen] = useState(false);
-  const [isRemindersSheetOpen, setIsRemindersSheetOpen] = useState(false);
-  const [isRecoverySheetOpen, setIsRecoverySheetOpen] = useState(false);
-  const [isShieldInfoOpen, setIsShieldInfoOpen] = useState(false);
-  const [isQuickWaterOpen, setIsQuickWaterOpen] = useState(false);
-  const [isQuickMealOpen, setIsQuickMealOpen] = useState(false);
-  const [isQuickWorkoutOpen, setIsQuickWorkoutOpen] = useState(false);
+  // UI state
   const [showAllHabits, setShowAllHabits] = useState(false);
+  const [isToolsSheetOpen, setIsToolsSheetOpen] = useState(false);
+  const [isWeekSheetOpen, setIsWeekSheetOpen] = useState(false);
+  const [habitStatusFilter, setHabitStatusFilter] = useState<"all" | "pending" | "completed">("all");
 
-  useEffect(() => {
-    const handleOpenReflectionEvent = () => {
-      soundFX.playPop();
-      soundFX.vibrate(15);
-      setIsRecoverySheetOpen(true);
-    };
-    window.addEventListener("invictus:goals-open-reflection", handleOpenReflectionEvent);
-    return () => {
-      window.removeEventListener("invictus:goals-open-reflection", handleOpenReflectionEvent);
-    };
-  }, []);
-
-  // Health Profile & Habits Database Query hooks
-  const { data: userProfile = { gender: "Female", age: "24 Years", weight: "68 kg" } } = useHealthProfile();
-  const updateProfileMutation = useUpdateHealthProfile();
-
-  const { data: waterLog = { id: selectedDate, date: selectedDate, amount: 0 } } = useWaterLog(selectedDate);
+  // Data queries
+  const { data: waterLogRaw } = useWaterLog(selectedDate);
+  const waterLog: WaterLogWithGoal = (waterLogRaw as WaterLogWithGoal) || {
+    id: selectedDate,
+    date: selectedDate,
+    amount: 0,
+  };
   const logWaterMutation = useLogWater();
-  const setWaterMutation = useSetWater();
-  const waterLogged = waterLog.amount;
+  const waterLogged = waterLog.amount || 0;
+  const waterTarget = waterLog.waterGoal || 2000;
 
   const { data: habits = [], isLoading: habitsLoading } = useHabits();
   const { data: streaks = {} } = useStreaks();
-  const { data: streakFreeze = { userId: "", tokensAvailable: 1, lastMonthlyCredit: "", frozenDates: [], autoShieldEvent: null } } = useStreakFreeze();
+  const {
+    data: streakFreeze = {
+      userId: "",
+      tokensAvailable: 1,
+      lastMonthlyCredit: "",
+      frozenDates: [],
+      autoShieldEvent: null,
+    },
+  } = useStreakFreeze();
   const { data: logs = [] } = useHabitLogs(selectedDate);
+  const toggleLogMutation = useToggleHabitLog();
+  const achievements = useUserAchievements();
 
-  // Active 7-Day Window Range & Logs
+  const currentDateObj = useMemo(() => {
+    try {
+      const parsed = parseISO(selectedDate);
+      return isNaN(parsed.getTime()) ? new Date() : parsed;
+    } catch {
+      return new Date();
+    }
+  }, [selectedDate]);
+
+  // Active 7-Day Window for weekly rhythm percentage
   const weekRange = useMemo(() => {
-    const baseDate = new Date(selectedDate);
-    const validBase = isNaN(baseDate.getTime()) ? new Date() : baseDate;
-    const start = startOfWeek(validBase, { weekStartsOn: 1 });
+    const start = startOfWeek(currentDateObj, { weekStartsOn: 1 });
     const end = addDays(start, 6);
     return {
       startStr: format(start, "yyyy-MM-dd"),
       endStr: format(end, "yyyy-MM-dd"),
-      start,
     };
-  }, [selectedDate]);
+  }, [currentDateObj]);
 
   const { data: weekLogs = [] } = useMonthHabitLogs(weekRange.startStr, weekRange.endStr);
 
-  const weekDays = useMemo(() => {
-    return Array.from({ length: 7 }).map((_, i) => {
-      const d = addDays(weekRange.start, i);
-      const dateStr = format(d, "yyyy-MM-dd");
-      return {
-        date: d,
-        dateStr,
-        dayLabel: format(d, "EEE"),
-        dayNum: format(d, "d"),
-        isToday: isSameDay(d, new Date()),
-        isSelected: dateStr === selectedDate,
-      };
-    });
-  }, [weekRange, selectedDate]);
+  const logWater = useCallback(
+    async (amount: number) => {
+      try {
+        soundFX.playSplash();
+        await logWaterMutation.mutateAsync({ date: selectedDate, amount });
+      } catch {
+        strobiToast.error("Failed to log water");
+      }
+    },
+    [logWaterMutation, selectedDate]
+  );
 
-  const achievements = useUserAchievements();
-
-  const addHabitMutation = useAddHabit();
-  const updateHabitMutation = useUpdateHabit();
-  const deleteHabitMutation = useDeleteHabit();
-  const toggleLogMutation = useToggleHabitLog();
-  const addMealPlanMutation = useAddMealPlan();
-  const addWorkoutMutation = useAddWorkout();
-
-  // Habit Edit/Delete states
-  const [editingHabit, setEditingHabit] = useState<any | null>(null);
-  const [editHabitTitle, setEditHabitTitle] = useState("");
-  const [editHabitDesc, setEditHabitDesc] = useState("");
-  const [deleteHabitId, setDeleteHabitId] = useState<string | null>(null);
-
-  // Health Profile Form state
-  const [profileForm, setProfileForm] = useState({ gender: "", age: "", weight: "" });
-  const [weightVal, setWeightVal] = useState("68");
-  const [weightUnit, setWeightUnit] = useState("kg");
-  const [ageVal, setAgeVal] = useState("");
-
-  const openProfileSheet = () => {
-    const rawWeight = userProfile.weight && userProfile.weight !== "Not Set" ? userProfile.weight : "68 kg";
-    const unitMatch = rawWeight.match(/(lbs|kg)/i);
-    const unit = unitMatch ? unitMatch[0].toLowerCase() : "kg";
-    const num = rawWeight.replace(/[^0-9.]/g, "") || "68";
-
-    setWeightVal(num);
-    setWeightUnit(unit);
-    const rawAge = userProfile.age && userProfile.age !== "Not Set" ? userProfile.age.replace(/[^0-9]/g, "") : "24";
-    setAgeVal(rawAge);
-    setProfileForm({
-      gender: userProfile.gender || "Female",
-      age: userProfile.age || "24 Years",
-      weight: userProfile.weight || "68 kg",
-    });
-    setIsProfileOpen(true);
-  };
-
-  const handleProfileSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    soundFX.playPop();
-    const formattedAge = ageVal ? `${ageVal} Years` : profileForm.age;
-    const formattedWeight = weightVal ? `${weightVal} ${weightUnit}` : profileForm.weight;
-
-    try {
-      await updateProfileMutation.mutateAsync({
-        ...profileForm,
-        age: formattedAge,
-        weight: formattedWeight,
-      });
-      toast.success(`Health profile calibrated! Weight: ${formattedWeight}kg • Age: ${formattedAge}`);
-      setIsProfileOpen(false);
-    } catch {
-      toast.error("Failed to update profile stats");
-    }
-  };
-
-  const logWater = useCallback(async (amount: number) => {
-    try {
-      soundFX.playSplash();
-      await logWaterMutation.mutateAsync({ date: selectedDate, amount });
-    } catch {
-      toast.error("Failed to log water");
-    }
-  }, [logWaterMutation, selectedDate]);
-
-  // Global listeners for contextual docked FAB actions
+  // Route contextual flower-menu events directly to redesigned sub-pages
   useEffect(() => {
     const handleOpenNewHabit = () => {
       soundFX.playPop();
-      setIsChoiceOpen(true);
+      router.push("/goals/new");
     };
-    const handleQuickWater = (e: any) => {
-      const amt = e?.detail?.amount || 250;
-      logWater(amt);
+    const handleQuickWater = (e: Event) => {
+      const custom = e as CustomEvent<{ amount?: number }>;
+      logWater(custom.detail?.amount || 250);
     };
     const handleOpenWaterModal = () => {
       soundFX.playPop();
-      setIsQuickWaterOpen(true);
+      router.push("/goals/water");
     };
     const handleOpenQuickMeal = () => {
       soundFX.playPop();
-      setIsQuickMealOpen(true);
+      router.push("/goals/nutrition");
     };
     const handleOpenQuickWorkout = () => {
       soundFX.playPop();
-      setIsQuickWorkoutOpen(true);
+      router.push("/goals/gym");
+    };
+    const handleOpenReflection = () => {
+      soundFX.playPop();
+      soundFX.vibrate(15);
+      router.push("/goals/recovery");
     };
 
     window.addEventListener("invictus:open-new-habit", handleOpenNewHabit);
@@ -272,6 +175,7 @@ function GoalsPageContent() {
     window.addEventListener("invictus:open-water-modal", handleOpenWaterModal);
     window.addEventListener("invictus:open-quick-meal", handleOpenQuickMeal);
     window.addEventListener("invictus:open-quick-workout", handleOpenQuickWorkout);
+    window.addEventListener("invictus:goals-open-reflection", handleOpenReflection);
 
     return () => {
       window.removeEventListener("invictus:open-new-habit", handleOpenNewHabit);
@@ -279,131 +183,87 @@ function GoalsPageContent() {
       window.removeEventListener("invictus:open-water-modal", handleOpenWaterModal);
       window.removeEventListener("invictus:open-quick-meal", handleOpenQuickMeal);
       window.removeEventListener("invictus:open-quick-workout", handleOpenQuickWorkout);
+      window.removeEventListener("invictus:goals-open-reflection", handleOpenReflection);
     };
-  }, [logWater]);
+  }, [logWater, router]);
 
-  const handleApplyHabitPack = (pack: TemplatePack) => {
-    pack.items.forEach((item) => {
-      addHabitMutation.mutate({
-        title: item.title,
-        icon: "Target",
-        color: "amber",
-        frequency: { type: "daily", targetPerDay: 1 },
-        allowGraceSkip: false,
-        isGoalStyle: false,
-        reminderTime: item.desc || "",
-      });
-    });
-    toast.success(`Applied '${pack.name}' protocol`);
-    setIsChoiceOpen(false);
-  };
+  const handleToggleLog = useCallback(
+    async (habitId: string, completed: boolean, dateStr: string = selectedDate) => {
+      const targetHabit = habits.find((h) => h.id === habitId);
+      const title = targetHabit ? targetHabit.title : "Habit";
 
-  const handleSelectPreset = async (preset: AtomicHabitPreset) => {
-    try {
-      await addHabitMutation.mutateAsync({
-        title: preset.title,
-        icon: preset.icon,
-        color: preset.color,
-        frequency: { type: preset.frequencyType, targetPerDay: 1 },
-        reminderTime: preset.reminderTime || "",
-        allowGraceSkip: false,
-        isGoalStyle: !!preset.goalTarget,
-        goalTarget: preset.goalTarget,
-        goalUnit: preset.goalUnit,
-      });
-      toast.success(`Added '${preset.title}' to routines`);
-    } catch {
-      toast.error("Failed to add preset habit");
-    }
-  };
-
-  const handleAddCustomHabit = async (custom: any) => {
-    try {
-      await addHabitMutation.mutateAsync({
-        title: custom.title,
-        icon: custom.icon,
-        color: custom.color,
-        frequency: custom.frequency,
-        reminderTime: custom.reminderTime || "",
-        allowGraceSkip: custom.allowGraceSkip,
-        isGoalStyle: !!custom.goalTarget,
-        goalTarget: custom.goalTarget,
-        goalUnit: custom.goalUnit,
-      });
-      toast.success(`Created habit '${custom.title}'`);
-    } catch {
-      toast.error("Failed to create habit");
-    }
-  };
-
-  const handleAddHabit = async (data: any) => {
-    try {
-      await addHabitMutation.mutateAsync(data);
-      toast.success(`Habit "${data.title}" added to daily routines! 🔥`);
-      setIsAddOpen(false);
-    } catch (err: any) {
-      toast.error(err?.message || "Failed to create habit");
-    }
-  };
-
-  const handleToggleLog = async (habitId: string, completed: boolean, dateStr: string = selectedDate) => {
-    const targetHabit = habits.find((h) => h.id === habitId);
-    const title = targetHabit ? targetHabit.title : "Habit";
-
-    try {
-      await toggleLogMutation.mutateAsync({
-        habitId,
-        date: dateStr,
-        completed,
-      });
-      if (completed) {
-        strobiToast.habits(`Logged "${title}"! 🔥`, {
-          quip: "Discipline compounds daily. Streak glowing!",
-          description: targetHabit ? `Frequency: ${targetHabit.frequency}` : undefined,
-        });
-      } else {
-        toast.info(`Unchecked "${title}" for today`);
-      }
-    } catch {
-      toast.error(`Failed to update log for "${title}"`);
-    }
-  };
-
-  const [habitStatusFilter, setHabitStatusFilter] = useState<"all" | "pending" | "completed">("all");
-
-  const isCompletedToday = (habitId: string) => {
-    return logs.some((l) => l.habitId === habitId && l.completed);
-  };
-
-  const isHabitRestDay = (habit: any, dateStr: string = selectedDate) => {
-    if (
-      habit.frequency?.type === "customDays" &&
-      Array.isArray(habit.frequency.daysOfWeek) &&
-      habit.frequency.daysOfWeek.length > 0
-    ) {
       try {
-        const dayOfWeek = getDay(new Date(dateStr));
-        return !habit.frequency.daysOfWeek.includes(dayOfWeek);
+        await toggleLogMutation.mutateAsync({
+          habitId,
+          date: dateStr,
+          completed,
+        });
+        if (completed) {
+          strobiToast.habits(`Logged "${title}"`, {
+            quip: "Consistency compounds every day.",
+          });
+        } else {
+          strobiToast.habits(`Unchecked "${title}"`);
+        }
       } catch {
-        return false;
+        strobiToast.error(`Failed to update "${title}"`);
       }
-    }
-    return false;
-  };
+    },
+    [habits, selectedDate, toggleLogMutation]
+  );
 
-  // Habits breakdown for the active day
-  const dueTodayHabits = habits.filter((h) => !isHabitRestDay(h));
-  const completedTodayHabits = habits.filter((h) => isCompletedToday(h.id));
-  const pendingTodayHabits = habits.filter((h) => !isCompletedToday(h.id) && !isHabitRestDay(h));
-  const dailyCompletionPercent = dueTodayHabits.length > 0
-    ? Math.round((completedTodayHabits.filter((h) => !isHabitRestDay(h)).length / dueTodayHabits.length) * 100)
-    : habits.length > 0 && completedTodayHabits.length === habits.length
-    ? 100
-    : 0;
+  const isCompletedToday = useCallback(
+    (habitId: string) => logs.some((l) => l.habitId === habitId && l.completed),
+    [logs]
+  );
+
+  const isHabitRestDay = useCallback(
+    (habit: Habit, dateStr: string = selectedDate) => {
+      const freq = habit.frequency as { type?: string; daysOfWeek?: number[] } | undefined;
+      if (
+        freq?.type === "customDays" &&
+        Array.isArray(freq.daysOfWeek) &&
+        freq.daysOfWeek.length > 0
+      ) {
+        try {
+          const dayOfWeek = getDay(parseISO(dateStr));
+          return !freq.daysOfWeek.includes(dayOfWeek);
+        } catch {
+          return false;
+        }
+      }
+      return false;
+    },
+    [selectedDate]
+  );
+
+  const dueTodayHabits = useMemo(
+    () => habits.filter((h) => !isHabitRestDay(h)),
+    [habits, isHabitRestDay]
+  );
+  const completedTodayHabits = useMemo(
+    () => habits.filter((h) => isCompletedToday(h.id)),
+    [habits, isCompletedToday]
+  );
+  const pendingTodayHabits = useMemo(
+    () => habits.filter((h) => !isCompletedToday(h.id) && !isHabitRestDay(h)),
+    [habits, isCompletedToday, isHabitRestDay]
+  );
+
+  const dailyCompletionPercent = useMemo(() => {
+    if (dueTodayHabits.length > 0) {
+      const doneDue = completedTodayHabits.filter((h) => !isHabitRestDay(h)).length;
+      return Math.round((doneDue / dueTodayHabits.length) * 100);
+    }
+    if (habits.length > 0 && completedTodayHabits.length === habits.length) return 100;
+    return 0;
+  }, [dueTodayHabits.length, completedTodayHabits, habits.length, isHabitRestDay]);
+
   const isAllDueCompleted = dueTodayHabits.length > 0 && pendingTodayHabits.length === 0;
 
-  // 1-Tap Bulk Check / Reset Habits for active day (Shift+⌘A)
+  // 1-Tap Bulk Check / Reset Habits for active day (Shift+⌘A / Alt+A)
   const handleCheckAllDue = useCallback(async () => {
+    if (dueTodayHabits.length === 0) return;
     soundFX.playPop();
     soundFX.vibrate(25);
 
@@ -418,9 +278,9 @@ function GoalsPageContent() {
             })
           )
         );
-        toast.info(`Reset ${completedTodayHabits.length} routines for today`);
+        strobiToast.habits(`Reset ${completedTodayHabits.length} habits`);
       } catch {
-        toast.error("Failed to reset routines");
+        strobiToast.error("Failed to reset habits");
       }
       return;
     }
@@ -437,9 +297,11 @@ function GoalsPageContent() {
       );
       soundFX.playCompleteChime();
       soundFX.vibrate([40, 60, 100]);
-      toast.success(`⚡ All ${dueTodayHabits.length} habits completed today! Outstanding consistency. 🏆`);
+      strobiToast.habits(`All ${dueTodayHabits.length} habits completed`, {
+        quip: "Every single one checked off today.",
+      });
     } catch {
-      toast.error("Failed to check all habits");
+      strobiToast.error("Failed to check all habits");
     }
   }, [
     isAllDueCompleted,
@@ -450,7 +312,6 @@ function GoalsPageContent() {
     toggleLogMutation,
   ]);
 
-  // Global Keyboard Shortcut: Shift+Meta+A to Check All Due
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       const target = e.target as HTMLElement | null;
@@ -476,27 +337,28 @@ function GoalsPageContent() {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [handleCheckAllDue]);
 
-  // Memoized filtered habits list based on active filter
   const displayedHabits = useMemo(() => {
-    return habits.filter((habit) => {
-      const isDone = isCompletedToday(habit.id);
-      const isRest = isHabitRestDay(habit);
-      if (habitStatusFilter === "pending") return !isDone && !isRest;
-      if (habitStatusFilter === "completed") return isDone;
-      return true;
-    });
+    return habits
+      .filter((habit) => {
+        const isDone = isCompletedToday(habit.id);
+        const isRest = isHabitRestDay(habit);
+        if (habitStatusFilter === "pending") return !isDone && !isRest;
+        if (habitStatusFilter === "completed") return isDone;
+        return true;
+      })
+      .sort((a, b) => Number(isCompletedToday(a.id)) - Number(isCompletedToday(b.id)));
   }, [habits, habitStatusFilter, isCompletedToday, isHabitRestDay]);
 
-  // Limit visible rows to 6 when not expanded to ensure <= 1.5 screen viewports
   const visibleHabits = useMemo(() => {
     return !showAllHabits && displayedHabits.length > 6
       ? displayedHabits.slice(0, 6)
       : displayedHabits;
   }, [showAllHabits, displayedHabits]);
 
-  const longestStreakValue = useMemo(() => {
-    return Object.values(streaks).reduce((max, s) => Math.max(max, s.longestStreak), 0);
-  }, [streaks]);
+  const longestStreakValue = useMemo(
+    () => Object.values(streaks).reduce((max, s) => Math.max(max, s.longestStreak), 0),
+    [streaks]
+  );
 
   const weeklyAveragePercent = useMemo(() => {
     return dueTodayHabits.length > 0 && weekLogs.length > 0
@@ -504,709 +366,611 @@ function GoalsPageContent() {
       : dailyCompletionPercent;
   }, [dueTodayHabits.length, weekLogs.length, habits.length, dailyCompletionPercent]);
 
+  const strobiState: StrobiState = isAllDueCompleted
+    ? "celebrate"
+    : longestStreakValue >= 3
+    ? "fire"
+    : "idle";
+
+  const isViewingToday = selectedDate === todayStr;
+
   return (
-    <div className="w-full max-w-xl lg:max-w-5xl xl:max-w-6xl mx-auto pb-6 sm:pb-8 select-none space-y-3 sm:space-y-4 px-1 sm:px-3">
-      {/* ================= SLOT 1: UNIFIED TOP APP BAR ================= */}
-      <MobileAppBar
-        title="Habits"
-        onCheckAllDue={handleCheckAllDue}
-        isAllDueCompleted={isAllDueCompleted}
-        dueCount={dueTodayHabits.length}
-        showDynamicIsland={true}
-      />
+    <div className="min-h-[100dvh] w-full bg-[var(--pastel-sky)] text-[#1B1917] select-none pb-28 lg:pb-12 transition-colors">
+      {/* ================= CLEAN STITCH TOP UTILITY BAR ================= */}
+      <header className="w-full max-w-[1040px] mx-auto px-5 sm:px-8 pt-4 pb-2 flex items-center justify-between lg:justify-end gap-2.5">
+        <button
+          type="button"
+          onClick={() => {
+            soundFX.playPop();
+            router.push("/profile");
+          }}
+          aria-label="Open profile"
+          className="lg:hidden size-10 rounded-full bg-white flex items-center justify-center shrink-0 active:scale-95 transition-transform cursor-pointer overflow-hidden"
+        >
+          <StrobiCompanion
+            size={28}
+            state={strobiState}
+            streakDays={longestStreakValue}
+            gear="fitness"
+            variant="minimal"
+            interactive={false}
+          />
+        </button>
 
-      <div className="px-3.5 space-y-2">
-        {/* ================= SLOT 3: ONE HERO CAROUSEL SLOT (~175px) ================= */}
-        <HabitsHeroPager
-          dailyCompletionPercent={dailyCompletionPercent}
-          weeklyAveragePercent={weeklyAveragePercent}
-          longestStreakValue={longestStreakValue}
-          streakFreeze={streakFreeze}
-          completedCount={completedTodayHabits.filter((h) => !isHabitRestDay(h)).length}
-          dueCount={dueTodayHabits.length}
-          userLevel={achievements.userLevel}
-          totalXP={achievements.totalXP}
-          onOpenShieldInfo={() => setIsShieldInfoOpen(true)}
-        />
+        <button
+          type="button"
+          onClick={() => {
+            if (typeof window !== "undefined") {
+              window.dispatchEvent(new CustomEvent("invictus:open-command-palette"));
+            }
+          }}
+          className="hidden lg:inline-flex items-center gap-2 h-10 px-4 rounded-full bg-white text-[#1B1917] font-mono text-[12px] font-medium hover:opacity-90 active:scale-95 transition-all cursor-pointer"
+        >
+          <Search className="size-3.5 text-[#57524C]" />
+          <span>⌘K Search</span>
+        </button>
 
-        {/* ================= SLOT 4a: 7-DAY ROUTINE HORIZON SCRUBBER ================= */}
-        <HabitsDateStrip
-          selectedDate={selectedDate}
-          onSelectDate={setSelectedDate}
-        />
+        <button
+          type="button"
+          aria-label="Health tools and modules"
+          onClick={() => {
+            soundFX.playPop();
+            setIsToolsSheetOpen(true);
+          }}
+          className="size-10 rounded-full bg-white text-[#1B1917] flex items-center justify-center shrink-0 active:scale-95 transition-transform cursor-pointer"
+        >
+          <MoreHorizontal className="size-5 stroke-[2.2]" />
+        </button>
+      </header>
 
-        {/* ================= SLOT 4b: UNIFIED PILL FILTER STRIP ================= */}
-        {habits.length > 0 && (
-          <div className="flex items-center justify-between gap-2 pt-0.5 pb-1">
-            {/* Filter Chips: All, Due, Done */}
-            <div className="flex items-center gap-1 p-1 rounded-full bg-secondary">
+      {/* ================= MAIN BREATHABLE CONTENT ================= */}
+      <main className="w-full max-w-[1040px] mx-auto px-5 sm:px-8 py-3 flex flex-col gap-7">
+        {/* Hero Header */}
+        <section className="flex items-center justify-between gap-4">
+          <div className="flex flex-col gap-2">
+            <h1 className="font-heading text-[44px] sm:text-[54px] leading-[0.95] tracking-[-0.02em] text-[#1B1917]">
+              <span className="lg:hidden">Habits</span>
+              <span className="hidden lg:inline">Habits &amp; Health</span>
+            </h1>
+            <div className="flex items-center gap-2 flex-wrap">
               <button
                 type="button"
                 onClick={() => {
                   soundFX.playPop();
-                  setHabitStatusFilter("all");
+                  setIsWeekSheetOpen(true);
                 }}
-                className={cn(
-                  "min-h-[32px] px-3 text-xs font-heading font-bold rounded-full transition-all cursor-pointer flex items-center gap-1",
-                  habitStatusFilter === "all"
-                    ? "bg-[#161514] text-[#CEF431] dark:bg-[#CEF431] dark:text-[#161514]"
-                    : "text-muted-foreground hover:text-foreground"
-                )}
+                className="inline-flex items-center gap-1.5 text-[14px] font-medium text-[#1B1917]/85 hover:text-[#1B1917] cursor-pointer"
               >
-                <span>All</span>
-                <span className="opacity-80 tabular-nums">({habits.length})</span>
+                <span className="size-2 rounded-full bg-[#1B1917] shrink-0" />
+                <span>{format(currentDateObj, "d MMM · EEEE")}</span>
+                <ChevronDown className="size-4" />
               </button>
 
-              <button
-                type="button"
-                onClick={() => {
-                  soundFX.playPop();
-                  setHabitStatusFilter("pending");
-                }}
-                className={cn(
-                  "min-h-[32px] px-3 text-xs font-heading font-bold rounded-full transition-all cursor-pointer flex items-center gap-1",
-                  habitStatusFilter === "pending"
-                    ? "bg-[#161514] text-[#CEF431] dark:bg-[#CEF431] dark:text-[#161514]"
-                    : "text-muted-foreground hover:text-foreground"
-                )}
-              >
-                <span>Due</span>
-                <span className="opacity-80 tabular-nums">({pendingTodayHabits.length})</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => {
-                  soundFX.playPop();
-                  setHabitStatusFilter("completed");
-                }}
-                className={cn(
-                  "min-h-[32px] px-3 text-xs font-heading font-bold rounded-full transition-all cursor-pointer flex items-center gap-1",
-                  habitStatusFilter === "completed"
-                    ? "bg-[#161514] text-[#03D26F] dark:bg-[#03D26F] dark:text-[#161514]"
-                    : "text-muted-foreground hover:text-foreground"
-                )}
-              >
-                <span>Done</span>
-                <span className="opacity-80 tabular-nums">({completedTodayHabits.length})</span>
-              </button>
-            </div>
-
-            {/* Reps Ratio Telemetry + 1-Tap New Habit */}
-            <div className="flex items-center gap-2 shrink-0">
-              {selectedDate !== todayStr && (
+              {!isViewingToday && (
                 <button
                   type="button"
                   onClick={() => {
                     soundFX.playPop();
                     setSelectedDate(todayStr);
                   }}
-                  className="min-h-[32px] px-3 text-xs font-heading font-bold rounded-full bg-[#CEF431] text-[#161514] border border-[#161514] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#161514]"
+                  className="px-2.5 py-0.5 rounded-full bg-[#1B1917] text-[#FAF7F2] text-[11.5px] font-semibold active:scale-95 transition-transform cursor-pointer"
                 >
                   Today
                 </button>
               )}
-              <span className="text-xs font-mono font-semibold tabular-nums text-muted-foreground hidden min-[380px]:inline">
-                {completedTodayHabits.length}/{dueTodayHabits.length}
+
+              <span className="px-3 py-0.5 rounded-full bg-white font-mono text-[11.5px] font-medium text-[#1B1917] tabular-nums">
+                LVL {achievements.userLevel} · {achievements.totalXP} XP
               </span>
+            </div>
+          </div>
+
+          {/* Live Die-Cut Sticker Strobi with Fitness Headband */}
+          <div className="rotate-6 shrink-0">
+            <StrobiCompanion
+              size={72}
+              state={strobiState}
+              streakDays={longestStreakValue}
+              gear="fitness"
+              title="Strobi — Tap for a habit boost"
+            />
+          </div>
+        </section>
+
+        {/* 3-Up (Laptop) / 2-Up (Mobile) Lively Sticker Cards */}
+        <section aria-label="Habits snapshot" className="grid grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 pt-1">
+          {/* Card 1: Rhythm (Gold) */}
+          <button
+            type="button"
+            onClick={() => {
+              soundFX.playPop();
+              router.push("/goals/analytics");
+            }}
+            className="relative rounded-[24px] bg-[var(--pastel-gold)] p-4 sm:p-5 text-left flex flex-col justify-between gap-4 transition-transform duration-150 hover:-translate-y-0.5 active:scale-[0.98] cursor-pointer"
+          >
+            <span className="absolute -top-3.5 -right-1.5 rotate-6 pointer-events-none" aria-hidden="true">
+              <svg width="46" height="46" viewBox="0 0 64 64" fill="none">
+                <circle cx="32" cy="32" r="24" fill="#FFFFFF" />
+                <circle cx="32" cy="32" r="19" fill="#67C7E4" />
+                <path
+                  d="M32 18L35.5 27.5L45 31L35.5 34.5L32 44L28.5 34.5L19 31L28.5 27.5L32 18Z"
+                  fill="#E6BA62"
+                  stroke="#1B1917"
+                  strokeWidth="2"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </span>
+            <div className="pr-7">
+              <p className="text-[16px] font-semibold text-[#1B1917] leading-tight">
+                <span className="lg:hidden">Rhythm</span>
+                <span className="hidden lg:inline">Today&apos;s rhythm</span>
+              </p>
+              <p className="text-[12.5px] text-[#1B1917]/70 mt-0.5">
+                {weeklyAveragePercent}% week ·{" "}
+                {dueTodayHabits.length === 0 ? "Ready" : `${completedTodayHabits.length}/${dueTodayHabits.length}`}
+              </p>
+            </div>
+            <div className="flex flex-col gap-0.5">
+              <p className="font-heading text-[34px] sm:text-[38px] text-[#1B1917] tabular-nums leading-none">
+                {dailyCompletionPercent}%
+              </p>
+              <span className="text-[12.5px] text-[#1B1917]/70">
+                {dailyCompletionPercent === 0
+                  ? "not started yet"
+                  : dailyCompletionPercent >= 100
+                  ? "all done!"
+                  : "keep going"}
+              </span>
+            </div>
+          </button>
+
+          {/* Card 2: Health & Tools (Desktop Only — White) */}
+          <button
+            type="button"
+            onClick={() => {
+              soundFX.playPop();
+              setIsToolsSheetOpen(true);
+            }}
+            className="hidden lg:flex relative rounded-[24px] bg-white p-5 text-left flex-col justify-between gap-4 transition-transform duration-150 hover:-translate-y-0.5 active:scale-[0.98] cursor-pointer"
+          >
+            <span className="absolute -top-3.5 -right-1.5 rotate-6 pointer-events-none" aria-hidden="true">
+              <svg width="46" height="46" viewBox="0 0 64 64" fill="none">
+                <circle cx="32" cy="32" r="24" fill="#FFFFFF" />
+                <circle cx="32" cy="32" r="19" fill="#8FD1A2" />
+                <path
+                  d="M24 33C24 27.5 28.5 23 34 23C34 28.5 29.5 33 24 33Z"
+                  fill="#FAF7F2"
+                  stroke="#1B1917"
+                  strokeWidth="2"
+                  strokeLinejoin="round"
+                />
+                <path
+                  d="M28 38C28 33.5 31.5 30 36 30C36 34.5 32.5 38 28 38Z"
+                  fill="#E6BA62"
+                  stroke="#1B1917"
+                  strokeWidth="2"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </span>
+            <div className="pr-7">
+              <p className="text-[16px] font-semibold text-[#1B1917] leading-tight">
+                Health &amp; tools
+              </p>
+              <p className="text-[12.5px] text-[#1B1917]/70 mt-0.5">
+                Gym, Diet, Water &amp; Recovery
+              </p>
+            </div>
+            <div className="flex flex-col gap-0.5">
+              <p className="font-heading text-[38px] text-[#1B1917] tabular-nums leading-none">9</p>
+              <span className="text-[12.5px] text-[#1B1917]/70">modules ready</span>
+            </div>
+          </button>
+
+          {/* Card 3: Streak (White on mobile, Mint on laptop) */}
+          <button
+            type="button"
+            onClick={() => {
+              soundFX.playPop();
+              router.push("/goals/streaks");
+            }}
+            className="relative rounded-[24px] bg-white lg:bg-[var(--pastel-mint)] p-4 sm:p-5 text-left flex flex-col justify-between gap-4 transition-transform duration-150 hover:-translate-y-0.5 active:scale-[0.98] cursor-pointer"
+          >
+            <span className="absolute -top-3.5 -right-1.5 rotate-6 pointer-events-none" aria-hidden="true">
+              <svg width="46" height="46" viewBox="0 0 64 64" fill="none">
+                <circle cx="32" cy="32" r="24" fill="#FFFFFF" />
+                <circle cx="32" cy="32" r="19" fill="#F2A79A" />
+                <path
+                  d="M33 17C33 17 41 24 41 32C41 37.5 37 41 32 41C27 41 23 37.5 23 32C23 27.5 25.5 24 27.5 22C27.5 22 28.5 25.5 30.5 25.5C32.5 25.5 33 22.5 33 17Z"
+                  fill="#E6BA62"
+                  stroke="#1B1917"
+                  strokeWidth="2.2"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </span>
+            <div className="pr-7">
+              <p className="text-[16px] font-semibold text-[#1B1917] leading-tight">Streak</p>
+              <p className="text-[12.5px] text-[#1B1917]/70 mt-0.5">
+                {streakFreeze.tokensAvailable}/2 savers · View shields
+              </p>
+            </div>
+            <div className="flex flex-col gap-0.5">
+              <p className="font-heading text-[34px] sm:text-[38px] text-[#1B1917] tabular-nums leading-none">
+                {longestStreakValue}d
+              </p>
+              <span className="text-[12.5px] text-[#1B1917]/70">longest streak</span>
+            </div>
+          </button>
+        </section>
+
+        {/* ================= EMPTY STATE OR POPULATED LIST ================= */}
+        {habitsLoading ? (
+          <HabitsListSkeleton count={3} />
+        ) : habits.length === 0 ? (
+          <section className="flex-1 flex flex-col items-center justify-center text-center py-10 sm:py-16 gap-5">
+            <div className="flex items-center justify-center gap-1.5">
+              <span className="size-14 rounded-[18px] bg-white ring-[4px] ring-white sticker-cut flex items-center justify-center -rotate-6 translate-y-1">
+                <Sun className="size-6 text-[#1B1917] stroke-[2]" />
+              </span>
+              <span className="relative z-10 size-16 rounded-[20px] bg-[var(--pastel-coral)] ring-[4px] ring-white sticker-cut flex items-center justify-center -translate-y-1">
+                <Dumbbell className="size-7 text-[#1B1917] stroke-[2]" />
+              </span>
+              <span className="size-14 rounded-[18px] bg-[var(--pastel-gold)] ring-[4px] ring-white sticker-cut flex items-center justify-center rotate-6 translate-y-1">
+                <Droplet className="size-6 text-[#1B1917] stroke-[2]" />
+              </span>
+            </div>
+
+            <div className="space-y-1.5 max-w-sm">
+              <h2 className="font-heading text-[40px] sm:text-[46px] leading-[0.98] tracking-[-0.02em] text-[#1B1917]">
+                No habits yet.
+              </h2>
+              <p className="text-[15px] text-[#1B1917]/75">
+                Pick a routine from the vault or craft your own.
+              </p>
+            </div>
+
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-2.5 w-full max-w-xs sm:max-w-none pt-1">
               <button
                 type="button"
                 onClick={() => {
                   soundFX.playPop();
-                  setIsChoiceOpen(true);
+                  router.push("/goals/habits");
                 }}
-                className="min-h-[34px] px-3.5 text-xs font-heading font-black rounded-full bg-[#CEF431] text-[#161514] border-2 border-[#161514] shadow-[1.5px_1.5px_0px_0px_#161514] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#161514]"
+                className="h-13 sm:h-12 px-7 rounded-full bg-[#1B1917] text-[#FAF7F2] text-[14.5px] font-semibold inline-flex items-center justify-center gap-2 transition-transform active:scale-95 cursor-pointer"
               >
-                + Habit
+                <Sparkles className="size-4" />
+                <span>Explore Vault (50+ presets)</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  soundFX.playPop();
+                  router.push("/goals/new");
+                }}
+                className="h-13 sm:h-12 px-7 rounded-full bg-white text-[#1B1917] text-[14.5px] font-semibold inline-flex items-center justify-center gap-2 transition-transform active:scale-95 cursor-pointer"
+              >
+                <Plus className="size-4.5 stroke-[2.2]" />
+                <span>Create custom habit</span>
               </button>
             </div>
+          </section>
+        ) : (
+          <div className="space-y-3.5">
+            {/* Active Habits Header + Vault & + Habit Pills */}
+            <div className="flex items-center justify-between gap-2 flex-wrap">
+              <h2 className="font-heading text-[22px] sm:text-[24px] leading-tight text-[#1B1917]">
+                Active habits
+              </h2>
+              <div className="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => {
+                    soundFX.playPop();
+                    router.push("/goals/habits");
+                  }}
+                  className="h-9 px-3.5 rounded-full bg-white text-[#1B1917] text-[12.5px] font-semibold inline-flex items-center gap-1 transition-transform active:scale-95 cursor-pointer"
+                >
+                  <Sparkles className="size-3.5" />
+                  <span>Vault</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    soundFX.playPop();
+                    router.push("/goals/new");
+                  }}
+                  className="h-9 px-3.5 text-[12.5px] font-semibold rounded-full bg-[#1B1917] text-[#FAF7F2] inline-flex items-center gap-1 transition-transform active:scale-95 cursor-pointer"
+                >
+                  <Plus className="size-3.5 stroke-[2.5]" />
+                  <span>Habit</span>
+                </button>
+              </div>
+            </div>
+
+            {/* Filter Pills (All / Due / Done) + Bulk Check All */}
+            <div className="flex items-center justify-between gap-2 flex-wrap">
+              <div className="inline-flex items-center gap-1 p-1 rounded-full bg-white/55">
+                {(
+                  [
+                    { id: "all", label: "All", count: habits.length },
+                    { id: "pending", label: "Due", count: pendingTodayHabits.length },
+                    { id: "completed", label: "Done", count: completedTodayHabits.length },
+                  ] as const
+                ).map((tab) => {
+                  const active = habitStatusFilter === tab.id;
+                  return (
+                    <button
+                      key={tab.id}
+                      type="button"
+                      onClick={() => {
+                        soundFX.playPop();
+                        setHabitStatusFilter(tab.id);
+                      }}
+                      className={cn(
+                        "h-8 px-3 rounded-full text-[12px] font-semibold transition-all cursor-pointer inline-flex items-center gap-1",
+                        active
+                          ? "bg-[#1B1917] text-[#FAF7F2]"
+                          : "text-[#1B1917]/70 hover:text-[#1B1917]"
+                      )}
+                    >
+                      <span>{tab.label}</span>
+                      <span className="font-mono text-[11px] opacity-80 tabular-nums">
+                        {tab.count}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              {dueTodayHabits.length > 0 && (
+                <button
+                  type="button"
+                  onClick={handleCheckAllDue}
+                  title="Check or reset all due habits (Shift+⌘A)"
+                  className="h-8 px-3 rounded-full bg-white/75 hover:bg-white text-[#1B1917] text-[12px] font-semibold inline-flex items-center gap-1.5 active:scale-95 transition-all cursor-pointer"
+                >
+                  <CheckCheck className="size-3.5" />
+                  <span>{isAllDueCompleted ? "Reset all" : "Check all"}</span>
+                </button>
+              )}
+            </div>
+
+            {/* Filtered Empty State */}
+            {displayedHabits.length === 0 ? (
+              <div className="rounded-[24px] bg-white/80 p-7 text-center space-y-2">
+                <Target className="size-6 text-[#6F6A62] mx-auto" />
+                <p className="text-[14px] font-medium text-[#1B1917]">
+                  {habitStatusFilter === "pending"
+                    ? "All caught up for today."
+                    : habitStatusFilter === "completed"
+                    ? "No habits completed yet today."
+                    : "No habits found."}
+                </p>
+                {habitStatusFilter !== "all" && (
+                  <button
+                    type="button"
+                    onClick={() => setHabitStatusFilter("all")}
+                    className="text-[12.5px] font-semibold text-[#1B1917] underline underline-offset-2 cursor-pointer"
+                  >
+                    Show all habits
+                  </button>
+                )}
+              </div>
+            ) : (
+              /* Split-Interactive Cards: Circle toggles done, Card body opens /goals/[habitId] */
+              <div className="flex flex-col gap-2.5 lg:grid lg:grid-cols-2 lg:gap-3">
+                {visibleHabits.map((habit, idx) => {
+                  const isDone = isCompletedToday(habit.id);
+                  const isRest = isHabitRestDay(habit);
+                  const streakCount = streaks[habit.id]?.currentStreak || 0;
+                  const badgePalette = [
+                    "bg-[var(--pastel-gold)]",
+                    "bg-[var(--pastel-sky)]",
+                    "bg-[var(--pastel-mint)]",
+                    "bg-[var(--pastel-coral)]",
+                  ];
+                  const pillBg = isDone
+                    ? "bg-[#EFECE6] text-[#57524C]"
+                    : isRest
+                    ? "bg-[#EFECE6] text-[#6F6A62]"
+                    : `${badgePalette[idx % badgePalette.length]} text-[#1B1917]`;
+
+                  return (
+                    <div
+                      key={habit.id}
+                      className={cn(
+                        "w-full rounded-[20px] px-4 py-3.5 flex items-center justify-between gap-3 transition-all",
+                        isDone ? "bg-white/75" : "bg-white hover:bg-white/95"
+                      )}
+                    >
+                      <button
+                        type="button"
+                        onClick={() => handleToggleLog(habit.id, !isDone)}
+                        aria-label={isDone ? `Uncheck ${habit.title}` : `Complete ${habit.title}`}
+                        className={cn(
+                          "size-7 rounded-full flex items-center justify-center shrink-0 transition-all active:scale-90 cursor-pointer",
+                          isDone
+                            ? "bg-[#1B1917] text-[#FAF7F2]"
+                            : "border-2 border-[#1B1917]/30 bg-transparent hover:border-[#1B1917]"
+                        )}
+                      >
+                        {isDone && <Check className="size-3.5 stroke-[2.8]" />}
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={() => {
+                          soundFX.playPop();
+                          router.push(`/goals/${habit.id}`);
+                        }}
+                        className="flex-1 min-w-0 flex items-center justify-between gap-2.5 text-left cursor-pointer group"
+                      >
+                        <span className="min-w-0">
+                          <span
+                            className={cn(
+                              "block text-[15.5px] font-semibold leading-tight truncate",
+                              isDone ? "text-[#57524C] line-through" : "text-[#1B1917]"
+                            )}
+                          >
+                            {habit.title}
+                          </span>
+                          <span className="block text-[12.5px] text-[#57524C] leading-tight mt-0.5 truncate">
+                            {habit.reminderTime || "Anytime"} ·{" "}
+                            {isDone ? "Done" : isRest ? "Rest day" : "Daily"}
+                          </span>
+                        </span>
+
+                        <span className="flex items-center gap-1.5 shrink-0">
+                          <span
+                            className={cn(
+                              "px-2.5 py-0.5 rounded-full font-mono text-[12px] font-medium tabular-nums",
+                              pillBg
+                            )}
+                          >
+                            {isRest ? "Rest" : streakCount > 0 ? `${streakCount}d` : "New"}
+                          </span>
+                          <ChevronRight className="size-4 text-[#A39D94] group-hover:text-[#1B1917] transition-colors" />
+                        </span>
+                      </button>
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+
+            {displayedHabits.length > 6 && (
+              <button
+                type="button"
+                onClick={() => {
+                  soundFX.playPop();
+                  setShowAllHabits((prev) => !prev);
+                }}
+                className="w-full py-3 rounded-full bg-white/80 text-[13.5px] font-semibold text-[#1B1917] flex items-center justify-center gap-1.5 cursor-pointer"
+              >
+                {showAllHabits ? (
+                  <>
+                    <ChevronUp className="size-4" />
+                    <span>Show less</span>
+                  </>
+                ) : (
+                  <>
+                    <ChevronDown className="size-4" />
+                    <span>See all {displayedHabits.length} habits</span>
+                  </>
+                )}
+              </button>
+            )}
           </div>
         )}
+      </main>
 
-        {/* ================= SLOT 5: PRIMARY HABIT LIST ================= */}
-        <div id="habits-section" className="space-y-1">
-          {habitsLoading ? (
-            <HabitsListSkeleton count={3} />
-          ) : habits.length === 0 ? (
-            <EmptyState
-              showMascot={true}
-              mascotGear="fitness"
-              mascotQuip="Discipline turns into identity! Pick your first daily habit to start your streak."
-              title="Build Your Daily Discipline"
-              description="Habits turn consistency into compounding results. Explore 50+ curated atomic routines or craft your custom protocol."
-              ctaText="Explore Vault (50+ Presets)"
-              onCtaClick={() => {
-                soundFX.playPop();
-                setIsChoiceOpen(true);
-              }}
-            />
-          ) : displayedHabits.length === 0 ? (
-            <div className="bg-card rounded-xl border border-border p-6 text-center space-y-2">
-              <Target className="size-6 text-muted-foreground/40 stroke-[1.5] mx-auto" />
-              <h4 className="text-xs font-heading font-bold text-foreground">
-                {habitStatusFilter === "pending"
-                  ? "All caught up! Zero habits left due today."
-                  : habitStatusFilter === "completed"
-                  ? "No habits completed yet today. Let's tackle one!"
-                  : "No habits found."}
-              </h4>
-              {habitStatusFilter !== "all" && (
+      {/* ================= PICK A DAY BOTTOM SHEET ================= */}
+      <BottomSheet
+        open={isWeekSheetOpen}
+        onOpenChange={setIsWeekSheetOpen}
+        title="Pick a day"
+      >
+        <div className="space-y-3 py-2">
+          <div className="grid grid-cols-7 gap-1.5 text-center">
+            {Array.from({ length: 7 }).map((_, i) => {
+              const d = addDays(subDays(currentDateObj, 3), i);
+              const dateStr = format(d, "yyyy-MM-dd");
+              const isSelected = dateStr === selectedDate;
+              return (
                 <button
-                  type="button"
-                  onClick={() => setHabitStatusFilter("all")}
-                  className="text-xs font-mono font-bold text-muted-foreground underline cursor-pointer hover:text-foreground"
-                >
-                  Show all habits
-                </button>
-              )}
-            </div>
-          ) : (
-            /* Default Compact 56-64px List Rows (Responsive Bento on Laptop) */
-            <div className="bg-card border border-border rounded-2xl overflow-hidden divide-y divide-border/60 shadow-xs lg:bg-transparent lg:border-0 lg:divide-y-0 lg:shadow-none lg:grid lg:grid-cols-2 lg:gap-3">
-              {visibleHabits.map((habit) => {
-                const isDone = isCompletedToday(habit.id);
-                const isRest = isHabitRestDay(habit);
-                const habitStreak = streaks[habit.id];
-
-                const habitWeekDays = weekDays.map((d) => ({
-                  ...d,
-                  isCompleted:
-                    d.dateStr === selectedDate
-                      ? isDone
-                      : weekLogs.some((l) => l.habitId === habit.id && l.date === d.dateStr),
-                }));
-
-                return (
-                  <div
-                    key={habit.id}
-                    className="lg:bg-card lg:border lg:border-border lg:rounded-2xl lg:shadow-xs lg:overflow-hidden hover:lg:border-[#161514]/40 dark:hover:lg:border-white/30 transition-all"
-                  >
-                    <HabitListRow
-                      habit={habit}
-                      streak={habitStreak}
-                      isCompletedToday={isDone}
-                      isRestDay={isRest}
-                      onToggle={() => handleToggleLog(habit.id, !isDone)}
-                      weekDays={habitWeekDays}
-                      onToggleDate={(dateStr) => {
-                        const isDayDone =
-                          dateStr === selectedDate
-                            ? isDone
-                            : weekLogs.some((l) => l.habitId === habit.id && l.date === dateStr);
-                        handleToggleLog(habit.id, !isDayDone, dateStr);
-                      }}
-                      onEdit={() => {
-                        setEditingHabit(habit);
-                        setEditHabitTitle(habit.title);
-                        setEditHabitDesc(habit.reminderTime || "");
-                      }}
-                      onDelete={() => setDeleteHabitId(habit.id)}
-                      onSkip={() => handleToggleLog(habit.id, false)}
-                      onViewDetail={() => router.push(`/goals/${habit.id}`)}
-                    />
-                  </div>
-                );
-              })}
-
-              {/* Progressive disclosure toggle if list has > 6 items */}
-              {displayedHabits.length > 6 && (
-                <button
+                  key={dateStr}
                   type="button"
                   onClick={() => {
                     soundFX.playPop();
-                    setShowAllHabits((prev) => !prev);
-                  }}
-                  className="w-full py-2.5 px-3 bg-secondary/50 hover:bg-secondary text-xs font-mono font-bold text-muted-foreground hover:text-foreground flex items-center justify-center gap-1.5 transition-colors cursor-pointer lg:col-span-2 rounded-xl border border-dashed border-border"
-                >
-                  {showAllHabits ? (
-                    <>
-                      <ChevronUp className="size-3.5" />
-                      <span>Show Less</span>
-                    </>
-                  ) : (
-                    <>
-                      <ChevronDown className="size-3.5" />
-                      <span>See all {displayedHabits.length} habits</span>
-                    </>
-                  )}
-                </button>
-              )}
-            </div>
-          )}
-        </div>
-
-        {/* ================= SLOT 4c: DOOR TILE ROW (L2 SUBPAGES) ================= */}
-        <div className="pt-1">
-          <DoorTileRow
-            waterAmount={waterLogged}
-            waterTarget={(waterLog as any)?.waterGoal || 2000}
-            bodyWeight={userProfile.weight || "Set"}
-            bodyAge={userProfile.age || "—"}
-            onOpenNewHabit={() => setIsChoiceOpen(true)}
-            onOpenGym={() => router.push("/goals/gym")}
-            onOpenNutrition={() => router.push("/goals/nutrition")}
-            onOpenStats={() => router.push("/goals/analytics")}
-            onOpenWater={() => setIsWaterSheetOpen(true)}
-            onOpenBodyProfile={openProfileSheet}
-            onOpenReminders={() => setIsRemindersSheetOpen(true)}
-            onOpenRecovery={() => setIsRecoverySheetOpen(true)}
-          />
-        </div>
-
-      </div>
-
-      {/* ================= L2/L3 BOTTOM SHEETS ================= */}
-
-      {/* 1. Water Tracker Bottom Sheet */}
-      <BottomSheet
-        open={isWaterSheetOpen}
-        onOpenChange={setIsWaterSheetOpen}
-        title="Daily Hydration"
-        description="Fast vessel logging & target management"
-      >
-        <div className="py-2">
-          <WaterTracker
-            amount={waterLogged}
-            targetAmount={(waterLog as any)?.waterGoal || 2000}
-            onLogWater={logWater}
-            onSetWater={async (amt, target) => {
-              await setWaterMutation.mutateAsync({
-                date: selectedDate,
-                amount: amt,
-                ...(target ? { waterGoal: target } : {}),
-              });
-            }}
-          />
-        </div>
-      </BottomSheet>
-
-      {/* 2. Health & Body Stats Bottom Sheet */}
-      <BottomSheet
-        open={isProfileOpen}
-        onOpenChange={setIsProfileOpen}
-        title="Body Profile & Health"
-        description="Physical metrics and progressive telemetry"
-      >
-        <form onSubmit={handleProfileSubmit} className="space-y-4 pt-1">
-          <div className="space-y-1.5">
-            <label className="text-xs font-heading font-black text-foreground">Gender</label>
-            <div className="grid grid-cols-2 gap-2">
-              {["Female", "Male", "Non-binary", "Prefer not to say"].map((g) => (
-                <button
-                  key={g}
-                  type="button"
-                  onClick={() => {
-                    soundFX.playPop();
-                    setProfileForm({ ...profileForm, gender: g });
+                    setSelectedDate(dateStr);
+                    setIsWeekSheetOpen(false);
                   }}
                   className={cn(
-                    "min-h-[44px] py-2 px-3 rounded-xl text-xs font-heading font-black border transition-all cursor-pointer shadow-xs",
-                    profileForm.gender === g
-                      ? "bg-[#161514] dark:bg-[#FAF8F5] text-white dark:text-[#161514] border-[#161514] dark:border-[#FAF8F5]"
-                      : "bg-card text-muted-foreground border-border hover:bg-muted"
+                    "py-2.5 rounded-full flex flex-col items-center justify-center transition-all cursor-pointer active:scale-95",
+                    isSelected
+                      ? "bg-[#1B1917] text-[#FAF7F2]"
+                      : "text-[#57524C] hover:bg-[#EFECE6]"
                   )}
                 >
-                  {g}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <div className="space-y-1.5">
-            <label htmlFor="profile-age-input" className="text-xs font-heading font-black text-foreground">Age (Years)</label>
-            <input
-              id="profile-age-input"
-              type="number"
-              min={1}
-              max={120}
-              value={ageVal}
-              onChange={(e) => setAgeVal(e.target.value)}
-              className="w-full bg-card rounded-xl border border-border px-4 py-2.5 text-base font-bold text-foreground shadow-xs outline-none focus-visible:ring-2 focus-visible:ring-[#161514] dark:focus-visible:ring-[#CEF431] focus:border-foreground"
-              placeholder="Enter your age"
-            />
-          </div>
-
-          <div className="space-y-1.5">
-            <label htmlFor="profile-weight-input" className="text-xs font-heading font-black text-foreground">Current Weight</label>
-            <div className="flex gap-2">
-              <input
-                id="profile-weight-input"
-                type="number"
-                step="0.1"
-                min={1}
-                max={500}
-                value={weightVal}
-                onChange={(e) => {
-                  setWeightVal(e.target.value);
-                  setProfileForm({ ...profileForm, weight: `${e.target.value} ${weightUnit}` });
-                }}
-                className="flex-1 bg-card rounded-xl border border-border px-4 py-2.5 text-base font-bold text-foreground shadow-xs outline-none focus-visible:ring-2 focus-visible:ring-[#161514] dark:focus-visible:ring-[#CEF431] focus:border-foreground"
-                placeholder="Enter weight"
-                required
-              />
-              <div className="flex rounded-xl border border-border overflow-hidden shadow-xs">
-                {["kg", "lbs"].map((u) => (
-                  <button
-                    key={u}
-                    type="button"
-                    onClick={() => {
-                      soundFX.playPop();
-                      setWeightUnit(u);
-                      setProfileForm({ ...profileForm, weight: `${weightVal} ${u}` });
-                    }}
-                    className={cn(
-                      "min-w-[44px] min-h-[44px] px-3.5 py-2 text-xs font-heading font-black transition-all cursor-pointer flex items-center justify-center",
-                      weightUnit === u
-                        ? "bg-[#161514] dark:bg-[#FAF8F5] text-white dark:text-[#161514]"
-                        : "bg-card text-muted-foreground hover:bg-muted"
-                    )}
-                  >
-                    {u}
-                  </button>
-                ))}
-              </div>
-            </div>
-          </div>
-
-          <Button
-            type="submit"
-            className="w-full min-h-[48px] bg-[#161514] hover:bg-[#252321] dark:bg-[#FAF8F5] dark:hover:bg-[#E8E5DF] text-white dark:text-[#161514] font-heading font-black rounded-xl py-3 mt-2 shadow-xs cursor-pointer transition-all"
-          >
-            Save profile stats
-          </Button>
-        </form>
-      </BottomSheet>
-
-      {/* 3. Reminders Bottom Sheet */}
-      <BottomSheet
-        open={isRemindersSheetOpen}
-        onOpenChange={setIsRemindersSheetOpen}
-        title="Discipline Alerts"
-        description="Daily reminders and habitica triggers"
-      >
-        <div className="space-y-3 py-1">
-          <div className="p-3.5 rounded-2xl bg-secondary/60 border border-border space-y-1.5">
-            <div className="flex items-center gap-2">
-              <Bell className="size-4 text-amber-500" />
-              <h5 className="font-heading font-bold text-xs text-foreground">
-                Push Notifications
-              </h5>
-            </div>
-            <p className="text-xs text-muted-foreground leading-relaxed">
-              Timely nudges for scheduled routines. Configurable per-habit or global reminders.
-            </p>
-          </div>
-
-          <div className="space-y-2">
-            <h6 className="font-heading font-black text-xs text-foreground uppercase tracking-wider">
-              Active Habit Reminders
-            </h6>
-            <div className="space-y-1.5 max-h-48 overflow-y-auto pr-1">
-              {habits
-                .filter((h) => h.reminderTime)
-                .map((h) => (
-                  <div
-                    key={h.id}
-                    className="p-2.5 rounded-xl bg-card border border-border flex items-center justify-between text-xs"
-                  >
-                    <span className="font-heading font-bold text-foreground leading-snug break-words line-clamp-1 flex-1 pr-2">
-                      {h.title}
-                    </span>
-                    <span className="font-mono text-muted-foreground flex items-center gap-1 shrink-0">
-                      <Clock className="size-3" />
-                      <span>{h.reminderTime}</span>
-                    </span>
-                  </div>
-                ))}
-            </div>
-          </div>
-        </div>
-      </BottomSheet>
-
-      {/* 4. Evening Recovery & Sleep Bottom Sheet */}
-      <BottomSheet
-        open={isRecoverySheetOpen}
-        onOpenChange={setIsRecoverySheetOpen}
-        title="Evening Recovery & Sleep"
-        description="Sleep duration, rest tracking, and active movement"
-      >
-        <div className="space-y-4 py-1">
-          <SleepAndActiveWidgets />
-        </div>
-      </BottomSheet>
-
-      {/* 5. Autonomous Streak Shield Bottom Sheet */}
-      <BottomSheet
-        open={isShieldInfoOpen}
-        onOpenChange={setIsShieldInfoOpen}
-        title="Autonomous Streak Freeze Shield"
-        description="Streaks & Habitica Benchmark Protection Subsystem"
-      >
-        <div className="space-y-3.5 py-1">
-          <div className="p-3 rounded-2xl border border-border bg-secondary/50 flex items-start gap-3">
-            <div className="size-9 rounded-xl bg-[#DCFAE5] dark:bg-[#03D26F]/20 flex items-center justify-center shrink-0">
-              <ShieldCheck className="size-5 text-[#047857] dark:text-[#03D26F] stroke-[2.2]" />
-            </div>
-            <div className="flex-1 min-w-0">
-              <div className="flex items-center justify-between gap-2">
-                <h5 className="font-heading font-black text-xs text-foreground">
-                  Inventory: {streakFreeze.tokensAvailable} / 2 Shields
-                </h5>
-                <span className="bg-[#DCFAE5] dark:bg-[#03D26F]/20 text-[#04250e] dark:text-[#03D26F] font-bold text-[9px] px-2 py-0.5 rounded-md">
-                  {streakFreeze.tokensAvailable > 0 ? "Armed" : "Refills 1st"}
-                </span>
-              </div>
-              <p className="text-[11px] text-muted-foreground mt-0.5 leading-relaxed">
-                Autonomous monitoring ensures your hard-earned flame never gets wiped out by a missed day.
-              </p>
-            </div>
-          </div>
-
-          <div className="space-y-2 text-xs text-muted-foreground">
-            <div className="p-2.5 rounded-xl border border-border bg-card flex items-start gap-2.5">
-              <Bot className="size-4 text-foreground shrink-0 mt-0.5" />
-              <div>
-                <strong className="text-foreground font-heading font-bold block">Autonomous Activation</strong>
-                Detects missed days and automatically freezes them without manual action.
-              </div>
-            </div>
-
-            <div className="p-2.5 rounded-xl border border-border bg-card flex items-start gap-2.5">
-              <Flame className="size-4 text-rose-500 fill-rose-500 shrink-0 mt-0.5" />
-              <div>
-                <strong className="text-foreground font-heading font-bold block">Continuous Flame Calculation</strong>
-                Preserves active streak count unbroken across shielded dates.
-              </div>
-            </div>
-
-            <div className="p-2.5 rounded-xl border border-border bg-card flex items-start gap-2.5">
-              <Moon className="size-4 text-emerald-600 dark:text-[#03D26F] shrink-0 mt-0.5" />
-              <div>
-                <strong className="text-foreground font-heading font-bold block">Zero-Penalty Rest Days</strong>
-                Scheduled rest days never consume tokens or break streaks.
-              </div>
-            </div>
-
-            <div className="p-2.5 rounded-xl border border-border bg-card flex items-start gap-2.5">
-              <RefreshCw className="size-4 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
-              <div>
-                <strong className="text-foreground font-heading font-bold block">Monthly Auto-Refill</strong>
-                1 free shield granted on the 1st of every month (max 2).
-              </div>
-            </div>
-          </div>
-
-          {/* Frozen Dates Ledger */}
-          {streakFreeze.frozenDates && streakFreeze.frozenDates.length > 0 && (
-            <div className="space-y-1.5 pt-1 border-t border-border">
-              <h6 className="font-heading font-black text-xs text-foreground">
-                Protected dates history ({streakFreeze.frozenDates.length})
-              </h6>
-              <div className="flex flex-wrap gap-1.5 max-h-24 overflow-y-auto p-1">
-                {streakFreeze.frozenDates.map((dateStr) => (
-                  <span
-                    key={dateStr}
-                    className="bg-secondary text-foreground font-mono font-bold text-[11px] px-2 py-0.5 rounded-md border border-border flex items-center gap-1 shadow-2xs"
-                  >
-                    <ShieldCheck className="size-3 text-emerald-600 dark:text-emerald-400 stroke-[2.2]" />
-                    <span>{dateStr}</span>
+                  <span className="text-[11px] font-medium leading-none">
+                    {format(d, "EEE").slice(0, 3)}
                   </span>
-                ))}
-              </div>
-            </div>
-          )}
+                  <span className="font-mono text-[13px] font-semibold mt-1 tabular-nums leading-none">
+                    {format(d, "d")}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
 
-          <Button
-            onClick={() => setIsShieldInfoOpen(false)}
-            className="w-full bg-[#161514] hover:bg-[#252321] dark:bg-[#FAF8F5] dark:hover:bg-[#E8E5DF] text-white dark:text-[#161514] font-heading font-black text-xs py-2.5 rounded-xl shadow-xs transition-all cursor-pointer"
-          >
-            Got It
-          </Button>
+          {!isViewingToday && (
+            <button
+              type="button"
+              onClick={() => {
+                soundFX.playPop();
+                setSelectedDate(todayStr);
+                setIsWeekSheetOpen(false);
+              }}
+              className="w-full h-11 rounded-full bg-[#EFECE6] text-[#1B1917] text-[13.5px] font-semibold inline-flex items-center justify-center gap-1.5 cursor-pointer"
+            >
+              <Calendar className="size-4" />
+              <span>Jump back to today</span>
+            </button>
+          )}
         </div>
       </BottomSheet>
 
-      {/* 6. Immersive Habit Choice Modal (Presets, Custom, Protocol Packs) */}
-      <HabitChoiceModal
-        open={isChoiceOpen}
-        onOpenChange={setIsChoiceOpen}
-        onSelectPreset={handleSelectPreset}
-        onAddCustomHabit={handleAddCustomHabit}
-        onApplyPresetPack={handleApplyHabitPack}
-        isPending={addHabitMutation.isPending}
-      />
-
-      {/* 6a. Quick Water Vessel Picker Modal (Flower Menu → 1-tap) */}
-      <QuickWaterModal
-        open={isQuickWaterOpen}
-        onOpenChange={setIsQuickWaterOpen}
-        currentAmount={waterLogged}
-        targetAmount={(waterLog as any)?.waterGoal || 1000}
-        onLogWater={logWater}
-        onSetTarget={async (newTarget) => {
-          try {
-            await setWaterMutation.mutateAsync({
-              date: selectedDate,
-              amount: waterLogged,
-              waterGoal: newTarget,
-            });
-          } catch {
-            toast.error("Failed to update water goal");
-          }
-        }}
-      />
-
-      {/* 6b. Quick Meal Logger Modal (Flower Menu → inline) */}
-      <QuickMealModal
-        open={isQuickMealOpen}
-        onOpenChange={setIsQuickMealOpen}
-        onAddMeal={async (meal) => {
-          try {
-            await addMealPlanMutation.mutateAsync(meal);
-          } catch {
-            toast.error("Failed to log meal");
-          }
-        }}
-        isPending={addMealPlanMutation.isPending}
-      />
-
-      {/* 6c. Quick Workout & Routine Cockpit (Flower Menu → inline) */}
-      <QuickWorkoutModal
-        open={isQuickWorkoutOpen}
-        onOpenChange={setIsQuickWorkoutOpen}
-        selectedDate={selectedDate}
-      />
-
-      {/* 7. Create Custom Habit Bottom Sheet */}
+      {/* ================= HEALTH & TOOLS BOTTOM SHEET ================= */}
       <BottomSheet
-        open={isAddOpen}
-        onOpenChange={setIsAddOpen}
-        title="Create a Habit"
-        description="Build consistency with a new daily or weekly routine"
+        open={isToolsSheetOpen}
+        onOpenChange={setIsToolsSheetOpen}
+        title="Health & tools"
       >
-        <NewHabitForm onSubmit={handleAddHabit} loading={addHabitMutation.isPending} />
+        <div className="divide-y divide-[#F0ECE6] py-1">
+          {[
+            { label: "Gym & training", sub: "Workouts, timers & anatomy", icon: Dumbbell, bg: "bg-[var(--pastel-gold)]", action: () => router.push("/goals/gym") },
+            { label: "Diet & nutrition", sub: "Meals & daily macros", icon: Utensils, bg: "bg-[var(--pastel-butter)]", action: () => router.push("/goals/nutrition") },
+            { label: "Water tracker", sub: `${waterLogged} / ${waterTarget} ml today`, icon: Droplet, bg: "bg-[var(--pastel-sky)]", action: () => router.push("/goals/water") },
+            { label: "Recovery & sleep", sub: "Rest & mood journal", icon: Moon, bg: "bg-[var(--pastel-lavender)]", action: () => router.push("/goals/recovery") },
+            { label: "Body profile", sub: "Weight, age & hydration baseline", icon: User, bg: "bg-[var(--pastel-rose)]", action: () => router.push("/goals/body") },
+            { label: "Reminders & alerts", sub: "Daily habit nudges", icon: Bell, bg: "bg-[var(--pastel-butter)]", action: () => router.push("/goals/reminders") },
+            { label: "Streak shields", sub: `${streakFreeze.tokensAvailable}/2 savers ready`, icon: ShieldCheck, bg: "bg-[var(--pastel-mint)]", action: () => router.push("/goals/streaks") },
+            { label: "Analytics & trends", sub: "Streaks & heatmaps", icon: BarChart2, bg: "bg-[var(--pastel-lavender)]", action: () => router.push("/goals/analytics") },
+            { label: "All habits vault", sub: "Full list & templates", icon: Target, bg: "bg-[var(--pastel-coral)]", action: () => router.push("/goals/habits") },
+          ].map((tool) => {
+            const Icon = tool.icon;
+            return (
+              <button
+                key={tool.label}
+                type="button"
+                onClick={() => {
+                  soundFX.playPop();
+                  setIsToolsSheetOpen(false);
+                  tool.action();
+                }}
+                className="w-full py-3.5 flex items-center justify-between gap-3 text-left hover:opacity-80 cursor-pointer"
+              >
+                <span className="flex items-center gap-3">
+                  <span className={cn("size-10 rounded-full flex items-center justify-center shrink-0", tool.bg)}>
+                    <Icon className="size-4.5 text-[#1B1917] stroke-[2.1]" />
+                  </span>
+                  <span>
+                    <span className="block text-[15px] font-semibold text-[#1B1917] leading-tight">
+                      {tool.label}
+                    </span>
+                    <span className="block text-[12.5px] text-[#57524C] mt-0.5">
+                      {tool.sub}
+                    </span>
+                  </span>
+                </span>
+                <ChevronRight className="size-4.5 text-[#A39D94]" />
+              </button>
+            );
+          })}
+        </div>
       </BottomSheet>
-
-      {/* 8. Edit Habit Bottom Sheet */}
-      <BottomSheet
-        open={editingHabit !== null}
-        onOpenChange={(open) => {
-          if (!open) setEditingHabit(null);
-        }}
-        title="Edit Habit Goal"
-        description="Update your habit details and reminder schedule"
-      >
-        <form
-          onSubmit={(e) => {
-            e.preventDefault();
-            if (editingHabit) {
-              soundFX.playCompleteChime();
-              updateHabitMutation.mutate({
-                id: editingHabit.id,
-                title: editHabitTitle,
-                reminderTime: editHabitDesc,
-              });
-              toast.success(`Updated habit "${editHabitTitle}"! ✨`);
-              setEditingHabit(null);
-            }
-          }}
-          className="space-y-4 pt-1"
-        >
-          <HabitCompanionSprite
-            iconName={editingHabit?.icon || "Target"}
-            habitTitle={editHabitTitle}
-          />
-
-          <div className="space-y-1.5">
-            <label className="text-xs font-heading font-black text-foreground">
-              Habit Title *
-            </label>
-            <input
-              type="text"
-              value={editHabitTitle}
-              onChange={(e) => setEditHabitTitle(e.target.value)}
-              className="w-full bg-card rounded-xl border border-border px-4 py-2.5 text-base font-bold text-foreground shadow-xs outline-none focus:border-foreground"
-              required
-            />
-          </div>
-
-          <div className="space-y-2">
-            <label className="text-xs font-heading font-black text-foreground">
-              Reminder Time
-            </label>
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
-              {[
-                { label: "Morning", time: "08:00 AM" },
-                { label: "Noon", time: "12:00 PM" },
-                { label: "Evening", time: "07:00 PM" },
-                { label: "Night", time: "10:00 PM" },
-              ].map((preset) => (
-                <button
-                  key={preset.label}
-                  type="button"
-                  onClick={() => {
-                    soundFX.playPop();
-                    setEditHabitDesc(preset.time);
-                  }}
-                  className={cn(
-                    "min-h-[38px] py-1.5 px-2 rounded-xl text-xs font-bold border transition-all cursor-pointer flex items-center justify-center text-center shadow-xs",
-                    editHabitDesc === preset.time
-                      ? "bg-[#161514] dark:bg-[#FAF8F5] text-white dark:text-[#161514] font-black border-[#161514] dark:border-[#FAF8F5]"
-                      : "bg-card hover:bg-muted text-muted-foreground border-border"
-                  )}
-                >
-                  <span>{preset.label}</span>
-                </button>
-              ))}
-            </div>
-            <input
-              type="text"
-              aria-label="Custom reminder time"
-              placeholder="Or custom: e.g. 08:00 AM"
-              value={editHabitDesc}
-              onChange={(e) => setEditHabitDesc(e.target.value)}
-              className="w-full bg-card rounded-xl border border-border px-4 py-2 text-base font-bold text-foreground shadow-xs outline-none focus-visible:ring-2 focus-visible:ring-[#161514] dark:focus-visible:ring-[#CEF431] focus:border-foreground mt-1"
-            />
-          </div>
-
-          <Button
-            type="submit"
-            disabled={updateHabitMutation.isPending}
-            className="w-full min-h-[48px] bg-[#161514] hover:bg-[#252321] dark:bg-[#FAF8F5] dark:hover:bg-[#E8E5DF] text-white dark:text-[#161514] font-heading font-black rounded-xl py-3 mt-2 shadow-xs cursor-pointer transition-all"
-          >
-            {updateHabitMutation.isPending ? "Saving…" : "Save changes"}
-          </Button>
-        </form>
-      </BottomSheet>
-
-      {/* 9. Delete Confirmation (Centered modal for destructive action) */}
-      <DeleteConfirmationModal
-        open={deleteHabitId !== null}
-        onOpenChange={(open) => {
-          if (!open) setDeleteHabitId(null);
-        }}
-        onConfirm={async () => {
-          if (deleteHabitId) {
-            const targetHabit = habits.find((h) => h.id === deleteHabitId);
-            const title = targetHabit ? targetHabit.title : "Habit";
-            try {
-              await deleteHabitMutation.mutateAsync(deleteHabitId);
-              toast.info(`Removed habit "${title}"`, {
-                action: targetHabit
-                  ? {
-                      label: "Restore",
-                      onClick: () => addHabitMutation.mutate(targetHabit as any),
-                    }
-                  : undefined,
-              });
-            } catch {
-              toast.error(`Failed to delete "${title}"`);
-            }
-            setDeleteHabitId(null);
-          }
-        }}
-        title="Delete Habit"
-        description="Are you sure you want to delete this habit goal? This will archive your routine."
-      />
     </div>
   );
 }

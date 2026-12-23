@@ -1,9 +1,5 @@
-import { TodayCockpitSkeleton } from "@/components/shared/NeobrutalistSkeleton";
+import { PastelRouteSkeleton } from "@/components/shared/PastelRouteSkeleton";
 
-/**
- * Today Route Loading Boundary (Zero Cumulative Layout Shift)
- * Renders the 5-slot Cockpit wireframe immediately during navigation.
- */
-export default function TodayRouteLoading() {
-  return <TodayCockpitSkeleton />;
+export default function Loading() {
+  return <PastelRouteSkeleton variant="today" />;
 }

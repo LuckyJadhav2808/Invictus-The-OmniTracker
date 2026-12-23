@@ -374,7 +374,7 @@ export function BankSmsSettingsSection() {
         {/* Header telemetry badge */}
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E8E5DF] dark:border-[#2A2724] pb-3">
           <div className="flex items-center gap-3">
-            <div className="h-10 w-10 rounded-xl bg-[#CEF431] border border-[#161514] flex items-center justify-center text-[#161514] shadow-[1.5px_1.5px_0px_0px_#161514] shrink-0">
+            <div className="h-10 w-10 rounded-xl bg-[var(--pastel-mint)] border border-[#161514] flex items-center justify-center text-[#161514] shadow-xs shrink-0">
               <Smartphone className="h-5 w-5 stroke-[2.5]" />
             </div>
             <div>
@@ -449,7 +449,7 @@ export function BankSmsSettingsSection() {
             className={cn(
               "px-3 py-1.5 rounded-xl border font-black text-xs uppercase shadow-xs transition-all cursor-pointer whitespace-nowrap shrink-0 flex items-center gap-1.5",
               autoSyncEnabled
-                ? "bg-[#CEF431] text-[#161514] border-[#161514]"
+                ? "bg-[var(--pastel-mint)] text-[#161514] border-[#161514]"
                 : "bg-white dark:bg-[#252220] text-[#161514]/70 dark:text-[#FAF8F5]/60 border-[#E8E5DF] dark:border-[#2A2724]"
             )}
           >
@@ -485,7 +485,7 @@ export function BankSmsSettingsSection() {
                 "px-3 py-1.5 rounded-full border font-black text-xs transition-all cursor-pointer whitespace-nowrap shrink-0",
                 hasNotifListener
                   ? "bg-[#03D26F]/20 text-[#047857] dark:text-[#03D26F] border-[#03D26F]/40"
-                  : "bg-[#CEF431] text-[#161514] border-[#161514]"
+                  : "bg-[var(--pastel-mint)] text-[#161514] border-[#161514]"
               )}
             >
               {hasNotifListener ? "Active (24/7)" : "Enable Access"}
@@ -511,7 +511,7 @@ export function BankSmsSettingsSection() {
               soundFX.play("pop");
               setIsDictionaryOpen(true);
             }}
-            className="w-full sm:w-auto px-3 py-1.5 rounded-xl border border-[#161514] dark:border-[#2A2724] bg-white dark:bg-[#252220] hover:bg-[#CEF431] dark:hover:bg-[#CEF431] text-[#161514] dark:text-[#FAF8F5] dark:hover:text-[#161514] font-black text-xs uppercase shadow-xs hover:-translate-y-0.5 active:translate-y-0 transition-all cursor-pointer whitespace-nowrap shrink-0 text-center"
+            className="w-full sm:w-auto px-3 py-1.5 rounded-xl border border-[#161514] dark:border-[#2A2724] bg-white dark:bg-[#252220] hover:bg-[var(--pastel-mint)] dark:hover:bg-[var(--pastel-mint)] text-[#161514] dark:text-[#FAF8F5] dark:hover:text-[#161514] font-black text-xs uppercase shadow-xs hover:-translate-y-0.5 active:translate-y-0 transition-all cursor-pointer whitespace-nowrap shrink-0 text-center"
           >
             Manage Rules
           </button>
@@ -561,7 +561,7 @@ export function BankSmsSettingsSection() {
               onClick={handleForceFullScan}
               className={cn(
                 "w-full sm:w-auto px-3 py-1.5 rounded-xl border border-[#161514] font-black text-xs uppercase shadow-xs hover:-translate-y-0.5 active:translate-y-0 transition-all cursor-pointer whitespace-nowrap flex items-center justify-center gap-1.5",
-                isSyncing ? "bg-neutral-200 dark:bg-neutral-800 text-neutral-400 cursor-not-allowed border-transparent" : "bg-[#CEF431] text-[#161514] hover:bg-[#bfe627]"
+                isSyncing ? "bg-neutral-200 dark:bg-neutral-800 text-neutral-400 cursor-not-allowed border-transparent" : "bg-[var(--pastel-mint)] text-[#161514] hover:opacity-90"
               )}
             >
               <RefreshCw className={cn("size-3.5", isSyncing && "animate-spin")} />
@@ -650,7 +650,7 @@ export function BankSmsSettingsSection() {
                 aria-label="Test bank SMS input"
                 value={testSmsText}
                 onChange={(e) => setTestSmsText(e.target.value)}
-                className="w-full bg-[#FAF8F5] dark:bg-[#1C1A18] border border-[#E8E5DF] dark:border-[#2A2724] rounded-xl p-2.5 text-xs font-mono text-[#161514] dark:text-[#FAF8F5] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#161514] dark:focus-visible:ring-[#CEF431] shadow-xs"
+                className="w-full bg-[#FAF8F5] dark:bg-[#1C1A18] border border-[#E8E5DF] dark:border-[#2A2724] rounded-xl p-2.5 text-xs font-mono text-[#161514] dark:text-[#FAF8F5] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#161514] dark:focus-visible:ring-[var(--pastel-mint)] shadow-xs"
                 placeholder="Paste bank SMS text here..."
               />
 
@@ -670,7 +670,7 @@ export function BankSmsSettingsSection() {
                       <span>•</span>
                       <span>Category: {testResult.categoryName}</span>
                       {testResult.source === "cache" && (
-                        <span className="px-1.5 py-0.2 rounded bg-[#CEF431] text-[#161514] text-[9px] font-black uppercase border border-[#161514]">
+                        <span className="px-1.5 py-0.2 rounded bg-[var(--pastel-mint)] text-[#161514] text-[9px] font-black uppercase border border-[#161514]">
                           Learned Dict
                         </span>
                       )}
@@ -680,7 +680,7 @@ export function BankSmsSettingsSection() {
                     <button
                       type="button"
                       onClick={handleSimulatePaymentAlert}
-                      className="px-3 py-1.5 rounded-xl bg-[#CEF431] text-[#161514] hover:bg-[#bce620] text-xs font-black uppercase transition-all shadow-xs hover:-translate-y-0.5 active:translate-y-0 cursor-pointer flex items-center gap-1.5 border border-[#161514]"
+                      className="px-3 py-1.5 rounded-xl bg-[var(--pastel-mint)] text-[#161514] hover:opacity-90 text-xs font-black uppercase transition-all shadow-xs hover:-translate-y-0.5 active:translate-y-0 cursor-pointer flex items-center gap-1.5 border border-[#161514]"
                     >
                       <Zap className="size-3.5 fill-[#161514]" />
                       <span>Simulate Alert</span>

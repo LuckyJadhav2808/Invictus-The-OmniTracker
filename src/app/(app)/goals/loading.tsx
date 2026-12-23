@@ -1,9 +1,5 @@
-import { HabitsCockpitSkeleton } from "@/components/shared/NeobrutalistSkeleton";
+import { PastelRouteSkeleton } from "@/components/shared/PastelRouteSkeleton";
 
-/**
- * Goals/Habits Route Loading Boundary (Zero Cumulative Layout Shift)
- * Renders the 5-slot Habits Cockpit wireframe immediately during navigation.
- */
-export default function GoalsRouteLoading() {
-  return <HabitsCockpitSkeleton />;
+export default function Loading() {
+  return <PastelRouteSkeleton variant="goals" />;
 }

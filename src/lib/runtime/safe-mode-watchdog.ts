@@ -63,8 +63,23 @@ class BootloaderWatchdog {
         );
       }
 
+      // Clear counter on normal navigation/unload so rapid route hops aren't miscounted as crashes
+      const handleGracefulUnload = () => {
+        try {
+          if (this.healthyTimer) {
+            clearTimeout(this.healthyTimer);
+            this.healthyTimer = null;
+          }
+          if (!this.safeModeActive) {
+            localStorage.setItem(CRASH_COUNTER_KEY, "0");
+          }
+        } catch {}
+      };
+      window.addEventListener("pagehide", handleGracefulUnload, { once: true });
+
       // Schedule healthy reset after clean execution
       this.healthyTimer = setTimeout(() => {
+        window.removeEventListener("pagehide", handleGracefulUnload);
         this.markBootAsHealthy();
       }, HEALTHY_BOOT_WINDOW_MS);
     } catch {

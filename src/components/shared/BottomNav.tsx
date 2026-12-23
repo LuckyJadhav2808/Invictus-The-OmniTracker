@@ -117,7 +117,7 @@ function BottomNavContent() {
         aria-label="Mobile Primary Navigation"
         className="pointer-events-none fixed bottom-0 left-0 right-0 z-40 lg:hidden px-4 pb-[max(0.75rem,env(safe-area-inset-bottom,0px))] flex justify-center select-none"
       >
-        <div className="pointer-events-auto w-full max-w-[360px] rounded-full bg-[#161514]/96 dark:bg-[#1C1A18]/96 border border-white/12 shadow-[0_12px_32px_rgba(0,0,0,0.28)] px-2.5 py-1.5 flex items-center justify-between relative">
+        <div className="pointer-events-auto w-full max-w-[360px] rounded-full bg-white/95 dark:bg-[#221F1C]/95 backdrop-blur-md shadow-[0_8px_28px_rgba(27,25,23,0.12)] dark:shadow-[0_10px_32px_rgba(0,0,0,0.4)] px-2.5 py-1.5 flex items-center justify-between relative">
           {/* Left Nav Tabs: Today, Habits */}
           <div className="flex items-center flex-1 justify-evenly">
             {leftNavItems.map((item) => {
@@ -133,18 +133,24 @@ function BottomNavContent() {
                   title={item.label}
                   onClick={(e) => handleNavClick(e, item, isActive)}
                   className={cn(
-                    "flex items-center justify-center rounded-full cursor-pointer transition-all duration-150 active:scale-95 select-none relative min-w-[46px] min-h-[44px]",
+                    "flex flex-col items-center justify-center rounded-full cursor-pointer transition-all duration-150 active:scale-95 select-none relative min-w-[46px] min-h-[44px]",
                     isActive
-                      ? "bg-[#CEF431]/15 text-[#CEF431]"
-                      : "text-white/60 hover:text-white"
+                      ? "text-[#1B1917] dark:text-[#FAF7F2]"
+                      : "text-[#A39D94] dark:text-[#787169] hover:text-[#1B1917] dark:hover:text-[#FAF7F2]"
                   )}
                 >
                   <Icon
                     className={cn(
-                      "size-5 stroke-[2.2]",
-                      isActive ? "text-[#CEF431]" : "text-white/65"
+                      "size-5 transition-transform",
+                      isActive ? "stroke-[2.4]" : "stroke-[1.9]"
                     )}
                   />
+                  {isActive && (
+                    <span
+                      aria-hidden="true"
+                      className="size-1 rounded-full bg-[#E85A34] mt-0.5"
+                    />
+                  )}
                   <span className="sr-only">{item.label}</span>
                 </Link>
               );
@@ -171,18 +177,24 @@ function BottomNavContent() {
                   title={item.label}
                   onClick={(e) => handleNavClick(e, item, isActive)}
                   className={cn(
-                    "flex items-center justify-center rounded-full cursor-pointer transition-all duration-150 active:scale-95 select-none relative min-w-[46px] min-h-[44px]",
+                    "flex flex-col items-center justify-center rounded-full cursor-pointer transition-all duration-150 active:scale-95 select-none relative min-w-[46px] min-h-[44px]",
                     isActive
-                      ? "bg-[#CEF431]/15 text-[#CEF431]"
-                      : "text-white/60 hover:text-white"
+                      ? "text-[#1B1917] dark:text-[#FAF7F2]"
+                      : "text-[#A39D94] dark:text-[#787169] hover:text-[#1B1917] dark:hover:text-[#FAF7F2]"
                   )}
                 >
                   <Icon
                     className={cn(
-                      "size-5 stroke-[2.2]",
-                      isActive ? "text-[#CEF431]" : "text-white/65"
+                      "size-5 transition-transform",
+                      isActive ? "stroke-[2.4]" : "stroke-[1.9]"
                     )}
                   />
+                  {isActive && (
+                    <span
+                      aria-hidden="true"
+                      className="size-1 rounded-full bg-[#E85A34] mt-0.5"
+                    />
+                  )}
                   <span className="sr-only">{item.label}</span>
                 </Link>
               );

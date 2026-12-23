@@ -10,19 +10,19 @@ export interface AppVersionInfo {
 }
 
 export const APP_VERSION_CONFIG: AppVersionInfo = {
-  version: "1.8.11",
-  buildNumber: 42,
-  releaseDate: "December 4, 2026",
+  version: "1.8.12",
+  buildNumber: 43,
+  releaseDate: "December 23, 2026",
   channel: "stable",
   minSupportedVersion: "1.0.0",
   githubRepoUrl: "https://github.com/LuckyJadhav2808/Invictus-The-OmniTracker",
   latestReleaseApiUrl: "https://api.github.com/repos/LuckyJadhav2808/Invictus-The-OmniTracker/releases/latest",
   changelog: [
-    "🔔 24/7 Live Notification Listener & Tap-to-Import: Wired @posx/capacitor-notifications-listener UI toggle, fixed Auto-Fetch resume sync, added BROADCAST_SMS receiver permission, and instant LocalNotifications payment alerts",
-    "🧠 Smart SMS Category Fix: Fixed person-name category pollution (e.g. P2P UPI transfers) and 2-letter substring collisions so unknown recipients cleanly resolve to General Expense",
-    "✨ Production UI Overhaul & Minimalist Icon: Floating frosted bottom dock, active-only row highlighting, 2-line checklist density, grouped stat grids, and redesigned minimalist Invictus monolith icon",
-    "⌘K Command Palette & 1-Tap Undo: Added global Radix + Fuse.js Cmd+K / Ctrl+K launcher across all routes, tasks, habits, and transactions plus Restore undo on habit/expense deletion",
-    "⚡ Habits & Money Performance Polish: Memoized derived habit/streak calculations and zero-allocation ledger sorting",
+    "Full pastel visual redesign across Today, Habits & Health, Tasks, Money, Analytics, Profile, Settings, and Auth screens",
+    "New dedicated sub-pages for creating tasks (/tasks/new), habits (/goals/new), money entries (/money/new), splits, allowance, body, reminders, streaks, and water",
+    "Fixed Safe Mode watchdog false-positive circuit breaker triggered by normal rapid route navigation in production",
+    "Fixed stale IndexedDB query hydration so newly created tasks and money entries appear immediately and persist across reloads",
+    "Deterministic post-save navigation to /tasks and /money instead of browser back(), plus ESLint cleanup",
   ],
 };
 

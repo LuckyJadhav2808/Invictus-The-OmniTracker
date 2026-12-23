@@ -2,7 +2,7 @@
 
 import { Capacitor } from "@capacitor/core";
 import { LocalNotifications, Channel } from "@capacitor/local-notifications";
-import { toast } from "sonner";
+import { strobiToast } from "@/lib/utils/toasts";
 
 export function isNativeApp(): boolean {
   if (typeof window === "undefined") return false;
@@ -151,12 +151,12 @@ export async function requestNativeNotificationPermissions(
         if (typeof window !== "undefined") {
           localStorage.setItem(NATIVE_PERMISSION_TOAST_KEY, "true");
         }
-        toast.success("Native alarm permissions granted");
+        strobiToast.today("Native alarm permissions granted");
       }
       return true;
     } else {
       if (!options.silent) {
-        toast.error("Notification permission denied. Please allow in Android App Settings.");
+        strobiToast.error("Notification permission denied. Please allow in Android App Settings.");
       }
       return false;
     }
@@ -165,7 +165,7 @@ export async function requestNativeNotificationPermissions(
     const msg = err?.message || "";
     if (msg.includes("not implemented")) {
       if (!options.silent) {
-        toast.error("Hardware alarm bridge requires the latest app update.");
+        strobiToast.error("Hardware alarm bridge requires the latest app update.");
       }
     }
     return false;
@@ -195,7 +195,7 @@ export async function dispatchInstantNativeNotification(
           schedule: { at: new Date(Date.now() + 100) },
           channelId,
           smallIcon: "ic_stat_icon",
-          iconColor: "#CEF431",
+          iconColor: "#67C7E4",
           extra: { url },
         },
       ],
@@ -224,18 +224,18 @@ export async function sendTestNativeAlarm(): Promise<boolean> {
           schedule: { at: new Date(Date.now() + 1000) },
           channelId: "invictus_alerts",
           smallIcon: "ic_stat_icon",
-          iconColor: "#CEF431",
+          iconColor: "#67C7E4",
           extra: { url: "/today" },
         },
       ],
     });
-    toast.success("Test alarm dispatched to status bar");
+    strobiToast.today("Test alarm dispatched to status bar");
     return true;
   } catch (e: any) {
     console.error("Test native alarm failed:", e);
     const msg = e?.message || "";
     if (msg.includes("not implemented")) {
-      toast.error("Hardware alarm module requires the latest app build.");
+      strobiToast.error("Hardware alarm module requires the latest app build.");
       if (typeof window !== "undefined" && "Notification" in window && Notification.permission === "granted") {
         try {
           new Notification("Test Notification (Web Fallback)", {
@@ -244,7 +244,7 @@ export async function sendTestNativeAlarm(): Promise<boolean> {
         } catch {}
       }
     } else {
-      toast.error("Failed to fire test alarm: " + msg);
+      strobiToast.error("Failed to fire test alarm: " + msg);
     }
     return false;
   }
@@ -324,7 +324,7 @@ export async function scheduleAllNativeAlarms(
             allowWhileIdle: true,
           },
           smallIcon: "ic_stat_icon",
-          iconColor: "#CEF431",
+          iconColor: "#67C7E4",
           extra: { url: "/goals", type: "habits" },
         });
       }
@@ -347,7 +347,7 @@ export async function scheduleAllNativeAlarms(
             allowWhileIdle: true,
           },
           smallIcon: "ic_stat_icon",
-          iconColor: "#03D26F",
+          iconColor: "#8FD1A2",
           extra: { url: "/money", type: "money" },
         });
       }
@@ -358,7 +358,7 @@ export async function scheduleAllNativeAlarms(
         notifications: notificationsToSchedule,
       });
       if (!options.silent) {
-        toast.success(`Scheduled ${notificationsToSchedule.length} daily hardware alarms`, {
+        strobiToast.today(`Scheduled ${notificationsToSchedule.length} daily hardware alarms`, {
           description: "Lockscreen alerts synchronized",
         });
       }
@@ -370,11 +370,11 @@ export async function scheduleAllNativeAlarms(
     const msg = err?.message || "";
     if (msg.includes("not implemented")) {
       if (!options.silent) {
-        toast.error("Hardware alarms will activate with the latest app update.");
+        strobiToast.error("Hardware alarms will activate with the latest app update.");
       }
     } else {
       if (!options.silent) {
-        toast.error("Failed to schedule native alarms: " + msg);
+        strobiToast.error("Failed to schedule native alarms: " + msg);
       }
     }
     return false;

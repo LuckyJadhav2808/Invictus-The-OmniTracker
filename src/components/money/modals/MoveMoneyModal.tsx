@@ -6,7 +6,7 @@ import { NeobrutalistSelect } from "@/components/shared/NeobrutalistSelect";
 import { type Category } from "@/types";
 import { ArrowRightLeft, ArrowDownUp, RefreshCw } from "lucide-react";
 import { soundFX } from "@/components/shared/SoundFX";
-import { toast } from "sonner";
+import { strobiToast, toast } from "@/lib/utils/toasts";
 
 interface MoveMoneyModalProps {
   open: boolean;
@@ -30,15 +30,19 @@ export function MoveMoneyModal({
   currencySymbol,
   onExecuteTransfer,
 }: MoveMoneyModalProps) {
-  const expenseCategories = React.useMemo(() => categories.filter((c) => !c.archived), [categories]);
+  const expenseCategories = React.useMemo(
+    () => categories.filter((c) => !c.archived),
+    [categories]
+  );
 
   const [fromCatId, setFromCatId] = useState(expenseCategories[0]?.id || "");
-  const [toCatId, setToCatId] = useState(expenseCategories[1]?.id || expenseCategories[0]?.id || "");
+  const [toCatId, setToCatId] = useState(
+    expenseCategories[1]?.id || expenseCategories[0]?.id || ""
+  );
   const [amount, setAmount] = useState("");
   const [note, setNote] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  // Sync default category IDs if they change
   React.useEffect(() => {
     if (expenseCategories.length > 0) {
       if (!fromCatId || !expenseCategories.some((c) => c.id === fromCatId)) {
@@ -52,15 +56,13 @@ export function MoveMoneyModal({
 
   const handleSwap = () => {
     soundFX.playClick();
-    const temp = fromCatId;
     setFromCatId(toCatId);
-    setToCatId(temp);
+    setToCatId(fromCatId);
   };
 
   const handleAddAmount = (addVal: number) => {
     soundFX.playKeypadBeep();
-    const current = Number(amount) || 0;
-    setAmount(String(current + addVal));
+    setAmount(String((Number(amount) || 0) + addVal));
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -68,15 +70,15 @@ export function MoveMoneyModal({
     const numAmount = Number(amount);
 
     if (!numAmount || numAmount <= 0) {
-      toast.error("Please enter a valid transfer amount");
+      toast.error("Enter a valid transfer amount");
       return;
     }
     if (!fromCatId || !toCatId) {
-      toast.error("Please choose both source and destination envelopes");
+      toast.error("Choose both envelopes");
       return;
     }
     if (fromCatId === toCatId) {
-      toast.error("Source and destination envelopes must be different");
+      toast.error("Pick two different envelopes");
       return;
     }
 
@@ -88,7 +90,7 @@ export function MoveMoneyModal({
       setAmount("");
       setNote("");
     } catch {
-      toast.error("Failed to execute transfer");
+      strobiToast.error("Couldn't complete transfer");
     } finally {
       setIsSubmitting(false);
     }
@@ -105,59 +107,59 @@ export function MoveMoneyModal({
     <ResponsiveFormContainer
       open={open}
       onOpenChange={onOpenChange}
-      title="Move Funds / Transfer"
-      description="Transfer allocated money between category wallets or envelopes"
+      title="Move money"
+      description="Shift budget between envelopes cleanly"
     >
-      <form onSubmit={handleSubmit} className="space-y-4 pt-1">
-        {/* Source & Destination Envelope Selectors */}
-        <div className="space-y-3 bg-[#FAF8F5] dark:bg-[#1C1A18] p-3.5 sm:p-4 rounded-2xl border border-[#E8E5DF] dark:border-[#2A2724] shadow-xs">
-          <div className="space-y-1">
-            <label className="text-[10px] sm:text-xs font-black uppercase tracking-wider text-[#161514] dark:text-[#FAF8F5] flex items-center justify-between">
-              <span>From Envelope (Source) *</span>
-              <span className="text-[9px] text-[#161514]/60 dark:text-[#A8A29E] font-bold">Deducts from here</span>
+      <form onSubmit={handleSubmit} className="space-y-5 pt-1">
+        {/* Source & Destination Card */}
+        <div className="rounded-[24px] bg-[#FAF7F2] dark:bg-[#24211E] p-4 space-y-2">
+          <div className="space-y-1.5">
+            <label className="text-[12px] font-semibold text-[#6F6A62] block">
+              From envelope
             </label>
             <NeobrutalistSelect
               value={fromCatId}
               onChange={setFromCatId}
               options={selectOptions}
-              placeholder="Select source wallet"
+              placeholder="Select source"
             />
           </div>
 
-          {/* Swap Button */}
-          <div className="flex justify-center -my-1">
+          <div className="flex justify-center py-1">
             <button
               type="button"
               onClick={handleSwap}
-              className="p-1.5 rounded-xl bg-white dark:bg-[#252321] hover:bg-[#FAF8F5] dark:hover:bg-[#2A2724] border border-[#E8E5DF] dark:border-[#2A2724] text-[#161514] dark:text-[#FAF8F5] shadow-xs hover:-translate-y-0.5 active:translate-y-0.5 transition-all cursor-pointer flex items-center gap-1.5 text-[10px] font-black uppercase"
-              title="Swap source and destination"
+              className="h-8 px-3 rounded-full bg-white text-[#1B1917] text-[12px] font-semibold shadow-[0_2px_8px_rgba(27,25,23,0.06)] active:scale-95 transition-transform inline-flex items-center gap-1.5 cursor-pointer"
+              title="Swap envelopes"
             >
-              <ArrowDownUp className="h-3.5 w-3.5 stroke-[2.5]" />
+              <ArrowDownUp className="size-3.5" />
               <span>Swap</span>
             </button>
           </div>
 
-          <div className="space-y-1">
-            <label className="text-[10px] sm:text-xs font-black uppercase tracking-wider text-[#161514] dark:text-[#FAF8F5] flex items-center justify-between">
-              <span>To Envelope (Destination) *</span>
-              <span className="text-[9px] text-[#161514]/60 dark:text-[#A8A29E] font-bold">Adds to here</span>
+          <div className="space-y-1.5">
+            <label className="text-[12px] font-semibold text-[#6F6A62] block">
+              To envelope
             </label>
             <NeobrutalistSelect
               value={toCatId}
               onChange={setToCatId}
               options={selectOptions}
-              placeholder="Select destination wallet"
+              placeholder="Select destination"
             />
           </div>
         </div>
 
-        {/* Transfer Amount */}
-        <div className="space-y-2">
-          <label htmlFor="move-amount" className="text-[10px] sm:text-xs font-black uppercase tracking-wider text-[#161514] dark:text-[#FAF8F5] block">
-            Transfer Amount ({currencySymbol}) *
+        {/* Amount */}
+        <div className="space-y-2.5">
+          <label
+            htmlFor="move-amount"
+            className="text-[12px] font-semibold text-[#6F6A62] block"
+          >
+            Amount ({currencySymbol})
           </label>
           <div className="relative">
-            <span className="absolute left-4 top-1/2 -translate-y-1/2 text-xl font-black text-[#161514] dark:text-[#FAF8F5] font-heading">
+            <span className="absolute left-5 top-1/2 -translate-y-1/2 font-heading text-[28px] text-[#1B1917]/50">
               {currencySymbol}
             </span>
             <input
@@ -168,28 +170,28 @@ export function MoveMoneyModal({
               required
               value={amount}
               onChange={(e) => setAmount(e.target.value)}
-              placeholder="0.00"
-              className="w-full pl-10 pr-4 py-3 bg-white dark:bg-[#1C1A18] rounded-2xl border border-[#E8E5DF] dark:border-[#2A2724] text-xl font-black text-[#161514] dark:text-[#FAF8F5] font-heading shadow-xs focus:outline-none focus:border-[#161514] dark:focus:border-white transition-all"
+              placeholder="0"
+              className="w-full h-16 pl-12 pr-5 rounded-[22px] bg-[#FAF7F2] dark:bg-[#24211E] font-heading text-[34px] text-[#1B1917] dark:text-[#FAF7F2] outline-none tabular-nums [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
             />
           </div>
 
-          {/* Quick Amount Chips */}
-          <div className="flex flex-wrap gap-1.5 pt-1">
+          <div className="flex flex-wrap gap-1.5">
             {QUICK_AMOUNTS.map((amt) => (
               <button
                 key={amt}
                 type="button"
                 onClick={() => handleAddAmount(amt)}
-                className="px-2.5 py-1 rounded-xl bg-white dark:bg-[#252321] hover:bg-[#CEF431] dark:hover:bg-[#CEF431] border border-[#E8E5DF] dark:border-[#2A2724] text-[11px] font-black text-[#161514] dark:text-[#FAF8F5] hover:text-[#161514] shadow-xs hover:-translate-y-0.5 active:translate-y-0.5 transition-all cursor-pointer font-heading"
+                className="h-8 px-3 rounded-full bg-[#EFECE6] hover:bg-[var(--pastel-mint)] text-[#1B1917] font-mono text-[12px] font-semibold active:scale-95 transition-all cursor-pointer"
               >
-                +{currencySymbol}{amt.toLocaleString()}
+                +{currencySymbol}
+                {amt.toLocaleString()}
               </button>
             ))}
             {amount && (
               <button
                 type="button"
                 onClick={() => setAmount("")}
-                className="px-2.5 py-1 rounded-xl bg-[#FAF8F5] dark:bg-[#252321] hover:bg-rose-100 dark:hover:bg-rose-950/40 border border-[#E8E5DF] dark:border-[#2A2724] text-[10px] font-black text-rose-700 dark:text-rose-400 shadow-xs transition-all cursor-pointer"
+                className="h-8 px-3 rounded-full bg-[#FDECEC] text-[#B42318] text-[12px] font-semibold cursor-pointer"
               >
                 Clear
               </button>
@@ -197,36 +199,36 @@ export function MoveMoneyModal({
           </div>
         </div>
 
-        {/* Note / Memo */}
-        <div className="space-y-1">
-          <label htmlFor="move-note" className="text-[10px] sm:text-xs font-black uppercase tracking-wider text-[#161514] dark:text-[#FAF8F5] block">
-            Transfer Note / Reason (Optional)
+        {/* Optional Note */}
+        <div className="space-y-1.5">
+          <label htmlFor="move-note" className="text-[12px] font-semibold text-[#6F6A62] block">
+            Note (optional)
           </label>
           <input
             id="move-note"
             type="text"
             value={note}
             onChange={(e) => setNote(e.target.value)}
-            placeholder="e.g. Budget rebalance, Dinner contribution, Weekend trip"
-            className="w-full px-4 py-2.5 bg-white dark:bg-[#1C1A18] rounded-2xl border border-[#E8E5DF] dark:border-[#2A2724] text-base font-bold text-[#161514] dark:text-[#FAF8F5] shadow-xs focus:outline-none focus:border-[#161514] dark:focus:border-white transition-all"
+            placeholder="e.g. Weekend rebalance"
+            className="w-full h-11 px-4 rounded-full bg-[#FAF7F2] dark:bg-[#24211E] text-[14px] text-[#1B1917] dark:text-[#FAF7F2] outline-none"
           />
         </div>
 
-        {/* Submit Button */}
+        {/* Submit */}
         <button
           type="submit"
           disabled={isSubmitting || !amount || Number(amount) <= 0}
-          className="w-full py-3 px-4 rounded-2xl bg-[#FACC15] hover:bg-[#EAB308] text-[#161514] font-black text-sm uppercase tracking-wider transition-all cursor-pointer flex items-center justify-center gap-2 border border-[#161514] shadow-xs active:translate-y-0.5 disabled:opacity-50 disabled:cursor-not-allowed"
+          className="w-full h-12 rounded-full bg-[#1B1917] text-[#FAF7F2] text-[14px] font-semibold inline-flex items-center justify-center gap-2 hover:opacity-90 active:scale-[0.98] transition-all cursor-pointer disabled:opacity-40"
         >
           {isSubmitting ? (
             <>
-              <RefreshCw className="h-4 w-4 animate-spin" />
-              <span>Executing Transfer…</span>
+              <RefreshCw className="size-4 animate-spin" />
+              <span>Transferring…</span>
             </>
           ) : (
             <>
-              <ArrowRightLeft className="h-4 w-4 stroke-[3]" />
-              <span>Execute Transfer</span>
+              <ArrowRightLeft className="size-4" />
+              <span>Transfer funds</span>
             </>
           )}
         </button>

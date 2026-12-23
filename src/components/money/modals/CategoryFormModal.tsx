@@ -20,8 +20,8 @@ interface CategoryFormModalProps {
     color: string;
     icon: string;
     monthlyBudget: number;
-  }) => Promise<any>;
-  onDelete?: (id: string) => Promise<any>;
+  }) => Promise<unknown>;
+  onDelete?: (id: string) => Promise<unknown>;
 }
 
 const PRESET_ICONS = [
@@ -52,14 +52,14 @@ const PRESET_ICONS = [
 ];
 
 const PRESET_COLORS = [
-  { label: "Lime", value: "lime", bg: "bg-[#CEF431]" },
-  { label: "Emerald", value: "emerald", bg: "bg-[#03D26F]" },
-  { label: "Amber", value: "amber", bg: "bg-amber-400" },
-  { label: "Coral", value: "coral", bg: "bg-rose-400" },
-  { label: "Sky", value: "sky", bg: "bg-sky-400" },
-  { label: "Indigo", value: "indigo", bg: "bg-indigo-400" },
-  { label: "Pink", value: "pink", bg: "bg-pink-400" },
-  { label: "Slate", value: "slate", bg: "bg-stone-300" },
+  { label: "Mint", value: "emerald", bg: "bg-[var(--pastel-mint)]" },
+  { label: "Gold", value: "amber", bg: "bg-[var(--pastel-gold)]" },
+  { label: "Coral", value: "coral", bg: "bg-[var(--pastel-coral)]" },
+  { label: "Sky", value: "sky", bg: "bg-[var(--pastel-sky)]" },
+  { label: "Lavender", value: "indigo", bg: "bg-[var(--pastel-lavender)]" },
+  { label: "Rose", value: "pink", bg: "bg-[var(--pastel-rose)]" },
+  { label: "Butter", value: "lime", bg: "bg-[var(--pastel-butter)]" },
+  { label: "Stone", value: "slate", bg: "bg-[#D6D1C7]" },
 ];
 
 export function CategoryFormModal({
@@ -75,7 +75,7 @@ export function CategoryFormModal({
   const [name, setName] = useState("");
   const [type, setType] = useState<"expense" | "income">("expense");
   const [icon, setIcon] = useState("Wallet");
-  const [color, setColor] = useState("lime");
+  const [color, setColor] = useState("emerald");
   const [monthlyBudget, setMonthlyBudget] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isDeleting, setIsDeleting] = useState(false);
@@ -86,13 +86,13 @@ export function CategoryFormModal({
         setName(initialData.name || "");
         setType(initialData.type || "expense");
         setIcon(initialData.icon || "Wallet");
-        setColor(initialData.color || "lime");
+        setColor(initialData.color || "emerald");
         setMonthlyBudget(String(initialData.monthlyBudget || ""));
       } else {
         setName("");
         setType("expense");
         setIcon("Tag");
-        setColor("lime");
+        setColor("emerald");
         setMonthlyBudget("");
       }
     }
@@ -136,11 +136,15 @@ export function CategoryFormModal({
       open={open}
       onOpenChange={onOpenChange}
       title={isEditing ? "Edit Category" : "New Category"}
-      description={isEditing ? "Update category envelope and monthly cap" : "Create a customized budget envelope"}
+      description={
+        isEditing
+          ? "Update category envelope and monthly cap"
+          : "Create a customized budget envelope"
+      }
     >
       <form onSubmit={handleSubmit} className="space-y-4 pt-1">
         {/* Category Type */}
-        <div className="flex gap-2">
+        <div className="grid grid-cols-2 gap-1 p-1 rounded-full bg-[#EFECE6] dark:bg-[#262422]">
           {(["expense", "income"] as const).map((t) => (
             <button
               key={t}
@@ -150,39 +154,39 @@ export function CategoryFormModal({
                 setType(t);
               }}
               className={cn(
-                "flex-1 py-2 rounded-xl border text-xs font-black transition-all uppercase tracking-wider cursor-pointer shadow-xs active:translate-y-0.5",
+                "py-2 rounded-full text-[12.5px] font-semibold transition-colors cursor-pointer",
                 type === t
-                  ? "bg-[#161514] dark:bg-[#FAF8F5] text-white dark:text-[#161514] border-[#161514] dark:border-[#FAF8F5]"
-                  : "bg-white dark:bg-[#1C1A18] text-[#161514] dark:text-[#FAF8F5] border-[#E8E5DF] dark:border-[#2A2724] hover:bg-[#FAF8F5] dark:hover:bg-[#252321]"
+                  ? "bg-white dark:bg-[#1B1A18] text-[#1B1917] dark:text-[#F4EFE6]"
+                  : "text-[#57524C] dark:text-[#B3ACA2] hover:text-[#1B1917] dark:hover:text-[#F4EFE6]"
               )}
             >
-              {t === "expense" ? "Expense Envelope" : "Income Source"}
+              {t === "expense" ? "Expense" : "Income"}
             </button>
           ))}
         </div>
 
         {/* Category Name */}
-        <div className="space-y-1">
-          <label htmlFor="cat-name" className="text-[10px] font-black uppercase tracking-wider text-[#161514] dark:text-[#FAF8F5]">
-            Category Name *
-          </label>
+        <label className="block space-y-1.5">
+          <span className="text-[12px] font-medium text-[#57524C] dark:text-[#B3ACA2] px-1">
+            Category name
+          </span>
           <input
             id="cat-name"
             type="text"
             value={name}
             onChange={(e) => setName(e.target.value)}
-            placeholder="e.g. Groceries, Entertainment, Rent..."
+            placeholder="e.g. Groceries, Rent, Coffee..."
             required
-            className="w-full bg-[#FAF8F5] dark:bg-[#1C1A18] rounded-xl border border-[#E8E5DF] dark:border-[#2A2724] px-3.5 py-2.5 text-base font-bold text-[#161514] dark:text-[#FAF8F5] shadow-xs focus:outline-none focus:border-[#161514] dark:focus:border-white"
+            className="w-full h-11 px-4 rounded-[16px] bg-[#FAF7F2] dark:bg-[#262422] text-[14.5px] text-[#1B1917] dark:text-[#F4EFE6] placeholder:text-[#A39D94] focus:outline-none focus:ring-2 focus:ring-[#1B1917] dark:focus:ring-[var(--pastel-mint)]"
           />
-        </div>
+        </label>
 
         {/* Monthly Budget Cap */}
         {type === "expense" && (
-          <div className="space-y-1">
-            <label htmlFor="cat-budget" className="text-[10px] font-black uppercase tracking-wider text-[#161514] dark:text-[#FAF8F5]">
-              Monthly Allocation Cap ({currencySymbol})
-            </label>
+          <label className="block space-y-1.5">
+            <span className="text-[12px] font-medium text-[#57524C] dark:text-[#B3ACA2] px-1">
+              Monthly cap ({currencySymbol})
+            </span>
             <input
               id="cat-budget"
               type="number"
@@ -190,17 +194,17 @@ export function CategoryFormModal({
               value={monthlyBudget}
               onChange={(e) => setMonthlyBudget(e.target.value)}
               placeholder="0 (no limit)"
-              className="w-full bg-[#FAF8F5] dark:bg-[#1C1A18] rounded-xl border border-[#E8E5DF] dark:border-[#2A2724] px-3.5 py-2.5 text-base font-bold text-[#161514] dark:text-[#FAF8F5] shadow-xs focus:outline-none focus:border-[#161514] dark:focus:border-white"
+              className="w-full h-11 px-4 rounded-[16px] bg-[#FAF7F2] dark:bg-[#262422] text-[14.5px] font-mono text-[#1B1917] dark:text-[#F4EFE6] placeholder:text-[#A39D94] focus:outline-none focus:ring-2 focus:ring-[#1B1917] dark:focus:ring-[var(--pastel-mint)]"
             />
-          </div>
+          </label>
         )}
 
         {/* Icon Picker Grid */}
         <div className="space-y-1.5">
-          <label className="text-[10px] font-black uppercase tracking-wider text-[#161514] dark:text-[#FAF8F5]">
-            Select Icon
-          </label>
-          <div className="grid grid-cols-6 sm:grid-cols-8 gap-1.5 bg-[#FAF8F5] dark:bg-[#1C1A18] p-2.5 rounded-xl border border-[#E8E5DF] dark:border-[#2A2724] shadow-xs">
+          <span className="text-[12px] font-medium text-[#57524C] dark:text-[#B3ACA2] px-1 block">
+            Icon
+          </span>
+          <div className="grid grid-cols-6 sm:grid-cols-8 gap-1.5 bg-[#FAF7F2] dark:bg-[#262422] p-2.5 rounded-[18px]">
             {PRESET_ICONS.map((presetIcon) => (
               <button
                 key={presetIcon}
@@ -210,14 +214,14 @@ export function CategoryFormModal({
                   setIcon(presetIcon);
                 }}
                 className={cn(
-                  "p-2 rounded-xl flex items-center justify-center transition-all cursor-pointer border",
+                  "h-9 rounded-[12px] flex items-center justify-center transition-all cursor-pointer active:scale-95",
                   icon === presetIcon
-                    ? "bg-[#CEF431] border-[#161514] dark:border-[#CEF431] scale-105 shadow-xs"
-                    : "bg-white dark:bg-[#252321] border-transparent hover:border-[#E8E5DF] dark:hover:border-[#2A2724]"
+                    ? "bg-[var(--pastel-mint)] text-[#141210]"
+                    : "bg-white dark:bg-[#1B1A18] text-[#1B1917] dark:text-[#F4EFE6] hover:bg-[#EFECE6] dark:hover:bg-white/10"
                 )}
                 title={presetIcon}
               >
-                <CategoryIcon name={presetIcon} className="size-4 text-[#161514] dark:text-[#FAF8F5]" />
+                <CategoryIcon name={presetIcon} className="size-4" />
               </button>
             ))}
           </div>
@@ -225,10 +229,10 @@ export function CategoryFormModal({
 
         {/* Color Palette Picker */}
         <div className="space-y-1.5">
-          <label className="text-[10px] font-black uppercase tracking-wider text-[#161514] dark:text-[#FAF8F5]">
-            Theme Color
-          </label>
-          <div className="flex items-center gap-2 overflow-x-auto no-scrollbar py-1">
+          <span className="text-[12px] font-medium text-[#57524C] dark:text-[#B3ACA2] px-1 block">
+            Color
+          </span>
+          <div className="flex items-center gap-2 overflow-x-auto no-scrollbar py-1 px-1">
             {PRESET_COLORS.map((c) => (
               <button
                 key={c.value}
@@ -238,9 +242,10 @@ export function CategoryFormModal({
                   setColor(c.value);
                 }}
                 className={cn(
-                  "w-7 h-7 rounded-full border border-[#161514] dark:border-white/20 shrink-0 transition-all cursor-pointer shadow-xs",
+                  "size-7 rounded-full shrink-0 transition-transform cursor-pointer",
                   c.bg,
-                  color === c.value && "scale-110 ring-2 ring-[#161514] dark:ring-white"
+                  color === c.value &&
+                    "scale-110 ring-2 ring-[#1B1917] dark:ring-[#F4EFE6] ring-offset-2 ring-offset-white dark:ring-offset-[#1B1A18]"
                 )}
                 title={c.label}
               />
@@ -255,19 +260,24 @@ export function CategoryFormModal({
               type="button"
               disabled={isDeleting}
               onClick={handleDelete}
-              className="p-3 rounded-xl bg-rose-100 dark:bg-rose-950/40 hover:bg-rose-200 dark:hover:bg-rose-950/60 text-rose-700 dark:text-rose-300 border border-rose-300 dark:border-rose-800/50 shadow-xs active:translate-y-0.5 transition-all cursor-pointer"
+              className="size-12 rounded-full bg-[var(--pastel-coral)]/25 dark:bg-[var(--pastel-coral)]/15 text-[#9B2C2C] dark:text-[#F2A79A] flex items-center justify-center active:scale-95 transition-transform cursor-pointer shrink-0"
               title="Delete Category"
+              aria-label="Delete Category"
             >
-              <Trash2 className="size-4" />
+              <Trash2 className="size-4.5" />
             </button>
           )}
 
           <button
             type="submit"
             disabled={isSubmitting}
-            className="flex-1 bg-[var(--btn-primary-bg)] hover:bg-[var(--btn-primary-hover)] text-[var(--btn-primary-fg)] font-black text-xs uppercase tracking-wider rounded-xl py-3 border border-[var(--btn-primary-border)] shadow-xs active:translate-y-0.5 cursor-pointer transition-all disabled:opacity-50"
+            className="flex-1 h-12 rounded-full bg-[#1B1917] dark:bg-[#F4EFE6] text-[#FAF7F2] dark:text-[#141210] font-semibold text-[14px] active:scale-[0.98] cursor-pointer transition-transform disabled:opacity-50"
           >
-            {isSubmitting ? "Saving…" : isEditing ? "Save Envelope" : "Create Envelope"}
+            {isSubmitting
+              ? "Saving…"
+              : isEditing
+              ? "Save Envelope"
+              : "Create Envelope"}
           </button>
         </div>
       </form>

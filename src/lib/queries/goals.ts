@@ -460,10 +460,27 @@ export function useWaterLog(date: string) {
     queryFn: async () => {
       if (isGuestMode(user)) {
         const val = localStorage.getItem(`invictus_water_${date}`);
+        let parsed = 0;
+        let goal: number | undefined;
+        if (val) {
+          if (val.trim().startsWith("{")) {
+            try {
+              const obj = JSON.parse(val);
+              parsed = Number(obj?.amount) || 0;
+              if (Number(obj?.waterGoal) > 0) goal = Number(obj.waterGoal);
+            } catch {
+              parsed = 0;
+            }
+          } else {
+            const n = parseInt(val, 10);
+            parsed = Number.isFinite(n) ? n : 0;
+          }
+        }
         return {
           id: date,
           date,
-          amount: val ? parseInt(val) : 0,
+          amount: parsed,
+          ...(goal ? { waterGoal: goal } : {}),
         };
       }
       if (!user) return { id: date, date, amount: 0 };

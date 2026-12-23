@@ -18,11 +18,10 @@ export function HabitsDateStrip({
 }: HabitsDateStripProps) {
   const todayStr = useMemo(() => format(new Date(), "yyyy-MM-dd"), []);
 
-  // Compute 7-day Monday to Sunday window around selectedDate
   const weekDays = useMemo(() => {
     const [y, m, d] = (selectedDate || todayStr).split("-").map(Number);
     const validBase = y && m && d ? new Date(y, m - 1, d) : new Date();
-    const weekStart = startOfWeek(validBase, { weekStartsOn: 1 }); // Monday
+    const weekStart = startOfWeek(validBase, { weekStartsOn: 1 });
 
     return Array.from({ length: 7 }).map((_, i) => {
       const date = addDays(weekStart, i);
@@ -30,8 +29,8 @@ export function HabitsDateStrip({
       return {
         date,
         dateStr,
-        dayLabel: format(date, "EEE"), // Mon, Tue...
-        dayNum: format(date, "d"),     // 19, 20...
+        dayLabel: format(date, "EEE"),
+        dayNum: format(date, "d"),
         isToday: dateStr === todayStr,
         isSelected: dateStr === selectedDate,
       };
@@ -41,8 +40,8 @@ export function HabitsDateStrip({
   return (
     <div
       role="group"
-      aria-label="7-Day Routine Horizon"
-      className={cn("w-full grid grid-cols-7 gap-1 sm:gap-2 select-none", className)}
+      aria-label="This week"
+      className={cn("w-full grid grid-cols-7 gap-1.5 sm:gap-2 select-none", className)}
     >
       {weekDays.map((day) => (
         <button
@@ -50,40 +49,41 @@ export function HabitsDateStrip({
           type="button"
           onClick={() => {
             soundFX.playPop();
-            soundFX.vibrate(12);
+            soundFX.vibrate(8);
             onSelectDate(day.dateStr);
           }}
           className={cn(
-            "relative py-1.5 sm:py-2 px-1 rounded-xl sm:rounded-2xl border transition-all cursor-pointer flex flex-col items-center justify-center min-h-[46px] sm:min-h-[54px]",
+            "relative py-2.5 px-1 rounded-[20px] transition-all duration-150 cursor-pointer flex flex-col items-center justify-center min-h-[58px] active:scale-95",
             day.isSelected
-              ? "bg-[#CEF431] text-[#161514] border-[#161514] shadow-[1.5px_1.5px_0px_0px_#161514] dark:shadow-[1.5px_1.5px_0px_0px_#000000] font-black scale-[1.02] z-10"
+              ? "bg-[var(--ink)] text-[var(--canvas)] font-semibold"
               : day.isToday
-              ? "bg-secondary text-foreground border-[#03D26F] font-black"
-              : "bg-card text-muted-foreground border-border hover:bg-muted font-bold"
+              ? "bg-[var(--surface)] text-[var(--ink)] font-semibold"
+              : "bg-[var(--surface-recessed)]/70 text-[var(--ink-muted)] hover:bg-[var(--surface)] hover:text-[var(--ink)] font-medium"
           )}
-          title={`${day.dayLabel} ${day.dayNum} ${day.isToday ? "(Today)" : ""}`}
+          title={`${day.dayLabel} ${day.dayNum}${day.isToday ? " (Today)" : ""}`}
         >
-          {day.isToday && (
-            <span
-              className={cn(
-                "text-[7px] sm:text-[8px] font-mono font-black uppercase tracking-wider leading-none mb-0.5",
-                day.isSelected ? "text-[#161514]" : "text-[#03D26F]"
-              )}
-            >
-              TODAY
-            </span>
-          )}
-
-          <span className="text-[8px] sm:text-[9.5px] uppercase tracking-wider leading-tight">
-            {day.dayLabel}
+          <span
+            className={cn(
+              "text-[11px] leading-none",
+              day.isSelected ? "opacity-75" : "text-[var(--ink-tertiary)]"
+            )}
+          >
+            {day.dayLabel.slice(0, 3)}
           </span>
-          <span className="text-xs sm:text-sm font-mono font-black mt-0.5 leading-none">
+          <span className="text-[16px] font-mono font-semibold mt-1 leading-none tabular-nums">
             {day.dayNum}
           </span>
-
-          {day.isToday && !day.isSelected && (
-            <span className="size-1 rounded-full mt-0.5 bg-[#03D26F]" />
-          )}
+          <span
+            aria-hidden="true"
+            className={cn(
+              "size-1.5 rounded-full mt-1 transition-opacity",
+              day.isToday
+                ? day.isSelected
+                  ? "bg-[#E85A34] opacity-100"
+                  : "bg-[#E85A34] opacity-100"
+                : "opacity-0"
+            )}
+          />
         </button>
       ))}
     </div>

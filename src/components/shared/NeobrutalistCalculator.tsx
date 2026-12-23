@@ -265,8 +265,8 @@ export function NeobrutalistCalculator({
               setIsOpen((prev) => !prev);
             }}
             className={cn(
-              "h-12 w-12 sm:h-14 sm:w-14 rounded-2xl bg-[#CEF431] text-[#161514] border-2.5 border-[#161514] dark:border-[#383531] shadow-[3.5px_3.5px_0px_0px_#161514] dark:shadow-[3.5px_3.5px_0px_0px_#000000] hover:-translate-x-0.5 hover:-translate-y-0.5 active:translate-x-0.5 active:translate-y-0.5 transition-all flex items-center justify-center cursor-pointer group",
-              isOpen && "bg-[#161514] dark:bg-[#FAF8F5] text-[#CEF431] dark:text-[#161514]"
+              "h-12 w-12 sm:h-14 sm:w-14 rounded-2xl bg-[var(--pastel-mint)] text-[#161514] border-2.5 border-[#161514] dark:border-[#383531] shadow-xs dark:shadow-xs hover:-translate-x-0.5 hover:-translate-y-0.5 active:translate-x-0.5 active:translate-y-0.5 transition-all flex items-center justify-center cursor-pointer group",
+              isOpen && "bg-[#161514] dark:bg-[#FAF8F5] text-[var(--pastel-mint)] dark:text-[#161514]"
             )}
             title="Ledger Calculator (Numpad / 🧮)"
           >
@@ -290,7 +290,7 @@ export function NeobrutalistCalculator({
 
           <div
             ref={containerRef}
-            className="fixed bottom-34 left-3.5 sm:bottom-22 sm:left-6 z-50 w-[310px] sm:w-[336px] rounded-3xl bg-[#FAF8F5] dark:bg-[#1C1A18] border-3 border-[#161514] dark:border-[#383531] shadow-[6px_6px_0px_0px_#161514] dark:shadow-[6px_6px_0px_0px_#000000] p-4 space-y-3 animate-in fade-in zoom-in-95 duration-150 select-none text-[#161514] dark:text-[#FAF8F5]"
+            className="fixed bottom-34 left-3.5 sm:bottom-22 sm:left-6 z-50 w-[310px] sm:w-[336px] rounded-3xl bg-[#FAF8F5] dark:bg-[#1C1A18] border-3 border-[#161514] dark:border-[#383531] shadow-xs dark:shadow-xs p-4 space-y-3 animate-in fade-in zoom-in-95 duration-150 select-none text-[#161514] dark:text-[#FAF8F5]"
           >
             {/* Header Strip */}
             <div className="flex items-center justify-between pb-1.5 border-b-2 border-[#161514]/15 dark:border-[#383531]">
@@ -299,7 +299,7 @@ export function NeobrutalistCalculator({
                 <span className="font-heading font-black text-xs uppercase tracking-wider text-[#161514] dark:text-[#FAF8F5]">
                   Ledger Calc
                 </span>
-                <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-[#CEF431] text-[#161514] font-bold">
+                <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-[var(--pastel-mint)] text-[#161514] font-bold">
                   2+2+2
                 </span>
               </div>
@@ -330,7 +330,7 @@ export function NeobrutalistCalculator({
                   className={cn(
                     "p-1.5 rounded-xl border-1.5 border-[#161514] dark:border-[#383531] text-[10px] font-black transition-all cursor-pointer flex items-center gap-1",
                     showHistory
-                      ? "bg-[#CEF431] text-[#161514]"
+                      ? "bg-[var(--pastel-mint)] text-[#161514]"
                       : "bg-white dark:bg-[#252321] text-[#161514]/70 dark:text-[#FAF8F5]/70 hover:bg-[#FAF8F5] dark:hover:bg-[#2F2C29]"
                   )}
                   title="Calculation Tape"
@@ -386,7 +386,7 @@ export function NeobrutalistCalculator({
                       <div
                         key={h.id}
                         onClick={() => handleRecallHistoryItem(h)}
-                        className="p-2.5 rounded-xl bg-white dark:bg-[#252321] border-1.5 border-[#161514] dark:border-[#383531] shadow-[1.5px_1.5px_0px_0px_#161514] dark:shadow-[1.5px_1.5px_0px_0px_#000000] hover:bg-[#CEF431]/20 dark:hover:bg-[#CEF431]/10 cursor-pointer transition-colors space-y-1 group"
+                        className="p-2.5 rounded-xl bg-white dark:bg-[#252321] border-1.5 border-[#161514] dark:border-[#383531] shadow-xs dark:shadow-xs hover:bg-[var(--pastel-mint)]/20 dark:hover:bg-[var(--pastel-mint)]/10 cursor-pointer transition-colors space-y-1 group"
                       >
                         <div className="flex justify-between text-[10px] text-[#161514]/60 dark:text-[#FAF8F5]/60 font-mono">
                           <span className="truncate max-w-[180px]">{h.expression}</span>
@@ -416,7 +416,7 @@ export function NeobrutalistCalculator({
             ) : (
               <>
                 {/* Monospace Digital Display Console */}
-                <div className="p-3 rounded-2xl bg-white dark:bg-[#121110] border-2.5 border-[#161514] dark:border-[#383531] shadow-[2px_2px_0px_0px_#161514] dark:shadow-[2px_2px_0px_0px_#000000] text-right relative space-y-1">
+                <div className="p-3 rounded-2xl bg-white dark:bg-[#121110] border-2.5 border-[#161514] dark:border-[#383531] shadow-xs dark:shadow-xs text-right relative space-y-1">
                   {/* Expression Tape Breadcrumb & Live Subtotal Pill */}
                   <div className="flex items-center justify-between gap-2 h-4.5">
                     {liveSubtotal ? (
@@ -463,7 +463,7 @@ export function NeobrutalistCalculator({
                   <button
                     type="button"
                     onClick={() => handleFinTechQuick("half")}
-                    className="h-6.5 rounded-lg bg-[#FAF8F5] dark:bg-[#252321] hover:bg-[#CEF431] dark:hover:bg-[#CEF431] hover:text-[#161514] text-[#161514] dark:text-[#FAF8F5] font-mono font-bold text-[10px] border border-[#161514] dark:border-[#383531] shadow-[1px_1px_0px_0px_#161514] dark:shadow-[1px_1px_0px_0px_#000000] active:translate-x-0.5 active:translate-y-0.5 cursor-pointer transition-all"
+                    className="h-6.5 rounded-lg bg-[#FAF8F5] dark:bg-[#252321] hover:bg-[var(--pastel-mint)] dark:hover:bg-[var(--pastel-mint)] hover:text-[#161514] text-[#161514] dark:text-[#FAF8F5] font-mono font-bold text-[10px] border border-[#161514] dark:border-[#383531] shadow-xs dark:shadow-xs active:translate-x-0.5 active:translate-y-0.5 cursor-pointer transition-all"
                     title="Split 50/50 (Divide by 2)"
                   >
                     ½ Split
@@ -471,7 +471,7 @@ export function NeobrutalistCalculator({
                   <button
                     type="button"
                     onClick={() => handleFinTechQuick("third")}
-                    className="h-6.5 rounded-lg bg-[#FAF8F5] dark:bg-[#252321] hover:bg-[#CEF431] dark:hover:bg-[#CEF431] hover:text-[#161514] text-[#161514] dark:text-[#FAF8F5] font-mono font-bold text-[10px] border border-[#161514] dark:border-[#383531] shadow-[1px_1px_0px_0px_#161514] dark:shadow-[1px_1px_0px_0px_#000000] active:translate-x-0.5 active:translate-y-0.5 cursor-pointer transition-all"
+                    className="h-6.5 rounded-lg bg-[#FAF8F5] dark:bg-[#252321] hover:bg-[var(--pastel-mint)] dark:hover:bg-[var(--pastel-mint)] hover:text-[#161514] text-[#161514] dark:text-[#FAF8F5] font-mono font-bold text-[10px] border border-[#161514] dark:border-[#383531] shadow-xs dark:shadow-xs active:translate-x-0.5 active:translate-y-0.5 cursor-pointer transition-all"
                     title="Split 3-way (Divide by 3)"
                   >
                     ⅓ Split
@@ -479,7 +479,7 @@ export function NeobrutalistCalculator({
                   <button
                     type="button"
                     onClick={() => handleFinTechQuick("tip18")}
-                    className="h-6.5 rounded-lg bg-[#FAF8F5] dark:bg-[#252321] hover:bg-[#CEF431] dark:hover:bg-[#CEF431] hover:text-[#161514] text-[#161514] dark:text-[#FAF8F5] font-mono font-bold text-[10px] border border-[#161514] dark:border-[#383531] shadow-[1px_1px_0px_0px_#161514] dark:shadow-[1px_1px_0px_0px_#000000] active:translate-x-0.5 active:translate-y-0.5 cursor-pointer transition-all"
+                    className="h-6.5 rounded-lg bg-[#FAF8F5] dark:bg-[#252321] hover:bg-[var(--pastel-mint)] dark:hover:bg-[var(--pastel-mint)] hover:text-[#161514] text-[#161514] dark:text-[#FAF8F5] font-mono font-bold text-[10px] border border-[#161514] dark:border-[#383531] shadow-xs dark:shadow-xs active:translate-x-0.5 active:translate-y-0.5 cursor-pointer transition-all"
                     title="+18% Tip or GST"
                   >
                     +18%
@@ -487,7 +487,7 @@ export function NeobrutalistCalculator({
                   <button
                     type="button"
                     onClick={() => handleFinTechQuick("round")}
-                    className="h-6.5 rounded-lg bg-[#FAF8F5] dark:bg-[#252321] hover:bg-[#CEF431] dark:hover:bg-[#CEF431] hover:text-[#161514] text-[#161514] dark:text-[#FAF8F5] font-mono font-bold text-[10px] border border-[#161514] dark:border-[#383531] shadow-[1px_1px_0px_0px_#161514] dark:shadow-[1px_1px_0px_0px_#000000] active:translate-x-0.5 active:translate-y-0.5 cursor-pointer transition-all"
+                    className="h-6.5 rounded-lg bg-[#FAF8F5] dark:bg-[#252321] hover:bg-[var(--pastel-mint)] dark:hover:bg-[var(--pastel-mint)] hover:text-[#161514] text-[#161514] dark:text-[#FAF8F5] font-mono font-bold text-[10px] border border-[#161514] dark:border-[#383531] shadow-xs dark:shadow-xs active:translate-x-0.5 active:translate-y-0.5 cursor-pointer transition-all"
                     title="Round to nearest integer"
                   >
                     Round
@@ -500,7 +500,7 @@ export function NeobrutalistCalculator({
                   <button
                     type="button"
                     onClick={handleClear}
-                    className="h-10 rounded-xl bg-rose-100 dark:bg-rose-950/40 hover:bg-rose-200 dark:hover:bg-rose-900/50 text-rose-950 dark:text-rose-200 font-black text-xs border-2 border-[#161514] dark:border-[#383531] shadow-[1.5px_1.5px_0px_0px_#161514] dark:shadow-[1.5px_1.5px_0px_0px_#000000] active:translate-x-0.5 active:translate-y-0.5 cursor-pointer transition-all"
+                    className="h-10 rounded-xl bg-rose-100 dark:bg-rose-950/40 hover:bg-rose-200 dark:hover:bg-rose-900/50 text-rose-950 dark:text-rose-200 font-black text-xs border border-[#ECE7DF] dark:border-white/10 shadow-xs dark:shadow-xs active:translate-x-0.5 active:translate-y-0.5 cursor-pointer transition-all"
                     title={isAllClear ? "All Clear (Reset)" : "Clear Entry"}
                   >
                     {clearLabel}
@@ -508,7 +508,7 @@ export function NeobrutalistCalculator({
                   <button
                     type="button"
                     onClick={handleBackspace}
-                    className="h-10 rounded-xl bg-white dark:bg-[#252321] hover:bg-[#F5F2EB] dark:hover:bg-[#2F2C29] text-[#161514] dark:text-[#FAF8F5] font-black text-xs border-2 border-[#161514] dark:border-[#383531] shadow-[1.5px_1.5px_0px_0px_#161514] dark:shadow-[1.5px_1.5px_0px_0px_#000000] active:translate-x-0.5 active:translate-y-0.5 cursor-pointer transition-all flex items-center justify-center"
+                    className="h-10 rounded-xl bg-white dark:bg-[#252321] hover:bg-[#F5F2EB] dark:hover:bg-[#2F2C29] text-[#161514] dark:text-[#FAF8F5] font-black text-xs border border-[#ECE7DF] dark:border-white/10 shadow-xs dark:shadow-xs active:translate-x-0.5 active:translate-y-0.5 cursor-pointer transition-all flex items-center justify-center"
                     title="Backspace"
                   >
                     ⌫
@@ -516,14 +516,14 @@ export function NeobrutalistCalculator({
                   <button
                     type="button"
                     onClick={handlePercentage}
-                    className="h-10 rounded-xl bg-white dark:bg-[#252321] hover:bg-[#F5F2EB] dark:hover:bg-[#2F2C29] text-[#161514] dark:text-[#FAF8F5] font-black text-xs border-2 border-[#161514] dark:border-[#383531] shadow-[1.5px_1.5px_0px_0px_#161514] dark:shadow-[1.5px_1.5px_0px_0px_#000000] active:translate-x-0.5 active:translate-y-0.5 cursor-pointer transition-all"
+                    className="h-10 rounded-xl bg-white dark:bg-[#252321] hover:bg-[#F5F2EB] dark:hover:bg-[#2F2C29] text-[#161514] dark:text-[#FAF8F5] font-black text-xs border border-[#ECE7DF] dark:border-white/10 shadow-xs dark:shadow-xs active:translate-x-0.5 active:translate-y-0.5 cursor-pointer transition-all"
                   >
                     %
                   </button>
                   <button
                     type="button"
                     onClick={() => handleOp("÷")}
-                    className="h-10 rounded-xl bg-[#FDE047] dark:bg-[#EAB308]/90 hover:bg-[#FACC15] text-[#161514] font-black text-sm border-2 border-[#161514] dark:border-[#383531] shadow-[1.5px_1.5px_0px_0px_#161514] dark:shadow-[1.5px_1.5px_0px_0px_#000000] active:translate-x-0.5 active:translate-y-0.5 cursor-pointer transition-all"
+                    className="h-10 rounded-xl bg-[#FDE047] dark:bg-[#EAB308]/90 hover:bg-[#FACC15] text-[#161514] font-black text-sm border border-[#ECE7DF] dark:border-white/10 shadow-xs dark:shadow-xs active:translate-x-0.5 active:translate-y-0.5 cursor-pointer transition-all"
                   >
                     ÷
                   </button>
@@ -532,28 +532,28 @@ export function NeobrutalistCalculator({
                   <button
                     type="button"
                     onClick={() => handleNum("7")}
-                    className="h-10 rounded-xl bg-white dark:bg-[#252321] hover:bg-[#F5F2EB] dark:hover:bg-[#2F2C29] text-[#161514] dark:text-[#FAF8F5] font-black text-sm border-2 border-[#161514] dark:border-[#383531] shadow-[1.5px_1.5px_0px_0px_#161514] dark:shadow-[1.5px_1.5px_0px_0px_#000000] active:translate-x-0.5 active:translate-y-0.5 cursor-pointer transition-all font-mono"
+                    className="h-10 rounded-xl bg-white dark:bg-[#252321] hover:bg-[#F5F2EB] dark:hover:bg-[#2F2C29] text-[#161514] dark:text-[#FAF8F5] font-black text-sm border border-[#ECE7DF] dark:border-white/10 shadow-xs dark:shadow-xs active:translate-x-0.5 active:translate-y-0.5 cursor-pointer transition-all font-mono"
                   >
                     7
                   </button>
                   <button
                     type="button"
                     onClick={() => handleNum("8")}
-                    className="h-10 rounded-xl bg-white dark:bg-[#252321] hover:bg-[#F5F2EB] dark:hover:bg-[#2F2C29] text-[#161514] dark:text-[#FAF8F5] font-black text-sm border-2 border-[#161514] dark:border-[#383531] shadow-[1.5px_1.5px_0px_0px_#161514] dark:shadow-[1.5px_1.5px_0px_0px_#000000] active:translate-x-0.5 active:translate-y-0.5 cursor-pointer transition-all font-mono"
+                    className="h-10 rounded-xl bg-white dark:bg-[#252321] hover:bg-[#F5F2EB] dark:hover:bg-[#2F2C29] text-[#161514] dark:text-[#FAF8F5] font-black text-sm border border-[#ECE7DF] dark:border-white/10 shadow-xs dark:shadow-xs active:translate-x-0.5 active:translate-y-0.5 cursor-pointer transition-all font-mono"
                   >
                     8
                   </button>
                   <button
                     type="button"
                     onClick={() => handleNum("9")}
-                    className="h-10 rounded-xl bg-white dark:bg-[#252321] hover:bg-[#F5F2EB] dark:hover:bg-[#2F2C29] text-[#161514] dark:text-[#FAF8F5] font-black text-sm border-2 border-[#161514] dark:border-[#383531] shadow-[1.5px_1.5px_0px_0px_#161514] dark:shadow-[1.5px_1.5px_0px_0px_#000000] active:translate-x-0.5 active:translate-y-0.5 cursor-pointer transition-all font-mono"
+                    className="h-10 rounded-xl bg-white dark:bg-[#252321] hover:bg-[#F5F2EB] dark:hover:bg-[#2F2C29] text-[#161514] dark:text-[#FAF8F5] font-black text-sm border border-[#ECE7DF] dark:border-white/10 shadow-xs dark:shadow-xs active:translate-x-0.5 active:translate-y-0.5 cursor-pointer transition-all font-mono"
                   >
                     9
                   </button>
                   <button
                     type="button"
                     onClick={() => handleOp("×")}
-                    className="h-10 rounded-xl bg-[#FDE047] dark:bg-[#EAB308]/90 hover:bg-[#FACC15] text-[#161514] font-black text-sm border-2 border-[#161514] dark:border-[#383531] shadow-[1.5px_1.5px_0px_0px_#161514] dark:shadow-[1.5px_1.5px_0px_0px_#000000] active:translate-x-0.5 active:translate-y-0.5 cursor-pointer transition-all"
+                    className="h-10 rounded-xl bg-[#FDE047] dark:bg-[#EAB308]/90 hover:bg-[#FACC15] text-[#161514] font-black text-sm border border-[#ECE7DF] dark:border-white/10 shadow-xs dark:shadow-xs active:translate-x-0.5 active:translate-y-0.5 cursor-pointer transition-all"
                   >
                     ×
                   </button>
@@ -562,28 +562,28 @@ export function NeobrutalistCalculator({
                   <button
                     type="button"
                     onClick={() => handleNum("4")}
-                    className="h-10 rounded-xl bg-white dark:bg-[#252321] hover:bg-[#F5F2EB] dark:hover:bg-[#2F2C29] text-[#161514] dark:text-[#FAF8F5] font-black text-sm border-2 border-[#161514] dark:border-[#383531] shadow-[1.5px_1.5px_0px_0px_#161514] dark:shadow-[1.5px_1.5px_0px_0px_#000000] active:translate-x-0.5 active:translate-y-0.5 cursor-pointer transition-all font-mono"
+                    className="h-10 rounded-xl bg-white dark:bg-[#252321] hover:bg-[#F5F2EB] dark:hover:bg-[#2F2C29] text-[#161514] dark:text-[#FAF8F5] font-black text-sm border border-[#ECE7DF] dark:border-white/10 shadow-xs dark:shadow-xs active:translate-x-0.5 active:translate-y-0.5 cursor-pointer transition-all font-mono"
                   >
                     4
                   </button>
                   <button
                     type="button"
                     onClick={() => handleNum("5")}
-                    className="h-10 rounded-xl bg-white dark:bg-[#252321] hover:bg-[#F5F2EB] dark:hover:bg-[#2F2C29] text-[#161514] dark:text-[#FAF8F5] font-black text-sm border-2 border-[#161514] dark:border-[#383531] shadow-[1.5px_1.5px_0px_0px_#161514] dark:shadow-[1.5px_1.5px_0px_0px_#000000] active:translate-x-0.5 active:translate-y-0.5 cursor-pointer transition-all font-mono"
+                    className="h-10 rounded-xl bg-white dark:bg-[#252321] hover:bg-[#F5F2EB] dark:hover:bg-[#2F2C29] text-[#161514] dark:text-[#FAF8F5] font-black text-sm border border-[#ECE7DF] dark:border-white/10 shadow-xs dark:shadow-xs active:translate-x-0.5 active:translate-y-0.5 cursor-pointer transition-all font-mono"
                   >
                     5
                   </button>
                   <button
                     type="button"
                     onClick={() => handleNum("6")}
-                    className="h-10 rounded-xl bg-white dark:bg-[#252321] hover:bg-[#F5F2EB] dark:hover:bg-[#2F2C29] text-[#161514] dark:text-[#FAF8F5] font-black text-sm border-2 border-[#161514] dark:border-[#383531] shadow-[1.5px_1.5px_0px_0px_#161514] dark:shadow-[1.5px_1.5px_0px_0px_#000000] active:translate-x-0.5 active:translate-y-0.5 cursor-pointer transition-all font-mono"
+                    className="h-10 rounded-xl bg-white dark:bg-[#252321] hover:bg-[#F5F2EB] dark:hover:bg-[#2F2C29] text-[#161514] dark:text-[#FAF8F5] font-black text-sm border border-[#ECE7DF] dark:border-white/10 shadow-xs dark:shadow-xs active:translate-x-0.5 active:translate-y-0.5 cursor-pointer transition-all font-mono"
                   >
                     6
                   </button>
                   <button
                     type="button"
                     onClick={() => handleOp("−")}
-                    className="h-10 rounded-xl bg-[#FDE047] dark:bg-[#EAB308]/90 hover:bg-[#FACC15] text-[#161514] font-black text-sm border-2 border-[#161514] dark:border-[#383531] shadow-[1.5px_1.5px_0px_0px_#161514] dark:shadow-[1.5px_1.5px_0px_0px_#000000] active:translate-x-0.5 active:translate-y-0.5 cursor-pointer transition-all"
+                    className="h-10 rounded-xl bg-[#FDE047] dark:bg-[#EAB308]/90 hover:bg-[#FACC15] text-[#161514] font-black text-sm border border-[#ECE7DF] dark:border-white/10 shadow-xs dark:shadow-xs active:translate-x-0.5 active:translate-y-0.5 cursor-pointer transition-all"
                   >
                     −
                   </button>
@@ -592,28 +592,28 @@ export function NeobrutalistCalculator({
                   <button
                     type="button"
                     onClick={() => handleNum("1")}
-                    className="h-10 rounded-xl bg-white dark:bg-[#252321] hover:bg-[#F5F2EB] dark:hover:bg-[#2F2C29] text-[#161514] dark:text-[#FAF8F5] font-black text-sm border-2 border-[#161514] dark:border-[#383531] shadow-[1.5px_1.5px_0px_0px_#161514] dark:shadow-[1.5px_1.5px_0px_0px_#000000] active:translate-x-0.5 active:translate-y-0.5 cursor-pointer transition-all font-mono"
+                    className="h-10 rounded-xl bg-white dark:bg-[#252321] hover:bg-[#F5F2EB] dark:hover:bg-[#2F2C29] text-[#161514] dark:text-[#FAF8F5] font-black text-sm border border-[#ECE7DF] dark:border-white/10 shadow-xs dark:shadow-xs active:translate-x-0.5 active:translate-y-0.5 cursor-pointer transition-all font-mono"
                   >
                     1
                   </button>
                   <button
                     type="button"
                     onClick={() => handleNum("2")}
-                    className="h-10 rounded-xl bg-white dark:bg-[#252321] hover:bg-[#F5F2EB] dark:hover:bg-[#2F2C29] text-[#161514] dark:text-[#FAF8F5] font-black text-sm border-2 border-[#161514] dark:border-[#383531] shadow-[1.5px_1.5px_0px_0px_#161514] dark:shadow-[1.5px_1.5px_0px_0px_#000000] active:translate-x-0.5 active:translate-y-0.5 cursor-pointer transition-all font-mono"
+                    className="h-10 rounded-xl bg-white dark:bg-[#252321] hover:bg-[#F5F2EB] dark:hover:bg-[#2F2C29] text-[#161514] dark:text-[#FAF8F5] font-black text-sm border border-[#ECE7DF] dark:border-white/10 shadow-xs dark:shadow-xs active:translate-x-0.5 active:translate-y-0.5 cursor-pointer transition-all font-mono"
                   >
                     2
                   </button>
                   <button
                     type="button"
                     onClick={() => handleNum("3")}
-                    className="h-10 rounded-xl bg-white dark:bg-[#252321] hover:bg-[#F5F2EB] dark:hover:bg-[#2F2C29] text-[#161514] dark:text-[#FAF8F5] font-black text-sm border-2 border-[#161514] dark:border-[#383531] shadow-[1.5px_1.5px_0px_0px_#161514] dark:shadow-[1.5px_1.5px_0px_0px_#000000] active:translate-x-0.5 active:translate-y-0.5 cursor-pointer transition-all font-mono"
+                    className="h-10 rounded-xl bg-white dark:bg-[#252321] hover:bg-[#F5F2EB] dark:hover:bg-[#2F2C29] text-[#161514] dark:text-[#FAF8F5] font-black text-sm border border-[#ECE7DF] dark:border-white/10 shadow-xs dark:shadow-xs active:translate-x-0.5 active:translate-y-0.5 cursor-pointer transition-all font-mono"
                   >
                     3
                   </button>
                   <button
                     type="button"
                     onClick={() => handleOp("+")}
-                    className="h-10 rounded-xl bg-[#FDE047] dark:bg-[#EAB308]/90 hover:bg-[#FACC15] text-[#161514] font-black text-sm border-2 border-[#161514] dark:border-[#383531] shadow-[1.5px_1.5px_0px_0px_#161514] dark:shadow-[1.5px_1.5px_0px_0px_#000000] active:translate-x-0.5 active:translate-y-0.5 cursor-pointer transition-all"
+                    className="h-10 rounded-xl bg-[#FDE047] dark:bg-[#EAB308]/90 hover:bg-[#FACC15] text-[#161514] font-black text-sm border border-[#ECE7DF] dark:border-white/10 shadow-xs dark:shadow-xs active:translate-x-0.5 active:translate-y-0.5 cursor-pointer transition-all"
                   >
                     +
                   </button>
@@ -622,28 +622,28 @@ export function NeobrutalistCalculator({
                   <button
                     type="button"
                     onClick={handleToggleSign}
-                    className="h-10 rounded-xl bg-white dark:bg-[#252321] hover:bg-[#F5F2EB] dark:hover:bg-[#2F2C29] text-[#161514] dark:text-[#FAF8F5] font-black text-xs border-2 border-[#161514] dark:border-[#383531] shadow-[1.5px_1.5px_0px_0px_#161514] dark:shadow-[1.5px_1.5px_0px_0px_#000000] active:translate-x-0.5 active:translate-y-0.5 cursor-pointer transition-all font-mono"
+                    className="h-10 rounded-xl bg-white dark:bg-[#252321] hover:bg-[#F5F2EB] dark:hover:bg-[#2F2C29] text-[#161514] dark:text-[#FAF8F5] font-black text-xs border border-[#ECE7DF] dark:border-white/10 shadow-xs dark:shadow-xs active:translate-x-0.5 active:translate-y-0.5 cursor-pointer transition-all font-mono"
                   >
                     ±
                   </button>
                   <button
                     type="button"
                     onClick={() => handleNum("0")}
-                    className="h-10 rounded-xl bg-white dark:bg-[#252321] hover:bg-[#F5F2EB] dark:hover:bg-[#2F2C29] text-[#161514] dark:text-[#FAF8F5] font-black text-sm border-2 border-[#161514] dark:border-[#383531] shadow-[1.5px_1.5px_0px_0px_#161514] dark:shadow-[1.5px_1.5px_0px_0px_#000000] active:translate-x-0.5 active:translate-y-0.5 cursor-pointer transition-all font-mono"
+                    className="h-10 rounded-xl bg-white dark:bg-[#252321] hover:bg-[#F5F2EB] dark:hover:bg-[#2F2C29] text-[#161514] dark:text-[#FAF8F5] font-black text-sm border border-[#ECE7DF] dark:border-white/10 shadow-xs dark:shadow-xs active:translate-x-0.5 active:translate-y-0.5 cursor-pointer transition-all font-mono"
                   >
                     0
                   </button>
                   <button
                     type="button"
                     onClick={() => handleNum(".")}
-                    className="h-10 rounded-xl bg-white dark:bg-[#252321] hover:bg-[#F5F2EB] dark:hover:bg-[#2F2C29] text-[#161514] dark:text-[#FAF8F5] font-black text-sm border-2 border-[#161514] dark:border-[#383531] shadow-[1.5px_1.5px_0px_0px_#161514] dark:shadow-[1.5px_1.5px_0px_0px_#000000] active:translate-x-0.5 active:translate-y-0.5 cursor-pointer transition-all font-mono"
+                    className="h-10 rounded-xl bg-white dark:bg-[#252321] hover:bg-[#F5F2EB] dark:hover:bg-[#2F2C29] text-[#161514] dark:text-[#FAF8F5] font-black text-sm border border-[#ECE7DF] dark:border-white/10 shadow-xs dark:shadow-xs active:translate-x-0.5 active:translate-y-0.5 cursor-pointer transition-all font-mono"
                   >
                     .
                   </button>
                   <button
                     type="button"
                     onClick={handleEquals}
-                    className="h-10 rounded-xl bg-[#03D26F] hover:bg-emerald-400 text-white font-black text-base border-2 border-[#161514] dark:border-[#383531] shadow-[1.5px_1.5px_0px_0px_#161514] dark:shadow-[1.5px_1.5px_0px_0px_#000000] active:translate-x-0.5 active:translate-y-0.5 cursor-pointer transition-all"
+                    className="h-10 rounded-xl bg-[#03D26F] hover:bg-emerald-400 text-white font-black text-base border border-[#ECE7DF] dark:border-white/10 shadow-xs dark:shadow-xs active:translate-x-0.5 active:translate-y-0.5 cursor-pointer transition-all"
                   >
                     =
                   </button>

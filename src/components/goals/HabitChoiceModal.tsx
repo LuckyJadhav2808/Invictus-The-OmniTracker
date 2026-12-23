@@ -574,14 +574,14 @@ export function HabitChoiceModal({
                 soundFX.vibrate(15);
                 setView("presets");
               }}
-              className="w-full text-left bg-[#ECFDF5] dark:bg-emerald-950/20 hover:bg-[#D1FAE5] dark:hover:bg-emerald-950/30 rounded-2xl p-4 sm:p-5 border border-emerald-200 dark:border-emerald-800/40 shadow-xs hover:-translate-y-0.5 cursor-pointer transition-[transform,background-color] flex flex-col justify-between group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#161514] dark:focus-visible:ring-[#CEF431]"
+              className="w-full text-left bg-[#ECFDF5] dark:bg-emerald-950/20 hover:bg-[#D1FAE5] dark:hover:bg-emerald-950/30 rounded-2xl p-4 sm:p-5 border border-emerald-200 dark:border-emerald-800/40 shadow-xs hover:-translate-y-0.5 cursor-pointer transition-[transform,background-color] flex flex-col justify-between group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#161514] dark:focus-visible:ring-[var(--pastel-gold)]"
             >
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
                   <div className="size-10 rounded-xl bg-[#03D26F] dark:bg-[#03D26F]/20 border border-[#03D26F]/40 flex items-center justify-center text-[#161514] dark:text-[#03D26F]">
                     <Sparkles className="size-5 stroke-[2.5]" />
                   </div>
-                  <span className="bg-[#161514] dark:bg-[#FAF8F5] text-[#CEF431] dark:text-[#161514] text-[9.5px] font-mono font-black px-2 py-0.5 rounded-full">
+                  <span className="bg-[#161514] dark:bg-[#FAF8F5] text-[var(--pastel-gold)] dark:text-[#161514] text-[9.5px] font-mono font-black px-2 py-0.5 rounded-full">
                     50+ PRESETS
                   </span>
                 </div>
@@ -605,7 +605,7 @@ export function HabitChoiceModal({
                 soundFX.vibrate(15);
                 setView("custom");
               }}
-              className="w-full text-left bg-[#FFF9EA] dark:bg-amber-950/20 hover:bg-[#FEF08A]/40 dark:hover:bg-amber-950/30 rounded-2xl p-4 sm:p-5 border border-amber-200 dark:border-amber-800/40 shadow-xs hover:-translate-y-0.5 cursor-pointer transition-[transform,background-color] flex flex-col justify-between group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#161514] dark:focus-visible:ring-[#CEF431]"
+              className="w-full text-left bg-[#FFF9EA] dark:bg-amber-950/20 hover:bg-[#FEF08A]/40 dark:hover:bg-amber-950/30 rounded-2xl p-4 sm:p-5 border border-amber-200 dark:border-amber-800/40 shadow-xs hover:-translate-y-0.5 cursor-pointer transition-[transform,background-color] flex flex-col justify-between group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#161514] dark:focus-visible:ring-[var(--pastel-gold)]"
             >
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
@@ -636,7 +636,7 @@ export function HabitChoiceModal({
                 soundFX.vibrate(15);
                 setView("packs");
               }}
-              className="w-full text-left bg-[#FAF5FF] dark:bg-purple-950/20 hover:bg-[#F3E8FF]/40 dark:hover:bg-purple-950/30 rounded-2xl p-4 sm:p-5 border border-purple-200 dark:border-purple-800/40 shadow-xs hover:-translate-y-0.5 cursor-pointer transition-[transform,background-color] flex flex-col justify-between group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#161514] dark:focus-visible:ring-[#CEF431]"
+              className="w-full text-left bg-[#FAF5FF] dark:bg-purple-950/20 hover:bg-[#F3E8FF]/40 dark:hover:bg-purple-950/30 rounded-2xl p-4 sm:p-5 border border-purple-200 dark:border-purple-800/40 shadow-xs hover:-translate-y-0.5 cursor-pointer transition-[transform,background-color] flex flex-col justify-between group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#161514] dark:focus-visible:ring-[var(--pastel-gold)]"
             >
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
@@ -713,7 +713,7 @@ export function HabitChoiceModal({
                 placeholder="Search habits (e.g. water, sunlight, steps, code, sleep)..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full bg-[#FAF8F5] dark:bg-[#1C1A18] border border-[#E8E5DF] dark:border-[#2A2724] rounded-xl pl-10 pr-9 py-2.5 text-xs font-medium text-[#161514] dark:text-[#FAF8F5] placeholder:text-[#161514]/40 dark:placeholder:text-[#FAF8F5]/40 outline-none focus-visible:ring-2 focus-visible:ring-[#161514] dark:focus-visible:ring-[#CEF431] focus:border-[#161514] dark:focus:border-[#FAF8F5] shadow-xs"
+                className="w-full bg-[#FAF8F5] dark:bg-[#1C1A18] border border-[#E8E5DF] dark:border-[#2A2724] rounded-xl pl-10 pr-9 py-2.5 text-xs font-medium text-[#161514] dark:text-[#FAF8F5] placeholder:text-[#161514]/40 dark:placeholder:text-[#FAF8F5]/40 outline-none focus-visible:ring-2 focus-visible:ring-[#161514] dark:focus-visible:ring-[var(--pastel-gold)] focus:border-[#161514] dark:focus:border-[#FAF8F5] shadow-xs"
               />
               {searchQuery && (
                 <button
@@ -739,7 +739,7 @@ export function HabitChoiceModal({
                   className={cn(
                     "text-[10px] font-heading font-black px-2.5 py-1 rounded-lg border whitespace-nowrap transition-all cursor-pointer",
                     selectedCategory === cat
-                      ? "bg-[#161514] dark:bg-[#FAF8F5] text-[#CEF431] dark:text-[#161514] border-[#161514] dark:border-[#FAF8F5] shadow-xs"
+                      ? "bg-[#161514] dark:bg-[#FAF8F5] text-[var(--pastel-gold)] dark:text-[#161514] border-[#161514] dark:border-[#FAF8F5] shadow-xs"
                       : "bg-white dark:bg-[#1C1A18] text-[#161514]/70 dark:text-[#A8A29E] border-[#E8E5DF] dark:border-[#2A2724] hover:bg-[#FAF8F5] dark:hover:bg-[#252321]"
                   )}
                 >
@@ -790,7 +790,7 @@ export function HabitChoiceModal({
                             <h5 className="font-heading font-black text-xs text-[#161514] dark:text-[#FAF8F5] leading-snug break-words">
                               {preset.title}
                             </h5>
-                            <span className="neo-badge bg-[#FAF8F5] dark:bg-[#252321] text-[#161514] dark:text-[#FAF8F5] border border-[#E8E5DF] dark:border-[#2A2724] text-[8.5px]">
+                            <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-[#FAF7F2] dark:bg-[#262422] text-[#57524C] dark:text-[#B3ACA2] font-mono font-medium text-[9.5px]">
                               {preset.category}
                             </span>
                             {preset.reminderTime && (
@@ -875,7 +875,7 @@ export function HabitChoiceModal({
                       className={cn(
                         "size-8 rounded-lg border flex items-center justify-center cursor-pointer transition-all",
                         isSelected
-                          ? "bg-[#CEF431] text-[#161514] border-[#161514] shadow-xs scale-105"
+                          ? "bg-[var(--pastel-gold)] text-[#161514] border-[#161514] shadow-xs scale-105"
                           : "bg-white dark:bg-[#1C1A18] hover:bg-[#FAF8F5] dark:hover:bg-[#252321] text-[#161514] dark:text-[#FAF8F5] border-[#E8E5DF] dark:border-[#2A2724]"
                       )}
                       title={iconName}
@@ -951,7 +951,7 @@ export function HabitChoiceModal({
                           className={cn(
                             "py-1.5 rounded-lg border text-xs font-heading font-black transition-all cursor-pointer",
                             isSelected
-                              ? "bg-[#CEF431] text-[#161514] border-[#161514] shadow-xs"
+                              ? "bg-[var(--pastel-gold)] text-[#161514] border-[#161514] shadow-xs"
                               : "bg-[#FAF8F5] dark:bg-[#1C1A18] text-[#161514]/50 dark:text-[#FAF8F5]/40 border-[#E8E5DF] dark:border-[#2A2724]"
                           )}
                         >
@@ -1062,7 +1062,7 @@ export function HabitChoiceModal({
                     </p>
                   </div>
                   {pack.badge && (
-                    <span className="bg-[#CEF431] text-[#161514] text-[9px] font-mono font-black px-2 py-0.5 rounded-full border border-[#CEF431] shrink-0">
+                    <span className="bg-[var(--pastel-gold)] text-[#161514] text-[9px] font-mono font-black px-2 py-0.5 rounded-full border border-[var(--pastel-gold)] shrink-0">
                       {pack.badge}
                     </span>
                   )}

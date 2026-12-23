@@ -1,22 +1,21 @@
 import type { Metadata, Viewport } from "next";
 import {
-  Inter,
-  Space_Grotesk,
+  Anton,
+  Plus_Jakarta_Sans,
   JetBrains_Mono,
   Caveat,
-  Permanent_Marker,
-  Architects_Daughter,
 } from "next/font/google";
 import { Providers } from "@/components/shared/Providers";
 import "./globals.css";
 
-const inter = Inter({
+const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ["latin"],
   variable: "--font-sans",
   display: "swap",
 });
 
-const spaceGrotesk = Space_Grotesk({
+const anton = Anton({
+  weight: "400",
   subsets: ["latin"],
   variable: "--font-heading",
   display: "swap",
@@ -34,24 +33,10 @@ const caveat = Caveat({
   display: "swap",
 });
 
-const permanentMarker = Permanent_Marker({
-  weight: "400",
-  subsets: ["latin"],
-  variable: "--font-marker",
-  display: "swap",
-});
-
-const architectsDaughter = Architects_Daughter({
-  weight: "400",
-  subsets: ["latin"],
-  variable: "--font-doodle",
-  display: "swap",
-});
-
 export const metadata: Metadata = {
   title: "Invictus — Life, Habits & Money OS",
   description:
-    "A single, playful, all-in-one webapp to track goals, habits, tasks, and money.",
+    "A warm, simple, playful all-in-one space for your routines, tasks, workouts, and money.",
   manifest: "/manifest.json",
   icons: {
     icon: [
@@ -72,8 +57,8 @@ export const viewport: Viewport = {
   initialScale: 1,
   viewportFit: "cover",
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#FAF8F5" },
-    { media: "(prefers-color-scheme: dark)", color: "#161514" },
+    { media: "(prefers-color-scheme: light)", color: "#FAF7F2" },
+    { media: "(prefers-color-scheme: dark)", color: "#171513" },
   ],
 };
 
@@ -86,7 +71,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`h-full antialiased font-sans ${inter.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable} ${caveat.variable} ${permanentMarker.variable} ${architectsDaughter.variable}`}
+      className={`h-full antialiased font-sans ${plusJakartaSans.variable} ${anton.variable} ${jetbrainsMono.variable} ${caveat.variable}`}
     >
       <head>
         <script async src="/theme-init.js" />

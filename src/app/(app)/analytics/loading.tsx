@@ -1,9 +1,5 @@
-import { AnalyticsSkeleton } from "@/components/shared/NeobrutalistSkeleton";
+import { PastelRouteSkeleton } from "@/components/shared/PastelRouteSkeleton";
 
-/**
- * Analytics Route Loading Boundary (Zero Cumulative Layout Shift)
- * Renders the studio analytics canvas wireframe immediately during navigation.
- */
-export default function AnalyticsRouteLoading() {
-  return <AnalyticsSkeleton />;
+export default function Loading() {
+  return <PastelRouteSkeleton variant="analytics" />;
 }

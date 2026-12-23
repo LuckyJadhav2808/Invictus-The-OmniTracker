@@ -86,7 +86,7 @@ function NeoCategoryPicker({
               className={cn(
                 "px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center justify-between gap-2 cursor-pointer border outline-none",
                 isSelected
-                  ? "bg-[#CEF431] text-[#161514] border-[#CEF431] shadow-xs"
+                  ? "bg-[var(--pastel-mint)] text-[#141210] border-[var(--pastel-mint)] shadow-xs"
                   : "bg-white dark:bg-[#1C1A18] text-[#161514] dark:text-[#FAF8F5] border-transparent hover:bg-[#FAF8F5] dark:hover:bg-[#252321]"
               )}
             >
@@ -138,7 +138,7 @@ function NeoPaymentMethodPicker({
               className={cn(
                 "px-2 py-1 rounded-lg text-[11px] font-bold transition-all flex items-center justify-between cursor-pointer border outline-none",
                 isSelected
-                  ? "bg-[#CEF431] text-[#161514] border-[#CEF431]"
+                  ? "bg-[var(--pastel-mint)] text-[#141210] border-[var(--pastel-mint)]"
                   : "bg-white dark:bg-[#1C1A18] text-[#161514] dark:text-[#FAF8F5] border-transparent hover:bg-[#FAF8F5] dark:hover:bg-[#252321]"
               )}
             >
@@ -809,7 +809,7 @@ export function BulkExpenseModal({
                   }}
                   className={cn(
                     "border border-dashed border-[#E8E5DF] dark:border-[#2A2724] rounded-2xl p-5 sm:p-6 text-center transition-all bg-[#FAF8F5] dark:bg-[#1C1A18] shadow-xs select-none",
-                    isDragging && "bg-[#CEF431]/20 border-[#161514] dark:border-[#CEF431] scale-[1.01]",
+                    isDragging && "bg-[var(--pastel-mint)]/20 border-[#161514] dark:border-[var(--pastel-mint)] scale-[1.01]",
                     isOcrProcessing && "pointer-events-none opacity-85"
                   )}
                 >
@@ -893,7 +893,7 @@ export function BulkExpenseModal({
                     type="button"
                     onClick={() => setIsSmsOpen(!isSmsOpen)}
                     aria-expanded={isSmsOpen}
-                    className="w-full flex items-center justify-between cursor-pointer select-none rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#161514] dark:focus-visible:ring-[#CEF431]"
+                    className="w-full flex items-center justify-between cursor-pointer select-none rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#161514] dark:focus-visible:ring-[var(--pastel-mint)]"
                   >
                     <div className="flex items-center gap-2">
                       <FileText className="h-4 w-4 text-[#161514]/70 dark:text-[#FAF8F5]/70" />
@@ -915,12 +915,12 @@ export function BulkExpenseModal({
                         value={smsInputText}
                         onChange={(e) => setSmsInputText(e.target.value)}
                         placeholder="e.g. Paid Rs 40 for Chai, Zepto Rs 350, Uber Rs 220..."
-                        className="w-full bg-white dark:bg-[#252321] rounded-xl border border-[#E8E5DF] dark:border-[#2A2724] p-2.5 text-xs font-bold text-[#161514] dark:text-[#FAF8F5] outline-none placeholder:text-[#161514]/40 dark:placeholder:text-[#FAF8F5]/30 focus:ring-2 focus:ring-[#CEF431]"
+                        className="w-full bg-white dark:bg-[#252321] rounded-xl border border-[#E8E5DF] dark:border-[#2A2724] p-2.5 text-xs font-bold text-[#161514] dark:text-[#FAF8F5] outline-none placeholder:text-[#161514]/40 dark:placeholder:text-[#FAF8F5]/30 focus:ring-2 focus:ring-[var(--pastel-mint)]"
                       />
                       <button
                         type="button"
                         onClick={handleParseSmsText}
-                        className="w-full py-2 bg-[#CEF431] hover:bg-[#b8dd24] text-[#161514] font-black text-xs rounded-xl border border-[#CEF431] shadow-xs cursor-pointer transition-all active:translate-y-0.5"
+                        className="w-full py-2 bg-[var(--pastel-mint)] hover:bg-[#b8dd24] text-[#161514] font-black text-xs rounded-xl border border-[var(--pastel-mint)] shadow-xs cursor-pointer transition-all active:translate-y-0.5"
                       >
                         Extract Items →
                       </button>
@@ -960,7 +960,7 @@ export function BulkExpenseModal({
                   <button
                     type="button"
                     onClick={handleAddTurboRow}
-                    className="text-[11px] font-black px-2.5 py-1 rounded-lg bg-[#FAF8F5] dark:bg-[#1C1A18] hover:bg-[#CEF431] dark:hover:bg-[#CEF431] hover:text-[#161514] text-[#161514] dark:text-[#FAF8F5] border border-[#E8E5DF] dark:border-[#2A2724] shadow-xs flex items-center gap-1 cursor-pointer transition-all active:translate-y-0.5"
+                    className="text-[11px] font-black px-2.5 py-1 rounded-lg bg-[#FAF8F5] dark:bg-[#1C1A18] hover:bg-[var(--pastel-mint)] dark:hover:bg-[var(--pastel-mint)] hover:text-[#161514] text-[#161514] dark:text-[#FAF8F5] border border-[#E8E5DF] dark:border-[#2A2724] shadow-xs flex items-center gap-1 cursor-pointer transition-all active:translate-y-0.5"
                   >
                     <Plus className="h-3.5 w-3.5 stroke-[3]" /> Add Row
                   </button>
@@ -1055,7 +1055,7 @@ export function BulkExpenseModal({
                 <span className="text-xs font-black text-[#161514] dark:text-[#FAF8F5] uppercase tracking-wide">
                   Review Items
                 </span>
-                <span className="text-[10px] font-black bg-[#CEF431] text-[#161514] px-2 py-0.5 rounded-full border border-[#CEF431]">
+                <span className="text-[10px] font-black bg-[var(--pastel-mint)] text-[#161514] px-2 py-0.5 rounded-full border border-[var(--pastel-mint)]">
                   {selectedReviewItems.length} of {reviewItems.length} selected
                 </span>
                 {incompleteCount > 0 && (
@@ -1068,7 +1068,7 @@ export function BulkExpenseModal({
                   <button
                     type="button"
                     onClick={handleFixAllPhantomRupees}
-                    className="text-[10px] font-black bg-[#CEF431] hover:bg-[#b8dd24] text-[#161514] px-2 py-0.5 rounded-full border border-[#161514] dark:border-[#CEF431] shadow-xs flex items-center gap-1 cursor-pointer transition-all active:translate-y-0.5"
+                    className="text-[10px] font-black bg-[var(--pastel-mint)] hover:bg-[#b8dd24] text-[#161514] px-2 py-0.5 rounded-full border border-[#161514] dark:border-[var(--pastel-mint)] shadow-xs flex items-center gap-1 cursor-pointer transition-all active:translate-y-0.5"
                     title="Remove leading digits fused from ₹ symbol by OCR"
                   >
                     <Zap className="h-2.5 w-2.5 fill-[#161514] stroke-[#161514]" />
@@ -1193,7 +1193,7 @@ export function BulkExpenseModal({
                               "inline-flex items-center gap-1 text-[10px] font-black px-2 py-1 rounded-lg border border-[#E8E5DF] dark:border-[#2A2724] shadow-xs transition-all active:translate-y-0.5 cursor-pointer shrink-0",
                               item.isPhantomFixed
                                 ? "bg-[#FAF8F5] dark:bg-[#252321] text-[#161514]/70 dark:text-[#FAF8F5]/70 hover:bg-[#F1EFEA]"
-                                : "bg-[#CEF431] text-[#161514] hover:bg-[#b8dd24]"
+                                : "bg-[var(--pastel-mint)] text-[#161514] hover:bg-[#b8dd24]"
                             )}
                             title={
                               item.isPhantomFixed

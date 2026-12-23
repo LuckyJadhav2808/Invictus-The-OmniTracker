@@ -5,7 +5,19 @@ import { ResponsiveFormContainer } from "@/components/shared/ResponsiveFormConta
 import { type Transaction, type Category } from "@/types";
 import { cn } from "@/lib/utils";
 import { format, parseISO } from "date-fns";
-import { Copy, Edit2, Trash2, Calendar, CreditCard, Tag, ExternalLink, Receipt, FileText, TrendingUp, TrendingDown, Smartphone, Banknote } from "lucide-react";
+import {
+  Copy,
+  Edit2,
+  Trash2,
+  Calendar,
+  CreditCard,
+  Tag,
+  ExternalLink,
+  Receipt,
+  FileText,
+  Smartphone,
+  Banknote,
+} from "lucide-react";
 import { soundFX } from "@/components/shared/SoundFX";
 import { CategoryIcon } from "@/components/money/MoneyQuickActionsAndCards";
 import { ThermalReceiptSlip } from "@/components/money/ThermalReceiptSlip";
@@ -48,7 +60,7 @@ export function TransactionDetailModal({
     setIsDuplicating(true);
     try {
       soundFX.playPop();
-      soundFX.vibrate(25);
+      soundFX.vibrate(20);
       await onDuplicate(transaction);
       onOpenChange(false);
     } finally {
@@ -75,16 +87,16 @@ export function TransactionDetailModal({
     <ResponsiveFormContainer
       open={open}
       onOpenChange={onOpenChange}
-      title={viewMode === "receipt" ? "Thermal Printed Receipt" : "Transaction Inspector"}
+      title={viewMode === "receipt" ? "Receipt" : "Details"}
       description={
         viewMode === "receipt"
-          ? "Authentic register slip & split-bill generator"
-          : "Record telemetry and transaction audit"
+          ? "Shareable slip & split calculator"
+          : "Full entry record & metadata"
       }
     >
-      <div className="space-y-4 pt-1">
-        {/* View Mode Toggle Pill */}
-        <div className="flex items-center justify-center gap-1 p-1 bg-[#F1EFEA] dark:bg-[#1C1A18] border border-[#E8E5DF] dark:border-[#2A2724] rounded-xl max-w-xs mx-auto">
+      <div className="space-y-5 pt-1">
+        {/* Clean Pill Segmented Control */}
+        <div className="flex items-center gap-1 p-1 rounded-full bg-[#EFECE6] dark:bg-[#24211E] max-w-[260px] mx-auto">
           <button
             type="button"
             onClick={() => {
@@ -92,14 +104,14 @@ export function TransactionDetailModal({
               setViewMode("receipt");
             }}
             className={cn(
-              "flex-1 py-1.5 px-3 rounded-lg text-xs font-medium flex items-center justify-center gap-1.5 transition-colors cursor-pointer",
+              "flex-1 h-9 rounded-full text-[12.5px] font-semibold inline-flex items-center justify-center gap-1.5 transition-all cursor-pointer",
               viewMode === "receipt"
-                ? "bg-white dark:bg-[#252321] text-[#161514] dark:text-[#FAF8F5] border border-[#E8E5DF] dark:border-[#2A2724] shadow-xs font-semibold"
-                : "text-[#8C8882] dark:text-[#A8A29E] hover:text-[#161514] dark:hover:text-[#FAF8F5]"
+                ? "bg-[#1B1917] text-[#FAF7F2]"
+                : "text-[#6F6A62] hover:text-[#1B1917]"
             )}
           >
-            <Receipt className="size-3.5 stroke-[1.75]" />
-            <span>Printed Slip</span>
+            <Receipt className="size-3.5" />
+            <span>Receipt</span>
           </button>
 
           <button
@@ -109,18 +121,17 @@ export function TransactionDetailModal({
               setViewMode("inspector");
             }}
             className={cn(
-              "flex-1 py-1.5 px-3 rounded-lg text-xs font-medium flex items-center justify-center gap-1.5 transition-colors cursor-pointer",
+              "flex-1 h-9 rounded-full text-[12.5px] font-semibold inline-flex items-center justify-center gap-1.5 transition-all cursor-pointer",
               viewMode === "inspector"
-                ? "bg-white dark:bg-[#252321] text-[#161514] dark:text-[#FAF8F5] border border-[#E8E5DF] dark:border-[#2A2724] shadow-xs font-semibold"
-                : "text-[#8C8882] dark:text-[#A8A29E] hover:text-[#161514] dark:hover:text-[#FAF8F5]"
+                ? "bg-[#1B1917] text-[#FAF7F2]"
+                : "text-[#6F6A62] hover:text-[#1B1917]"
             )}
           >
-            <FileText className="size-3.5 stroke-[1.75]" />
-            <span>Audit Details</span>
+            <FileText className="size-3.5" />
+            <span>Details</span>
           </button>
         </div>
 
-        {/* View 1: Authentic Thermal Receipt Slip */}
         {viewMode === "receipt" ? (
           <ThermalReceiptSlip
             transaction={transaction}
@@ -132,141 +143,118 @@ export function TransactionDetailModal({
             onClose={() => onOpenChange(false)}
           />
         ) : (
-          /* View 2: Detailed Telemetry Inspector */
-          <div className="space-y-4 pt-1">
-            {/* Hero Amount & Type Card */}
+          <div className="space-y-4">
+            {/* Hero Summary Card */}
             <div
               className={cn(
-                "p-4 rounded-2xl border border-[#E8E5DF] dark:border-[#2A2724] shadow-xs text-center space-y-1",
-                isIncome ? "bg-[#03D26F]/15 dark:bg-emerald-950/20" : "bg-rose-50 dark:bg-rose-950/20"
+                "rounded-[24px] p-5 text-center space-y-2",
+                isIncome ? "bg-[var(--pastel-mint)]" : "bg-[var(--pastel-coral)]"
               )}
             >
-              <span
-                className={cn(
-                  "text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full border border-[#161514] dark:border-white/20 inline-flex items-center gap-1 shadow-xs",
-                  isIncome ? "bg-[#03D26F] text-[#161514]" : "bg-rose-400 text-[#161514]"
-                )}
-              >
-                {isIncome ? (
-                  <>
-                    <TrendingUp className="size-3 stroke-[2.5]" />
-                    <span>Income Deposit</span>
-                  </>
-                ) : (
-                  <>
-                    <TrendingDown className="size-3 stroke-[2.5]" />
-                    <span>Expense Outflow</span>
-                  </>
-                )}
+              <span className="inline-flex items-center px-3 py-0.5 rounded-full bg-white/85 text-[#1B1917] text-[11.5px] font-semibold">
+                {isIncome ? "Income" : "Expense"}
               </span>
 
-              <span
-                className={cn(
-                  "text-3xl sm:text-4xl font-black block font-heading",
-                  isIncome ? "text-emerald-700 dark:text-emerald-400" : "text-rose-600 dark:text-rose-400"
-                )}
-              >
-                {isIncome ? "+" : "-"}{currencySymbol}{Number(transaction.amount).toLocaleString()}
-              </span>
+              <p className="font-heading text-[44px] leading-none text-[#1B1917] tabular-nums">
+                {isIncome ? "+" : "-"}
+                {currencySymbol}
+                {Number(transaction.amount).toLocaleString()}
+              </p>
 
               {transaction.note && (
-                <p className="text-sm font-bold text-[#161514] dark:text-[#FAF8F5] pt-1">
-                  &ldquo;{transaction.note}&rdquo;
+                <p className="text-[14px] font-medium text-[#1B1917]/80">
+                  {transaction.note}
                 </p>
               )}
             </div>
 
-            {/* Telemetry Breakdown Details */}
-            <div className="bg-[#FAF8F5] dark:bg-[#1C1A18] p-3.5 rounded-2xl border border-[#E8E5DF] dark:border-[#2A2724] shadow-xs space-y-2.5 text-xs">
-              {/* Category */}
-              <div className="flex items-center justify-between py-1 border-b border-[#E8E5DF] dark:border-[#2A2724]">
-                <span className="text-[#161514]/60 dark:text-[#A8A29E] font-bold flex items-center gap-1.5">
-                  <Tag className="size-3.5" />
-                  <span>Category</span>
+            {/* Clean Hairline Metadata List */}
+            <div className="rounded-[22px] bg-[#FAF7F2] dark:bg-[#24211E] px-4 divide-y divide-[#EBE6DE] dark:divide-white/10 text-[13.5px]">
+              <div className="flex items-center justify-between py-3.5">
+                <span className="text-[#6F6A62] inline-flex items-center gap-2">
+                  <Tag className="size-4" />
+                  Category
                 </span>
-                <span className="font-black text-[#161514] dark:text-[#FAF8F5] flex items-center gap-1.5 bg-white dark:bg-[#252321] px-2 py-0.5 rounded-lg border border-[#E8E5DF] dark:border-[#2A2724] shadow-xs">
-                  <CategoryIcon name={category?.icon} className="size-3.5 text-[#161514] dark:text-[#FAF8F5]" />
-                  <span>{category?.name || "Uncategorized"}</span>
+                <span className="font-semibold text-[#1B1917] dark:text-[#FAF7F2] inline-flex items-center gap-1.5">
+                  <CategoryIcon name={category?.icon} className="size-3.5" />
+                  {category?.name || "General"}
                 </span>
               </div>
 
-              {/* Date */}
-              <div className="flex items-center justify-between py-1 border-b border-[#E8E5DF] dark:border-[#2A2724]">
-                <span className="text-[#161514]/60 dark:text-[#A8A29E] font-bold flex items-center gap-1.5">
-                  <Calendar className="size-3.5" />
-                  <span>Date Logged</span>
+              <div className="flex items-center justify-between py-3.5">
+                <span className="text-[#6F6A62] inline-flex items-center gap-2">
+                  <Calendar className="size-4" />
+                  Date
                 </span>
-                <span className="font-bold text-[#161514] dark:text-[#FAF8F5]">{formattedDate}</span>
+                <span className="font-semibold text-[#1B1917] dark:text-[#FAF7F2]">
+                  {formattedDate}
+                </span>
               </div>
 
-              {/* Payment Method */}
-              <div className="flex items-center justify-between py-1 border-b border-[#E8E5DF] dark:border-[#2A2724]">
-                <span className="text-[#161514]/60 dark:text-[#A8A29E] font-bold flex items-center gap-1.5">
-                  <CreditCard className="size-3.5" />
-                  <span>Payment Mode</span>
+              <div className="flex items-center justify-between py-3.5">
+                <span className="text-[#6F6A62] inline-flex items-center gap-2">
+                  <CreditCard className="size-4" />
+                  Payment
                 </span>
-                <span className="font-black uppercase text-[#161514] dark:text-[#FAF8F5] bg-white dark:bg-[#252321] px-2 py-0.5 rounded-lg border border-[#E8E5DF] dark:border-[#2A2724] flex items-center gap-1 shadow-xs">
+                <span className="font-semibold uppercase text-[#1B1917] dark:text-[#FAF7F2] inline-flex items-center gap-1.5 font-mono text-[12px]">
                   {transaction.paymentMethod === "cash" ? (
                     <>
-                      <Banknote className="size-3 text-[#161514] dark:text-[#FAF8F5]" />
-                      <span>Cash</span>
+                      <Banknote className="size-3.5" />
+                      Cash
                     </>
                   ) : (
                     <>
-                      <Smartphone className="size-3 text-[#161514] dark:text-[#FAF8F5]" />
-                      <span>{transaction.paymentMethod || "UPI"}</span>
+                      <Smartphone className="size-3.5" />
+                      {transaction.paymentMethod || "UPI"}
                     </>
                   )}
                 </span>
               </div>
 
-              {/* Telemetry ID */}
-              <div className="flex items-center justify-between py-1 text-[10px] text-[#161514]/50 dark:text-[#A8A29E]/60">
-                <span>Audit Ref:</span>
-                <span className="font-mono">{transaction.id}</span>
+              <div className="flex items-center justify-between py-3 text-[11.5px] font-mono text-[#6F6A62]">
+                <span>Reference</span>
+                <span>{transaction.id.slice(0, 14)}</span>
               </div>
             </div>
 
-            {/* Receipt Attachment (if present) */}
             {transaction.attachmentUrl && (
-              <div className="bg-white dark:bg-[#1C1A18] p-3 rounded-2xl border border-[#E8E5DF] dark:border-[#2A2724] shadow-xs space-y-2">
-                <span className="text-[10px] font-black uppercase text-[#161514] dark:text-[#FAF8F5] block">Attached Receipt</span>
-                <div className="relative rounded-xl overflow-hidden border border-[#E8E5DF] dark:border-[#2A2724] max-h-48 bg-gray-100 dark:bg-[#121110] flex items-center justify-center">
-                  <img
-                    src={transaction.attachmentUrl}
-                    alt="Receipt"
-                    className="w-full h-full object-contain"
-                  />
-                </div>
+              <div className="rounded-[20px] bg-[#FAF7F2] p-3 space-y-2">
+                <span className="text-[12px] font-semibold text-[#6F6A62] block">
+                  Attached receipt
+                </span>
+                <img
+                  src={transaction.attachmentUrl}
+                  alt="Receipt"
+                  className="w-full max-h-48 object-contain rounded-[14px] bg-white"
+                />
                 <a
                   href={transaction.attachmentUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[10px] font-black text-navy-700 dark:text-sky-400 flex items-center gap-1 hover:underline"
+                  className="text-[12px] font-semibold text-[#1B1917] inline-flex items-center gap-1 underline underline-offset-2"
                 >
-                  <span>View Full Resolution</span>
+                  Open full image
                   <ExternalLink className="size-3" />
                 </a>
               </div>
             )}
 
-            {/* ⚡ Action Buttons Dock: 1-Click Duplicate, Edit, Delete */}
-            <div className="grid grid-cols-3 gap-2 pt-2">
+            {/* Action Pills */}
+            <div className="grid grid-cols-3 gap-2 pt-1">
               <button
                 type="button"
                 disabled={isDuplicating}
                 onClick={handleDuplicate}
-                className="bg-[#CEF431] hover:bg-[#bde422] text-[#161514] font-black text-[11px] uppercase tracking-wider py-2.5 px-2 rounded-xl border border-[#161514] shadow-xs active:translate-y-0.5 transition-all flex items-center justify-center gap-1 cursor-pointer disabled:opacity-50"
-                title="Duplicate with today's date"
+                className="h-11 rounded-full bg-[var(--pastel-gold)] text-[#1B1917] text-[12.5px] font-semibold inline-flex items-center justify-center gap-1.5 active:scale-95 transition-all cursor-pointer disabled:opacity-50"
               >
                 <Copy className="size-3.5" />
-                <span>{isDuplicating ? "Copying…" : "Duplicate"}</span>
+                <span>{isDuplicating ? "…" : "Copy"}</span>
               </button>
 
               <button
                 type="button"
                 onClick={handleEdit}
-                className="bg-white dark:bg-[#252321] hover:bg-[#FAF8F5] dark:hover:bg-[#2F2C29] text-[#161514] dark:text-[#FAF8F5] font-black text-[11px] uppercase tracking-wider py-2.5 px-2 rounded-xl border border-[#E8E5DF] dark:border-[#2A2724] shadow-xs active:translate-y-0.5 transition-all flex items-center justify-center gap-1 cursor-pointer"
+                className="h-11 rounded-full bg-[#EFECE6] text-[#1B1917] text-[12.5px] font-semibold inline-flex items-center justify-center gap-1.5 active:scale-95 transition-all cursor-pointer"
               >
                 <Edit2 className="size-3.5" />
                 <span>Edit</span>
@@ -276,7 +264,7 @@ export function TransactionDetailModal({
                 type="button"
                 disabled={isDeleting}
                 onClick={handleDelete}
-                className="bg-rose-100 dark:bg-rose-950/40 hover:bg-rose-200 dark:hover:bg-rose-950/60 text-rose-700 dark:text-rose-300 font-black text-[11px] uppercase tracking-wider py-2.5 px-2 rounded-xl border border-rose-300 dark:border-rose-800/50 shadow-xs active:translate-y-0.5 transition-all flex items-center justify-center gap-1 cursor-pointer disabled:opacity-50"
+                className="h-11 rounded-full bg-[#FDECEC] text-[#B42318] text-[12.5px] font-semibold inline-flex items-center justify-center gap-1.5 active:scale-95 transition-all cursor-pointer disabled:opacity-50"
               >
                 <Trash2 className="size-3.5" />
                 <span>{isDeleting ? "…" : "Delete"}</span>

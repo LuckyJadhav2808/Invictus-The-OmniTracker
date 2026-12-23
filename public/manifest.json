@@ -1,11 +1,11 @@
 {
-  "name": "Invictus — The OmniTracker",
+  "name": "Invictus — Life, Habits & Money OS",
   "short_name": "Invictus",
-  "description": "Unified tracker for Health & Goals, Studies & Exams, and Personal Finances",
+  "description": "A warm, simple, playful all-in-one space for your routines, tasks, workouts, and money.",
   "start_url": "/today",
   "display": "standalone",
-  "background_color": "#FFFDF8",
-  "theme_color": "#161514",
+  "background_color": "#FAF7F2",
+  "theme_color": "#1B1917",
   "icons": [
     {
       "src": "/icons/icon-192.png",

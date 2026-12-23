@@ -22,8 +22,8 @@ export function AutoUpdateBanner() {
   const [modalOpen, setModalOpen] = useState(false);
 
   useEffect(() => {
-    // Check if dismissed for current session
-    const isDismissed = sessionStorage.getItem("invictus_update_dismissed") === "true";
+    const isDismissed =
+      sessionStorage.getItem("invictus_update_dismissed") === "true";
     if (isDismissed) return;
 
     let isMounted = true;
@@ -42,7 +42,9 @@ export function AutoUpdateBanner() {
           }
         }
 
-        const res = await fetch(`/api/version?installedVersion=${encodeURIComponent(clientVer)}`);
+        const res = await fetch(
+          `/api/version?installedVersion=${encodeURIComponent(clientVer)}`
+        );
         if (!res.ok) return;
 
         const data: VersionResponse = await res.json();
@@ -54,7 +56,6 @@ export function AutoUpdateBanner() {
       }
     }
 
-    // Delay so it doesn't compete with initial page load animations
     const timer = setTimeout(checkForUpdates, 1500);
     return () => {
       isMounted = false;
@@ -87,79 +88,61 @@ export function AutoUpdateBanner() {
     );
   }
 
+  const isNative = Capacitor.isNativePlatform();
+
   return (
     <>
-      {/* 
-        Production Ergonomic Floating Dock:
-        - Mobile (< lg): Pinned right above the bottom nav dock in the thumb zone (bottom-[calc(env(safe-area-inset-bottom,0px)+76px)]).
-          Immune to Android status bar / clock / notch / camera overlaps and leaves header (Strobi/Dynamic Island) 100% untouched.
-        - Desktop (>= lg): Pinned in the bottom-right corner (bottom-6 right-6), Linear/Raycast style.
-          Does NOT push down page content or stretch 1920px wide across the top.
-      */}
       <aside
         role="alert"
         aria-live="polite"
         className="fixed z-50 pointer-events-none transition-all duration-300
-          bottom-[calc(env(safe-area-inset-bottom,0px)+76px)] inset-x-3 max-w-sm mx-auto
+          bottom-[calc(env(safe-area-inset-bottom,0px)+82px)] inset-x-3 max-w-sm mx-auto
           lg:bottom-24 lg:right-6 lg:left-auto lg:inset-x-auto lg:max-w-md
           animate-in fade-in slide-in-from-bottom-4"
       >
-        <div className="pointer-events-auto bg-[#CEF431] border-2 border-[#161514] rounded-2xl p-2.5 sm:p-3 shadow-[3px_3px_0px_#161514] lg:shadow-[4px_4px_0px_#161514] text-[#161514] select-none flex items-center justify-between gap-2.5 sm:gap-3">
-          {/* Left: Badge & Version info */}
-          <div
+        <div className="pointer-events-auto bg-white dark:bg-[#1B1A18] rounded-[22px] p-3 shadow-[0_12px_32px_rgba(27,25,23,0.16)] border border-[#ECE7DF] dark:border-white/10 select-none flex items-center justify-between gap-3">
+          <button
+            type="button"
             onClick={handleTriggerUpdate}
-            className="flex items-center gap-2 sm:gap-2.5 min-w-0 cursor-pointer group flex-1"
+            className="flex items-center gap-2.5 min-w-0 cursor-pointer flex-1 text-left"
             title="Click to install update"
           >
-            <span className="flex size-7 sm:size-8 shrink-0 items-center justify-center rounded-xl bg-[#161514] text-white text-xs font-black shadow-[1.5px_1.5px_0px_0px_#FAF8F5] group-hover:scale-105 transition-transform">
-              ⚡
+            <span className="flex size-9 shrink-0 items-center justify-center rounded-[12px] bg-[var(--pastel-mint)] text-[#141210]">
+              <Sparkles className="size-4.5" />
             </span>
             <div className="min-w-0 flex-1">
               <div className="flex items-center gap-1.5">
-                <span className="font-heading font-black text-xs sm:text-[13px] tracking-tight leading-none text-[#161514]">
-                  v{updateInfo.latestVersion} Available
-                </span>
-                <span className="hidden sm:inline-block size-1.5 rounded-full bg-[#161514] opacity-50" />
-                <span className="hidden sm:inline font-mono font-bold text-[10px] text-[#161514]/70 uppercase tracking-wider">
-                  Update
+                <span className="font-semibold text-[13.5px] leading-none text-[#1B1917] dark:text-[#F4EFE6]">
+                  v{updateInfo.latestVersion} available
                 </span>
               </div>
-              <p className="text-[10px] sm:text-[11px] font-mono text-[#161514]/80 truncate mt-0.5 leading-tight">
-                {Capacitor.isNativePlatform() ? "Tap to download & install APK" : "Tap to reload latest build"}
+              <p className="text-[11.5px] font-mono text-[#57524C] dark:text-[#B3ACA2] truncate mt-0.5 leading-tight">
+                {isNative ? "Tap to download APK" : "Tap to reload latest build"}
               </p>
             </div>
-          </div>
+          </button>
 
-          {/* Right: Actions */}
           <div className="flex items-center gap-1.5 shrink-0">
-            {Capacitor.isNativePlatform() ? (
-              <button
-                type="button"
-                onClick={handleTriggerUpdate}
-                className="px-2.5 sm:px-3 py-1.5 rounded-xl bg-[#161514] hover:bg-[#252321] text-white font-black text-[10px] sm:text-[11px] uppercase tracking-wider flex items-center gap-1 sm:gap-1.5 shadow-[1.5px_1.5px_0px_0px_#FAF8F5] active:translate-x-0.5 active:translate-y-0.5 cursor-pointer transition-all"
-              >
-                <Download className="size-3 text-[#CEF431] stroke-[2.5]" />
-                <span>Update</span>
-              </button>
-            ) : (
-              <button
-                type="button"
-                onClick={handleTriggerUpdate}
-                className="px-2.5 sm:px-3 py-1.5 rounded-xl bg-[#161514] hover:bg-[#252321] text-white font-black text-[10px] sm:text-[11px] uppercase tracking-wider flex items-center gap-1 sm:gap-1.5 shadow-[1.5px_1.5px_0px_0px_#FAF8F5] active:translate-x-0.5 active:translate-y-0.5 cursor-pointer transition-all"
-              >
-                <RefreshCw className="size-3 text-[#CEF431] stroke-[2.5]" />
-                <span className="sm:hidden">Reload</span>
-                <span className="hidden sm:inline">Reload ⚡</span>
-              </button>
-            )}
+            <button
+              type="button"
+              onClick={handleTriggerUpdate}
+              className="h-9 px-3.5 rounded-full bg-[#1B1917] dark:bg-[#F4EFE6] text-[#FAF7F2] dark:text-[#141210] font-semibold text-[12px] flex items-center gap-1.5 active:scale-95 cursor-pointer transition-transform"
+            >
+              {isNative ? (
+                <Download className="size-3.5" />
+              ) : (
+                <RefreshCw className="size-3.5" />
+              )}
+              <span>{isNative ? "Update" : "Reload"}</span>
+            </button>
 
             <button
               type="button"
               onClick={handleDismiss}
               aria-label="Dismiss update alert"
-              className="size-7 rounded-lg text-[#161514]/70 hover:text-[#161514] hover:bg-black/10 transition-colors flex items-center justify-center cursor-pointer"
+              className="size-8 rounded-full text-[#57524C] dark:text-[#B3ACA2] hover:text-[#1B1917] dark:hover:text-[#F4EFE6] hover:bg-[#FAF7F2] dark:hover:bg-white/10 transition-colors flex items-center justify-center cursor-pointer"
             >
-              <X className="size-3.5 stroke-[2.5]" />
+              <X className="size-4" />
             </button>
           </div>
         </div>

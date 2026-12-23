@@ -1,17 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Neobrutalist Invictus Sovereign Palette (Night / OLED Mode) -->
-    <color name="widget_bg">#161514</color>
-    <color name="widget_card_bg">#201F1D</color>
-    <color name="widget_card_inset">#2A2825</color>
-    <color name="widget_border">#383531</color>
-    <color name="widget_border_subtle">#33FFFFFF</color>
-    <color name="widget_text_primary">#FAF8F5</color>
-    <color name="widget_text_muted">#A3A09B</color>
-    <color name="widget_accent_lime">#CEF431</color>
-    <color name="widget_accent_emerald">#05DF72</color>
-    <color name="widget_accent_amber">#FBBF24</color>
-    <color name="widget_accent_red">#F87171</color>
-    <color name="widget_btn_bg">#252321</color>
-    <color name="widget_btn_pressed">#383531</color>
+    <!-- Invictus Velvet Obsidian Palette (Night / OLED Mode) -->
+    <color name="widget_bg">#111110</color>
+    <color name="widget_card_bg">#1B1A18</color>
+    <color name="widget_card_inset">#262422</color>
+    <color name="widget_border">#2E2C29</color>
+    <color name="widget_border_subtle">#26FFFFFF</color>
+    <color name="widget_text_primary">#F4EFE6</color>
+    <color name="widget_text_muted">#B3ACA2</color>
+    <color name="widget_accent_lime">#6ACBE8</color>
+    <color name="widget_accent_emerald">#8AD4A0</color>
+    <color name="widget_accent_amber">#E8BE65</color>
+    <color name="widget_accent_red">#F2A597</color>
+    <color name="widget_btn_bg">#262422</color>
+    <color name="widget_btn_pressed">#322F2C</color>
 </resources>

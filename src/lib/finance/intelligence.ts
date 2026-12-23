@@ -109,7 +109,7 @@ export function computeSmartBurnForecast({
       : 0;
 
   let weekdayAvgSpend = weekdayDays > 0 ? Math.round(weekdayTotal / weekdayDays) : Math.round(fallbackDaily);
-  let weekendAvgSpend = weekendDays > 0 ? Math.round(weekendTotal / weekendDays) : weekdayAvgSpend;
+  const weekendAvgSpend = weekendDays > 0 ? Math.round(weekendTotal / weekendDays) : weekdayAvgSpend;
 
   if (weekdayDays === 0 && weekendDays > 0) {
     weekdayAvgSpend = weekendAvgSpend;

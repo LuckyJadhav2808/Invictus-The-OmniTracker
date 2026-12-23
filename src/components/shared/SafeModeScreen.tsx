@@ -48,9 +48,9 @@ export function SafeModeScreen({ onDismiss }: SafeModeScreenProps) {
 
   return (
     <div className="fixed inset-0 z-[9999] bg-[#161514]/80 backdrop-blur-sm flex items-center justify-center p-4">
-      <div className="bg-[#FAF8F5] border-[3px] border-[#161514] rounded-3xl max-w-md w-full p-6 space-y-5 shadow-[8px_8px_0px_0px_#161514] text-[#161514] animate-in fade-in zoom-in-95 duration-200">
+      <div className="bg-[#FAF8F5] border border-[#ECE7DF] dark:border-white/10 rounded-3xl max-w-md w-full p-6 space-y-5 shadow-xs text-[#161514] animate-in fade-in zoom-in-95 duration-200">
         <div className="flex items-center gap-3">
-          <div className="size-12 rounded-2xl bg-rose-100 border-2 border-[#161514] flex items-center justify-center text-rose-600 shadow-[2px_2px_0px_0px_#161514] shrink-0">
+          <div className="size-12 rounded-2xl bg-rose-100 border border-[#ECE7DF] dark:border-white/10 flex items-center justify-center text-rose-600 shadow-xs shrink-0">
             <ShieldAlert className="size-6 stroke-[2.5]" />
           </div>
           <div>
@@ -71,7 +71,7 @@ export function SafeModeScreen({ onDismiss }: SafeModeScreenProps) {
           </div>
         </div>
 
-        <div className="bg-white rounded-2xl p-4 border-2 border-[#161514] shadow-[2px_2px_0px_0px_#161514] text-xs font-bold text-[#161514]/80 leading-relaxed space-y-2">
+        <div className="bg-white rounded-2xl p-4 border border-[#ECE7DF] dark:border-white/10 shadow-xs text-xs font-bold text-[#161514]/80 leading-relaxed space-y-2">
           <p>
             To prevent unrecoverable white-screen loops, the in-app bootloader watchdog caught the issue and halted automatic initialization.
           </p>
@@ -85,7 +85,7 @@ export function SafeModeScreen({ onDismiss }: SafeModeScreenProps) {
             type="button"
             onClick={handlePurge}
             disabled={purged}
-            className="w-full flex items-center justify-center gap-2 bg-[#CEF431] hover:bg-[#bce023] text-[#161514] font-black text-xs uppercase px-4 py-3 rounded-2xl border-2 border-[#161514] shadow-[3px_3px_0px_0px_#161514] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none transition-all cursor-pointer"
+            className="w-full flex items-center justify-center gap-2 bg-[var(--pastel-mint)] hover:opacity-90 text-[#161514] font-black text-xs uppercase px-4 py-3 rounded-2xl border border-[#ECE7DF] dark:border-white/10 shadow-xs active:translate-x-[1px] active:translate-y-[1px] active:shadow-none transition-all cursor-pointer"
           >
             <Trash2 className="size-4" />
             <span>{purged ? "Purging..." : "Purge Local Caches & Reboot"}</span>
@@ -94,7 +94,7 @@ export function SafeModeScreen({ onDismiss }: SafeModeScreenProps) {
           <button
             type="button"
             onClick={handleOverride}
-            className="w-full flex items-center justify-center gap-2 bg-white hover:bg-[#FAF8F5] text-[#161514] font-black text-xs uppercase px-4 py-2.5 rounded-2xl border-2 border-[#161514] shadow-[2px_2px_0px_0px_#161514] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none transition-all cursor-pointer"
+            className="w-full flex items-center justify-center gap-2 bg-white hover:bg-[#FAF8F5] text-[#161514] font-black text-xs uppercase px-4 py-2.5 rounded-2xl border border-[#ECE7DF] dark:border-white/10 shadow-xs active:translate-x-[1px] active:translate-y-[1px] active:shadow-none transition-all cursor-pointer"
           >
             <RefreshCw className="size-4" />
             <span>Continue to App (Override)</span>

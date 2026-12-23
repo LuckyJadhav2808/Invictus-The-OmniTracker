@@ -2,8 +2,8 @@
 
 import { useColorTheme, ColorThemeId } from "@/lib/hooks/useColorTheme";
 import { cn } from "@/lib/utils";
-import { Check, Palette, Sparkles } from "lucide-react";
-import { toast } from "sonner";
+import { Check, Palette } from "lucide-react";
+import { strobiToast } from "@/lib/utils/toasts";
 
 interface ThemeColorSelectorProps {
   className?: string;
@@ -18,7 +18,7 @@ export function ThemeColorSelector({ className }: ThemeColorSelectorProps) {
         {[1, 2, 3, 4].map((i) => (
           <div
             key={i}
-            className="h-28 rounded-2xl bg-[#F1EFEA] dark:bg-[#252321] border border-[#E8E5DF] dark:border-[#2A2724] animate-pulse"
+            className="h-24 rounded-[20px] bg-[#FAF7F2] dark:bg-[#262422] animate-pulse"
           />
         ))}
       </div>
@@ -27,30 +27,25 @@ export function ThemeColorSelector({ className }: ThemeColorSelectorProps) {
 
   const handleSelect = (id: ColorThemeId, name: string) => {
     setColorTheme(id);
-    const emojiMap: Record<ColorThemeId, string> = {
-      classic: "⚡",
-      terracotta: "🍊",
-      amber: "🔥",
-      cobalt: "👑",
-    };
-    toast.success(`Theme persona set to ${name.toUpperCase()} ${emojiMap[id] || "🎨"}`);
+    strobiToast.today(`Theme set to ${name}`, {
+      quip: "Fresh coat of paint looks great!",
+    });
   };
 
   return (
     <div className={cn("space-y-3", className)}>
-      <div className="flex items-center justify-between">
-        <div>
-          <span className="text-xs font-black uppercase tracking-wider text-[#161514] dark:text-[#FAF8F5] flex items-center gap-1.5 font-heading">
-            <Palette className="h-3.5 w-3.5 text-amber-500 stroke-[2.5]" /> Color Theme &amp; Action Palette
-          </span>
-          <p className="text-[10px] text-[#8C8882] dark:text-[#A8A29E] font-medium mt-0.5">
-            Two matching neutral foundations (Cream paper &amp; Obsidian ink) + high-visibility action punch for buttons
-          </p>
-        </div>
+      <div>
+        <span className="text-[13px] font-semibold text-[#1B1917] dark:text-[#F4EFE6] flex items-center gap-2">
+          <Palette className="size-4 text-[#D99B26]" />
+          <span>Accent Palette</span>
+        </span>
+        <p className="text-[12px] text-[#57524C] dark:text-[#B3ACA2] mt-0.5">
+          Pair warm cream or obsidian surfaces with your preferred button accent.
+        </p>
       </div>
 
       <div
-        className="grid grid-cols-1 sm:grid-cols-2 gap-3"
+        className="grid grid-cols-1 sm:grid-cols-2 gap-2.5"
         role="radiogroup"
         aria-label="Color theme palette selector"
       >
@@ -65,80 +60,69 @@ export function ThemeColorSelector({ className }: ThemeColorSelectorProps) {
               aria-checked={isSelected}
               onClick={() => handleSelect(t.id, t.name)}
               className={cn(
-                "relative group text-left p-3.5 rounded-2xl border-2 transition-all duration-150 cursor-pointer flex flex-col justify-between gap-3 select-none",
+                "text-left p-4 rounded-[20px] transition-all cursor-pointer flex flex-col justify-between gap-3 active:scale-[0.99]",
                 isSelected
-                  ? "bg-white dark:bg-[#1C1A18] border-[#161514] dark:border-[#FAF8F5] shadow-[3px_3px_0px_0px_#161514] dark:shadow-[3px_3px_0px_0px_#000000] translate-x-[-1px] translate-y-[-1px]"
-                  : "bg-[#FAF8F5] dark:bg-[#181615] border-[#E8E5DF] dark:border-[#2A2724] hover:border-[#161514]/40 dark:hover:border-[#FAF8F5]/40 hover:bg-white dark:hover:bg-[#1E1B19]"
+                  ? "bg-white dark:bg-[#262422] ring-2 ring-[#1B1917] dark:ring-[var(--pastel-mint)] shadow-[0_6px_18px_rgba(27,25,23,0.08)]"
+                  : "bg-[#FAF7F2] dark:bg-[#1B1A18] hover:bg-white dark:hover:bg-[#262422]"
               )}
             >
-              {/* Top Row: Name, Tagline & Selection Checkmark */}
               <div className="flex items-start justify-between gap-2">
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-1.5">
-                    <span className="font-heading font-black text-xs text-[#161514] dark:text-[#FAF8F5]">
+                    <span className="font-semibold text-[13.5px] text-[#1B1917] dark:text-[#F4EFE6]">
                       {t.name}
                     </span>
-                    {t.id === "terracotta" && (
-                      <span className="inline-flex items-center gap-0.5 px-1.5 py-0.2 rounded-md bg-[#FF5C00]/15 text-[#FF5C00] dark:text-[#FF7324] font-mono text-[9px] font-black uppercase tracking-wider border border-[#FF5C00]/30">
-                        <Sparkles className="size-2.5" /> Orange
-                      </span>
-                    )}
                     {t.id === "classic" && (
-                      <span className="inline-flex items-center gap-0.5 px-1.5 py-0.2 rounded-md bg-[#CEF431]/20 text-[#161514] dark:text-[#CEF431] font-mono text-[9px] font-black uppercase tracking-wider border border-[#161514]/20 dark:border-[#CEF431]/30">
-                        Original
+                      <span className="px-2 py-0.5 rounded-full bg-[var(--pastel-mint)]/30 text-[#2F855A] dark:text-[#8AD4A0] font-mono text-[10px] font-medium">
+                        Default
                       </span>
                     )}
                   </div>
-                  <p className="text-[10px] text-[#8C8882] dark:text-[#A8A29E] font-medium truncate mt-0.5">
+                  <p className="text-[11.5px] text-[#57524C] dark:text-[#B3ACA2] truncate mt-0.5">
                     {t.tagline}
                   </p>
                 </div>
 
-                {/* Radio Check Indicator */}
-                <div
+                <span
                   className={cn(
-                    "size-5 rounded-full border-2 flex items-center justify-center shrink-0 transition-all",
+                    "size-5.5 rounded-full flex items-center justify-center shrink-0 transition-colors",
                     isSelected
-                      ? "bg-[#161514] dark:bg-[#FAF8F5] border-[#161514] dark:border-[#FAF8F5] text-white dark:text-[#161514]"
-                      : "border-[#D1CDC7] dark:border-[#383531] bg-transparent text-transparent"
+                      ? "bg-[#1B1917] dark:bg-[var(--pastel-mint)] text-[#FAF7F2] dark:text-[#141210]"
+                      : "bg-[#E8E2D9] dark:bg-white/10 text-transparent"
                   )}
                 >
                   <Check className="size-3 stroke-[3]" />
-                </div>
+                </span>
               </div>
 
-              {/* Bottom Row: Swatches & Mini Sample Button */}
-              <div className="flex items-center justify-between pt-1 border-t border-[#E8E5DF]/60 dark:border-[#2A2724]/60">
-                {/* 3-Color Swatch Pill */}
-                <div className="flex items-center gap-1.5 bg-[#F1EFEA] dark:bg-[#252321] px-2 py-1 rounded-lg border border-[#E8E5DF] dark:border-[#2E2B28]">
+              <div className="flex items-center justify-between pt-2 border-t border-[#ECE7DF] dark:border-white/10">
+                <div className="flex items-center gap-1.5">
                   <span
-                    className="size-3 rounded-full border border-[#161514]/30 shadow-xs shrink-0"
+                    className="size-3.5 rounded-full ring-1 ring-black/10"
                     style={{ backgroundColor: t.swatches.canvas }}
-                    title="Background: Cream Paper"
+                    title="Canvas"
                   />
                   <span
-                    className="size-3 rounded-full border border-[#161514]/30 shadow-xs shrink-0"
+                    className="size-3.5 rounded-full ring-1 ring-black/10"
                     style={{ backgroundColor: t.swatches.ink }}
-                    title="Structure: Obsidian Ink"
+                    title="Ink"
                   />
                   <span
-                    className="size-3 rounded-full border border-[#161514]/30 shadow-xs shrink-0"
+                    className="size-3.5 rounded-full ring-1 ring-black/10"
                     style={{ backgroundColor: t.swatches.accent }}
-                    title={`Action Accent: ${t.name}`}
+                    title={t.name}
                   />
                 </div>
 
-                {/* Live Sample Action Button */}
-                <div
-                  className="px-2.5 py-1 rounded-lg text-[10px] font-heading font-black tracking-wide border-2 shadow-[1.5px_1.5px_0px_0px_#161514] dark:shadow-[1.5px_1.5px_0px_0px_#000000] shrink-0"
+                <span
+                  className="px-2.5 py-0.5 rounded-full text-[10.5px] font-semibold"
                   style={{
                     backgroundColor: t.buttonPreview.bg,
                     color: t.buttonPreview.fg,
-                    borderColor: isSelected ? "#161514" : "#161514",
                   }}
                 >
                   {t.buttonPreview.label}
-                </div>
+                </span>
               </div>
             </button>
           );

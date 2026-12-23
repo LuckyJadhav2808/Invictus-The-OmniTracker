@@ -72,14 +72,14 @@ export function HorizonWeekStrip({
       <button
         type="button"
         onClick={handlePrev}
-        className="size-8 sm:size-9 rounded-xl border border-border dark:border-[#2A2724] hover:border-[#161514]/30 dark:hover:border-white/25 bg-card dark:bg-[#1C1A18] hover:bg-secondary dark:hover:bg-[#252321] flex items-center justify-center transition-all cursor-pointer shrink-0 active:scale-95 text-foreground"
+        className="size-8 rounded-full bg-[var(--surface-recessed)] hover:bg-[var(--surface)] flex items-center justify-center transition-all cursor-pointer shrink-0 active:scale-95 text-[var(--ink)]"
         aria-label="Previous Day"
       >
         <ChevronLeft className="size-4 stroke-[2.2]" />
       </button>
 
       {/* 2. 7-Day Magnetic Horizon Rail */}
-      <div className="flex items-center gap-1 sm:gap-1.5 overflow-x-auto no-scrollbar scroll-smooth">
+      <div className="flex-1 min-w-0 grid grid-cols-7 gap-1 sm:gap-1.5">
         {horizonDays.map((day) => {
           const isSelected = day.isSelected;
           const isCurrentToday = day.isToday;
@@ -90,33 +90,31 @@ export function HorizonWeekStrip({
               type="button"
               onClick={() => handleSelect(day)}
               className={cn(
-                "relative flex flex-col items-center justify-center min-w-[38px] sm:min-w-[44px] h-11 sm:h-12 px-1 sm:px-2 rounded-xl border-[1.5px] transition-all cursor-pointer",
+                "relative flex flex-col items-center justify-center h-12 sm:h-13 px-0.5 sm:px-2 rounded-[16px] transition-all cursor-pointer active:scale-95",
                 isSelected
-                  ? "bg-[#161514] text-[#CEF431] border-[#161514] dark:bg-[#CEF431]/12 dark:text-[#CEF431] dark:border-[#CEF431] font-black"
-                  : "bg-secondary/65 dark:bg-[#1E1C1A] text-secondary-foreground dark:text-[#FAF8F5] border-transparent hover:bg-secondary dark:hover:bg-[#262320] font-bold"
+                  ? "bg-[#1B1917] text-[#FAF7F2] font-semibold"
+                  : "bg-transparent hover:bg-[var(--surface-recessed)]/80 text-[var(--ink)] font-medium"
               )}
               aria-label={`Select ${day.dayName}, ${day.dateStr}`}
               aria-current={isSelected ? "date" : undefined}
             >
-              {/* Day Name (e.g. Mon, Tue) */}
               <span
                 className={cn(
-                  "font-sans text-[11px] font-semibold tracking-tight leading-tight",
+                  "font-sans text-[10.5px] font-medium leading-tight",
                   isSelected
-                    ? "opacity-95 font-bold"
+                    ? "text-[#FAF7F2]/75"
                     : isCurrentToday
-                    ? "text-[#03D26F] font-bold"
-                    : "text-muted-foreground"
+                    ? "text-[#E85A34] font-semibold"
+                    : "text-[var(--ink-tertiary)]"
                 )}
               >
-                {day.dayName}
+                {day.dayName.slice(0, 3)}
               </span>
 
-              {/* Day Number (e.g. 24, 25) */}
               <span
                 className={cn(
-                  "font-heading font-black text-xs sm:text-sm leading-none mt-0.5 tabular-nums",
-                  isSelected ? "text-[#CEF431] dark:text-[#161514]" : "text-foreground"
+                  "font-mono font-semibold text-[13px] sm:text-[14px] leading-none mt-1 tabular-nums",
+                  isSelected ? "text-[#FAF7F2]" : "text-[var(--ink)]"
                 )}
               >
                 {day.dayNumber}
@@ -125,21 +123,11 @@ export function HorizonWeekStrip({
               {/* Telemetry Status Pip */}
               <span className="mt-1 flex items-center justify-center">
                 {day.isCompleted ? (
-                  <span className="size-1.5 rounded-full bg-[#03D26F]" />
+                  <span className="size-1.5 rounded-full bg-[var(--pastel-mint)]" />
                 ) : isCurrentToday ? (
-                  <span
-                    className={cn(
-                      "size-1.5 rounded-full",
-                      isSelected ? "bg-[#CEF431] dark:bg-[#161514]" : "bg-[#03D26F]"
-                    )}
-                  />
+                  <span className="size-1.5 rounded-full bg-[#E85A34]" />
                 ) : (
-                  <span
-                    className={cn(
-                      "size-1 rounded-full",
-                      isSelected ? "bg-[#CEF431]/40 dark:bg-black/40" : "bg-muted-foreground/30"
-                    )}
-                  />
+                  <span className="size-1 rounded-full bg-transparent" />
                 )}
               </span>
             </button>
@@ -151,7 +139,7 @@ export function HorizonWeekStrip({
       <button
         type="button"
         onClick={handleNext}
-        className="size-8 sm:size-9 rounded-xl border border-border dark:border-[#2A2724] hover:border-[#161514]/30 dark:hover:border-white/25 bg-card dark:bg-[#1C1A18] hover:bg-secondary dark:hover:bg-[#252321] flex items-center justify-center transition-all cursor-pointer shrink-0 active:scale-95 text-foreground"
+        className="size-8 rounded-full bg-[var(--surface-recessed)] hover:bg-[var(--surface)] flex items-center justify-center transition-all cursor-pointer shrink-0 active:scale-95 text-[var(--ink)]"
         aria-label="Next Day"
       >
         <ChevronRight className="size-4 stroke-[2.2]" />
@@ -162,7 +150,7 @@ export function HorizonWeekStrip({
         <button
           type="button"
           onClick={handleToday}
-          className="h-8 sm:h-9 px-3 rounded-xl bg-[#CEF431] hover:bg-[#bce028] text-[#161514] font-heading font-black text-xs border-2 border-[#161514] dark:border-[#CEF431] shadow-[1.5px_1.5px_0px_0px_#161514] dark:shadow-[1.5px_1.5px_0px_0px_#000000] transition-all cursor-pointer shrink-0 whitespace-nowrap flex items-center gap-1 active:translate-x-0.5 active:translate-y-0.5 active:shadow-none"
+          className="h-8 px-3 rounded-full bg-[#1B1917] text-[#FAF7F2] font-sans font-semibold text-[12px] transition-all cursor-pointer shrink-0 whitespace-nowrap flex items-center gap-1 active:scale-95"
         >
           <span>Today</span>
         </button>

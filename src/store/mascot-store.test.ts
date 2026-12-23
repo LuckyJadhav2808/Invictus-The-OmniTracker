@@ -32,7 +32,7 @@ describe("Mascot Store", () => {
   it("contains all 8 required color theme definitions", () => {
     expect(Object.keys(MASCOT_COLOR_THEMES)).toHaveLength(8);
     expect(MASCOT_COLOR_THEMES["classic-blue"].stops).toHaveLength(5);
-    expect(MASCOT_COLOR_THEMES["electric-lime"].previewColor).toBe("#CEF431");
+    expect(MASCOT_COLOR_THEMES["electric-lime"].previewColor).toBe("#C8DF83");
   });
 
   it("contains all required expression definitions", () => {

@@ -34,14 +34,20 @@ function OptionIcon({
 }) {
   if (!icon) return null;
   if (React.isValidElement(icon)) {
-    return <span className="shrink-0 inline-flex items-center justify-center">{icon}</span>;
+    return (
+      <span className="shrink-0 inline-flex items-center justify-center">
+        {icon}
+      </span>
+    );
   }
   if (typeof icon === "string") {
     const isEmoji = /\p{Extended_Pictographic}/u.test(icon) && icon.length <= 4;
     if (isEmoji) {
       return <span className="shrink-0 leading-none">{icon}</span>;
     }
-    return <CategoryIcon name={icon} className={cn(className, "shrink-0 text-[#161514]")} />;
+    return (
+      <CategoryIcon name={icon} className={cn(className, "shrink-0")} />
+    );
   }
   return null;
 }
@@ -65,21 +71,20 @@ export function NeobrutalistSelect({
   const listboxRef = useRef<HTMLDivElement>(null);
 
   const selectedOption = options.find((opt) => opt.value === value);
-
-  // Auto-enable search if more than 6 options and not explicitly disabled
   const isSearchEnabled = searchable ?? options.length >= 7;
 
-  // Filter options based on search query
   const filteredOptions = useMemo(() => {
     if (!searchQuery.trim()) return options;
     const q = searchQuery.toLowerCase().trim();
     return options.filter((opt) => opt.label.toLowerCase().includes(q));
   }, [options, searchQuery]);
 
-  // Click outside listener
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
-      if (containerRef.current && !containerRef.current.contains(e.target as Node)) {
+      if (
+        containerRef.current &&
+        !containerRef.current.contains(e.target as Node)
+      ) {
         setIsOpen(false);
         setSearchQuery("");
       }
@@ -88,7 +93,6 @@ export function NeobrutalistSelect({
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
-  // Focus search input when popover opens
   useEffect(() => {
     if (isOpen) {
       setHighlightedIndex(-1);
@@ -100,7 +104,6 @@ export function NeobrutalistSelect({
     }
   }, [isOpen, isSearchEnabled]);
 
-  // Keyboard navigation
   const handleKeyDown = (e: React.KeyboardEvent) => {
     if (disabled) return;
 
@@ -159,77 +162,81 @@ export function NeobrutalistSelect({
           if (!disabled) setIsOpen(!isOpen);
         }}
         className={cn(
-          "w-full bg-white text-[#161514] font-black transition-all cursor-pointer flex items-center justify-between gap-1.5 focus:outline-none focus:ring-2 focus:ring-[#CEF431]",
+          "w-full bg-[#FAF7F2] dark:bg-[#262422] text-[#1B1917] dark:text-[#F4EFE6] font-semibold transition-all cursor-pointer flex items-center justify-between gap-2 focus:outline-none focus:ring-2 focus:ring-[#1B1917] dark:focus:ring-[var(--pastel-mint)] border border-[#ECE7DF] dark:border-white/10 hover:bg-[#F3EFE8] dark:hover:bg-[#302D2A]",
           isSmall
-            ? "px-2.5 py-1 text-[10px] rounded-xl border border-[#161514] shadow-[1.5px_1.5px_0px_#161514] hover:-translate-x-0.5 hover:-translate-y-0.5 active:translate-x-0.5 active:translate-y-0.5 active:shadow-none"
-            : "px-3 py-2 sm:px-3.5 sm:py-2.5 text-xs sm:text-sm rounded-2xl border-2 border-[#161514] shadow-[2.5px_2.5px_0px_0px_#161514] hover:-translate-x-0.5 hover:-translate-y-0.5 active:translate-x-0.5 active:translate-y-0.5 active:shadow-[1px_1px_0px_0px_#161514]",
+            ? "h-8 px-3 text-[11.5px] rounded-full"
+            : "h-11 px-4 text-[13.5px] rounded-[16px]",
           disabled && "opacity-50 cursor-not-allowed pointer-events-none"
         )}
       >
-        <span className="flex items-center gap-1.5 min-w-0 flex-1 truncate">
+        <span className="flex items-center gap-2 min-w-0 flex-1 truncate">
           {selectedOption ? (
             <>
-              <OptionIcon icon={selectedOption.icon} className={isSmall ? "size-3" : "size-4"} />
-              <span className="truncate whitespace-nowrap font-black font-heading">
+              <OptionIcon
+                icon={selectedOption.icon}
+                className={isSmall ? "size-3" : "size-4"}
+              />
+              <span className="truncate whitespace-nowrap">
                 {selectedOption.label}
               </span>
               {selectedOption.badge && (
-                <span className="ml-1 text-[9px] px-1.5 py-0.2 bg-[#CEF431] border border-[#161514] rounded font-mono">
+                <span className="ml-0.5 text-[10px] px-2 py-0.5 bg-white dark:bg-white/10 rounded-full font-mono text-[#57524C] dark:text-[#B3ACA2]">
                   {selectedOption.badge}
                 </span>
               )}
             </>
           ) : (
-            <span className="text-[#161514]/50 font-normal">{placeholder}</span>
+            <span className="text-[#8E877E] dark:text-[#8A837A] font-normal">
+              {placeholder}
+            </span>
           )}
         </span>
         <ChevronDown
           className={cn(
-            "text-[#161514] stroke-[3] shrink-0 ml-0.5 transition-transform duration-200",
-            isSmall ? "h-3 w-3" : "h-4 w-4",
+            "text-[#57524C] dark:text-[#B3ACA2] shrink-0 transition-transform duration-200",
+            isSmall ? "size-3.5" : "size-4",
             isOpen && "rotate-180"
           )}
         />
       </button>
 
-      {/* Neobrutalist Dropdown Menu Popover */}
+      {/* Dropdown Popover */}
       {isOpen && (
         <div
           role="listbox"
           ref={listboxRef}
           className={cn(
-            "absolute left-0 top-[calc(100%+6px)] z-50 bg-[#FAF8F5] border-2 border-[#161514] p-1.5 shadow-[4px_4px_0px_0px_#161514] max-h-60 overflow-y-auto space-y-1 animate-in fade-in-50 zoom-in-95 duration-100 min-w-full sm:min-w-[200px] w-max max-w-[92vw] rounded-2xl",
-            isSmall && "rounded-xl p-1"
+            "absolute left-0 top-[calc(100%+6px)] z-50 bg-white dark:bg-[#1B1A18] border border-[#ECE7DF] dark:border-white/10 p-1.5 shadow-[0_12px_32px_rgba(27,25,23,0.14)] max-h-60 overflow-y-auto space-y-0.5 animate-in fade-in-50 zoom-in-95 duration-100 min-w-full sm:min-w-[200px] w-max max-w-[92vw] rounded-[20px]",
+            isSmall && "rounded-[16px] p-1"
           )}
         >
-          {/* Quick Search Input */}
           {isSearchEnabled && (
-            <div className="relative px-1 pb-1 mb-1 border-b border-[#161514]/20">
-              <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 size-3 text-[#161514]/50 pointer-events-none" />
+            <div className="relative pb-1.5 mb-1 border-b border-[#F0ECE6] dark:border-white/10">
+              <Search className="absolute left-3 top-[14px] size-3.5 text-[#8E877E] pointer-events-none" />
               <input
                 ref={searchInputRef}
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder={searchPlaceholder}
-                className="w-full bg-white pl-7 pr-6 py-1 text-[11px] font-bold text-[#161514] rounded-lg border border-[#161514] focus:outline-none focus:ring-1 focus:ring-[#CEF431]"
+                className="w-full bg-[#FAF7F2] dark:bg-[#262422] pl-8 pr-7 py-1.5 text-[12px] text-[#1B1917] dark:text-[#F4EFE6] placeholder:text-[#8E877E] rounded-full focus:outline-none focus:ring-2 focus:ring-[#1B1917] dark:focus:ring-[var(--pastel-mint)]"
                 onClick={(e) => e.stopPropagation()}
               />
               {searchQuery && (
                 <button
                   type="button"
                   onClick={() => setSearchQuery("")}
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 p-0.5 text-[#161514]/60 hover:text-[#161514]"
+                  aria-label="Clear filter"
+                  className="absolute right-2.5 top-[13px] p-0.5 text-[#8E877E] hover:text-[#1B1917] dark:hover:text-[#F4EFE6] cursor-pointer"
                 >
-                  <X className="size-3" />
+                  <X className="size-3.5" />
                 </button>
               )}
             </div>
           )}
 
-          {/* Options List */}
           {filteredOptions.length === 0 ? (
-            <div className="p-3 text-center text-xs font-bold text-[#161514]/60">
+            <div className="p-3 text-center text-[12.5px] text-[#57524C] dark:text-[#B3ACA2]">
               No matching options
             </div>
           ) : (
@@ -249,27 +256,27 @@ export function NeobrutalistSelect({
                     setIsOpen(false);
                   }}
                   className={cn(
-                    "w-full text-left px-2.5 py-1.5 rounded-xl text-xs font-black transition-all flex items-center justify-between gap-2 cursor-pointer border",
+                    "w-full text-left px-3 py-2 rounded-[14px] text-[13px] font-medium transition-colors flex items-center justify-between gap-2 cursor-pointer",
                     isSelected
-                      ? "bg-[#CEF431] text-[#161514] border-[#161514] shadow-[1.5px_1.5px_0px_0px_#161514]"
+                      ? "bg-[var(--pastel-mint)]/35 dark:bg-[var(--pastel-mint)]/20 text-[#1B1917] dark:text-[#F4EFE6] font-semibold"
                       : isHighlighted
-                      ? "bg-[#CEF431]/40 text-[#161514] border-[#161514]"
-                      : "bg-white text-[#161514] border-transparent hover:bg-[#CEF431]/40 hover:border-[#161514]",
+                      ? "bg-[#FAF7F2] dark:bg-[#262422] text-[#1B1917] dark:text-[#F4EFE6]"
+                      : "text-[#1B1917] dark:text-[#F4EFE6] hover:bg-[#FAF7F2] dark:hover:bg-[#262422]",
                     opt.disabled && "opacity-40 cursor-not-allowed"
                   )}
                 >
                   <span className="flex items-center gap-2 truncate">
                     <OptionIcon icon={opt.icon} className="size-3.5" />
-                    <span className="truncate font-heading">{opt.label}</span>
+                    <span className="truncate">{opt.label}</span>
                   </span>
                   <div className="flex items-center gap-1.5 shrink-0">
                     {opt.badge && (
-                      <span className="text-[9px] px-1.5 py-0.2 bg-[#FAF8F5] border border-[#161514] rounded font-mono font-bold">
+                      <span className="text-[10px] px-2 py-0.5 bg-[#FAF7F2] dark:bg-white/10 rounded-full font-mono text-[#57524C] dark:text-[#B3ACA2]">
                         {opt.badge}
                       </span>
                     )}
                     {isSelected && (
-                      <Check className="h-3.5 w-3.5 stroke-[3] text-[#161514] shrink-0" />
+                      <Check className="size-3.5 stroke-[2.5] text-[#2F855A] dark:text-[#8AD4A0] shrink-0" />
                     )}
                   </div>
                 </button>

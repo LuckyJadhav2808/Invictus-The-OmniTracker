@@ -1,9 +1,5 @@
-import { SettingsSkeleton } from "@/components/shared/NeobrutalistSkeleton";
+import { PastelRouteSkeleton } from "@/components/shared/PastelRouteSkeleton";
 
-/**
- * Settings Route Loading Boundary (Zero Cumulative Layout Shift)
- * Renders the studio settings canvas wireframe immediately during navigation.
- */
-export default function SettingsRouteLoading() {
-  return <SettingsSkeleton />;
+export default function Loading() {
+  return <PastelRouteSkeleton variant="settings" />;
 }

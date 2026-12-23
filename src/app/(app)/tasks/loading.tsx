@@ -1,9 +1,5 @@
-import { TasksCockpitSkeleton } from "@/components/shared/NeobrutalistSkeleton";
+import { PastelRouteSkeleton } from "@/components/shared/PastelRouteSkeleton";
 
-/**
- * Tasks Route Loading Boundary (Zero Cumulative Layout Shift)
- * Renders the Studio Cockpit & Rapid Task Dock wireframe immediately during navigation.
- */
-export default function TasksRouteLoading() {
-  return <TasksCockpitSkeleton />;
+export default function Loading() {
+  return <PastelRouteSkeleton variant="tasks" />;
 }

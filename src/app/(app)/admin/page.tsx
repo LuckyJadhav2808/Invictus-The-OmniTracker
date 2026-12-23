@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { useAuth } from "@/components/shared/AuthProvider";
 import { useRouter } from "next/navigation";
 import {
@@ -22,7 +22,7 @@ import {
   type AuditLogItem,
 } from "@/lib/custom-auth";
 import { type User } from "@/types";
-import { toast } from "sonner";
+import { strobiToast } from "@/lib/utils/toasts";
 import {
   ShieldAlert,
   Users,
@@ -32,7 +32,6 @@ import {
   Trash2,
   ShieldCheck,
   UserCheck,
-  Sparkles,
   Lock,
   Megaphone,
   History,
@@ -40,23 +39,24 @@ import {
   Shield,
   Edit3,
   Zap,
+  ArrowLeft,
 } from "lucide-react";
 import { InAppCicdPanel } from "@/components/admin/InAppCicdPanel";
-import { Button } from "@/components/ui/button";
 import { ResponsiveFormContainer } from "@/components/shared/ResponsiveFormContainer";
 import { NeobrutalistSelect } from "@/components/shared/NeobrutalistSelect";
 import { DeleteConfirmationModal } from "@/components/shared/DeleteConfirmationModal";
-import { MobileAppBar } from "@/components/mobile/MobileAppBar";
+import { StrobiCompanion } from "@/components/mascot/StrobiCompanion";
+import { soundFX } from "@/components/shared/SoundFX";
 import { format } from "date-fns";
 import { cn } from "@/lib/utils";
 
-const ADMIN_EMAIL = "luckymanojjadhav@gmail.com";
+type AdminUser = User & { status?: "active" | "suspended" };
 
 export default function AdminDashboardPage() {
   const { user, isAdmin, loading } = useAuth();
   const router = useRouter();
 
-  const [usersList, setUsersList] = useState<User[]>([]);
+  const [usersList, setUsersList] = useState<AdminUser[]>([]);
   const [issuesList, setIssuesList] = useState<IssueReport[]>([]);
   const [auditLogs, setAuditLogs] = useState<AuditLogItem[]>([]);
   const [announcement, setAnnouncement] = useState<GlobalAnnouncement | null>(null);
@@ -82,7 +82,7 @@ export default function AdminDashboardPage() {
   const [issueSeverity, setIssueSeverity] = useState<IssueReport["severity"]>("medium");
 
   // Edit User Modal State
-  const [editingUser, setEditingUser] = useState<User | null>(null);
+  const [editingUser, setEditingUser] = useState<AdminUser | null>(null);
   const [editName, setEditName] = useState("");
   const [editEmail, setEditEmail] = useState("");
   const [editPassword, setEditPassword] = useState("");
@@ -91,32 +91,38 @@ export default function AdminDashboardPage() {
   const [deletingUserId, setDeletingUserId] = useState<string | null>(null);
   const [storageKB, setStorageKB] = useState(0);
 
-  const getAdminHeaders = () => ({
-    "Content-Type": "application/json",
-    "x-admin-email": user?.email || ADMIN_EMAIL,
-    "x-admin-uid": user?.uid || "user-admin-default",
-  });
+  const isAuthorized = Boolean(isAdmin && user?.uid && user?.email);
 
-  // Load Data from MongoDB & Local Stores
-  const refreshData = async () => {
+  const getAdminHeaders = useCallback((): HeadersInit => {
+    const headers: Record<string, string> = {
+      "Content-Type": "application/json",
+    };
+    if (user?.email) headers["x-admin-email"] = user.email;
+    if (user?.uid) headers["x-admin-uid"] = user.uid;
+    return headers;
+  }, [user]);
+
+  const actorLabel = user?.email || "admin";
+
+  const refreshData = useCallback(async () => {
+    if (!isAuthorized) return;
+
     try {
-      const res = await fetch("/api/admin/users", {
-        headers: getAdminHeaders(),
-      });
+      const res = await fetch("/api/admin/users", { headers: getAdminHeaders() });
       if (res.ok) {
-        const mongoUsers = await res.json();
+        const mongoUsers = (await res.json()) as AdminUser[];
         setUsersList(mongoUsers);
       } else {
-        setUsersList(getRegisteredUsers());
+        setUsersList(getRegisteredUsers() as AdminUser[]);
       }
     } catch {
-      setUsersList(getRegisteredUsers());
+      setUsersList(getRegisteredUsers() as AdminUser[]);
     }
 
     try {
-      const res = await fetch("/api/admin/issues");
+      const res = await fetch("/api/admin/issues", { headers: getAdminHeaders() });
       if (res.ok) {
-        const mongoIssues = await res.json();
+        const mongoIssues = (await res.json()) as IssueReport[];
         setIssuesList(mongoIssues);
       } else {
         setIssuesList(getReportedIssues());
@@ -127,11 +133,11 @@ export default function AdminDashboardPage() {
 
     setAuditLogs(getAuditLogs());
     try {
-      const res = await fetch("/api/admin/announcement");
+      const res = await fetch("/api/admin/announcement", { headers: getAdminHeaders() });
       if (res.ok) {
-        const mongoAnn = await res.json();
+        const mongoAnn = (await res.json()) as GlobalAnnouncement | null;
         setAnnouncement(mongoAnn);
-        if (mongoAnn && mongoAnn.message) {
+        if (mongoAnn?.message) {
           setAnnouncementMsg(mongoAnn.message);
           setAnnouncementType(mongoAnn.type || "info");
         }
@@ -152,7 +158,6 @@ export default function AdminDashboardPage() {
       }
     }
 
-    // Calculate localStorage KB
     let totalBytes = 0;
     for (let i = 0; i < localStorage.length; i++) {
       const key = localStorage.key(i);
@@ -161,22 +166,20 @@ export default function AdminDashboardPage() {
       }
     }
     setStorageKB(Math.round(totalBytes / 1024));
-  };
+  }, [isAuthorized, getAdminHeaders]);
 
   useEffect(() => {
-    refreshData();
-  }, []);
-
-  // Access Guard
-  const isAuthorized =
-    isAdmin || (user?.email && user.email.toLowerCase() === ADMIN_EMAIL.toLowerCase());
+    if (isAuthorized) {
+      refreshData();
+    }
+  }, [isAuthorized, refreshData]);
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-cream-bg flex items-center justify-center p-6">
-        <div className="flex items-center gap-3 bg-white px-6 py-4 rounded-2xl shadow-md border border-amber-200">
-          <Sparkles className="h-5 w-5 text-amber-500 animate-spin" />
-          <span className="text-sm font-bold text-navy-900">Verifying Admin Access...</span>
+      <div className="min-h-[100dvh] w-full bg-[var(--pastel-lavender)] flex items-center justify-center p-6">
+        <div className="rounded-full bg-white px-6 py-3.5 shadow-[0_8px_24px_rgba(27,25,23,0.08)] flex items-center gap-3 text-[14px] font-semibold text-[#1B1917]">
+          <ShieldCheck className="size-4.5 animate-pulse" />
+          <span>Verifying admin access…</span>
         </div>
       </div>
     );
@@ -184,30 +187,29 @@ export default function AdminDashboardPage() {
 
   if (!isAuthorized) {
     return (
-      <div className="min-h-screen bg-cream-bg p-6 flex items-center justify-center">
-        <div className="max-w-md w-full bg-white rounded-[32px] p-8 shadow-xl border-2 border-red-200 text-center space-y-4">
-          <div className="h-16 w-16 bg-red-100 rounded-full flex items-center justify-center mx-auto text-red-600">
-            <ShieldAlert className="h-8 w-8" />
+      <div className="min-h-[100dvh] w-full bg-[var(--pastel-lavender)] p-6 flex items-center justify-center">
+        <div className="max-w-md w-full rounded-[28px] bg-white p-8 shadow-[0_14px_34px_rgba(27,25,23,0.1)] text-center space-y-4">
+          <div className="size-16 rounded-full bg-[var(--pastel-coral)] flex items-center justify-center mx-auto text-[#1B1917]">
+            <ShieldAlert className="size-7" />
           </div>
-          <h2 className="text-2xl font-black text-navy-900" style={{ fontFamily: "var(--font-heading)" }}>
+          <h2 className="font-heading text-[32px] leading-none text-[#1B1917]">
             Access Restricted
           </h2>
-          <p className="text-xs text-navy-600 leading-relaxed font-medium">
-            This Admin Control Panel is strictly reserved for{" "}
-            <strong className="text-navy-900">{ADMIN_EMAIL}</strong>. You do not have authorization to view this area.
+          <p className="text-[14px] text-[#57524C] leading-relaxed">
+            This admin panel is reserved for authorized administrator accounts.
           </p>
-          <Button
+          <button
+            type="button"
             onClick={() => router.push("/today")}
-            className="bg-navy-900 hover:bg-navy-800 text-white font-bold rounded-full py-2.5 px-6 shadow-md w-full cursor-pointer border-none"
+            className="w-full h-11 rounded-full bg-[#1B1917] text-[#FAF7F2] text-[14px] font-semibold cursor-pointer active:scale-95 transition-transform"
           >
-            Back to Safety
-          </Button>
+            Back to Today
+          </button>
         </div>
       </div>
     );
   }
 
-  // Handle Add User in MongoDB
   const handleCreateUser = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!newEmail || !newName || !newPassword) return;
@@ -217,28 +219,25 @@ export default function AdminDashboardPage() {
         headers: getAdminHeaders(),
         body: JSON.stringify({ email: newEmail, displayName: newName, password: newPassword }),
       });
-      const data = await res.json();
+      const data = (await res.json()) as { error?: string };
       if (!res.ok) throw new Error(data.error || "Failed to create user");
 
-      // Also sync to legacy local auth for fallback
       await customRegisterUser({ email: newEmail, displayName: newName, password: newPassword }).catch(() => {});
-
-      addAuditLog("CREATE_USER", user?.email || ADMIN_EMAIL, `Created new account for ${newName} (${newEmail}).`);
-      toast.success(`User ${newName} created successfully in MongoDB! 🎉`);
+      addAuditLog("CREATE_USER", actorLabel, `Created account for ${newName} (${newEmail}).`);
+      strobiToast.success(`Created account for ${newName}`);
       setNewEmail("");
       setNewName("");
       setNewPassword("");
       setIsAddUserOpen(false);
       refreshData();
-    } catch (err: any) {
-      toast.error(err?.message || "Failed to create user");
+    } catch (err) {
+      strobiToast.error(err instanceof Error ? err.message : "Failed to create user");
     }
   };
 
-  // Toggle User Role in MongoDB
-  const handleToggleUserRole = async (u: User) => {
-    if (u.email.toLowerCase() === ADMIN_EMAIL.toLowerCase()) {
-      toast.error("Primary SuperAdmin role cannot be changed.");
+  const handleToggleUserRole = async (u: AdminUser) => {
+    if (u.uid === user?.uid) {
+      strobiToast.error("You cannot change your own admin role.");
       return;
     }
     const newRole = u.role === "admin" ? "user" : "admin";
@@ -248,41 +247,39 @@ export default function AdminDashboardPage() {
         headers: getAdminHeaders(),
         body: JSON.stringify({ uid: u.uid, role: newRole }),
       });
-      if (!res.ok) throw new Error("Failed to update role in MongoDB");
+      if (!res.ok) throw new Error("Failed to update role");
 
       customUpdateUser(u.uid, { role: newRole });
-      addAuditLog("UPDATE_ROLE", user?.email || ADMIN_EMAIL, `Updated role for ${u.displayName} to ${newRole}.`);
-      toast.success(`Role for ${u.displayName} changed to ${newRole.toUpperCase()}`);
+      addAuditLog("UPDATE_ROLE", actorLabel, `Updated role for ${u.displayName} to ${newRole}.`);
+      strobiToast.success(`${u.displayName} is now ${newRole.toUpperCase()}`);
       refreshData();
-    } catch (err: any) {
-      toast.error(err?.message || "Failed to update role");
+    } catch (err) {
+      strobiToast.error(err instanceof Error ? err.message : "Failed to update role");
     }
   };
 
-  // Toggle User Status (Active <-> Suspended) in MongoDB
-  const handleToggleUserStatus = async (u: User) => {
-    if (u.email.toLowerCase() === ADMIN_EMAIL.toLowerCase()) {
-      toast.error("Primary SuperAdmin account cannot be suspended.");
+  const handleToggleUserStatus = async (u: AdminUser) => {
+    if (u.uid === user?.uid) {
+      strobiToast.error("You cannot suspend your own account.");
       return;
     }
-    const newStatus = (u as any).status === "suspended" ? "active" : "suspended";
+    const newStatus = u.status === "suspended" ? "active" : "suspended";
     try {
       const res = await fetch("/api/admin/users", {
         method: "PATCH",
         headers: getAdminHeaders(),
         body: JSON.stringify({ uid: u.uid, status: newStatus }),
       });
-      if (!res.ok) throw new Error("Failed to update status in MongoDB");
+      if (!res.ok) throw new Error("Failed to update status");
 
-      addAuditLog("UPDATE_STATUS", user?.email || ADMIN_EMAIL, `Updated account status for ${u.displayName} to ${newStatus}.`);
-      toast.success(`Account status for ${u.displayName} set to ${newStatus.toUpperCase()}`);
+      addAuditLog("UPDATE_STATUS", actorLabel, `Set status for ${u.displayName} to ${newStatus}.`);
+      strobiToast.success(`${u.displayName} set to ${newStatus}`);
       refreshData();
-    } catch (err: any) {
-      toast.error(err?.message || "Failed to update status");
+    } catch (err) {
+      strobiToast.error(err instanceof Error ? err.message : "Failed to update status");
     }
   };
 
-  // Save User Edits (Name, Email, New Password) in MongoDB
   const handleSaveUserEdits = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!editingUser) return;
@@ -297,35 +294,34 @@ export default function AdminDashboardPage() {
           newPassword: editPassword || undefined,
         }),
       });
-      const data = await res.json();
+      const data = (await res.json()) as { error?: string };
       if (!res.ok) throw new Error(data.error || "Failed to update user");
 
-      addAuditLog("EDIT_USER", user?.email || ADMIN_EMAIL, `Updated user details for ${editName} (${editEmail}).`);
-      toast.success(`User details for ${editName} updated! ✨`);
+      addAuditLog("EDIT_USER", actorLabel, `Updated ${editName} (${editEmail}).`);
+      strobiToast.success(`Updated ${editName}`);
       setEditingUser(null);
       setEditName("");
       setEditEmail("");
       setEditPassword("");
       refreshData();
-    } catch (err: any) {
-      toast.error(err?.message || "Failed to update user");
+    } catch (err) {
+      strobiToast.error(err instanceof Error ? err.message : "Failed to update user");
     }
   };
 
-  // Handle Add Issue in MongoDB
   const handleCreateIssue = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!issueTitle) return;
     try {
       const res = await fetch("/api/admin/issues", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: getAdminHeaders(),
         body: JSON.stringify({
           title: issueTitle,
           description: issueDesc,
           category: issueCategory,
           severity: issueSeverity,
-          reportedBy: user?.email || ADMIN_EMAIL,
+          reportedBy: actorLabel,
         }),
       });
       if (!res.ok) throw new Error("Failed to create issue");
@@ -336,21 +332,20 @@ export default function AdminDashboardPage() {
         category: issueCategory,
         severity: issueSeverity,
         status: "open",
-        reportedBy: user?.email || ADMIN_EMAIL,
+        reportedBy: actorLabel,
       });
 
-      addAuditLog("REPORT_ISSUE", user?.email || ADMIN_EMAIL, `Logged issue: ${issueTitle}`);
-      toast.success("Issue reported to tracking board! 🛠️");
+      addAuditLog("REPORT_ISSUE", actorLabel, `Logged issue: ${issueTitle}`);
+      strobiToast.success("Issue added to board");
       setIssueTitle("");
       setIssueDesc("");
       setIsAddIssueOpen(false);
       refreshData();
-    } catch (err: any) {
-      toast.error(err?.message || "Failed to create issue");
+    } catch (err) {
+      strobiToast.error(err instanceof Error ? err.message : "Failed to create issue");
     }
   };
 
-  // Handle Delete User in MongoDB
   const confirmDeleteUser = async () => {
     if (!deletingUserId) return;
     try {
@@ -358,53 +353,51 @@ export default function AdminDashboardPage() {
         method: "DELETE",
         headers: getAdminHeaders(),
       });
-      if (!res.ok) throw new Error("Failed to delete user from MongoDB");
+      if (!res.ok) throw new Error("Failed to delete user");
 
       customDeleteUser(deletingUserId);
-      addAuditLog("DELETE_USER", user?.email || ADMIN_EMAIL, `Deleted user account ID ${deletingUserId}.`);
-      toast.success("User account deleted from MongoDB");
+      addAuditLog("DELETE_USER", actorLabel, `Deleted user ID ${deletingUserId}.`);
+      strobiToast.success("User deleted");
       refreshData();
-    } catch (err: any) {
-      toast.error(err?.message || "Could not delete user");
+    } catch (err) {
+      strobiToast.error(err instanceof Error ? err.message : "Could not delete user");
     } finally {
       setDeletingUserId(null);
     }
   };
 
-  // Handle Broadcast Announcement in MongoDB
   const handleSaveAnnouncement = async (e: React.FormEvent) => {
     e.preventDefault();
     try {
       if (!announcementMsg.trim()) {
         await fetch("/api/admin/announcement", {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
+          headers: getAdminHeaders(),
           body: JSON.stringify({ clear: true }),
         });
         clearGlobalAnnouncement();
-        addAuditLog("CLEAR_ANNOUNCEMENT", user?.email || ADMIN_EMAIL, "Cleared global announcement banner.");
-        toast.success("Announcement banner cleared in MongoDB!");
+        addAuditLog("CLEAR_ANNOUNCEMENT", actorLabel, "Cleared global announcement.");
+        strobiToast.success("Announcement cleared");
       } else {
         await fetch("/api/admin/announcement", {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
+          headers: getAdminHeaders(),
           body: JSON.stringify({
             message: announcementMsg.trim(),
             type: announcementType,
-            createdBy: user?.email || ADMIN_EMAIL,
+            createdBy: actorLabel,
           }),
         });
-        setGlobalAnnouncement(announcementMsg.trim(), true, announcementType, user?.email || ADMIN_EMAIL);
-        addAuditLog("BROADCAST_ANNOUNCEMENT", user?.email || ADMIN_EMAIL, `Broadcasted banner: "${announcementMsg.trim()}"`);
-        toast.success("Global announcement published to MongoDB! 📢");
+        setGlobalAnnouncement(announcementMsg.trim(), true, announcementType, actorLabel);
+        addAuditLog("BROADCAST_ANNOUNCEMENT", actorLabel, `Published: "${announcementMsg.trim()}"`);
+        strobiToast.success("Announcement published");
       }
       refreshData();
-    } catch (err: any) {
-      toast.error(err?.message || "Failed to broadcast announcement");
+    } catch (err) {
+      strobiToast.error(err instanceof Error ? err.message : "Failed to update announcement");
     }
   };
 
-  // Filtered Users
   const filteredUsers = usersList.filter(
     (u) =>
       u.email.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -414,258 +407,234 @@ export default function AdminDashboardPage() {
   const openIssuesCount = issuesList.filter((i) => i.status === "open").length;
 
   return (
-    <div className="min-h-screen bg-[#FAF8F5] pb-24 p-3 sm:p-6 md:p-8 space-y-6 w-full max-w-full overflow-x-hidden">
-      <div className="max-w-5xl mx-auto space-y-6">
-        <MobileAppBar title="System Admin" showDynamicIsland={true} />
-        
-        {/* Admin Header Banner */}
-        <div className="bg-[#161514] text-white rounded-3xl p-6 sm:p-8 border-[2.5px] border-[#161514] shadow-[5px_5px_0px_0px_#CEF431] relative overflow-hidden">
-          <div className="relative z-10 space-y-3 max-w-2xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-xl bg-[#CEF431] text-[#161514] border-2 border-[#161514] text-xs font-black">
-              <ShieldCheck className="h-4 w-4 stroke-[2.5]" />
-              <span>SUPER ADMIN GOVERNANCE SUITE</span>
-            </div>
-            <h1 className="text-2xl sm:text-3xl font-black tracking-tight uppercase font-heading">
-              Invictus System & Telemetry Center
+    <div className="min-h-[100dvh] w-full bg-[var(--pastel-lavender)] text-[#1B1917] pb-28 lg:pb-12">
+      <div className="mx-auto w-full max-w-[1040px] px-5 sm:px-8 pt-4 flex flex-col gap-6">
+        {/* Top Bar */}
+        <header className="flex items-center justify-between gap-3">
+          <button
+            type="button"
+            onClick={() => {
+              soundFX.playPop();
+              router.push("/today");
+            }}
+            className="h-10 px-4 rounded-full bg-white text-[#1B1917] text-[13.5px] font-semibold inline-flex items-center gap-2 shadow-[0_2px_8px_rgba(23,21,19,0.06)] cursor-pointer"
+          >
+            <ArrowLeft className="size-4" />
+            <span>Today</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => router.push("/profile")}
+            className="h-10 px-4 rounded-full bg-white text-[#1B1917] text-[13px] font-semibold inline-flex items-center gap-1.5 cursor-pointer"
+          >
+            <UserCheck className="size-4" />
+            <span>My Profile</span>
+          </button>
+        </header>
+
+        {/* Hero Heading */}
+        <section className="flex items-center justify-between gap-4">
+          <div className="space-y-1.5 min-w-0">
+            <span className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-white text-[#1B1917] font-mono text-[11px] font-semibold">
+              <ShieldCheck className="size-3.5" />
+              System Admin
+            </span>
+            <h1 className="font-heading text-[44px] sm:text-[52px] leading-[0.95] tracking-[-0.02em] text-[#1B1917]">
+              Control Panel
             </h1>
-            <p className="text-xs sm:text-sm font-bold text-white/80">
-              Authorized session: <strong className="text-amber-300 font-mono">{user?.email}</strong>. Manage account roles, global announcements, system audit trails, and issue reports.
+            <p className="font-mono text-[12.5px] text-[#1B1917]/75 truncate">
+              {user?.email}
             </p>
-            <div className="pt-1">
-              <button
-                type="button"
-                onClick={() => router.push("/profile")}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-amber-400 text-[#161514] hover:bg-amber-300 font-black text-xs border-2 border-[#161514] shadow-[2px_2px_0px_0px_#161514] active:translate-x-0.5 active:translate-y-0.5 transition-all cursor-pointer"
-              >
-                <UserCheck className="h-4 w-4 stroke-[2.5]" />
-                <span>My Profile</span>
-              </button>
-            </div>
           </div>
-        </div>
+          <div className="rotate-6 shrink-0">
+            <StrobiCompanion size={64} gear="tasks" state="focus" />
+          </div>
+        </section>
 
-        {/* System Telemetry Cards */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-          <div className="bg-white rounded-2xl p-4 sm:p-5 border-2 border-[#161514] shadow-[3px_3px_0px_0px_#161514] space-y-1">
-            <div className="flex items-center justify-between">
-              <span className="text-[10px] font-black uppercase tracking-wider text-[#161514]/70 font-heading">Total Registered</span>
-              <Users className="h-4 w-4 text-amber-500 stroke-[2.5]" />
-            </div>
-            <p className="text-2xl font-black text-[#161514] font-heading">{usersList.length}</p>
-            <span className="text-[9px] font-black text-emerald-950 bg-emerald-300 px-2 py-0.5 rounded-lg border border-[#161514] inline-block">
-              Custom SHA-256 Auth
-            </span>
-          </div>
+        {/* 4 Telemetry Cards */}
+        <section className="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+          {[
+            { label: "Registered Users", val: usersList.length, sub: "Accounts", icon: Users },
+            { label: "Open Issues", val: openIssuesCount, sub: `${issuesList.length} total`, icon: AlertTriangle },
+            { label: "Local Storage", val: `${storageKB} KB`, sub: "Client cache", icon: HardDrive },
+            { label: "Security", val: "Active", sub: "Audit trail on", icon: Lock },
+          ].map((stat) => {
+            const Icon = stat.icon;
+            return (
+              <div key={stat.label} className="rounded-[24px] bg-white p-5 space-y-1.5">
+                <div className="flex items-center justify-between text-[#57524C]">
+                  <span className="text-[12.5px] font-medium">{stat.label}</span>
+                  <Icon className="size-4" />
+                </div>
+                <p className="font-heading text-[34px] leading-none text-[#1B1917] tabular-nums">
+                  {stat.val}
+                </p>
+                <p className="text-[12px] text-[#57524C]">{stat.sub}</p>
+              </div>
+            );
+          })}
+        </section>
 
-          <div className="bg-white rounded-2xl p-4 sm:p-5 border-2 border-[#161514] shadow-[3px_3px_0px_0px_#161514] space-y-1">
-            <div className="flex items-center justify-between">
-              <span className="text-[10px] font-black uppercase tracking-wider text-[#161514]/70 font-heading">Open Issues</span>
-              <AlertTriangle className="h-4 w-4 text-orange-500 stroke-[2.5]" />
-            </div>
-            <p className="text-2xl font-black text-[#161514] font-heading">{openIssuesCount}</p>
-            <span className="text-[9px] font-black text-orange-950 bg-orange-300 px-2 py-0.5 rounded-lg border border-[#161514] inline-block">
-              {issuesList.length} Total Reports
-            </span>
-          </div>
-
-          <div className="bg-white rounded-2xl p-4 sm:p-5 border-2 border-[#161514] shadow-[3px_3px_0px_0px_#161514] space-y-1">
-            <div className="flex items-center justify-between">
-              <span className="text-[10px] font-black uppercase tracking-wider text-[#161514]/70 font-heading">Local Storage</span>
-              <HardDrive className="h-4 w-4 text-sky-500 stroke-[2.5]" />
-            </div>
-            <p className="text-2xl font-black text-[#161514] font-heading">{storageKB} KB</p>
-            <span className="text-[9px] font-black text-sky-950 bg-sky-300 px-2 py-0.5 rounded-lg border border-[#161514] inline-block">
-              Client DB Healthy
-            </span>
-          </div>
-
-          <div className="bg-white rounded-2xl p-4 sm:p-5 border-2 border-[#161514] shadow-[3px_3px_0px_0px_#161514] space-y-1">
-            <div className="flex items-center justify-between">
-              <span className="text-[10px] font-black uppercase tracking-wider text-[#161514]/70 font-heading">Security State</span>
-              <Lock className="h-4 w-4 text-emerald-500 stroke-[2.5]" />
-            </div>
-            <p className="text-sm font-black text-emerald-600 font-heading">100% Operational</p>
-            <span className="text-[9px] font-black text-[#161514] bg-[#FAF8F5] px-2 py-0.5 rounded-lg border border-[#161514] inline-block">
-              Audit Trail Active
-            </span>
-          </div>
-        </div>
-
-        {/* Navigation Tabs */}
-        <div className="flex items-center justify-between border-b-2 border-[#161514]/10 pb-3 flex-wrap gap-2">
-          <div className="flex items-center gap-2">
-            <button
-              onClick={() => setActiveTab("users")}
-              className={cn(
-                "px-4 py-2 rounded-xl text-xs font-black uppercase tracking-wider transition-all cursor-pointer flex items-center gap-1.5 border-2 font-heading",
-                activeTab === "users"
-                  ? "bg-[#161514] text-white border-[#161514] shadow-[2px_2px_0px_0px_#161514]"
-                  : "bg-white text-[#161514] border-[#161514] shadow-[1.5px_1.5px_0px_0px_#161514] hover:bg-[#FAF8F5]"
-              )}
-            >
-              <Users className="h-3.5 w-3.5 stroke-[2.5]" /> Users ({usersList.length})
-            </button>
-            <button
-              onClick={() => setActiveTab("issues")}
-              className={cn(
-                "px-4 py-2 rounded-xl text-xs font-black uppercase tracking-wider transition-all cursor-pointer flex items-center gap-1.5 border-2 font-heading",
-                activeTab === "issues"
-                  ? "bg-[#161514] text-white border-[#161514] shadow-[2px_2px_0px_0px_#161514]"
-                  : "bg-white text-[#161514] border-[#161514] shadow-[1.5px_1.5px_0px_0px_#161514] hover:bg-[#FAF8F5]"
-              )}
-            >
-              <AlertTriangle className="h-3.5 w-3.5 stroke-[2.5]" /> Issue Board ({issuesList.length})
-            </button>
-            <button
-              onClick={() => setActiveTab("audit_announcements")}
-              className={cn(
-                "px-4 py-2 rounded-xl text-xs font-black uppercase tracking-wider transition-all cursor-pointer flex items-center gap-1.5 border-2 font-heading",
-                activeTab === "audit_announcements"
-                  ? "bg-[#161514] text-white border-[#161514] shadow-[2px_2px_0px_0px_#161514]"
-                  : "bg-white text-[#161514] border-[#161514] shadow-[1.5px_1.5px_0px_0px_#161514] hover:bg-[#FAF8F5]"
-              )}
-            >
-              <Megaphone className="h-3.5 w-3.5 stroke-[2.5]" /> Announcements & Logs
-            </button>
-            <button
-              onClick={() => setActiveTab("cicd")}
-              className={cn(
-                "px-4 py-2 rounded-xl text-xs font-black uppercase tracking-wider transition-all cursor-pointer flex items-center gap-1.5 border-2 font-heading",
-                activeTab === "cicd"
-                  ? "bg-[#161514] text-white border-[#161514] shadow-[2px_2px_0px_0px_#161514]"
-                  : "bg-white text-[#161514] border-[#161514] shadow-[1.5px_1.5px_0px_0px_#161514] hover:bg-[#FAF8F5]"
-              )}
-            >
-              <Zap className="h-3.5 w-3.5 stroke-[2.5]" /> In-App CI/CD & Flags
-            </button>
-          </div>
+        {/* Pill Tabs + Primary Action */}
+        <div className="flex items-center justify-between gap-3 flex-wrap">
+          <nav className="flex items-center gap-1 rounded-full bg-white p-1 overflow-x-auto no-scrollbar">
+            {([
+              { id: "users", label: `Users (${usersList.length})`, icon: Users },
+              { id: "issues", label: `Issues (${issuesList.length})`, icon: AlertTriangle },
+              { id: "audit_announcements", label: "Announcements", icon: Megaphone },
+              { id: "cicd", label: "CI/CD", icon: Zap },
+            ] as const).map((t) => {
+              const Icon = t.icon;
+              return (
+                <button
+                  key={t.id}
+                  type="button"
+                  onClick={() => {
+                    soundFX.playPop();
+                    setActiveTab(t.id);
+                  }}
+                  className={cn(
+                    "h-9 px-4 rounded-full text-[13px] font-semibold inline-flex items-center gap-1.5 cursor-pointer transition-colors shrink-0",
+                    activeTab === t.id ? "bg-[#1B1917] text-white" : "text-[#57524C] hover:text-[#1B1917]"
+                  )}
+                >
+                  <Icon className="size-3.5" />
+                  <span>{t.label}</span>
+                </button>
+              );
+            })}
+          </nav>
 
           {activeTab === "users" && (
-            <Button
+            <button
+              type="button"
               onClick={() => setIsAddUserOpen(true)}
-              className="bg-amber-400 hover:bg-amber-500 text-[#161514] font-black rounded-xl text-xs py-2 px-4 border-2 border-[#161514] shadow-[2px_2px_0px_0px_#161514] flex items-center gap-1.5 cursor-pointer uppercase transition-all"
+              className="h-10 px-4 rounded-full bg-[#1B1917] text-[#FAF7F2] text-[13px] font-semibold inline-flex items-center gap-1.5 cursor-pointer"
             >
-              <Plus className="h-4 w-4 stroke-[3]" /> Add User
-            </Button>
+              <Plus className="size-4" />
+              <span>Add User</span>
+            </button>
           )}
-
           {activeTab === "issues" && (
-            <Button
+            <button
+              type="button"
               onClick={() => setIsAddIssueOpen(true)}
-              className="bg-amber-400 hover:bg-amber-500 text-[#161514] font-black rounded-xl text-xs py-2 px-4 border-2 border-[#161514] shadow-[2px_2px_0px_0px_#161514] flex items-center gap-1.5 cursor-pointer uppercase transition-all"
+              className="h-10 px-4 rounded-full bg-[#1B1917] text-[#FAF7F2] text-[13px] font-semibold inline-flex items-center gap-1.5 cursor-pointer"
             >
-              <Plus className="h-4 w-4 stroke-[3]" /> Report Issue
-            </Button>
+              <Plus className="size-4" />
+              <span>Report Issue</span>
+            </button>
           )}
         </div>
 
-        {/* Tab 1: Users Table & Role Switcher */}
+        {/* Tab 1: Users */}
         {activeTab === "users" && (
-          <div className="bg-white rounded-3xl p-5 sm:p-6 border-[2.5px] border-[#161514] shadow-[5px_5px_0px_0px_#161514] space-y-4">
-            
-            {/* Search Bar */}
+          <section className="rounded-[26px] bg-white p-5 sm:p-6 space-y-4">
             <div className="relative max-w-sm">
-              <Search className="absolute left-3.5 top-3 h-4 w-4 text-[#161514]/60 stroke-[2.5]" />
+              <Search className="absolute left-4 top-1/2 -translate-y-1/2 size-4 text-[#8E877E]" />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search users by name or email..."
-                className="w-full bg-[#FAF8F5] rounded-xl pl-10 pr-4 py-2 text-xs font-bold text-[#161514] border-2 border-[#161514] focus:outline-none focus:bg-[#FFF9EA] focus:shadow-[2px_2px_0px_0px_#161514] transition-all"
+                placeholder="Search users by name or email…"
+                className="w-full h-10 rounded-full bg-[#F7F4EF] pl-10 pr-4 text-[13.5px] text-[#1B1917] outline-none"
               />
             </div>
 
-            {/* Table */}
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse">
                 <thead>
-                  <tr className="border-b-2 border-[#161514] text-[10px] font-black text-[#161514] uppercase tracking-widest bg-[#FAF8F5]">
-                    <th className="p-3 rounded-l-xl font-heading">User Profile</th>
-                    <th className="p-3 font-heading">Role Governance</th>
-                    <th className="p-3 font-heading">Account Status</th>
-                    <th className="p-3 font-heading">Joined Date</th>
-                    <th className="p-3 text-right rounded-r-xl font-heading">Actions</th>
+                  <tr className="border-b border-[#F0ECE6] text-[12px] font-semibold text-[#57524C]">
+                    <th className="py-3 px-2">User</th>
+                    <th className="py-3 px-2">Role</th>
+                    <th className="py-3 px-2">Status</th>
+                    <th className="py-3 px-2">Joined</th>
+                    <th className="py-3 px-2 text-right">Actions</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y-2 divide-[#161514]/10 text-xs font-bold">
+                <tbody className="divide-y divide-[#F0ECE6] text-[13.5px]">
                   {filteredUsers.length === 0 ? (
                     <tr>
-                      <td colSpan={5} className="py-8 text-center text-[#161514]/60 font-bold">
-                        No user accounts match your search.
+                      <td colSpan={5} className="py-8 text-center text-[#57524C]">
+                        No users match your search.
                       </td>
                     </tr>
                   ) : (
                     filteredUsers.map((u) => {
-                      const isSeedAdmin = u.email.toLowerCase() === ADMIN_EMAIL.toLowerCase();
-                      const statusVal = (u as any).status || "active";
+                      const isSelf = u.uid === user?.uid;
+                      const statusVal = u.status || "active";
                       return (
-                        <tr key={u.uid} className="hover:bg-[#FAF8F5] transition-colors">
-                          <td className="p-3">
+                        <tr key={u.uid} className="hover:bg-[#FAF7F2]/60 transition-colors">
+                          <td className="py-3 px-2">
                             <div className="flex items-center gap-3">
-                              <div className="h-9 w-9 rounded-xl bg-amber-400 border-2 border-[#161514] shadow-[1.5px_1.5px_0px_0px_#161514] text-[#161514] font-black flex items-center justify-center text-xs">
+                              <span className="size-9 rounded-full bg-[var(--pastel-gold)] text-[#1B1917] font-heading text-[16px] flex items-center justify-center shrink-0">
                                 {u.displayName ? u.displayName.charAt(0).toUpperCase() : "U"}
-                              </div>
-                              <div>
-                                <p className="font-black text-[#161514] leading-tight font-heading">{u.displayName}</p>
-                                <p className="text-[11px] text-[#161514]/70 font-mono">{u.email}</p>
+                              </span>
+                              <div className="min-w-0">
+                                <p className="font-semibold text-[#1B1917] leading-tight truncate">{u.displayName}</p>
+                                <p className="text-[12px] text-[#57524C] font-mono truncate">{u.email}</p>
                               </div>
                             </div>
                           </td>
-                          <td className="p-3">
+                          <td className="py-3 px-2">
                             <button
+                              type="button"
                               onClick={() => handleToggleUserRole(u)}
-                              disabled={isSeedAdmin}
-                              title={isSeedAdmin ? "Primary SuperAdmin" : "Click to toggle role"}
-                              className={`px-2.5 py-1 rounded-lg text-[10px] font-black uppercase flex items-center gap-1 cursor-pointer transition-all border-2 border-[#161514] shadow-[1px_1px_0px_0px_#161514] ${
-                                u.role === "admin"
-                                  ? "bg-amber-300 text-[#161514] hover:bg-amber-400"
-                                  : "bg-[#FAF8F5] text-[#161514] hover:bg-white"
-                              } ${isSeedAdmin ? "cursor-not-allowed opacity-90" : ""}`}
+                              disabled={isSelf}
+                              className={cn(
+                                "px-2.5 py-1 rounded-full text-[11.5px] font-semibold inline-flex items-center gap-1 cursor-pointer disabled:opacity-60",
+                                u.role === "admin" ? "bg-[var(--pastel-gold)] text-[#1B1917]" : "bg-[#EFECE6] text-[#1B1917]"
+                              )}
                             >
-                              <Shield className="h-3 w-3 stroke-[2.5]" />
+                              <Shield className="size-3" />
                               {u.role || "user"}
                             </button>
                           </td>
-                          <td className="p-3">
+                          <td className="py-3 px-2">
                             <button
+                              type="button"
                               onClick={() => handleToggleUserStatus(u)}
-                              disabled={isSeedAdmin}
-                              title={isSeedAdmin ? "Primary SuperAdmin" : "Click to toggle active/suspended status"}
-                              className={`px-2.5 py-1 rounded-lg text-[10px] font-black uppercase flex items-center gap-1 cursor-pointer transition-all border-2 border-[#161514] shadow-[1px_1px_0px_0px_#161514] ${
+                              disabled={isSelf}
+                              className={cn(
+                                "px-2.5 py-1 rounded-full text-[11.5px] font-semibold cursor-pointer disabled:opacity-60",
                                 statusVal === "suspended"
-                                  ? "bg-red-100 text-red-900 hover:bg-red-200"
-                                  : "bg-emerald-100 text-emerald-900 hover:bg-emerald-200"
-                              } ${isSeedAdmin ? "cursor-not-allowed opacity-90" : ""}`}
+                                  ? "bg-[#FDECEC] text-[#B42318]"
+                                  : "bg-[var(--pastel-mint)] text-[#1B1917]"
+                              )}
                             >
-                              <span>{statusVal === "suspended" ? "Suspended" : "Active"}</span>
+                              {statusVal === "suspended" ? "Suspended" : "Active"}
                             </button>
                           </td>
-                          <td className="p-3 text-[#161514]/70 text-[11px]">
-                            {u.createdAt ? format(new Date(u.createdAt), "MMM d, yyyy") : "Initial Seed"}
+                          <td className="py-3 px-2 text-[#57524C] text-[12.5px] font-mono">
+                            {u.createdAt ? format(new Date(u.createdAt), "MMM d, yyyy") : "—"}
                           </td>
-                          <td className="p-3 text-right space-x-1.5 whitespace-nowrap">
-                            <button
-                              onClick={() => {
-                                setEditingUser(u);
-                                setEditName(u.displayName);
-                                setEditEmail(u.email);
-                                setEditPassword("");
-                              }}
-                              className="text-[#161514] hover:bg-amber-100 p-1.5 rounded-lg border-2 border-[#161514] shadow-[1px_1px_0px_0px_#161514] transition-colors cursor-pointer bg-white"
-                              title="Edit user & password reset"
-                            >
-                              <Edit3 className="h-3.5 w-3.5 stroke-[2.5]" />
-                            </button>
-
-                            {!isSeedAdmin && (
+                          <td className="py-3 px-2 text-right whitespace-nowrap">
+                            <div className="inline-flex items-center gap-1.5">
                               <button
-                                onClick={() => setDeletingUserId(u.uid)}
-                                className="text-red-600 hover:bg-red-100 p-1.5 rounded-lg border-2 border-[#161514] shadow-[1px_1px_0px_0px_#161514] transition-colors cursor-pointer bg-white"
-                                title="Delete user"
+                                type="button"
+                                onClick={() => {
+                                  setEditingUser(u);
+                                  setEditName(u.displayName);
+                                  setEditEmail(u.email);
+                                  setEditPassword("");
+                                }}
+                                aria-label={`Edit ${u.displayName}`}
+                                className="size-8 rounded-full bg-[#EFECE6] hover:bg-[#E5E0D7] text-[#1B1917] flex items-center justify-center cursor-pointer"
                               >
-                                <Trash2 className="h-3.5 w-3.5 stroke-[2.5]" />
+                                <Edit3 className="size-3.5" />
                               </button>
-                            )}
+                              {!isSelf && (
+                                <button
+                                  type="button"
+                                  onClick={() => setDeletingUserId(u.uid)}
+                                  aria-label={`Delete ${u.displayName}`}
+                                  className="size-8 rounded-full bg-[#FDECEC] hover:bg-[#FADADA] text-[#B42318] flex items-center justify-center cursor-pointer"
+                                >
+                                  <Trash2 className="size-3.5" />
+                                </button>
+                              )}
+                            </div>
                           </td>
                         </tr>
                       );
@@ -674,223 +643,208 @@ export default function AdminDashboardPage() {
                 </tbody>
               </table>
             </div>
-          </div>
+          </section>
         )}
 
         {/* Tab 2: Issue Board */}
         {activeTab === "issues" && (
-          <div className="space-y-4">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {issuesList.map((issue) => (
-                <div
-                  key={issue.id}
-                  className="bg-white rounded-3xl p-5 border-2 border-[#161514] shadow-[4px_4px_0px_0px_#161514] space-y-3 transition-all"
-                >
-                  <div className="flex items-start justify-between gap-3">
-                    <div className="space-y-1">
-                      <div className="flex items-center gap-2">
-                        <span
-                          className={`px-2 py-0.5 rounded-lg text-[9px] font-black uppercase border border-[#161514] ${
-                            issue.severity === "high"
-                              ? "bg-red-200 text-red-950"
-                              : issue.severity === "medium"
-                              ? "bg-amber-200 text-amber-950"
-                              : "bg-sky-200 text-sky-950"
-                          }`}
-                        >
-                          {issue.severity} priority
-                        </span>
-                        <span className="text-[9px] font-black text-[#161514] uppercase tracking-wider bg-[#FAF8F5] px-2 py-0.5 rounded-lg border border-[#161514]">
-                          {issue.category}
-                        </span>
-                      </div>
-                      <h4 className="font-black text-sm text-[#161514] leading-snug font-heading">{issue.title}</h4>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {issuesList.map((issue) => (
+              <div key={issue.id} className="rounded-[24px] bg-white p-5 space-y-3">
+                <div className="flex items-start justify-between gap-3">
+                  <div className="space-y-1.5">
+                    <div className="flex items-center gap-1.5 flex-wrap">
+                      <span
+                        className={cn(
+                          "px-2.5 py-0.5 rounded-full text-[11px] font-semibold capitalize",
+                          issue.severity === "high"
+                            ? "bg-[var(--pastel-coral)] text-[#1B1917]"
+                            : issue.severity === "medium"
+                            ? "bg-[var(--pastel-butter)] text-[#1B1917]"
+                            : "bg-[var(--pastel-sky)] text-[#1B1917]"
+                        )}
+                      >
+                        {issue.severity}
+                      </span>
+                      <span className="px-2.5 py-0.5 rounded-full bg-[#EFECE6] text-[#1B1917] text-[11px] font-medium capitalize">
+                        {issue.category}
+                      </span>
                     </div>
-
-                    <button
-                      onClick={async () => {
-                        try {
-                          await fetch(`/api/admin/issues?id=${issue.id}`, { method: "DELETE" });
-                          deleteReportedIssue(issue.id);
-                          addAuditLog("DELETE_ISSUE", user?.email || ADMIN_EMAIL, `Deleted issue ID ${issue.id}`);
-                          toast.success("Issue removed from MongoDB");
-                          refreshData();
-                        } catch {
-                          toast.error("Failed to delete issue");
-                        }
-                      }}
-                      className="text-[#161514]/60 hover:text-red-600 p-1 cursor-pointer outline-none border-none bg-transparent"
-                    >
-                      <Trash2 className="h-4 w-4 stroke-[2.5]" />
-                    </button>
+                    <h4 className="text-[16px] font-semibold text-[#1B1917] leading-snug">{issue.title}</h4>
                   </div>
 
-                  {issue.description && (
-                    <p className="text-xs text-[#161514] leading-relaxed font-bold bg-[#FAF8F5] p-3 rounded-xl border border-[#161514]/20">
-                      {issue.description}
-                    </p>
-                  )}
-
-                  <div className="flex items-center justify-between pt-1 border-t-2 border-[#161514]/10 text-[10px]">
-                    <span className="text-[#161514]/70 font-bold font-mono">
-                      By: {issue.reportedBy}
-                    </span>
-                    
-                    <select
-                      value={issue.status}
-                      onChange={async (e) => {
-                        const newSt = e.target.value;
-                        try {
-                          await fetch("/api/admin/issues", {
-                            method: "PATCH",
-                            headers: { "Content-Type": "application/json" },
-                            body: JSON.stringify({ id: issue.id, status: newSt }),
-                          });
-                          updateIssueStatus(issue.id, newSt as any);
-                          addAuditLog("UPDATE_ISSUE_STATUS", user?.email || ADMIN_EMAIL, `Changed status of issue ${issue.id} to ${newSt}`);
-                          toast.success("Issue status updated in MongoDB");
-                          refreshData();
-                        } catch {
-                          toast.error("Failed to update status");
-                        }
-                      }}
-                      className={`font-black uppercase px-2.5 py-1 rounded-xl border-2 border-[#161514] shadow-[1px_1px_0px_0px_#161514] cursor-pointer outline-none ${
-                        issue.status === "resolved"
-                          ? "bg-emerald-200 text-emerald-950"
-                          : issue.status === "in_progress"
-                          ? "bg-amber-200 text-amber-950"
-                          : "bg-red-200 text-red-950"
-                      }`}
-                    >
-                      <option value="open">Open</option>
-                      <option value="in_progress">In Progress</option>
-                      <option value="resolved">Resolved</option>
-                    </select>
-                  </div>
+                  <button
+                    type="button"
+                    aria-label="Delete issue"
+                    onClick={async () => {
+                      try {
+                        await fetch(`/api/admin/issues?id=${issue.id}`, {
+                          method: "DELETE",
+                          headers: getAdminHeaders(),
+                        });
+                        deleteReportedIssue(issue.id);
+                        addAuditLog("DELETE_ISSUE", actorLabel, `Deleted issue ${issue.id}`);
+                        strobiToast.success("Issue deleted");
+                        refreshData();
+                      } catch {
+                        strobiToast.error("Failed to delete issue");
+                      }
+                    }}
+                    className="size-8 rounded-full hover:bg-[#FDECEC] text-[#8E877E] hover:text-[#B42318] flex items-center justify-center cursor-pointer shrink-0"
+                  >
+                    <Trash2 className="size-4" />
+                  </button>
                 </div>
-              ))}
-            </div>
+
+                {issue.description && (
+                  <p className="text-[13px] text-[#57524C] rounded-[16px] bg-[#FAF7F2] p-3">
+                    {issue.description}
+                  </p>
+                )}
+
+                <div className="flex items-center justify-between pt-2 border-t border-[#F0ECE6] text-[12px]">
+                  <span className="text-[#57524C] font-mono truncate pr-2">{issue.reportedBy}</span>
+                  <select
+                    value={issue.status}
+                    onChange={async (e) => {
+                      const newSt = e.target.value as IssueReport["status"];
+                      try {
+                        await fetch("/api/admin/issues", {
+                          method: "PATCH",
+                          headers: getAdminHeaders(),
+                          body: JSON.stringify({ id: issue.id, status: newSt }),
+                        });
+                        updateIssueStatus(issue.id, newSt);
+                        addAuditLog("UPDATE_ISSUE_STATUS", actorLabel, `Issue ${issue.id} -> ${newSt}`);
+                        strobiToast.success("Issue status updated");
+                        refreshData();
+                      } catch {
+                        strobiToast.error("Failed to update status");
+                      }
+                    }}
+                    className={cn(
+                      "h-8 px-3 rounded-full text-[12px] font-semibold cursor-pointer outline-none",
+                      issue.status === "resolved"
+                        ? "bg-[var(--pastel-mint)] text-[#1B1917]"
+                        : issue.status === "in_progress"
+                        ? "bg-[var(--pastel-butter)] text-[#1B1917]"
+                        : "bg-[var(--pastel-coral)] text-[#1B1917]"
+                    )}
+                  >
+                    <option value="open">Open</option>
+                    <option value="in_progress">In Progress</option>
+                    <option value="resolved">Resolved</option>
+                  </select>
+                </div>
+              </div>
+            ))}
           </div>
         )}
 
         {/* Tab 3: Announcements & Audit Logs */}
         {activeTab === "audit_announcements" && (
-          <div className="space-y-6">
-            
-            {/* Global Announcement Broadcaster */}
-            <div className="bg-white rounded-3xl p-5 sm:p-6 border-[2.5px] border-[#161514] shadow-[5px_5px_0px_0px_#161514] space-y-4">
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-2">
-                  <Megaphone className="h-5 w-5 text-amber-500 stroke-[2.5]" />
-                  <h3 className="font-black text-sm text-[#161514] uppercase tracking-wider font-heading">
-                    Site-Wide Global Announcement Banner
-                  </h3>
-                </div>
+          <div className="space-y-4">
+            <section className="rounded-[26px] bg-white p-5 sm:p-6 space-y-4">
+              <div className="flex items-center justify-between gap-2">
+                <h3 className="text-[16px] font-semibold text-[#1B1917] inline-flex items-center gap-2">
+                  <Megaphone className="size-4.5" />
+                  Global Announcement
+                </h3>
                 {announcement && (
-                  <span className="text-[10px] font-black text-emerald-950 bg-emerald-300 px-2.5 py-0.5 rounded-lg border-2 border-[#161514] shadow-[1px_1px_0px_0px_#161514]">
-                    Active Banner
+                  <span className="px-2.5 py-0.5 rounded-full bg-[var(--pastel-mint)] text-[#1B1917] text-[11.5px] font-semibold">
+                    Active
                   </span>
                 )}
               </div>
 
-              <form onSubmit={handleSaveAnnouncement} className="space-y-4">
-                <div className="space-y-1.5">
-                  <label className="text-[10px] font-black uppercase tracking-widest text-[#161514]/70 font-heading">Announcement Text</label>
-                  <input
-                    type="text"
-                    value={announcementMsg}
-                    onChange={(e) => setAnnouncementMsg(e.target.value)}
-                    placeholder="e.g. Scheduled maintenance tonight at 11:00 PM IST."
-                    className="w-full bg-[#FAF8F5] rounded-xl border-2 border-[#161514] px-4 py-2.5 text-xs text-[#161514] focus:outline-none focus:bg-[#FFF9EA] focus:shadow-[2px_2px_0px_0px_#161514] font-bold transition-all"
-                  />
-                </div>
+              <form onSubmit={handleSaveAnnouncement} className="space-y-3.5">
+                <input
+                  type="text"
+                  value={announcementMsg}
+                  onChange={(e) => setAnnouncementMsg(e.target.value)}
+                  placeholder="e.g. Scheduled maintenance tonight at 11:00 PM IST."
+                  className="w-full h-11 rounded-[14px] bg-[#F7F4EF] px-4 text-[14px] text-[#1B1917] outline-none"
+                />
 
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div className="flex items-center gap-1.5 flex-wrap">
-                    <span className="text-[10px] font-black uppercase tracking-widest text-[#161514]/70 w-full sm:w-auto font-heading">Banner Style:</span>
                     {(["info", "warning", "success", "alert"] as const).map((st) => (
                       <button
                         type="button"
                         key={st}
                         onClick={() => setAnnouncementType(st)}
-                        className={`px-3 py-1 rounded-xl text-[10px] font-black uppercase cursor-pointer border-2 border-[#161514] transition-all ${
-                          announcementType === st
-                            ? "bg-[#161514] text-white shadow-[1.5px_1.5px_0px_0px_#161514]"
-                            : "bg-[#FAF8F5] text-[#161514] hover:bg-white"
-                        }`}
+                        className={cn(
+                          "h-8 px-3 rounded-full text-[12px] font-semibold capitalize cursor-pointer",
+                          announcementType === st ? "bg-[#1B1917] text-white" : "bg-[#EFECE6] text-[#57524C]"
+                        )}
                       >
                         {st}
                       </button>
                     ))}
                   </div>
 
-                  <div className="flex flex-col sm:flex-row gap-2 w-full sm:w-auto">
+                  <div className="flex gap-2">
                     {announcement && (
-                      <Button
+                      <button
                         type="button"
                         onClick={async () => {
                           await fetch("/api/admin/announcement", {
                             method: "POST",
-                            headers: { "Content-Type": "application/json" },
+                            headers: getAdminHeaders(),
                             body: JSON.stringify({ clear: true }),
                           });
                           clearGlobalAnnouncement();
                           setAnnouncementMsg("");
-                          toast.success("Banner cleared");
+                          strobiToast.success("Banner cleared");
                           refreshData();
                         }}
-                        variant="outline"
-                        className="rounded-xl text-xs font-black uppercase py-2 border-2 border-red-600 text-red-600 hover:bg-red-50 shadow-[2px_2px_0px_0px_#dc2626] cursor-pointer w-full sm:w-auto transition-all"
+                        className="h-10 px-4 rounded-full bg-[#FDECEC] text-[#B42318] text-[13px] font-semibold cursor-pointer"
                       >
-                        Clear Banner
-                      </Button>
+                        Clear
+                      </button>
                     )}
-                    <Button
+                    <button
                       type="submit"
-                      className="bg-amber-400 hover:bg-amber-500 text-[#161514] font-black uppercase tracking-wider rounded-xl text-xs py-2.5 px-5 cursor-pointer border-2 border-[#161514] shadow-[2px_2px_0px_0px_#161514] w-full sm:w-auto transition-all"
+                      className="h-10 px-5 rounded-full bg-[#1B1917] text-[#FAF7F2] text-[13px] font-semibold cursor-pointer"
                     >
-                      Publish Announcement
-                    </Button>
+                      Publish
+                    </button>
                   </div>
                 </div>
               </form>
-            </div>
+            </section>
 
-            {/* System Audit Logs */}
-            <div className="bg-white rounded-3xl p-5 sm:p-6 border-[2.5px] border-[#161514] shadow-[5px_5px_0px_0px_#161514] space-y-4">
-              <div className="flex items-center gap-2">
-                <History className="h-5 w-5 text-amber-500 stroke-[2.5]" />
-                <h3 className="font-black text-sm text-[#161514] uppercase tracking-wider font-heading">
-                  Governance Audit Trail ({auditLogs.length})
-                </h3>
-              </div>
-
+            <section className="rounded-[26px] bg-white p-5 sm:p-6 space-y-3">
+              <h3 className="text-[16px] font-semibold text-[#1B1917] inline-flex items-center gap-2">
+                <History className="size-4.5" />
+                Audit Trail ({auditLogs.length})
+              </h3>
               <div className="space-y-2 max-h-[400px] overflow-y-auto pr-1">
                 {auditLogs.map((log) => (
                   <div
                     key={log.id}
-                    className="bg-[#FAF8F5] rounded-xl p-3 border-2 border-[#161514] shadow-[1.5px_1.5px_0px_0px_#161514] text-xs flex items-start justify-between gap-3"
+                    className="rounded-[18px] bg-[#FAF7F2] p-3.5 flex items-start justify-between gap-3 text-[13px]"
                   >
-                    <div className="space-y-1">
-                      <div className="flex items-center gap-2">
-                        <span className="font-black text-[10px] text-[#161514] bg-amber-400 px-2 py-0.5 rounded-md border border-[#161514] uppercase">
+                    <div className="space-y-1 min-w-0">
+                      <div className="flex items-center gap-2 flex-wrap">
+                        <span className="px-2 py-0.5 rounded-full bg-[var(--pastel-gold)] text-[#1B1917] font-mono text-[10.5px] font-semibold">
                           {log.action}
                         </span>
-                        <span className="text-[10px] font-bold text-[#161514]/70">By: {log.performedBy}</span>
+                        <span className="text-[11.5px] text-[#57524C] font-mono">{log.performedBy}</span>
                       </div>
-                      <p className="text-[#161514] font-bold text-xs">{log.details}</p>
+                      <p className="text-[#1B1917]">{log.details}</p>
                     </div>
-                    <span className="text-[10px] font-bold text-[#161514]/60 whitespace-nowrap font-mono">
+                    <span className="text-[11px] font-mono text-[#57524C] whitespace-nowrap">
                       {format(new Date(log.timestamp), "MMM d, h:mm a")}
                     </span>
                   </div>
                 ))}
               </div>
-            </div>
+            </section>
           </div>
         )}
 
-        {/* Tab 4: In-App CI/CD & Runtime Flags */}
+        {/* Tab 4: CI/CD */}
         {activeTab === "cicd" && <InAppCicdPanel />}
       </div>
 
@@ -898,175 +852,142 @@ export default function AdminDashboardPage() {
       <ResponsiveFormContainer
         open={isAddUserOpen}
         onOpenChange={setIsAddUserOpen}
-        title="Add New Account"
-        description="Register a new user directly into custom auth database"
+        title="Add account"
+        description="Register a new user directly in the database."
       >
-        <form onSubmit={handleCreateUser} className="space-y-4 pt-2">
-          <div className="space-y-1.5">
-            <label className="text-[10px] font-black uppercase tracking-widest text-[#161514]/70 font-heading">Full Name</label>
-            <input
-              type="text"
-              value={newName}
-              onChange={(e) => setNewName(e.target.value)}
-              className="neo-input w-full bg-[#FAF8F5] rounded-xl border-2 border-[#161514] px-4 py-2.5 text-xs text-[#161514] font-bold outline-none focus:bg-[#FFF9EA] focus:shadow-[2px_2px_0px_0px_#161514] transition-all"
-              placeholder="e.g. Manoj Jadhav"
-              required
-            />
-          </div>
-          <div className="space-y-1.5">
-            <label className="text-[10px] font-black uppercase tracking-widest text-[#161514]/70 font-heading">Email Address</label>
-            <input
-              type="email"
-              value={newEmail}
-              onChange={(e) => setNewEmail(e.target.value)}
-              className="neo-input w-full bg-[#FAF8F5] rounded-xl border-2 border-[#161514] px-4 py-2.5 text-xs text-[#161514] font-bold outline-none focus:bg-[#FFF9EA] focus:shadow-[2px_2px_0px_0px_#161514] transition-all"
-              placeholder="e.g. user@example.com"
-              required
-            />
-          </div>
-          <div className="space-y-1.5">
-            <label className="text-[10px] font-black uppercase tracking-widest text-[#161514]/70 font-heading">Password</label>
-            <input
-              type="password"
-              value={newPassword}
-              onChange={(e) => setNewPassword(e.target.value)}
-              className="neo-input w-full bg-[#FAF8F5] rounded-xl border-2 border-[#161514] px-4 py-2.5 text-xs text-[#161514] font-bold outline-none focus:bg-[#FFF9EA] focus:shadow-[2px_2px_0px_0px_#161514] transition-all"
-              placeholder="Min 4 characters"
-              required
-            />
-          </div>
-          <Button
+        <form onSubmit={handleCreateUser} className="space-y-3.5 pt-2">
+          <input
+            type="text"
+            value={newName}
+            onChange={(e) => setNewName(e.target.value)}
+            className="w-full h-11 rounded-[14px] bg-[#FAF7F2] px-4 text-[14px] text-[#1B1917] outline-none"
+            placeholder="Full name"
+            required
+          />
+          <input
+            type="email"
+            value={newEmail}
+            onChange={(e) => setNewEmail(e.target.value)}
+            className="w-full h-11 rounded-[14px] bg-[#FAF7F2] px-4 text-[14px] text-[#1B1917] outline-none"
+            placeholder="Email address"
+            required
+          />
+          <input
+            type="password"
+            value={newPassword}
+            onChange={(e) => setNewPassword(e.target.value)}
+            className="w-full h-11 rounded-[14px] bg-[#FAF7F2] px-4 text-[14px] text-[#1B1917] outline-none"
+            placeholder="Password (min 6 chars)"
+            required
+          />
+          <button
             type="submit"
-            className="w-full bg-amber-400 hover:bg-amber-500 text-[#161514] font-black uppercase tracking-wider rounded-2xl py-3 mt-2 border-2 border-[#161514] shadow-[3px_3px_0px_0px_#161514] cursor-pointer transition-all"
+            className="w-full h-12 rounded-full bg-[#1B1917] text-[#FAF7F2] text-[14px] font-semibold cursor-pointer"
           >
-            Create User Account
-          </Button>
+            Create account
+          </button>
         </form>
       </ResponsiveFormContainer>
 
-      {/* Edit User & Reset Password Modal */}
+      {/* Edit User Modal */}
       <ResponsiveFormContainer
         open={!!editingUser}
         onOpenChange={(open) => !open && setEditingUser(null)}
-        title="Edit User Profile & Reset Password"
-        description="Update display name, email, or reset user password directly in MongoDB"
+        title="Edit user"
+        description="Update profile details or reset password."
       >
-        <form onSubmit={handleSaveUserEdits} className="space-y-4 pt-2">
-          <div className="space-y-1.5">
-            <label className="text-[10px] font-black uppercase tracking-widest text-[#161514]/70 font-heading">Full Display Name</label>
-            <input
-              type="text"
-              value={editName}
-              onChange={(e) => setEditName(e.target.value)}
-              className="neo-input w-full bg-[#FAF8F5] rounded-xl border-2 border-[#161514] px-4 py-2.5 text-xs text-[#161514] font-bold outline-none focus:bg-[#FFF9EA] focus:shadow-[2px_2px_0px_0px_#161514] transition-all"
-              required
-            />
-          </div>
-          <div className="space-y-1.5">
-            <label className="text-[10px] font-black uppercase tracking-widest text-[#161514]/70 font-heading">Email Address</label>
-            <input
-              type="email"
-              value={editEmail}
-              onChange={(e) => setEditEmail(e.target.value)}
-              className="neo-input w-full bg-[#FAF8F5] rounded-xl border-2 border-[#161514] px-4 py-2.5 text-xs text-[#161514] font-bold outline-none focus:bg-[#FFF9EA] focus:shadow-[2px_2px_0px_0px_#161514] transition-all"
-              required
-            />
-          </div>
-          <div className="space-y-1.5">
-            <label className="text-[10px] font-black uppercase tracking-widest text-[#161514]/70 font-heading">
-              Reset Password (leave blank to keep unchanged)
-            </label>
-            <input
-              type="password"
-              value={editPassword}
-              onChange={(e) => setEditPassword(e.target.value)}
-              className="neo-input w-full bg-[#FAF8F5] rounded-xl border-2 border-[#161514] px-4 py-2.5 text-xs text-[#161514] font-bold outline-none focus:bg-[#FFF9EA] focus:shadow-[2px_2px_0px_0px_#161514] transition-all"
-              placeholder="Enter new password"
-            />
-          </div>
-          <Button
+        <form onSubmit={handleSaveUserEdits} className="space-y-3.5 pt-2">
+          <input
+            type="text"
+            value={editName}
+            onChange={(e) => setEditName(e.target.value)}
+            className="w-full h-11 rounded-[14px] bg-[#FAF7F2] px-4 text-[14px] text-[#1B1917] outline-none"
+            required
+          />
+          <input
+            type="email"
+            value={editEmail}
+            onChange={(e) => setEditEmail(e.target.value)}
+            className="w-full h-11 rounded-[14px] bg-[#FAF7F2] px-4 text-[14px] text-[#1B1917] outline-none"
+            required
+          />
+          <input
+            type="password"
+            value={editPassword}
+            onChange={(e) => setEditPassword(e.target.value)}
+            className="w-full h-11 rounded-[14px] bg-[#FAF7F2] px-4 text-[14px] text-[#1B1917] outline-none"
+            placeholder="New password (leave blank to keep)"
+          />
+          <button
             type="submit"
-            className="w-full bg-amber-400 hover:bg-amber-500 text-[#161514] font-black uppercase tracking-wider rounded-2xl py-3 mt-2 border-2 border-[#161514] shadow-[3px_3px_0px_0px_#161514] cursor-pointer transition-all"
+            className="w-full h-12 rounded-full bg-[#1B1917] text-[#FAF7F2] text-[14px] font-semibold cursor-pointer"
           >
-            Save User Changes
-          </Button>
+            Save changes
+          </button>
         </form>
       </ResponsiveFormContainer>
 
-      {/* Add Issue Modal */}
+      {/* Report Issue Modal */}
       <ResponsiveFormContainer
         open={isAddIssueOpen}
         onOpenChange={setIsAddIssueOpen}
-        title="Report New Issue"
-        description="Add a system bug or feature request to the admin issue board"
+        title="Report issue"
+        description="Add a bug or request to the admin board."
       >
-        <form onSubmit={handleCreateIssue} className="space-y-4 pt-2">
-          <div className="space-y-1.5">
-            <label className="text-[10px] font-black uppercase tracking-widest text-[#161514]/70 font-heading">Issue Title</label>
-            <input
-              type="text"
-              value={issueTitle}
-              onChange={(e) => setIssueTitle(e.target.value)}
-              className="neo-input w-full bg-[#FAF8F5] rounded-xl border-2 border-[#161514] px-4 py-2.5 text-xs text-[#161514] font-bold outline-none focus:bg-[#FFF9EA] focus:shadow-[2px_2px_0px_0px_#161514] transition-all"
-              placeholder="Summary of issue..."
-              required
-            />
-          </div>
-          <div className="space-y-1.5">
-            <label className="text-[10px] font-black uppercase tracking-widest text-[#161514]/70 font-heading">Description</label>
-            <textarea
-              value={issueDesc}
-              onChange={(e) => setIssueDesc(e.target.value)}
-              rows={3}
-              className="neo-input w-full bg-[#FAF8F5] rounded-xl border-2 border-[#161514] px-4 py-2.5 text-xs text-[#161514] font-bold outline-none focus:bg-[#FFF9EA] focus:shadow-[2px_2px_0px_0px_#161514] transition-all"
-              placeholder="Detailed steps or feedback..."
-            />
-          </div>
+        <form onSubmit={handleCreateIssue} className="space-y-3.5 pt-2">
+          <input
+            type="text"
+            value={issueTitle}
+            onChange={(e) => setIssueTitle(e.target.value)}
+            className="w-full h-11 rounded-[14px] bg-[#FAF7F2] px-4 text-[14px] text-[#1B1917] outline-none"
+            placeholder="Issue title"
+            required
+          />
+          <textarea
+            value={issueDesc}
+            onChange={(e) => setIssueDesc(e.target.value)}
+            rows={3}
+            className="w-full rounded-[14px] bg-[#FAF7F2] p-4 text-[14px] text-[#1B1917] outline-none resize-none"
+            placeholder="Details…"
+          />
           <div className="grid grid-cols-2 gap-3">
-            <div className="space-y-1.5">
-              <label className="text-[10px] font-black uppercase tracking-widest text-[#161514]/70 font-heading">Category</label>
-              <NeobrutalistSelect
-                value={issueCategory}
-                onChange={(val) => setIssueCategory(val as any)}
-                options={[
-                  { value: "bug", label: "Bug", icon: "🐛" },
-                  { value: "feature", label: "Feature Request", icon: "🚀" },
-                  { value: "ui", label: "UI / Aesthetics", icon: "🎨" },
-                  { value: "other", label: "Other", icon: "📌" },
-                ]}
-              />
-            </div>
-            <div className="space-y-1.5">
-              <label className="text-[10px] font-black uppercase tracking-widest text-[#161514]/70 font-heading">Severity</label>
-              <NeobrutalistSelect
-                value={issueSeverity}
-                onChange={(val) => setIssueSeverity(val as any)}
-                options={[
-                  { value: "low", label: "Low", icon: "🟢" },
-                  { value: "medium", label: "Medium", icon: "🟡" },
-                  { value: "high", label: "High", icon: "🔴" },
-                ]}
-              />
-            </div>
+            <NeobrutalistSelect
+              value={issueCategory}
+              onChange={(val) => setIssueCategory(val as IssueReport["category"])}
+              options={[
+                { value: "bug", label: "Bug" },
+                { value: "feature", label: "Feature" },
+                { value: "ui", label: "UI" },
+                { value: "other", label: "Other" },
+              ]}
+            />
+            <NeobrutalistSelect
+              value={issueSeverity}
+              onChange={(val) => setIssueSeverity(val as IssueReport["severity"])}
+              options={[
+                { value: "low", label: "Low" },
+                { value: "medium", label: "Medium" },
+                { value: "high", label: "High" },
+              ]}
+            />
           </div>
-          <Button
+          <button
             type="submit"
-            className="w-full bg-amber-400 hover:bg-amber-500 text-[#161514] font-black uppercase tracking-wider rounded-2xl py-3 mt-2 border-2 border-[#161514] shadow-[3px_3px_0px_0px_#161514] cursor-pointer transition-all"
+            className="w-full h-12 rounded-full bg-[#1B1917] text-[#FAF7F2] text-[14px] font-semibold cursor-pointer"
           >
-            Submit Issue Report
-          </Button>
+            Submit issue
+          </button>
         </form>
       </ResponsiveFormContainer>
 
-      {/* Delete User Confirmation Modal */}
       <DeleteConfirmationModal
         open={deletingUserId !== null}
         onOpenChange={(open) => {
           if (!open) setDeletingUserId(null);
         }}
         onConfirm={confirmDeleteUser}
-        title="Delete User Account"
-        description="Are you sure you want to delete this user? All their session keys and local profiles will be removed."
+        title="Delete user account"
+        description="This permanently removes the user account and associated session keys."
       />
     </div>
   );

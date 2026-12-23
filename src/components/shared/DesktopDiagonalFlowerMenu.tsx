@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useCallback, useEffect, useId, useRef, useState } from "react";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { Plus } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { soundFX } from "@/components/shared/SoundFX";
@@ -14,13 +14,14 @@ import { getContextQuickActions } from "@/lib/navigation/quick-actions";
  */
 export function DesktopDiagonalFlowerMenu() {
   const pathname = usePathname();
+  const router = useRouter();
   const [isOpen, setIsOpen] = useState(false);
   const menuId = useId();
   const containerRef = useRef<HTMLDivElement>(null);
   const toggleBtnRef = useRef<HTMLButtonElement>(null);
   const petalRefs = useRef<Array<HTMLButtonElement | null>>([]);
 
-  const petals = getContextQuickActions(pathname);
+  const petals = getContextQuickActions(pathname, (href) => router.push(href));
   const petalCount = petals.length;
 
   // Quarter-circle diagonal arc fanning UP and LEFT from bottom-right corner
@@ -145,17 +146,16 @@ export function DesktopDiagonalFlowerMenu() {
                   petal.onClick();
                 }}
                 className={cn(
-                  "size-11 rounded-2xl flex items-center justify-center border-2 shadow-[2.5px_2.5px_0px_0px_#161514] active:translate-x-0.5 active:translate-y-0.5 active:shadow-none cursor-pointer transition-transform hover:scale-110",
+                  "size-12 rounded-full flex items-center justify-center ring-2 ring-white shadow-[0_6px_18px_rgba(27,25,23,0.14)] active:scale-95 cursor-pointer transition-transform hover:scale-105 border-0",
                   petal.bgClass,
-                  petal.textClass,
-                  petal.borderClass || "border-[#161514]"
+                  petal.textClass
                 )}
                 title={petal.label}
               >
-                <Icon className="size-5 stroke-[2.5]" />
+                <Icon className="size-5 stroke-[2.2]" />
               </button>
 
-              <span className="mt-1 px-1.5 py-0.5 bg-[#161514] text-white dark:bg-[#FAF8F5] dark:text-[#161514] font-heading font-black text-[9px] uppercase tracking-wider rounded-md border border-white/20 dark:border-black/20 shadow-xs pointer-events-none whitespace-nowrap">
+              <span className="mt-1.5 px-2 py-0.5 bg-[var(--ink)] text-[var(--canvas)] font-semibold text-[10px] rounded-full shadow-sm pointer-events-none whitespace-nowrap">
                 {petal.shortLabel || petal.label}
               </span>
             </li>
@@ -163,7 +163,7 @@ export function DesktopDiagonalFlowerMenu() {
         })}
       </ul>
 
-      {/* Corner FAB Toggle Button */}
+      {/* Corner Circular Charcoal FAB */}
       <button
         ref={toggleBtnRef}
         type="button"
@@ -171,16 +171,14 @@ export function DesktopDiagonalFlowerMenu() {
         aria-expanded={isOpen}
         aria-haspopup="menu"
         aria-controls={menuId}
-        aria-label={isOpen ? "Close Quick Actions Flower Menu" : "Open Quick Actions Flower Menu"}
+        aria-label={isOpen ? "Close Quick Actions Menu" : "Open Quick Actions Menu"}
         title="Quick Actions"
         className={cn(
-          "relative z-50 size-12 rounded-2xl border-2 border-[#161514] shadow-[3px_3px_0px_0px_#161514] active:translate-x-0.5 active:translate-y-0.5 active:shadow-none flex items-center justify-center cursor-pointer transition-all duration-200",
-          isOpen
-            ? "bg-[#161514] text-white rotate-45 scale-105"
-            : "bg-[#CEF431] text-[#161514] rotate-0 hover:scale-105"
+          "relative z-50 size-13 rounded-full shadow-[0_8px_24px_rgba(27,25,23,0.18)] active:scale-95 flex items-center justify-center cursor-pointer transition-all duration-200 bg-[var(--ink)] text-[var(--canvas)]",
+          isOpen ? "rotate-45 scale-105" : "rotate-0 hover:opacity-90"
         )}
       >
-        <Plus className="size-6 stroke-[3] transition-transform duration-200" />
+        <Plus className="size-6 stroke-[2.5] transition-transform duration-200" />
       </button>
     </div>
   );

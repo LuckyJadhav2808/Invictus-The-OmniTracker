@@ -53,7 +53,7 @@ export function SegmentedSubNav({
 
   const handleTabClick = (tabId: string) => {
     soundFX.playPop();
-    soundFX.vibrate(15);
+    soundFX.vibrate(10);
     onValueChange?.(tabId);
   };
 
@@ -62,14 +62,33 @@ export function SegmentedSubNav({
       aria-label="Sub Navigation"
       className={cn(
         sticky ? "sticky top-[calc(52px+env(safe-area-inset-top,0px))] z-20" : "relative z-auto",
-        "w-full px-2.5 sm:px-3.5 py-1.5 bg-[#FAF8F5]/90 dark:bg-[#161514]/90 backdrop-blur-md border-b border-[#161514]/10 dark:border-white/10 select-none transition-colors",
+        "w-full px-5 bg-[var(--canvas)]/95 backdrop-blur-md border-b border-[var(--ink)]/10 select-none transition-colors",
         className
       )}
     >
-      <div className="w-full bg-secondary/85 rounded-full p-1 flex items-center gap-1 overflow-x-auto no-scrollbar scroll-smooth">
+      <div className="flex items-center gap-6 overflow-x-auto no-scrollbar scroll-smooth">
         {tabs.map((tab) => {
           const active = isTabActive(tab);
-          const Icon = tab.icon;
+          const content = (
+            <>
+              <span className="whitespace-nowrap">{tab.shortLabel || tab.label}</span>
+              {tab.badge}
+              <span
+                aria-hidden="true"
+                className={cn(
+                  "pointer-events-none absolute left-0 right-0 bottom-0 h-[3px] rounded-full bg-[var(--ink)] transition-all duration-200 ease-out",
+                  active ? "opacity-100 scale-x-100" : "opacity-0 scale-x-50"
+                )}
+              />
+            </>
+          );
+
+          const classes = cn(
+            "relative pb-3 pt-2 text-[15.5px] tracking-[-0.01em] flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap shrink-0",
+            active
+              ? "font-semibold text-[var(--ink)]"
+              : "font-medium text-[var(--ink)]/45 hover:text-[var(--ink)]/75"
+          );
 
           if (value !== undefined && onValueChange) {
             return (
@@ -78,16 +97,9 @@ export function SegmentedSubNav({
                 type="button"
                 onClick={() => handleTabClick(tab.id)}
                 aria-current={active ? "page" : undefined}
-                className={cn(
-                  "flex-1 min-w-fit whitespace-nowrap py-1.5 px-3 sm:px-3.5 rounded-full text-xs font-heading text-center flex items-center justify-center gap-1.5 transition-all cursor-pointer active:scale-95 min-h-[36px] shrink-0",
-                  active
-                    ? "bg-[#161514] text-[#CEF431] dark:bg-[#CEF431] dark:text-[#161514] font-bold"
-                    : "text-muted-foreground hover:text-foreground hover:bg-muted/60 font-semibold"
-                )}
+                className={classes}
               >
-                {Icon && <Icon className="size-3.5 stroke-[2.2] shrink-0" />}
-                <span className="whitespace-nowrap">{tab.shortLabel || tab.label}</span>
-                {tab.badge}
+                {content}
               </button>
             );
           }
@@ -98,16 +110,9 @@ export function SegmentedSubNav({
               href={tab.href || "#"}
               onClick={() => handleTabClick(tab.id)}
               aria-current={active ? "page" : undefined}
-              className={cn(
-                "flex-1 min-w-fit whitespace-nowrap py-1.5 px-3 sm:px-3.5 rounded-full text-xs font-heading text-center flex items-center justify-center gap-1.5 transition-all cursor-pointer active:scale-95 min-h-[36px] shrink-0",
-                active
-                  ? "bg-[#161514] text-[#CEF431] dark:bg-[#CEF431] dark:text-[#161514] font-bold"
-                  : "text-muted-foreground hover:text-foreground hover:bg-muted/60 font-semibold"
-              )}
+              className={classes}
             >
-              {Icon && <Icon className="size-3.5 stroke-[2.2] shrink-0" />}
-              <span className="whitespace-nowrap">{tab.shortLabel || tab.label}</span>
-              {tab.badge}
+              {content}
             </Link>
           );
         })}

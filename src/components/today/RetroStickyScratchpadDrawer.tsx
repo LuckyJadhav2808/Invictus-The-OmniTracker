@@ -1,6 +1,6 @@
 "use client";
 
-import { X, FileText } from "lucide-react";
+import { X } from "lucide-react";
 import { type Category, type Habit } from "@/types";
 import { type ThoughtPriority } from "@/lib/utils/scratchpad-nlp";
 import {
@@ -77,39 +77,34 @@ export function RetroStickyScratchpadDrawer({
       <SheetContent
         side="right"
         showCloseButton={false}
-        className="bg-[#FAF8F5] dark:bg-[#161514] border-l-2 border-[#161514] dark:border-[#2A2724] shadow-2xl w-full sm:max-w-md md:max-w-lg p-4 sm:p-5 pb-[calc(1.25rem+env(safe-area-inset-bottom,0px))] flex flex-col justify-start text-[#161514] dark:text-[#FAF8F5] space-y-4 overflow-y-auto"
+        className="bg-[#FAF7F2] dark:bg-[#171513] border-l-0 shadow-[0_20px_60px_rgba(27,25,23,0.16)] w-full sm:max-w-md md:max-w-[440px] p-5 sm:p-6 pb-[calc(1.5rem+env(safe-area-inset-bottom,0px))] flex flex-col justify-start text-[#1B1917] dark:text-[#FAF7F2] gap-7 overflow-y-auto"
       >
         <SheetHeader className="sr-only">
-          <SheetTitle>Desk Scratchpad</SheetTitle>
+          <SheetTitle>Desk Notes</SheetTitle>
         </SheetHeader>
 
-        {/* Header Bar */}
-        <div className="flex items-center justify-between border-b border-[#E8E5DF] dark:border-[#2A2724] pb-3 shrink-0">
-          <div className="flex items-center gap-2.5">
-            <div className="size-8 rounded-lg bg-[#CEF431] border border-[#161514] flex items-center justify-center text-[#161514] shadow-[1px_1px_0px_#161514]">
-              <FileText className="size-4 stroke-[2]" />
-            </div>
-            <div>
-              <h2 className="font-heading font-black text-sm text-[#161514] dark:text-[#FAF8F5] uppercase tracking-wider">
-                Desk Scratchpad
-              </h2>
-              <p className="text-[10px] font-mono text-[#6B6B6B] dark:text-[#A8A29E]">
-                Tasks • Habits • Expenses (⌘J)
-              </p>
-            </div>
+        {/* Clean Minimal Header */}
+        <div className="flex items-center justify-between gap-3 shrink-0">
+          <div>
+            <h2 className="font-heading text-[32px] leading-none tracking-[-0.02em] text-[#1B1917] dark:text-[#FAF7F2]">
+              Desk Notes
+            </h2>
+            <p className="text-[12.5px] font-mono text-[#6F6A62] dark:text-[#A39D94] mt-1.5">
+              Jot in plain English · ⌘J
+            </p>
           </div>
 
           <button
             type="button"
             onClick={() => onOpenChange(false)}
-            className="size-7 rounded-lg border border-[#E8E5DF] dark:border-[#2A2724] bg-white dark:bg-[#252220] flex items-center justify-center text-[#6B6B6B] dark:text-[#A8A29E] hover:text-[#161514] dark:hover:text-[#FAF8F5] transition-colors cursor-pointer"
-            aria-label="Close drawer"
+            className="size-10 rounded-full bg-white dark:bg-[#24211E] flex items-center justify-center text-[#1B1917] dark:text-[#FAF7F2] shadow-[0_2px_8px_rgba(27,25,23,0.06)] hover:opacity-90 active:scale-95 transition-all cursor-pointer shrink-0"
+            aria-label="Close desk notes"
           >
-            <X className="size-4" />
+            <X className="size-4.5 stroke-[2.2]" />
           </button>
         </div>
 
-        {/* Scratchpad Body */}
+        {/* Sticky Note */}
         <RetroStickyScratchpad
           categories={categories}
           habits={habits}
@@ -117,7 +112,6 @@ export function RetroStickyScratchpadDrawer({
           onConvertToExpense={onConvertToExpense}
           onConvertToHabit={onConvertToHabit}
           onBatchConvert={onBatchConvert}
-          className="shadow-none border-2 border-[#161514] dark:border-[#2A2724]"
         />
       </SheetContent>
     </Sheet>

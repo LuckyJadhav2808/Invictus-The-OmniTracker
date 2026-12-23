@@ -425,7 +425,7 @@ export function QuickActionModal() {
               Amount (₹) *
             </label>
             <div className="relative flex items-center">
-              <span className="absolute left-3.5 text-2xl font-mono font-bold text-[#161514] dark:text-[#CEF431] select-none">
+              <span className="absolute left-3.5 text-2xl font-mono font-bold text-[#161514] dark:text-[var(--pastel-mint)] select-none">
                 ₹
               </span>
               <input
@@ -436,7 +436,7 @@ export function QuickActionModal() {
                 value={amount}
                 onChange={(e) => setAmount(e.target.value)}
                 placeholder="0"
-                className="w-full bg-[#FAF8F5] dark:bg-[#121110] rounded-xl border border-[#E8E5DF] dark:border-[#383531] pl-9 pr-4 py-2.5 text-2xl font-mono font-bold text-[#161514] dark:text-[#FAF8F5] outline-none shadow-xs focus:border-[#161514] dark:focus:border-[#CEF431] focus:bg-white dark:focus:bg-[#1C1A18] transition-all placeholder:text-[#161514]/25 dark:placeholder:text-[#FAF8F5]/30"
+                className="w-full bg-[#FAF8F5] dark:bg-[#121110] rounded-xl border border-[#E8E5DF] dark:border-[#383531] pl-9 pr-4 py-2.5 text-2xl font-mono font-bold text-[#161514] dark:text-[#FAF8F5] outline-none shadow-xs focus:border-[#161514] dark:focus:border-[var(--pastel-mint)] focus:bg-white dark:focus:bg-[#1C1A18] transition-all placeholder:text-[#161514]/25 dark:placeholder:text-[#FAF8F5]/30"
                 required
               />
             </div>
@@ -475,7 +475,7 @@ export function QuickActionModal() {
                     className={cn(
                       "p-2 rounded-xl border flex flex-col items-center justify-center gap-1 transition-colors cursor-pointer",
                       isSelected
-                        ? "bg-[#161514] dark:bg-[#CEF431] text-white dark:text-[#161514] border-[#161514] dark:border-[#CEF431] shadow-xs"
+                        ? "bg-[#161514] dark:bg-[var(--pastel-mint)] text-white dark:text-[#161514] border-[#161514] dark:border-[var(--pastel-mint)] shadow-xs"
                         : "bg-white dark:bg-[#252321] hover:bg-[#FAF8F5] dark:hover:bg-[#2A2724] text-[#161514] dark:text-[#FAF8F5] border-[#E8E5DF] dark:border-[#383531]"
                     )}
                   >
@@ -499,7 +499,7 @@ export function QuickActionModal() {
               value={note}
               onChange={(e) => handleNoteChange(e.target.value)}
               placeholder="e.g. Swiggy, Metro, Grocery, Coffee"
-              className="w-full bg-[#FAF8F5] dark:bg-[#121110] rounded-xl border border-[#E8E5DF] dark:border-[#383531] px-3.5 py-2 text-xs sm:text-sm font-medium text-[#161514] dark:text-[#FAF8F5] outline-none shadow-xs focus:border-[#161514] dark:focus:border-[#CEF431] focus:bg-white dark:focus:bg-[#1C1A18] transition-all placeholder:text-[#8C8882] dark:placeholder:text-[#A8A29E]/60"
+              className="w-full bg-[#FAF8F5] dark:bg-[#121110] rounded-xl border border-[#E8E5DF] dark:border-[#383531] px-3.5 py-2 text-xs sm:text-sm font-medium text-[#161514] dark:text-[#FAF8F5] outline-none shadow-xs focus:border-[#161514] dark:focus:border-[var(--pastel-mint)] focus:bg-white dark:focus:bg-[#1C1A18] transition-all placeholder:text-[#8C8882] dark:placeholder:text-[#A8A29E]/60"
             />
           </div>
 
@@ -517,7 +517,7 @@ export function QuickActionModal() {
                   className={cn(
                     "py-1.5 rounded-lg border text-xs font-medium transition-colors cursor-pointer shadow-xs",
                     paymentMethod === pm.id
-                      ? "bg-[#161514] dark:bg-[#CEF431] text-white dark:text-[#161514] border-[#161514] dark:border-[#CEF431]"
+                      ? "bg-[#161514] dark:bg-[var(--pastel-mint)] text-white dark:text-[#161514] border-[#161514] dark:border-[var(--pastel-mint)]"
                       : "bg-white dark:bg-[#252321] text-[#161514] dark:text-[#FAF8F5] border-[#E8E5DF] dark:border-[#383531] hover:bg-[#FAF8F5] dark:hover:bg-[#2A2724]"
                   )}
                 >
@@ -532,7 +532,7 @@ export function QuickActionModal() {
             <button
               type="submit"
               disabled={addTransactionMutation.isPending}
-              className="flex-1 bg-[#161514] dark:bg-[#CEF431] hover:bg-neutral-800 dark:hover:bg-[#b5da28] text-white dark:text-[#161514] font-medium text-xs rounded-xl py-3 shadow-xs cursor-pointer transition-colors flex items-center justify-center gap-2 font-heading font-black"
+              className="flex-1 bg-[#161514] dark:bg-[var(--pastel-mint)] hover:bg-neutral-800 dark:hover:bg-[#b5da28] text-white dark:text-[#161514] font-medium text-xs rounded-xl py-3 shadow-xs cursor-pointer transition-colors flex items-center justify-center gap-2 font-heading font-black"
             >
               <Zap className="size-3.5 stroke-[1.75]" />
               <span>

@@ -3,9 +3,9 @@
     android:height="24dp"
     android:viewportWidth="24"
     android:viewportHeight="24">
-    <!-- Invictus Sovereign Monolith Apex Silhouette for Android Status Bar & Lock Screen -->
+    <!-- Invictus Strobi Companion Silhouette for Android Status Bar & Lock Screen -->
     <path
         android:fillColor="#FFFFFFFF"
         android:fillType="evenOdd"
-        android:pathData="M5,4 L19,4 L17.25,7 L14.75,7 L14.75,17 L17.25,17 L19,20 L5,20 L6.75,17 L9.25,17 L9.25,7 L6.75,7 Z M12,9.5 L13.8,12.75 L12.8,12.75 L12,11.5 L11.2,12.75 L10.2,12.75 Z" />
+        android:pathData="M12,2.2 C13.1,2.2 14,3.1 14,4.2 C14,5.0 13.5,5.7 12.8,6.0 L12.8,7.1 C17.1,7.5 20.5,10.9 20.5,15.1 C20.5,19.4 16.7,22.0 12,22.0 C7.3,22.0 3.5,19.4 3.5,15.1 C3.5,10.9 6.9,7.5 11.2,7.1 L11.2,6.0 C10.5,5.7 10,5.0 10,4.2 C10,3.1 10.9,2.2 12,2.2 Z M9.2,13.6 C8.4,13.6 7.8,14.2 7.8,15.0 C7.8,15.8 8.4,16.4 9.2,16.4 C10.0,16.4 10.6,15.8 10.6,15.0 C10.6,14.2 10.0,13.6 9.2,13.6 Z M14.8,13.6 C14.0,13.6 13.4,14.2 13.4,15.0 C13.4,15.8 14.0,16.4 14.8,16.4 C15.6,16.4 16.2,15.8 16.2,15.0 C16.2,14.2 15.6,13.6 14.8,13.6 Z M9.4,17.8 C10.3,19.0 13.7,19.0 14.6,17.8 C14.9,17.4 15.6,17.8 15.2,18.4 C14.0,20.0 10.0,20.0 8.8,18.4 C8.4,17.8 9.1,17.4 9.4,17.8 Z" />
 </vector>

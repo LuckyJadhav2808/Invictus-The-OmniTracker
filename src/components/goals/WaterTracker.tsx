@@ -191,7 +191,7 @@ export function WaterTracker({
   return (
     <div className={cn("w-full space-y-4 select-none", className)}>
       {/* ================= 1. HERO RESERVOIR HUD ================= */}
-      <div className="bg-white dark:bg-[#1C1A18] rounded-3xl border-2 border-[#161514] dark:border-[#38332E] p-4 sm:p-5 shadow-[3px_3px_0px_0px_#161514] dark:shadow-[3px_3px_0px_0px_#000000] relative overflow-hidden space-y-4">
+      <div className="bg-white dark:bg-[#1C1A18] rounded-3xl border border-[#ECE7DF] dark:border-white/10 p-4 sm:p-5 shadow-xs dark:shadow-xs relative overflow-hidden space-y-4">
         {/* Top telemetry bar */}
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
@@ -207,7 +207,7 @@ export function WaterTracker({
 
           {/* Goal status badge */}
           {isGoalMet ? (
-            <span className="bg-[#CEF431] text-[#161514] border border-[#161514] font-heading font-black text-[11px] px-2.5 py-1 rounded-full shadow-[1.5px_1.5px_0px_0px_#161514] flex items-center gap-1 shrink-0 animate-in fade-in duration-200">
+            <span className="bg-[var(--pastel-sky)] text-[#161514] border border-[#161514] font-heading font-black text-[11px] px-2.5 py-1 rounded-full shadow-xs flex items-center gap-1 shrink-0 animate-in fade-in duration-200">
               <Check className="size-3 stroke-[3]" />
               <span>Goal Reached</span>
             </span>
@@ -268,9 +268,9 @@ export function WaterTracker({
                 setIsCustomTargetOpen((prev) => !prev);
               }}
               className={cn(
-                "h-11 px-2.5 rounded-xl border-2 border-[#161514] dark:border-[#38332E] font-mono font-black text-xs flex items-center justify-center gap-1 transition-all shadow-[2px_2px_0px_0px_#161514] dark:shadow-[2px_2px_0px_0px_#000000] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none cursor-pointer shrink-0",
+                "h-11 px-2.5 rounded-xl border border-[#ECE7DF] dark:border-white/10 font-mono font-black text-xs flex items-center justify-center gap-1 transition-all shadow-xs dark:shadow-xs active:translate-x-[1px] active:translate-y-[1px] active:shadow-none cursor-pointer shrink-0",
                 isCustomTargetOpen
-                  ? "bg-[#161514] text-[#CEF431] dark:bg-[#CEF431] dark:text-[#161514]"
+                  ? "bg-[#161514] text-[var(--pastel-sky)] dark:bg-[var(--pastel-sky)] dark:text-[#161514]"
                   : "bg-white dark:bg-[#1C1A18] text-[#161514] dark:text-[#FAF8F5] hover:bg-sky-50 dark:hover:bg-[#252321]"
               )}
               title="Set bottle capacity (custom ml)"
@@ -283,7 +283,7 @@ export function WaterTracker({
           {isCustomTargetOpen && (
             <form
               onSubmit={handleSaveCustomTarget}
-              className="p-3 rounded-2xl bg-secondary/60 dark:bg-secondary/30 border-2 border-[#161514] dark:border-[#38332E] shadow-[2px_2px_0px_0px_#161514] space-y-2 animate-in fade-in zoom-in-95 duration-150"
+              className="p-3 rounded-2xl bg-secondary/60 dark:bg-secondary/30 border border-[#ECE7DF] dark:border-white/10 shadow-xs space-y-2 animate-in fade-in zoom-in-95 duration-150"
             >
               <div className="flex items-center justify-between">
                 <span className="text-[11px] font-heading font-black uppercase tracking-wider text-foreground flex items-center gap-1.5">
@@ -304,7 +304,7 @@ export function WaterTracker({
                     value={customTargetInput}
                     onChange={(e) => setCustomTargetInput(e.target.value)}
                     placeholder="Target in ml"
-                    className="w-full h-9 px-3 pr-9 bg-white dark:bg-[#1C1A18] border-2 border-[#161514] dark:border-[#38332E] rounded-xl text-xs font-mono font-bold text-foreground focus:outline-none focus:ring-2 focus:ring-[#CEF431]"
+                    className="w-full h-9 px-3 pr-9 bg-white dark:bg-[#1C1A18] border border-[#ECE7DF] dark:border-white/10 rounded-xl text-xs font-mono font-bold text-foreground focus:outline-none focus:ring-2 focus:ring-[var(--pastel-sky)]"
                   />
                   <span className="absolute right-3 top-1/2 -translate-y-1/2 text-[10px] font-mono text-muted-foreground font-bold">
                     ml
@@ -312,7 +312,7 @@ export function WaterTracker({
                 </div>
                 <button
                   type="submit"
-                  className="h-9 px-4 bg-[#161514] dark:bg-[#CEF431] text-white dark:text-[#161514] border border-[#161514] rounded-xl text-xs font-heading font-black shadow-[1.5px_1.5px_0px_0px_#161514] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none cursor-pointer"
+                  className="h-9 px-4 bg-[#161514] dark:bg-[var(--pastel-sky)] text-white dark:text-[#161514] border border-[#161514] rounded-xl text-xs font-heading font-black shadow-xs active:translate-x-[1px] active:translate-y-[1px] active:shadow-none cursor-pointer"
                 >
                   Set Goal
                 </button>
@@ -341,7 +341,7 @@ export function WaterTracker({
                 key={vessel.id}
                 type="button"
                 onClick={() => handleQuickAdd(vessel.amount)}
-                className="group min-h-[58px] p-3 rounded-2xl border-2 border-[#161514] dark:border-[#38332E] bg-white dark:bg-[#1C1A18] hover:bg-sky-50/60 dark:hover:bg-sky-950/30 text-foreground flex items-center justify-between shadow-[2.5px_2.5px_0px_0px_#161514] dark:shadow-[2.5px_2.5px_0px_0px_#000000] active:translate-x-[1.5px] active:translate-y-[1.5px] active:shadow-none hover:-translate-y-0.5 transition-all cursor-pointer"
+                className="group min-h-[58px] p-3 rounded-2xl border border-[#ECE7DF] dark:border-white/10 bg-white dark:bg-[#1C1A18] hover:bg-sky-50/60 dark:hover:bg-sky-950/30 text-foreground flex items-center justify-between shadow-xs dark:shadow-xs active:translate-x-[1.5px] active:translate-y-[1.5px] active:shadow-none hover:-translate-y-0.5 transition-all cursor-pointer"
               >
                 <div className="flex items-center gap-2.5 min-w-0 flex-1 pr-2">
                   <span className="size-9 rounded-xl bg-sky-50 dark:bg-sky-950/60 text-sky-600 dark:text-sky-400 border border-sky-200 dark:border-sky-800 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
@@ -374,10 +374,10 @@ export function WaterTracker({
           disabled={localAmount === 0}
           onClick={() => handleAdjust(-250)}
           className={cn(
-            "min-h-[44px] py-2 px-2 rounded-xl border-2 border-[#161514] dark:border-[#38332E] font-heading font-black text-xs flex items-center justify-center gap-1 transition-all",
+            "min-h-[44px] py-2 px-2 rounded-xl border border-[#ECE7DF] dark:border-white/10 font-heading font-black text-xs flex items-center justify-center gap-1 transition-all",
             localAmount === 0
               ? "opacity-40 cursor-not-allowed bg-secondary text-muted-foreground"
-              : "bg-white dark:bg-[#1C1A18] hover:bg-rose-50 dark:hover:bg-rose-950/30 text-[#161514] dark:text-[#FAF8F5] hover:text-rose-600 shadow-[1.5px_1.5px_0px_0px_#161514] dark:shadow-[1.5px_1.5px_0px_0px_#000000] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none cursor-pointer"
+              : "bg-white dark:bg-[#1C1A18] hover:bg-rose-50 dark:hover:bg-rose-950/30 text-[#161514] dark:text-[#FAF8F5] hover:text-rose-600 shadow-xs dark:shadow-xs active:translate-x-[1px] active:translate-y-[1px] active:shadow-none cursor-pointer"
           )}
           title="Undo 250ml"
         >
@@ -391,10 +391,10 @@ export function WaterTracker({
           disabled={localAmount === 0}
           onClick={() => handleAdjust(-50)}
           className={cn(
-            "min-h-[44px] py-2 px-2 rounded-xl border-2 border-[#161514] dark:border-[#38332E] font-mono font-bold text-xs flex items-center justify-center gap-0.5 transition-all",
+            "min-h-[44px] py-2 px-2 rounded-xl border border-[#ECE7DF] dark:border-white/10 font-mono font-bold text-xs flex items-center justify-center gap-0.5 transition-all",
             localAmount === 0
               ? "opacity-40 cursor-not-allowed bg-secondary text-muted-foreground"
-              : "bg-white dark:bg-[#1C1A18] hover:bg-secondary text-[#161514] dark:text-[#FAF8F5] shadow-[1.5px_1.5px_0px_0px_#161514] dark:shadow-[1.5px_1.5px_0px_0px_#000000] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none cursor-pointer"
+              : "bg-white dark:bg-[#1C1A18] hover:bg-secondary text-[#161514] dark:text-[#FAF8F5] shadow-xs dark:shadow-xs active:translate-x-[1px] active:translate-y-[1px] active:shadow-none cursor-pointer"
           )}
           title="Decrease 50ml"
         >
@@ -406,7 +406,7 @@ export function WaterTracker({
         <button
           type="button"
           onClick={() => handleAdjust(50)}
-          className="min-h-[44px] py-2 px-2 rounded-xl border-2 border-[#161514] dark:border-[#38332E] bg-white dark:bg-[#1C1A18] hover:bg-secondary text-[#161514] dark:text-[#FAF8F5] font-mono font-bold text-xs flex items-center justify-center gap-0.5 shadow-[1.5px_1.5px_0px_0px_#161514] dark:shadow-[1.5px_1.5px_0px_0px_#000000] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none cursor-pointer transition-all"
+          className="min-h-[44px] py-2 px-2 rounded-xl border border-[#ECE7DF] dark:border-white/10 bg-white dark:bg-[#1C1A18] hover:bg-secondary text-[#161514] dark:text-[#FAF8F5] font-mono font-bold text-xs flex items-center justify-center gap-0.5 shadow-xs dark:shadow-xs active:translate-x-[1px] active:translate-y-[1px] active:shadow-none cursor-pointer transition-all"
           title="Add 50ml"
         >
           <Plus className="size-3 stroke-[2.5]" />
@@ -419,10 +419,10 @@ export function WaterTracker({
           disabled={localAmount === 0}
           onClick={handleReset}
           className={cn(
-            "min-h-[44px] py-2 px-2 rounded-xl border-2 border-[#161514] dark:border-[#38332E] font-heading font-black text-xs flex items-center justify-center gap-1 transition-all",
+            "min-h-[44px] py-2 px-2 rounded-xl border border-[#ECE7DF] dark:border-white/10 font-heading font-black text-xs flex items-center justify-center gap-1 transition-all",
             localAmount === 0
               ? "opacity-40 cursor-not-allowed bg-secondary text-muted-foreground"
-              : "bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300 border-rose-300 dark:border-rose-900 shadow-[1.5px_1.5px_0px_0px_#161514] dark:shadow-[1.5px_1.5px_0px_0px_#000000] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none cursor-pointer"
+              : "bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300 border-rose-300 dark:border-rose-900 shadow-xs dark:shadow-xs active:translate-x-[1px] active:translate-y-[1px] active:shadow-none cursor-pointer"
           )}
           title="Reset to 0"
         >
@@ -470,7 +470,7 @@ export function WaterTracker({
                   max="15000"
                   value={manualAmountInput}
                   onChange={(e) => setManualAmountInput(e.target.value)}
-                  className="w-full h-10 px-3 bg-white dark:bg-[#1C1A18] border-2 border-[#161514] dark:border-[#38332E] rounded-xl text-xs font-mono font-bold text-foreground focus:outline-none focus:ring-2 focus:ring-[#CEF431]"
+                  className="w-full h-10 px-3 bg-white dark:bg-[#1C1A18] border border-[#ECE7DF] dark:border-white/10 rounded-xl text-xs font-mono font-bold text-foreground focus:outline-none focus:ring-2 focus:ring-[var(--pastel-sky)]"
                 />
                 <span className="absolute right-3 top-1/2 -translate-y-1/2 text-[10px] font-mono text-muted-foreground font-bold">
                   ml
@@ -479,7 +479,7 @@ export function WaterTracker({
 
               <button
                 type="submit"
-                className="h-10 px-4 bg-[#161514] dark:bg-[#CEF431] text-white dark:text-[#161514] border border-[#161514] rounded-xl text-xs font-heading font-black shadow-[1.5px_1.5px_0px_0px_#161514] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none cursor-pointer"
+                className="h-10 px-4 bg-[#161514] dark:bg-[var(--pastel-sky)] text-white dark:text-[#161514] border border-[#161514] rounded-xl text-xs font-heading font-black shadow-xs active:translate-x-[1px] active:translate-y-[1px] active:shadow-none cursor-pointer"
               >
                 Save
               </button>

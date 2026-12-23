@@ -86,16 +86,16 @@ export default function QuickLogPage() {
   if (!mounted) {
     return (
       <div className="min-h-screen bg-[#FAF8F5] dark:bg-[#161514] flex flex-col items-center justify-center p-4">
-        <div className="w-full max-w-sm h-[520px] bg-white dark:bg-[#1C1A18] border-2 border-[#161514] dark:border-[#383531] rounded-3xl p-5 shadow-[4px_4px_0px_0px_#161514] dark:shadow-[4px_4px_0px_0px_#000000] animate-pulse" />
+        <div className="w-full max-w-sm h-[520px] bg-white dark:bg-[#1C1A18] border border-[#ECE7DF] dark:border-white/10 rounded-3xl p-5 shadow-xs dark:shadow-xs animate-pulse" />
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-[#FAF8F5] dark:bg-[#161514] text-[#161514] dark:text-[#FAF8F5] flex flex-col items-center justify-center p-4 selection:bg-[#CEF431] selection:text-[#161514]">
+    <div className="min-h-screen bg-[#FAF8F5] dark:bg-[#161514] text-[#161514] dark:text-[#FAF8F5] flex flex-col items-center justify-center p-4 selection:bg-[var(--pastel-mint)] selection:text-[#161514]">
       {/* Background Ambient Studio Backdrop */}
-      <div className="w-full max-w-md p-6 bg-white dark:bg-[#1C1A18] border-2 border-[#161514] dark:border-[#383531] rounded-3xl shadow-[4px_4px_0px_0px_#161514] dark:shadow-[4px_4px_0px_0px_#000000] space-y-5 text-center">
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#CEF431] border border-[#161514] text-xs font-mono font-bold text-[#161514] shadow-xs">
+      <div className="w-full max-w-md p-6 bg-white dark:bg-[#1C1A18] border border-[#ECE7DF] dark:border-white/10 rounded-3xl shadow-xs dark:shadow-xs space-y-5 text-center">
+        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[var(--pastel-mint)] border border-[#161514] text-xs font-mono font-bold text-[#161514] shadow-xs">
           <Zap className="size-3.5 fill-[#161514]" />
           <span>STATUS BAR & FAST-LOG GATEWAY</span>
         </div>
@@ -124,7 +124,7 @@ export default function QuickLogPage() {
           <button
             type="button"
             onClick={() => setModalOpen(true)}
-            className="w-full py-3 rounded-2xl bg-[#161514] text-[#CEF431] dark:bg-[#CEF431] dark:text-[#161514] font-heading font-black text-sm border-2 border-[#161514] shadow-[2px_2px_0px_0px_#161514] active:translate-x-0.5 active:translate-y-0.5 active:shadow-none transition-all flex items-center justify-center gap-2 cursor-pointer"
+            className="w-full py-3 rounded-2xl bg-[#161514] text-[var(--pastel-mint)] dark:bg-[var(--pastel-mint)] dark:text-[#161514] font-heading font-black text-sm border border-[#ECE7DF] dark:border-white/10 shadow-xs active:translate-x-0.5 active:translate-y-0.5 active:shadow-none transition-all flex items-center justify-center gap-2 cursor-pointer"
           >
             <Sparkles className="size-4" />
             <span>Open Transaction Modal</span>
