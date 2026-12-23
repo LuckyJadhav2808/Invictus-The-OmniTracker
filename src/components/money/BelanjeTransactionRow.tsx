@@ -184,7 +184,7 @@ function BelanjeTransactionRowInner({
 
         <div className="min-w-0 flex-1 space-y-0.5">
           {/* Merchant / Note Heading */}
-          <h4 className="text-sm sm:text-[15px] font-heading font-bold text-foreground leading-tight break-words line-clamp-1">
+          <h4 className="text-sm sm:text-[15px] font-sans font-bold text-foreground leading-tight break-words line-clamp-1">
             {tx.note || category?.name || "Transaction"}
           </h4>
 

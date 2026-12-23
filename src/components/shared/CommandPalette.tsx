@@ -399,7 +399,7 @@ export function CommandPalette({ initialOpen = false }: { initialOpen?: boolean 
               type="button"
               disabled={isCommittingIntents}
               onClick={handleCommitIntents}
-              className="shrink-0 px-2.5 py-1 rounded-lg bg-[#161514] text-[var(--pastel-mint)] hover:opacity-90 border border-[#161514] text-[11px] font-heading font-black uppercase tracking-wider shadow-xs active:translate-x-0.5 active:translate-y-0.5 transition-all cursor-pointer disabled:opacity-50"
+              className="shrink-0 px-2.5 py-1 rounded-lg bg-[#161514] text-[var(--pastel-mint)] hover:opacity-90 border border-[#161514] text-[11px] font-sans font-black uppercase tracking-wider shadow-xs active:translate-x-0.5 active:translate-y-0.5 transition-all cursor-pointer disabled:opacity-50"
             >
               {isCommittingIntents ? "Saving..." : `Log ${detectedIntents.length > 1 ? `All (${detectedIntents.length})` : "1-Tap"}`}
             </button>
@@ -448,7 +448,7 @@ export function CommandPalette({ initialOpen = false }: { initialOpen?: boolean 
                       <Icon className="size-4" />
                     </span>
                     <div className="min-w-0 flex-1">
-                      <div className="text-sm font-heading font-bold text-foreground truncate">
+                      <div className="text-sm font-sans font-bold text-foreground truncate">
                         {item.title}
                       </div>
                       {item.subtitle && (

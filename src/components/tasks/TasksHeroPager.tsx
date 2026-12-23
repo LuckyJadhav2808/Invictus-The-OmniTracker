@@ -44,7 +44,7 @@ export function TasksHeroPager({
   // Top Left: Section Title & Micro Badge
   const topLeft = (
     <div className="flex items-center gap-2">
-      <span className="font-heading font-black text-sm text-foreground tracking-tight">
+      <span className="font-sans font-black text-sm text-foreground tracking-tight">
         Tasks Velocity
       </span>
       <span className="px-1.5 py-0.5 text-[10px] font-mono font-bold bg-[#FAF8F5] dark:bg-[#252321] border border-[#E8E5DF] dark:border-[#2A2724] rounded text-muted-foreground">

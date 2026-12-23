@@ -199,7 +199,7 @@ export function WaterTracker({
               <Droplets className="size-4 stroke-[2.2]" />
             </span>
             <div>
-              <h3 className="text-xs font-heading font-black text-[#161514] dark:text-[#FAF8F5] uppercase tracking-wider">
+              <h3 className="text-xs font-sans font-black text-[#161514] dark:text-[#FAF8F5] uppercase tracking-wider">
                 Daily Hydration
               </h3>
             </div>
@@ -207,7 +207,7 @@ export function WaterTracker({
 
           {/* Goal status badge */}
           {isGoalMet ? (
-            <span className="bg-[var(--pastel-sky)] text-[#161514] border border-[#161514] font-heading font-black text-[11px] px-2.5 py-1 rounded-full shadow-xs flex items-center gap-1 shrink-0 animate-in fade-in duration-200">
+            <span className="bg-[var(--pastel-sky)] text-[#161514] border border-[#161514] font-sans font-black text-[11px] px-2.5 py-1 rounded-full shadow-xs flex items-center gap-1 shrink-0 animate-in fade-in duration-200">
               <Check className="size-3 stroke-[3]" />
               <span>Goal Reached</span>
             </span>
@@ -276,7 +276,7 @@ export function WaterTracker({
               title="Set bottle capacity (custom ml)"
             >
               <span className="tracking-tighter font-mono font-black text-sm">|||</span>
-              <span className="text-[10px] font-heading font-black">L</span>
+              <span className="text-[10px] font-sans font-black">L</span>
             </button>
           </div>
 
@@ -286,7 +286,7 @@ export function WaterTracker({
               className="p-3 rounded-2xl bg-secondary/60 dark:bg-secondary/30 border border-[#ECE7DF] dark:border-white/10 shadow-xs space-y-2 animate-in fade-in zoom-in-95 duration-150"
             >
               <div className="flex items-center justify-between">
-                <span className="text-[11px] font-heading font-black uppercase tracking-wider text-foreground flex items-center gap-1.5">
+                <span className="text-[11px] font-sans font-black uppercase tracking-wider text-foreground flex items-center gap-1.5">
                   <Target className="size-3.5 text-sky-500" />
                   <span>Daily Target Goal (ml)</span>
                 </span>
@@ -312,7 +312,7 @@ export function WaterTracker({
                 </div>
                 <button
                   type="submit"
-                  className="h-9 px-4 bg-[#161514] dark:bg-[var(--pastel-sky)] text-white dark:text-[#161514] border border-[#161514] rounded-xl text-xs font-heading font-black shadow-xs active:translate-x-[1px] active:translate-y-[1px] active:shadow-none cursor-pointer"
+                  className="h-9 px-4 bg-[#161514] dark:bg-[var(--pastel-sky)] text-white dark:text-[#161514] border border-[#161514] rounded-xl text-xs font-sans font-black shadow-xs active:translate-x-[1px] active:translate-y-[1px] active:shadow-none cursor-pointer"
                 >
                   Set Goal
                 </button>
@@ -325,7 +325,7 @@ export function WaterTracker({
       {/* ================= 2. QUICK VESSEL TACTILE DECK (WATERLLAMA-GRADE) ================= */}
       <div className="space-y-2">
         <div className="flex items-center justify-between px-1">
-          <span className="text-[11px] font-heading font-black uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
+          <span className="text-[11px] font-sans font-black uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
             <span>Tap to Log Vessel</span>
           </span>
           <span className="text-[10px] font-mono text-muted-foreground">
@@ -348,7 +348,7 @@ export function WaterTracker({
                     <Icon className="size-4 stroke-[2.2]" />
                   </span>
                   <div className="text-left min-w-0 flex-1">
-                    <span className="block font-heading font-black text-xs text-foreground leading-snug break-words line-clamp-1">
+                    <span className="block font-sans font-black text-xs text-foreground leading-snug break-words line-clamp-1">
                       {vessel.name}
                     </span>
                     <span className="block text-[10px] font-mono text-muted-foreground leading-snug break-words line-clamp-1">
@@ -374,7 +374,7 @@ export function WaterTracker({
           disabled={localAmount === 0}
           onClick={() => handleAdjust(-250)}
           className={cn(
-            "min-h-[44px] py-2 px-2 rounded-xl border border-[#ECE7DF] dark:border-white/10 font-heading font-black text-xs flex items-center justify-center gap-1 transition-all",
+            "min-h-[44px] py-2 px-2 rounded-xl border border-[#ECE7DF] dark:border-white/10 font-sans font-black text-xs flex items-center justify-center gap-1 transition-all",
             localAmount === 0
               ? "opacity-40 cursor-not-allowed bg-secondary text-muted-foreground"
               : "bg-white dark:bg-[#1C1A18] hover:bg-rose-50 dark:hover:bg-rose-950/30 text-[#161514] dark:text-[#FAF8F5] hover:text-rose-600 shadow-xs dark:shadow-xs active:translate-x-[1px] active:translate-y-[1px] active:shadow-none cursor-pointer"
@@ -419,7 +419,7 @@ export function WaterTracker({
           disabled={localAmount === 0}
           onClick={handleReset}
           className={cn(
-            "min-h-[44px] py-2 px-2 rounded-xl border border-[#ECE7DF] dark:border-white/10 font-heading font-black text-xs flex items-center justify-center gap-1 transition-all",
+            "min-h-[44px] py-2 px-2 rounded-xl border border-[#ECE7DF] dark:border-white/10 font-sans font-black text-xs flex items-center justify-center gap-1 transition-all",
             localAmount === 0
               ? "opacity-40 cursor-not-allowed bg-secondary text-muted-foreground"
               : "bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300 border-rose-300 dark:border-rose-900 shadow-xs dark:shadow-xs active:translate-x-[1px] active:translate-y-[1px] active:shadow-none cursor-pointer"
@@ -449,7 +449,7 @@ export function WaterTracker({
             className="p-3 rounded-2xl bg-secondary/40 border border-border space-y-2 animate-in fade-in zoom-in-95 duration-150"
           >
             <div className="flex items-center justify-between">
-              <span className="text-[11px] font-heading font-black text-foreground">
+              <span className="text-[11px] font-sans font-black text-foreground">
                 Set Exact Water Volume
               </span>
               <button
@@ -479,7 +479,7 @@ export function WaterTracker({
 
               <button
                 type="submit"
-                className="h-10 px-4 bg-[#161514] dark:bg-[var(--pastel-sky)] text-white dark:text-[#161514] border border-[#161514] rounded-xl text-xs font-heading font-black shadow-xs active:translate-x-[1px] active:translate-y-[1px] active:shadow-none cursor-pointer"
+                className="h-10 px-4 bg-[#161514] dark:bg-[var(--pastel-sky)] text-white dark:text-[#161514] border border-[#161514] rounded-xl text-xs font-sans font-black shadow-xs active:translate-x-[1px] active:translate-y-[1px] active:shadow-none cursor-pointer"
               >
                 Save
               </button>

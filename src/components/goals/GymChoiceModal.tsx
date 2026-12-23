@@ -206,7 +206,7 @@ export function GymChoiceModal({
                 <div className="size-10 rounded-xl bg-[#03D26F]/10 text-[#047857] dark:text-[#03D26F] border border-[#03D26F]/20 flex items-center justify-center font-medium mb-3">
                   <Search className="size-5 stroke-[2]" />
                 </div>
-                <h4 className="font-heading font-bold text-sm text-[#161514] dark:text-white leading-tight">
+                <h4 className="font-sans font-bold text-sm text-[#161514] dark:text-white leading-tight">
                   Exercise Vault
                 </h4>
                 <p className="text-xs text-[#6E6B65] dark:text-[#9E9A90] mt-1 leading-snug">
@@ -232,7 +232,7 @@ export function GymChoiceModal({
                 <div className="size-10 rounded-xl bg-amber-500/10 text-amber-700 dark:text-amber-400 border border-amber-500/20 flex items-center justify-center font-medium mb-3">
                   <Plus className="size-5 stroke-[2]" />
                 </div>
-                <h4 className="font-heading font-bold text-sm text-[#161514] dark:text-white leading-tight">
+                <h4 className="font-sans font-bold text-sm text-[#161514] dark:text-white leading-tight">
                   Custom Movement
                 </h4>
                 <p className="text-xs text-[#6E6B65] dark:text-[#9E9A90] mt-1 leading-snug">
@@ -258,7 +258,7 @@ export function GymChoiceModal({
                 <div className="size-10 rounded-xl bg-[#C084FC]/10 text-[#7E22CE] dark:text-[#C084FC] border border-[#C084FC]/20 flex items-center justify-center font-medium mb-3">
                   <Layers className="size-5 stroke-[2]" />
                 </div>
-                <h4 className="font-heading font-bold text-sm text-[#161514] dark:text-white leading-tight">
+                <h4 className="font-sans font-bold text-sm text-[#161514] dark:text-white leading-tight">
                   Pro Split Presets
                 </h4>
                 <p className="text-xs text-[#6E6B65] dark:text-[#9E9A90] mt-1 leading-snug">
@@ -482,7 +482,7 @@ export function GymChoiceModal({
                       type="button"
                       onClick={() => setDisplayLimit((prev) => prev + 50)}
                       disabled={isLibFetching}
-                      className="w-full py-2.5 px-4 rounded-xl bg-[#FAF8F5] dark:bg-[#1C1A18] hover:bg-[#F1EFEA] dark:hover:bg-[#252321] text-[#161514] dark:text-[#FAF8F5] font-heading font-black text-xs border border-[#E8E5DF] dark:border-[#2A2724] shadow-xs active:translate-y-0.5 cursor-pointer flex items-center justify-center gap-2 transition-all disabled:opacity-60"
+                      className="w-full py-2.5 px-4 rounded-xl bg-[#FAF8F5] dark:bg-[#1C1A18] hover:bg-[#F1EFEA] dark:hover:bg-[#252321] text-[#161514] dark:text-[#FAF8F5] font-sans font-black text-xs border border-[#E8E5DF] dark:border-[#2A2724] shadow-xs active:translate-y-0.5 cursor-pointer flex items-center justify-center gap-2 transition-all disabled:opacity-60"
                     >
                       <span>
                         {isLibFetching
@@ -522,7 +522,7 @@ export function GymChoiceModal({
         {view === "custom" && (
           <form onSubmit={handleCustomSubmit} className="space-y-3.5 pt-1">
             <div className="space-y-1">
-              <label className="text-[10px] font-heading font-black uppercase tracking-wider text-[#161514] dark:text-[#FAF8F5]">
+              <label className="text-[10px] font-sans font-black uppercase tracking-wider text-[#161514] dark:text-[#FAF8F5]">
                 Exercise Name *
               </label>
               <input
@@ -538,7 +538,7 @@ export function GymChoiceModal({
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div className="space-y-1">
-                <label className="text-[10px] font-heading font-black uppercase tracking-wider text-[#161514] dark:text-[#FAF8F5]">
+                <label className="text-[10px] font-sans font-black uppercase tracking-wider text-[#161514] dark:text-[#FAF8F5]">
                   Machine / Equipment
                 </label>
                 <input
@@ -551,7 +551,7 @@ export function GymChoiceModal({
               </div>
 
               <div className="space-y-1">
-                <label className="text-[10px] font-heading font-black uppercase tracking-wider text-[#161514] dark:text-[#FAF8F5]">
+                <label className="text-[10px] font-sans font-black uppercase tracking-wider text-[#161514] dark:text-[#FAF8F5]">
                   Target Muscle
                 </label>
                 <input
@@ -565,7 +565,7 @@ export function GymChoiceModal({
             </div>
 
             <div className="space-y-1">
-              <label className="text-[10px] font-heading font-black uppercase tracking-wider text-[#161514] dark:text-[#FAF8F5]">
+              <label className="text-[10px] font-sans font-black uppercase tracking-wider text-[#161514] dark:text-[#FAF8F5]">
                 Form Cue / Personal Notes
               </label>
               <input
@@ -580,7 +580,7 @@ export function GymChoiceModal({
             <button
               type="submit"
               disabled={isPending || !customName.trim()}
-              className="w-full min-h-[46px] bg-[var(--pastel-gold)] hover:bg-[#D8F74E] text-[#161514] font-heading font-black text-xs uppercase tracking-wider rounded-xl py-3 border border-[#161514] shadow-xs cursor-pointer transition-all active:translate-y-0.5 disabled:opacity-50"
+              className="w-full min-h-[46px] bg-[var(--pastel-gold)] hover:bg-[#D8F74E] text-[#161514] font-sans font-black text-xs uppercase tracking-wider rounded-xl py-3 border border-[#161514] shadow-xs cursor-pointer transition-all active:translate-y-0.5 disabled:opacity-50"
             >
               Add Custom Exercise to {selectedDay} ➔
             </button>
@@ -602,7 +602,7 @@ export function GymChoiceModal({
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-2">
                       <span className="text-base">{pack.icon || "🏋️"}</span>
-                      <h5 className="font-heading font-black text-xs text-[#161514] dark:text-[#FAF8F5] leading-snug break-words">
+                      <h5 className="font-sans font-black text-xs text-[#161514] dark:text-[#FAF8F5] leading-snug break-words">
                         {pack.name}
                       </h5>
                     </div>
@@ -620,7 +620,7 @@ export function GymChoiceModal({
                       onApplyPresetPack(pack);
                       soundFX.playPop();
                     }}
-                    className="px-3 py-1.5 rounded-xl bg-[#03D26F] hover:bg-[#02b861] text-[#161514] font-heading font-black text-xs border border-[#03D26F] shadow-xs cursor-pointer transition-all active:translate-y-0.5 whitespace-nowrap"
+                    className="px-3 py-1.5 rounded-xl bg-[#03D26F] hover:bg-[#02b861] text-[#161514] font-sans font-black text-xs border border-[#03D26F] shadow-xs cursor-pointer transition-all active:translate-y-0.5 whitespace-nowrap"
                   >
                     Apply Split ➔
                   </button>

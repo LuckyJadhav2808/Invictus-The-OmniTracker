@@ -130,7 +130,7 @@ export function QuickWaterModal({
               title="Set bottle capacity (custom Liters)"
             >
               <span className="tracking-tighter font-mono font-black text-sm">|||</span>
-              <span className="text-[10px] font-heading font-black">L</span>
+              <span className="text-[10px] font-sans font-black">L</span>
             </button>
           </div>
 
@@ -148,7 +148,7 @@ export function QuickWaterModal({
               className="p-3 bg-secondary/60 dark:bg-secondary/30 rounded-2xl border border-[#ECE7DF] dark:border-white/10 shadow-xs space-y-2 animate-in fade-in zoom-in-95 duration-150"
             >
               <div className="flex items-center justify-between">
-                <span className="text-[11px] font-heading font-black uppercase tracking-wider text-foreground">
+                <span className="text-[11px] font-sans font-black uppercase tracking-wider text-foreground">
                   Bottle Capacity (Target L)
                 </span>
                 <span className="text-[10px] font-mono text-muted-foreground">
@@ -173,7 +173,7 @@ export function QuickWaterModal({
                 </div>
                 <button
                   type="submit"
-                  className="h-9 px-3.5 bg-[#161514] dark:bg-[var(--pastel-sky)] text-white dark:text-[#161514] border border-[#161514] rounded-xl text-xs font-heading font-black shadow-xs active:translate-x-[0.5px] active:translate-y-[0.5px] active:shadow-none cursor-pointer"
+                  className="h-9 px-3.5 bg-[#161514] dark:bg-[var(--pastel-sky)] text-white dark:text-[#161514] border border-[#161514] rounded-xl text-xs font-sans font-black shadow-xs active:translate-x-[0.5px] active:translate-y-[0.5px] active:shadow-none cursor-pointer"
                 >
                   Set L
                 </button>
@@ -205,7 +205,7 @@ export function QuickWaterModal({
                     <Icon className="size-4 stroke-[2.2]" />
                   </span>
                   <div className="text-left min-w-0 flex-1">
-                    <span className="block font-heading font-black text-xs text-foreground leading-snug">
+                    <span className="block font-sans font-black text-xs text-foreground leading-snug">
                       {vessel.name}
                     </span>
                     <span className="block text-[10px] font-mono text-muted-foreground leading-snug">

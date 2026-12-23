@@ -502,7 +502,7 @@ export function DynamicIslandDock({
                   setIsExpanded(false);
                   router.push("/goals/gym");
                 }}
-                className="w-full bg-[#161514] dark:bg-[var(--pastel-mint)] hover:bg-neutral-800 dark:hover:bg-[#b8dc2d] text-white dark:text-[#161514] font-medium text-xs py-2.5 rounded-lg shadow-xs flex items-center justify-center gap-1.5 cursor-pointer transition-colors font-heading font-black"
+                className="w-full bg-[#161514] dark:bg-[var(--pastel-mint)] hover:bg-neutral-800 dark:hover:bg-[#b8dc2d] text-white dark:text-[#161514] font-medium text-xs py-2.5 rounded-lg shadow-xs flex items-center justify-center gap-1.5 cursor-pointer transition-colors font-sans font-black"
               >
                 <span>Jump to Workout Routine</span>
                 <ArrowUpRight className="size-3.5 stroke-[1.75]" />
@@ -586,7 +586,7 @@ export function DynamicIslandDock({
                   setIsExpanded(false);
                   router.push("/tasks");
                 }}
-                className="w-full bg-[#161514] dark:bg-[#C084FC] hover:bg-neutral-800 dark:hover:bg-[#a855f7] text-white dark:text-[#161514] font-medium text-xs py-2.5 rounded-lg shadow-xs flex items-center justify-center gap-1.5 cursor-pointer transition-colors font-heading font-black"
+                className="w-full bg-[#161514] dark:bg-[#C084FC] hover:bg-neutral-800 dark:hover:bg-[#a855f7] text-white dark:text-[#161514] font-medium text-xs py-2.5 rounded-lg shadow-xs flex items-center justify-center gap-1.5 cursor-pointer transition-colors font-sans font-black"
               >
                 <span>Jump to Tasks</span>
                 <ArrowUpRight className="size-3.5 stroke-[1.75]" />
@@ -666,7 +666,7 @@ export function DynamicIslandDock({
                         description: "Live activity docked in Dynamic Island.",
                       });
                     }}
-                    className="bg-white dark:bg-[#252321] hover:bg-[#F1EFEA] dark:hover:bg-[#2A2724] text-[#161514] dark:text-[#FAF8F5] font-heading font-black text-xs py-2.5 px-3 rounded-xl border border-[#ECE7DF] dark:border-white/10/20 dark:border-white/20 shadow-xs flex items-center justify-center gap-2 cursor-pointer transition-all active:scale-95"
+                    className="bg-white dark:bg-[#252321] hover:bg-[#F1EFEA] dark:hover:bg-[#2A2724] text-[#161514] dark:text-[#FAF8F5] font-sans font-black text-xs py-2.5 px-3 rounded-xl border border-[#ECE7DF] dark:border-white/10/20 dark:border-white/20 shadow-xs flex items-center justify-center gap-2 cursor-pointer transition-all active:scale-95"
                   >
                     <Clock className="size-4 text-[#C084FC] stroke-[2]" />
                     <span>25m Focus</span>
@@ -681,7 +681,7 @@ export function DynamicIslandDock({
                         description: "Live recovery timer docked in Dynamic Island.",
                       });
                     }}
-                    className="bg-white dark:bg-[#252321] hover:bg-[#F1EFEA] dark:hover:bg-[#2A2724] text-[#161514] dark:text-[#FAF8F5] font-heading font-black text-xs py-2.5 px-3 rounded-xl border border-[#ECE7DF] dark:border-white/10/20 dark:border-white/20 shadow-xs flex items-center justify-center gap-2 cursor-pointer transition-all active:scale-95"
+                    className="bg-white dark:bg-[#252321] hover:bg-[#F1EFEA] dark:hover:bg-[#2A2724] text-[#161514] dark:text-[#FAF8F5] font-sans font-black text-xs py-2.5 px-3 rounded-xl border border-[#ECE7DF] dark:border-white/10/20 dark:border-white/20 shadow-xs flex items-center justify-center gap-2 cursor-pointer transition-all active:scale-95"
                   >
                     <Dumbbell className="size-4 text-[#03D26F] stroke-[2]" />
                     <span>60s Rest</span>
@@ -698,7 +698,7 @@ export function DynamicIslandDock({
                     setIsExpanded(false);
                     router.push("/today");
                   }}
-                  className="flex-1 py-1.5 px-2 rounded-lg bg-[#FAF8F5] dark:bg-[#252321] hover:bg-[#F1EFEA] dark:hover:bg-[#333] text-[11px] font-heading font-bold text-foreground flex items-center justify-center gap-1 transition-all active:scale-95 cursor-pointer"
+                  className="flex-1 py-1.5 px-2 rounded-lg bg-[#FAF8F5] dark:bg-[#252321] hover:bg-[#F1EFEA] dark:hover:bg-[#333] text-[11px] font-sans font-bold text-foreground flex items-center justify-center gap-1 transition-all active:scale-95 cursor-pointer"
                 >
                   <SunMedium className="size-3 text-amber-500" />
                   <span>Today</span>
@@ -711,7 +711,7 @@ export function DynamicIslandDock({
                     setIsExpanded(false);
                     router.push("/goals");
                   }}
-                  className="flex-1 py-1.5 px-2 rounded-lg bg-[#FAF8F5] dark:bg-[#252321] hover:bg-[#F1EFEA] dark:hover:bg-[#333] text-[11px] font-heading font-bold text-foreground flex items-center justify-center gap-1 transition-all active:scale-95 cursor-pointer"
+                  className="flex-1 py-1.5 px-2 rounded-lg bg-[#FAF8F5] dark:bg-[#252321] hover:bg-[#F1EFEA] dark:hover:bg-[#333] text-[11px] font-sans font-bold text-foreground flex items-center justify-center gap-1 transition-all active:scale-95 cursor-pointer"
                 >
                   <CheckSquare className="size-3 text-[#03D26F]" />
                   <span>Habits</span>
@@ -724,7 +724,7 @@ export function DynamicIslandDock({
                     setIsExpanded(false);
                     router.push("/tasks");
                   }}
-                  className="flex-1 py-1.5 px-2 rounded-lg bg-[#FAF8F5] dark:bg-[#252321] hover:bg-[#F1EFEA] dark:hover:bg-[#333] text-[11px] font-heading font-bold text-foreground flex items-center justify-center gap-1 transition-all active:scale-95 cursor-pointer"
+                  className="flex-1 py-1.5 px-2 rounded-lg bg-[#FAF8F5] dark:bg-[#252321] hover:bg-[#F1EFEA] dark:hover:bg-[#333] text-[11px] font-sans font-bold text-foreground flex items-center justify-center gap-1 transition-all active:scale-95 cursor-pointer"
                 >
                   <Kanban className="size-3 text-[#F59E0B]" />
                   <span>Tasks</span>
@@ -737,7 +737,7 @@ export function DynamicIslandDock({
                     setIsExpanded(false);
                     router.push("/money");
                   }}
-                  className="flex-1 py-1.5 px-2 rounded-lg bg-[#FAF8F5] dark:bg-[#252321] hover:bg-[#F1EFEA] dark:hover:bg-[#333] text-[11px] font-heading font-bold text-foreground flex items-center justify-center gap-1 transition-all active:scale-95 cursor-pointer"
+                  className="flex-1 py-1.5 px-2 rounded-lg bg-[#FAF8F5] dark:bg-[#252321] hover:bg-[#F1EFEA] dark:hover:bg-[#333] text-[11px] font-sans font-bold text-foreground flex items-center justify-center gap-1 transition-all active:scale-95 cursor-pointer"
                 >
                   <Wallet className="size-3 text-[#03D26F]" />
                   <span>Money</span>

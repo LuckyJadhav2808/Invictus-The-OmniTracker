@@ -100,7 +100,7 @@ export function EmptyState({
       ) : null}
 
       <div className="space-y-1.5 max-w-xs">
-        <h4 className="font-heading text-[34px] leading-[0.98] tracking-[-0.02em] text-[var(--ink)]">
+        <h4 className="font-heading text-[34px] leading-[1.05] tracking-[-0.02em] text-[var(--ink)]">
           {title}
         </h4>
         <p className="text-[14.5px] font-normal text-[var(--ink-muted)] leading-relaxed">

@@ -184,7 +184,7 @@ export function MobileAppBar({
           >
             {/* 1. User Account Header */}
             <div className="px-2.5 py-2 border-b border-border mb-1">
-              <p className="text-xs font-heading font-black text-foreground truncate">
+              <p className="text-xs font-sans font-black text-foreground truncate">
                 {user?.displayName || "Invictus User"}
               </p>
               <p className="text-[10px] text-muted-foreground truncate font-mono">
@@ -200,7 +200,7 @@ export function MobileAppBar({
                     soundFX.playPop();
                     onSelectDate(todayStr);
                   }}
-                  className="flex items-center gap-2 px-2.5 py-2 rounded-xl text-xs font-heading font-black cursor-pointer hover:bg-secondary focus:bg-secondary text-[#047857] dark:text-[#03D26F]"
+                  className="flex items-center gap-2 px-2.5 py-2 rounded-xl text-xs font-sans font-black cursor-pointer hover:bg-secondary focus:bg-secondary text-[#047857] dark:text-[#03D26F]"
                 >
                   <Calendar className="size-3.5 stroke-[2.2]" />
                   <span>Jump to Today</span>
@@ -233,7 +233,7 @@ export function MobileAppBar({
                     soundFX.playPop();
                     onCheckAllDue();
                   }}
-                  className="flex items-center justify-between px-2.5 py-2 rounded-xl text-xs font-heading font-black cursor-pointer hover:bg-secondary focus:bg-secondary"
+                  className="flex items-center justify-between px-2.5 py-2 rounded-xl text-xs font-sans font-black cursor-pointer hover:bg-secondary focus:bg-secondary"
                 >
                   <div className="flex items-center gap-2">
                     {isAllDueCompleted ? (
@@ -261,7 +261,7 @@ export function MobileAppBar({
                 soundFX.playPop();
                 router.push("/profile");
               }}
-              className="flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-xs font-heading font-bold cursor-pointer hover:bg-secondary focus:bg-secondary"
+              className="flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-xs font-sans font-bold cursor-pointer hover:bg-secondary focus:bg-secondary"
             >
               <User className="size-3.5 stroke-[2] text-muted-foreground" />
               <span>Profile & Activity</span>
@@ -272,7 +272,7 @@ export function MobileAppBar({
                 soundFX.playPop();
                 router.push("/settings");
               }}
-              className="flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-xs font-heading font-bold cursor-pointer hover:bg-secondary focus:bg-secondary"
+              className="flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-xs font-sans font-bold cursor-pointer hover:bg-secondary focus:bg-secondary"
             >
               <Settings className="size-3.5 stroke-[2] text-muted-foreground" />
               <span>Settings & Backups</span>
@@ -283,7 +283,7 @@ export function MobileAppBar({
                 soundFX.playPop();
                 router.push("/analytics");
               }}
-              className="flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-xs font-heading font-bold cursor-pointer hover:bg-secondary focus:bg-secondary"
+              className="flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-xs font-sans font-bold cursor-pointer hover:bg-secondary focus:bg-secondary"
             >
               <BarChart2 className="size-3.5 stroke-[2] text-muted-foreground" />
               <span>Analytics Hub</span>
@@ -294,7 +294,7 @@ export function MobileAppBar({
                 soundFX.playPop();
                 setIsReminderModalOpen(true);
               }}
-              className="flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-xs font-heading font-bold cursor-pointer hover:bg-secondary focus:bg-secondary"
+              className="flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-xs font-sans font-bold cursor-pointer hover:bg-secondary focus:bg-secondary"
             >
               <Bell className="size-3.5 stroke-[2] text-muted-foreground" />
               <span>Manage Reminders</span>
@@ -305,7 +305,7 @@ export function MobileAppBar({
                 soundFX.playPop();
                 setIsSyncDrawerOpen(true);
               }}
-              className="flex items-center justify-between px-2.5 py-2 rounded-xl text-xs font-heading font-bold cursor-pointer hover:bg-secondary focus:bg-secondary"
+              className="flex items-center justify-between px-2.5 py-2 rounded-xl text-xs font-sans font-bold cursor-pointer hover:bg-secondary focus:bg-secondary"
             >
               <div className="flex items-center gap-2.5">
                 <RefreshCw className={cn("size-3.5 stroke-[2] text-muted-foreground", isSyncing && "animate-spin")} />
@@ -328,7 +328,7 @@ export function MobileAppBar({
                   y: rect.top + rect.height / 2,
                 });
               }}
-              className="flex items-center justify-between px-2.5 py-2 rounded-xl text-xs font-heading font-bold cursor-pointer hover:bg-secondary focus:bg-secondary"
+              className="flex items-center justify-between px-2.5 py-2 rounded-xl text-xs font-sans font-bold cursor-pointer hover:bg-secondary focus:bg-secondary"
             >
               <div className="flex items-center gap-2.5">
                 <Sparkles className="size-3.5 stroke-[2] text-[#03D26F]" />
@@ -339,7 +339,7 @@ export function MobileAppBar({
 
             <DropdownMenuItem
               onClick={handleToggleSound}
-              className="flex items-center justify-between px-2.5 py-2 rounded-xl text-xs font-heading font-bold cursor-pointer hover:bg-secondary focus:bg-secondary"
+              className="flex items-center justify-between px-2.5 py-2 rounded-xl text-xs font-sans font-bold cursor-pointer hover:bg-secondary focus:bg-secondary"
             >
               <div className="flex items-center gap-2">
                 {soundMuted ? (
@@ -362,7 +362,7 @@ export function MobileAppBar({
                   soundFX.playPop();
                   router.push("/admin");
                 }}
-                className="flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-xs font-heading font-bold text-amber-700 dark:text-amber-300 bg-amber-500/10 cursor-pointer"
+                className="flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-xs font-sans font-bold text-amber-700 dark:text-amber-300 bg-amber-500/10 cursor-pointer"
               >
                 <ShieldCheck className="size-3.5 stroke-[2]" />
                 <span>Admin Console</span>
@@ -378,7 +378,7 @@ export function MobileAppBar({
                 await signOut();
                 router.push("/login");
               }}
-              className="flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-xs font-heading font-bold text-rose-600 dark:text-rose-400 cursor-pointer hover:bg-rose-50 dark:hover:bg-rose-950/30"
+              className="flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-xs font-sans font-bold text-rose-600 dark:text-rose-400 cursor-pointer hover:bg-rose-50 dark:hover:bg-rose-950/30"
             >
               <LogOut className="size-3.5 stroke-[2]" />
               <span>Sign Out</span>

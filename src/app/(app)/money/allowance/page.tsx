@@ -72,7 +72,7 @@ function AllowancePageContent() {
         </header>
 
         <section className="space-y-1.5">
-          <h1 className="font-heading text-[52px] sm:text-[60px] leading-[0.95] tracking-[-0.02em] text-[#1B1917]">
+          <h1 className="font-heading text-[52px] sm:text-[60px] leading-[1.05] tracking-[-0.02em] text-[#1B1917]">
             Allowance
           </h1>
           <p className="text-[14px] font-medium text-[#1B1917]/75">

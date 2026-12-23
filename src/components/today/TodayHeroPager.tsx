@@ -113,7 +113,7 @@ export function TodayHeroPager({
               isConquered ? "bg-[#CEF431] ring-1 ring-[#161514]" : "bg-[#03D26F]"
             )}
           />
-          <span className="font-heading font-black text-xs sm:text-sm uppercase tracking-wider truncate">
+          <span className="font-sans font-black text-xs sm:text-sm uppercase tracking-wider truncate">
             TODAY · {displayName}
           </span>
         </div>
@@ -206,7 +206,7 @@ export function TodayHeroPager({
                   soundFX.vibrate(15);
                   onOpenQuickExpense();
                 }}
-                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-[#CEF431] text-[#161514] font-heading font-black text-xs shadow-xs active:scale-95 transition-transform cursor-pointer"
+                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-[#CEF431] text-[#161514] font-sans font-black text-xs shadow-xs active:scale-95 transition-transform cursor-pointer"
               >
                 <Plus className="size-3.5 stroke-[2.5]" />
                 <span>Expense</span>

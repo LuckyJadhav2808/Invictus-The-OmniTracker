@@ -199,7 +199,7 @@ export function SubscriptionsTracker() {
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2">
               <BellRing className="size-4 text-[#161514] dark:text-[#CEF431] shrink-0" />
-              <span className="text-xs font-heading font-black uppercase tracking-wider text-[#161514] dark:text-[#FAF8F5]">
+              <span className="text-xs font-sans font-black uppercase tracking-wider text-[#161514] dark:text-[#FAF8F5]">
                 Silent Recurring Detected ({silentRecurring.length})
               </span>
             </div>
@@ -227,7 +227,7 @@ export function SubscriptionsTracker() {
                 <button
                   type="button"
                   onClick={() => handleTrackDetectedRecurring(item)}
-                  className="shrink-0 text-[10px] font-heading font-black uppercase px-2.5 py-1 rounded-lg bg-[#161514] text-[#CEF431] hover:opacity-90 cursor-pointer"
+                  className="shrink-0 text-[10px] font-sans font-black uppercase px-2.5 py-1 rounded-lg bg-[#161514] text-[#CEF431] hover:opacity-90 cursor-pointer"
                 >
                   Track
                 </button>

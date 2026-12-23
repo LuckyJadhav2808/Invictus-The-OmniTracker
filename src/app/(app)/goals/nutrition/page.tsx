@@ -223,7 +223,7 @@ interface MealPlanEntry {
         {/* Hero Header */}
         <section className="flex items-center justify-between gap-5">
           <div className="flex flex-col items-start gap-2.5 min-w-0">
-            <h1 className="font-heading text-[48px] sm:text-[54px] leading-[0.95] tracking-[-0.02em] text-[#1B1917]">
+            <h1 className="font-heading text-[48px] sm:text-[54px] leading-[1.05] tracking-[-0.02em] text-[#1B1917]">
               Diet &amp; Meals
             </h1>
             <button

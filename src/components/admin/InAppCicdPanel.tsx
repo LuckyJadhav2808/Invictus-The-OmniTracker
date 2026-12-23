@@ -193,7 +193,7 @@ export function InAppCicdPanel() {
         <div className="bg-white rounded-3xl p-6 border border-[#ECE7DF] dark:border-white/10 shadow-xs space-y-4">
           <div className="flex items-center gap-2">
             <Rocket className="size-4 text-[#161514]" />
-            <h4 className="font-heading font-black text-sm uppercase text-[#161514]">
+            <h4 className="font-sans font-black text-sm uppercase text-[#161514]">
               Publish In-App Release Manifest
             </h4>
           </div>
@@ -286,7 +286,7 @@ export function InAppCicdPanel() {
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
               <Flag className="size-4 text-[#161514]" />
-              <h4 className="font-heading font-black text-sm uppercase text-[#161514]">
+              <h4 className="font-sans font-black text-sm uppercase text-[#161514]">
                 Runtime Feature Flags & Kill-Switches
               </h4>
             </div>

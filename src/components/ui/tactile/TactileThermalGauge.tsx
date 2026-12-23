@@ -92,7 +92,7 @@ export function TactileThermalGauge({
       <div className="flex items-center justify-between gap-2 mb-2">
         <div className="flex items-center gap-1.5">
           <Gauge className="size-4 text-muted-foreground stroke-[2]" />
-          <span className="font-heading font-black text-xs text-muted-foreground uppercase tracking-wider">
+          <span className="font-sans font-black text-xs text-muted-foreground uppercase tracking-wider">
             {label}
           </span>
         </div>

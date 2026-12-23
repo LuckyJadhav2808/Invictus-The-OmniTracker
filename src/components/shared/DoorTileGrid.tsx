@@ -53,7 +53,7 @@ export function DoorTileGrid({ tiles, className }: DoorTileGridProps) {
                   t.iconColorClass
                 )}
               />
-              <span className="font-heading font-black text-[11px] sm:text-xs text-foreground tracking-tight">
+              <span className="font-sans font-black text-[11px] sm:text-xs text-foreground tracking-tight">
                 {t.label}
               </span>
             </div>

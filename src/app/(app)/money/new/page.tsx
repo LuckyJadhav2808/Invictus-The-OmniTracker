@@ -1,10 +1,12 @@
 "use client";
 
-import { useState, Suspense } from "react";
+import { useState, useRef, useCallback, Suspense } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { X, ChevronDown, Check } from "lucide-react";
+import { X, ChevronDown, Check, Sparkles } from "lucide-react";
 import { strobiToast } from "@/lib/utils/toasts";
 import { useCategories, useAddTransaction } from "@/lib/queries/money";
+import { detectCategoryFromNote } from "@/lib/utils/merchant-categorizer";
+import { parseSmartIntent } from "@/lib/nlp/smart-intent-parser";
 import { BottomSheet } from "@/components/mobile/BottomSheet";
 import { soundFX } from "@/components/shared/SoundFX";
 import { cn } from "@/lib/utils";
@@ -25,13 +27,61 @@ function NewMoneyEntryContent() {
   const [amount, setAmount] = useState("");
   const [note, setNote] = useState("");
   const [categoryId, setCategoryId] = useState("");
+  const [manualCategoryPicked, setManualCategoryPicked] = useState(false);
+  const [autoMatchedLabel, setAutoMatchedLabel] = useState<string | null>(null);
   const [date, setDate] = useState(todayStr);
   const [method, setMethod] = useState("UPI");
   const [openSheet, setOpenSheet] = useState<"category" | "date" | "method" | null>(null);
+  const nlpTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const relevantCats = categories.filter((c) => c.type === type);
   const activeCat =
     categories.find((c) => c.id === categoryId) || relevantCats[0] || categories[0];
+
+  const handleNoteChange = useCallback(
+    (val: string) => {
+      setNote(val);
+      if (nlpTimerRef.current) clearTimeout(nlpTimerRef.current);
+      nlpTimerRef.current = setTimeout(() => {
+        const clean = val.trim();
+        if (clean.length < 2) {
+          setAutoMatchedLabel(null);
+          return;
+        }
+
+        // Auto-extract amount only when user hasn't entered one yet
+        if (!amount) {
+          const intent = parseSmartIntent(clean);
+          if (intent.domain === "MONEY_EXPENSE" && intent.expense?.amount && intent.expense.amount > 0) {
+            setAmount(String(intent.expense.amount));
+          }
+          if (intent.expense?.date) {
+            setDate(intent.expense.date);
+          }
+        }
+
+        // Auto-categorize unless user manually picked a category
+        if (!manualCategoryPicked && categories.length > 0) {
+          const sameTypeMatch = detectCategoryFromNote(
+            clean,
+            categories.filter((c) => c.type === type)
+          );
+          const anyMatch = sameTypeMatch || detectCategoryFromNote(clean, categories);
+          if (anyMatch) {
+            setCategoryId(anyMatch.categoryId);
+            const matchedCat = categories.find((c) => c.id === anyMatch.categoryId);
+            if (matchedCat && matchedCat.type !== type && (matchedCat.type === "income" || matchedCat.type === "expense")) {
+              setType(matchedCat.type);
+            }
+            setAutoMatchedLabel(anyMatch.categoryName);
+          } else {
+            setAutoMatchedLabel(null);
+          }
+        }
+      }, 220);
+    },
+    [amount, categories, manualCategoryPicked, type]
+  );
 
   const numericAmount = parseFloat(amount) || 0;
   const canSave = numericAmount > 0 && !addTx.isPending;
@@ -109,6 +159,8 @@ function NewMoneyEntryContent() {
                 soundFX.playPop();
                 setType(t);
                 setCategoryId("");
+                setManualCategoryPicked(false);
+                setAutoMatchedLabel(null);
               }}
               className={cn(
                 "h-10 rounded-full text-[14px] font-semibold capitalize transition-all cursor-pointer",
@@ -145,8 +197,8 @@ function NewMoneyEntryContent() {
             id="tx-note"
             type="text"
             value={note}
-            onChange={(e) => setNote(e.target.value)}
-            placeholder={type === "income" ? "Salary, freelance…" : "Coffee, lunch, cab…"}
+            onChange={(e) => handleNoteChange(e.target.value)}
+            placeholder={type === "income" ? "Salary, freelance…" : "Coffee 149, Swiggy lunch, Uber…"}
             className="w-full h-13 rounded-[18px] bg-white px-4 text-[15px] font-medium text-[#1B1917] placeholder:text-[#8E877E] outline-none shadow-[0_2px_8px_rgba(23,21,19,0.04)]"
           />
         </section>
@@ -163,6 +215,9 @@ function NewMoneyEntryContent() {
           >
             <span className="text-[15.5px] font-medium text-[#1B1917]">Category</span>
             <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F2EEE8] px-3.5 py-1.5 text-[13.5px] font-semibold text-[#1B1917]">
+              {autoMatchedLabel && !manualCategoryPicked && (
+                <Sparkles className="size-3.5 text-[#2F855A] shrink-0" aria-label="Auto-categorized" />
+              )}
               <span>{activeCat?.name || "General"}</span>
               <ChevronDown className="size-3.5 stroke-[2.4]" />
             </span>
@@ -210,6 +265,8 @@ function NewMoneyEntryContent() {
               onClick={() => {
                 soundFX.playPop();
                 setCategoryId(c.id);
+                setManualCategoryPicked(true);
+                setAutoMatchedLabel(null);
                 setOpenSheet(null);
               }}
               className="w-full py-3.5 flex items-center justify-between text-left cursor-pointer"

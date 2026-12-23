@@ -290,7 +290,7 @@ function TasksPageContent() {
         {/* Hero Heading + Live Strobi Sticker */}
         <section className="flex items-start justify-between gap-4">
           <div className="space-y-2 min-w-0">
-            <h1 className="font-heading text-[48px] sm:text-[56px] leading-[0.95] tracking-[-0.02em] text-[#1B1917]">
+            <h1 className="font-heading text-[48px] sm:text-[56px] leading-[1.05] tracking-[-0.02em] text-[#1B1917]">
               <span className="lg:hidden">Tasks</span>
               <span className="hidden lg:inline">Tasks &amp; Projects</span>
             </h1>
@@ -422,7 +422,7 @@ function TasksPageContent() {
             </div>
 
             <div className="space-y-1.5 max-w-sm">
-              <h2 className="font-heading text-[40px] sm:text-[48px] leading-[0.98] tracking-[-0.02em] text-[#1B1917]">
+              <h2 className="font-heading text-[40px] sm:text-[48px] leading-[1.05] tracking-[-0.02em] text-[#1B1917]">
                 Queue is clear.
               </h2>
               <p className="text-[15px] text-[#1B1917]/75">

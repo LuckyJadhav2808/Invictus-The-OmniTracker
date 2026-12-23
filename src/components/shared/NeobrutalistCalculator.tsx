@@ -296,7 +296,7 @@ export function NeobrutalistCalculator({
             <div className="flex items-center justify-between pb-1.5 border-b-2 border-[#161514]/15 dark:border-[#383531]">
               <div className="flex items-center gap-2">
                 <span className="h-2.5 w-2.5 rounded-full bg-[#03D26F] animate-pulse" />
-                <span className="font-heading font-black text-xs uppercase tracking-wider text-[#161514] dark:text-[#FAF8F5]">
+                <span className="font-sans font-black text-xs uppercase tracking-wider text-[#161514] dark:text-[#FAF8F5]">
                   Ledger Calc
                 </span>
                 <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-[var(--pastel-mint)] text-[#161514] font-bold">

@@ -105,7 +105,7 @@ function SubscriptionsPageContent() {
 
         <section className="flex items-start justify-between gap-4">
           <div className="space-y-2.5 min-w-0">
-            <h1 className="font-heading text-[48px] sm:text-[60px] leading-[0.95] tracking-[-0.02em] text-[#1B1917]">
+            <h1 className="font-heading text-[48px] sm:text-[60px] leading-[1.05] tracking-[-0.02em] text-[#1B1917]">
               Subscriptions
             </h1>
             <button

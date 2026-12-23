@@ -428,7 +428,7 @@ function GoalsPageContent() {
         {/* Hero Header */}
         <section className="flex items-center justify-between gap-4">
           <div className="flex flex-col gap-2">
-            <h1 className="font-heading text-[44px] sm:text-[54px] leading-[0.95] tracking-[-0.02em] text-[#1B1917]">
+            <h1 className="font-heading text-[44px] sm:text-[54px] leading-[1.05] tracking-[-0.02em] text-[#1B1917]">
               <span className="lg:hidden">Habits</span>
               <span className="hidden lg:inline">Habits &amp; Health</span>
             </h1>
@@ -623,7 +623,7 @@ function GoalsPageContent() {
             </div>
 
             <div className="space-y-1.5 max-w-sm">
-              <h2 className="font-heading text-[40px] sm:text-[46px] leading-[0.98] tracking-[-0.02em] text-[#1B1917]">
+              <h2 className="font-heading text-[40px] sm:text-[46px] leading-[1.05] tracking-[-0.02em] text-[#1B1917]">
                 No habits yet.
               </h2>
               <p className="text-[15px] text-[#1B1917]/75">

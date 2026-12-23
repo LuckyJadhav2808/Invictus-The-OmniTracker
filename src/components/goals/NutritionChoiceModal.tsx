@@ -142,7 +142,7 @@ export function NutritionChoiceModal({
                 setView("menu");
                 soundFX.playPop();
               }}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white dark:bg-[#1C1A18] hover:bg-[#FAF8F5] dark:hover:bg-[#252321] text-[#161514] dark:text-stone-200 font-heading font-black text-xs border border-[#E8E5DF] dark:border-[#2A2724] shadow-xs cursor-pointer transition-all active:translate-y-0"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white dark:bg-[#1C1A18] hover:bg-[#FAF8F5] dark:hover:bg-[#252321] text-[#161514] dark:text-stone-200 font-sans font-black text-xs border border-[#E8E5DF] dark:border-[#2A2724] shadow-xs cursor-pointer transition-all active:translate-y-0"
             >
               <ArrowLeft className="size-3.5 stroke-[2.2]" />
               <span>Back to Options</span>
@@ -169,7 +169,7 @@ export function NutritionChoiceModal({
                 <div className="size-10 rounded-xl bg-[#03D26F]/10 text-[#047857] dark:text-[#03D26F] border border-[#03D26F]/20 flex items-center justify-center font-black mb-3 shadow-none">
                   <Search className="size-5 stroke-[2.2]" />
                 </div>
-                <h4 className="font-heading font-black text-sm text-[#161514] dark:text-stone-100 leading-tight">
+                <h4 className="font-sans font-black text-sm text-[#161514] dark:text-stone-100 leading-tight">
                   Dishes &amp; Macros Vault
                 </h4>
                 <p className="text-[11px] text-[#6B6B6B] dark:text-[#A8A29E] mt-1 leading-snug">
@@ -195,7 +195,7 @@ export function NutritionChoiceModal({
                 <div className="size-10 rounded-xl bg-amber-400/10 text-amber-700 dark:text-amber-400 border border-amber-400/20 flex items-center justify-center font-black mb-3 shadow-none">
                   <Plus className="size-5 stroke-[2.2]" />
                 </div>
-                <h4 className="font-heading font-black text-sm text-[#161514] dark:text-stone-100 leading-tight">
+                <h4 className="font-sans font-black text-sm text-[#161514] dark:text-stone-100 leading-tight">
                   Custom Meal / Recipe
                 </h4>
                 <p className="text-[11px] text-[#6B6B6B] dark:text-[#A8A29E] mt-1 leading-snug">
@@ -221,7 +221,7 @@ export function NutritionChoiceModal({
                 <div className="size-10 rounded-xl bg-purple-500/10 text-purple-700 dark:text-purple-400 border border-purple-500/20 flex items-center justify-center font-black mb-3 shadow-none">
                   <Layers className="size-5 stroke-[2.2]" />
                 </div>
-                <h4 className="font-heading font-black text-sm text-[#161514] dark:text-stone-100 leading-tight">
+                <h4 className="font-sans font-black text-sm text-[#161514] dark:text-stone-100 leading-tight">
                   Diet Split Packs
                 </h4>
                 <p className="text-[11px] text-[#6B6B6B] dark:text-[#A8A29E] mt-1 leading-snug">
@@ -307,7 +307,7 @@ export function NutritionChoiceModal({
                         🥗
                       </div>
                       <div className="min-w-0 flex-1">
-                        <h5 className="font-heading font-black text-xs text-[#161514] dark:text-stone-100 leading-snug break-words group-hover:text-emerald-700 dark:group-hover:text-emerald-400 transition-colors">
+                        <h5 className="font-sans font-black text-xs text-[#161514] dark:text-stone-100 leading-snug break-words group-hover:text-emerald-700 dark:group-hover:text-emerald-400 transition-colors">
                           {dish.dishName}
                         </h5>
                         <div className="flex items-center gap-1.5 mt-1 flex-wrap">
@@ -345,7 +345,7 @@ export function NutritionChoiceModal({
                       type="button"
                       onClick={() => setDishLimit((prev) => prev + 30)}
                       disabled={isNutritionFetching}
-                      className="w-full py-2 px-4 rounded-xl bg-white dark:bg-[#1C1A18] hover:bg-[#FAF8F5] dark:hover:bg-[#252321] text-[#161514] dark:text-stone-200 font-heading font-black text-xs border border-[#E8E5DF] dark:border-[#2A2724] shadow-xs cursor-pointer flex items-center justify-center gap-2 transition-all disabled:opacity-60"
+                      className="w-full py-2 px-4 rounded-xl bg-white dark:bg-[#1C1A18] hover:bg-[#FAF8F5] dark:hover:bg-[#252321] text-[#161514] dark:text-stone-200 font-sans font-black text-xs border border-[#E8E5DF] dark:border-[#2A2724] shadow-xs cursor-pointer flex items-center justify-center gap-2 transition-all disabled:opacity-60"
                     >
                       <span>
                         {isNutritionFetching
@@ -371,7 +371,7 @@ export function NutritionChoiceModal({
                     setCustomName(dishQuery);
                     setView("custom");
                   }}
-                  className="text-xs font-heading font-black bg-[#161514] text-white hover:bg-[#2A2724] dark:bg-white dark:text-[#161514] dark:hover:bg-stone-200 px-3.5 py-1.5 rounded-xl border border-[#161514] dark:border-white shadow-xs cursor-pointer inline-flex items-center gap-1.5 transition-all"
+                  className="text-xs font-sans font-black bg-[#161514] text-white hover:bg-[#2A2724] dark:bg-white dark:text-[#161514] dark:hover:bg-stone-200 px-3.5 py-1.5 rounded-xl border border-[#161514] dark:border-white shadow-xs cursor-pointer inline-flex items-center gap-1.5 transition-all"
                 >
                   <Plus className="size-3.5 stroke-[2.2]" />
                   <span>Create &ldquo;{dishQuery || "Custom"}&rdquo; Meal</span>
@@ -483,7 +483,7 @@ export function NutritionChoiceModal({
             <button
               type="submit"
               disabled={isPending || !customName.trim()}
-              className="w-full min-h-[44px] bg-[#161514] hover:bg-[#2A2724] dark:bg-white dark:text-[#161514] dark:hover:bg-stone-200 text-white font-heading font-black text-xs uppercase tracking-wider rounded-xl py-2.5 border border-[#161514] dark:border-white shadow-xs cursor-pointer transition-all active:translate-y-0 disabled:opacity-50"
+              className="w-full min-h-[44px] bg-[#161514] hover:bg-[#2A2724] dark:bg-white dark:text-[#161514] dark:hover:bg-stone-200 text-white font-sans font-black text-xs uppercase tracking-wider rounded-xl py-2.5 border border-[#161514] dark:border-white shadow-xs cursor-pointer transition-all active:translate-y-0 disabled:opacity-50"
             >
               Log Custom Meal &amp; Save Macros ➔
             </button>
@@ -505,7 +505,7 @@ export function NutritionChoiceModal({
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-2">
                       <span className="text-base">{pack.icon === "Target" ? "🎯" : pack.icon === "Sparkles" ? "⚡" : "🥗"}</span>
-                      <h5 className="font-heading font-black text-xs text-[#161514] dark:text-stone-100 leading-snug break-words">
+                      <h5 className="font-sans font-black text-xs text-[#161514] dark:text-stone-100 leading-snug break-words">
                         {pack.name}
                       </h5>
                     </div>
@@ -523,7 +523,7 @@ export function NutritionChoiceModal({
                       onApplyPresetPack(pack);
                       soundFX.playPop();
                     }}
-                    className="px-3 py-1.5 rounded-xl bg-[#161514] hover:bg-[#2A2724] dark:bg-white dark:hover:bg-stone-200 text-white dark:text-[#161514] font-heading font-black text-xs border border-[#161514] dark:border-white shadow-xs cursor-pointer transition-all active:translate-y-0 whitespace-nowrap"
+                    className="px-3 py-1.5 rounded-xl bg-[#161514] hover:bg-[#2A2724] dark:bg-white dark:hover:bg-stone-200 text-white dark:text-[#161514] font-sans font-black text-xs border border-[#161514] dark:border-white shadow-xs cursor-pointer transition-all active:translate-y-0 whitespace-nowrap"
                   >
                     Apply Pack ➔
                   </button>

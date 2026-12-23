@@ -348,7 +348,7 @@ export function HabitCompanionSprite({
         <div className="flex items-center gap-1.5 flex-wrap">
           <span
             className={cn(
-              "text-[9px] font-heading font-black uppercase tracking-wider px-2 py-0.5 rounded-md border flex items-center gap-1",
+              "text-[9px] font-sans font-black uppercase tracking-wider px-2 py-0.5 rounded-md border flex items-center gap-1",
               config.badgeBg
             )}
           >
@@ -357,7 +357,7 @@ export function HabitCompanionSprite({
           </span>
 
           {isCelebrating && (
-            <span className="text-[9px] font-heading font-black uppercase tracking-wider px-1.5 py-0.5 rounded-md bg-[#CEF431] text-[#161514] border border-[#161514] flex items-center gap-0.5 animate-pulse">
+            <span className="text-[9px] font-sans font-black uppercase tracking-wider px-1.5 py-0.5 rounded-md bg-[#CEF431] text-[#161514] border border-[#161514] flex items-center gap-0.5 animate-pulse">
               <Trophy className="size-2.5" />
               <span>Streak Ready!</span>
             </span>

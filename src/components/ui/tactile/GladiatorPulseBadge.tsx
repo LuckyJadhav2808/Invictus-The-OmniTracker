@@ -82,7 +82,7 @@ export function GladiatorPulseBadge({
       type="button"
       onClick={handleClick}
       className={cn(
-        "inline-flex items-center gap-2 px-2.5 py-1 rounded-full border text-xs font-heading font-black",
+        "inline-flex items-center gap-2 px-2.5 py-1 rounded-full border text-xs font-sans font-black",
         "transition-all duration-150 select-none cursor-pointer",
         "shadow-[1px_1px_0px_0px_#161514] dark:shadow-[1px_1px_0px_0px_#000000]",
         "active:translate-x-[0.5px] active:translate-y-[0.5px] active:shadow-none hover:scale-[1.02]",

@@ -709,7 +709,7 @@ export function GymRoutineTracker() {
               🧬
             </div>
             <div>
-              <h4 className="font-heading font-bold text-sm text-[#161514] dark:text-white leading-tight flex items-center gap-2">
+              <h4 className="font-sans font-bold text-sm text-[#161514] dark:text-white leading-tight flex items-center gap-2">
                 <span>Target Muscle Anatomy & Activation</span>
                 <span className="text-[10px] font-mono font-semibold bg-[#03D26F]/15 text-[#047857] dark:text-[#03D26F] px-2 py-0.5 rounded-full border border-[#03D26F]/30">
                   Real-time
@@ -797,7 +797,7 @@ export function GymRoutineTracker() {
       <div className="bg-[#FAF8F5] dark:bg-[#1C1A18] rounded-2xl p-3.5 sm:p-4 border border-[#E8E5DF] dark:border-[#2A2724] shadow-none flex flex-col sm:flex-row sm:items-center justify-between gap-3 w-full min-w-0">
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-2">
-            <span className="text-sm font-heading font-bold text-[#161514] dark:text-white">
+            <span className="text-sm font-sans font-bold text-[#161514] dark:text-white">
               {selectedDay} Movements
             </span>
             <span className="bg-[#161514] dark:bg-white text-white dark:text-[#161514] text-[10px] font-mono font-medium px-2 py-0.5 rounded-full">
@@ -1225,7 +1225,7 @@ export function GymRoutineTracker() {
       >
         <form onSubmit={handleSaveRoutineTitle} className="space-y-4 pt-2">
           <div className="space-y-1.5">
-            <label className="text-xs font-heading font-black uppercase tracking-wider text-[#161514] dark:text-[#FAF8F5]">Routine Title</label>
+            <label className="text-xs font-sans font-black uppercase tracking-wider text-[#161514] dark:text-[#FAF8F5]">Routine Title</label>
             <input
               type="text"
               placeholder="e.g. Chest & Triceps Focus, Leg Day Blitz"
@@ -1238,7 +1238,7 @@ export function GymRoutineTracker() {
           <Button
             type="submit"
             disabled={updateRoutineMutation.isPending || addRoutineMutation.isPending}
-            className="w-full min-h-[48px] bg-[#161514] hover:bg-[#252321] dark:bg-[#FAF8F5] dark:hover:bg-[#E8E5DF] text-[#FAF8F5] dark:text-[#161514] font-heading font-black text-sm rounded-xl py-3 mt-2 border border-[#161514] dark:border-[#FAF8F5] shadow-xs cursor-pointer active:translate-y-0.5 transition-all"
+            className="w-full min-h-[48px] bg-[#161514] hover:bg-[#252321] dark:bg-[#FAF8F5] dark:hover:bg-[#E8E5DF] text-[#FAF8F5] dark:text-[#161514] font-sans font-black text-sm rounded-xl py-3 mt-2 border border-[#161514] dark:border-[#FAF8F5] shadow-xs cursor-pointer active:translate-y-0.5 transition-all"
           >
             Save Routine Title
           </Button>
@@ -1255,7 +1255,7 @@ export function GymRoutineTracker() {
       >
         <form onSubmit={handleUpdateExercise} className="space-y-4 pt-1">
           <div className="space-y-1.5">
-            <label className="text-xs font-heading font-black uppercase tracking-wider text-[#161514] dark:text-[#FAF8F5]">
+            <label className="text-xs font-sans font-black uppercase tracking-wider text-[#161514] dark:text-[#FAF8F5]">
               Exercise Name
             </label>
             <input
@@ -1268,7 +1268,7 @@ export function GymRoutineTracker() {
           </div>
           <div className="grid grid-cols-2 gap-3">
             <div className="space-y-1.5">
-              <label className="text-xs font-heading font-black uppercase tracking-wider text-[#161514] dark:text-[#FAF8F5]">
+              <label className="text-xs font-sans font-black uppercase tracking-wider text-[#161514] dark:text-[#FAF8F5]">
                 Machine / Equipment
               </label>
               <input
@@ -1279,7 +1279,7 @@ export function GymRoutineTracker() {
               />
             </div>
             <div className="space-y-1.5">
-              <label className="text-xs font-heading font-black uppercase tracking-wider text-[#161514] dark:text-[#FAF8F5]">
+              <label className="text-xs font-sans font-black uppercase tracking-wider text-[#161514] dark:text-[#FAF8F5]">
                 Target Muscle
               </label>
               <select
@@ -1297,7 +1297,7 @@ export function GymRoutineTracker() {
           </div>
           <Button
             type="submit"
-            className="w-full min-h-[48px] bg-[#161514] hover:bg-[#252321] dark:bg-[#FAF8F5] dark:hover:bg-[#E8E5DF] text-[#FAF8F5] dark:text-[#161514] font-heading font-black text-sm rounded-xl py-3 mt-2 border border-[#161514] dark:border-[#FAF8F5] shadow-xs cursor-pointer active:translate-y-0.5 transition-all"
+            className="w-full min-h-[48px] bg-[#161514] hover:bg-[#252321] dark:bg-[#FAF8F5] dark:hover:bg-[#E8E5DF] text-[#FAF8F5] dark:text-[#161514] font-sans font-black text-sm rounded-xl py-3 mt-2 border border-[#161514] dark:border-[#FAF8F5] shadow-xs cursor-pointer active:translate-y-0.5 transition-all"
           >
             Save Changes
           </Button>
@@ -1389,7 +1389,7 @@ export function GymRoutineTracker() {
               </div>
               <div className="min-w-0">
                 <div className="flex items-center gap-1.5">
-                  <span className="text-[10px] font-heading font-black uppercase tracking-wider text-[#161514]">
+                  <span className="text-[10px] font-sans font-black uppercase tracking-wider text-[#161514]">
                     Rest Clock
                   </span>
                   {isTimerPaused && (
@@ -1420,7 +1420,7 @@ export function GymRoutineTracker() {
                   soundFX.playPop();
                   addGymRestSeconds(-15);
                 }}
-                className="px-2 py-1.5 rounded-lg border border-[#ECE7DF] dark:border-white/10 bg-white hover:bg-[#FFF9EA] text-[#161514] font-heading font-black text-[10px] shadow-xs active:translate-y-0.5 cursor-pointer"
+                className="px-2 py-1.5 rounded-lg border border-[#ECE7DF] dark:border-white/10 bg-white hover:bg-[#FFF9EA] text-[#161514] font-sans font-black text-[10px] shadow-xs active:translate-y-0.5 cursor-pointer"
                 title="Subtract 15s"
               >
                 -15s
@@ -1431,7 +1431,7 @@ export function GymRoutineTracker() {
                   soundFX.playPop();
                   addGymRestSeconds(30);
                 }}
-                className="px-2 py-1.5 rounded-lg border border-[#ECE7DF] dark:border-white/10 bg-[var(--pastel-gold)] hover:bg-[#D8F74E] text-[#161514] font-heading font-black text-[10px] shadow-xs active:translate-y-0.5 cursor-pointer"
+                className="px-2 py-1.5 rounded-lg border border-[#ECE7DF] dark:border-white/10 bg-[var(--pastel-gold)] hover:bg-[#D8F74E] text-[#161514] font-sans font-black text-[10px] shadow-xs active:translate-y-0.5 cursor-pointer"
                 title="Add 30s"
               >
                 +30s

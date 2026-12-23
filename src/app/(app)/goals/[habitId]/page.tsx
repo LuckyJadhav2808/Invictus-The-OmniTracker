@@ -153,7 +153,7 @@ function HabitDetailContent({ habitId }: { habitId: string }) {
 
         {/* Hero Heading + Why Pill */}
         <section className="space-y-2.5">
-          <h1 className="font-heading text-[48px] sm:text-[60px] leading-[0.95] tracking-[-0.02em] text-[#1B1917]">
+          <h1 className="font-heading text-[48px] sm:text-[60px] leading-[1.05] tracking-[-0.02em] text-[#1B1917]">
             {habit?.title || "Habit"}
           </h1>
 

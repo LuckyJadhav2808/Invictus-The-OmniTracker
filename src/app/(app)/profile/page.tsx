@@ -144,7 +144,7 @@ function ProfilePageContent() {
               {initial}
             </span>
             <div className="min-w-0">
-              <h1 className="font-heading text-[40px] sm:text-[48px] leading-[0.95] tracking-[-0.02em] text-[#1B1917] truncate">
+              <h1 className="font-heading text-[40px] sm:text-[48px] leading-[1.05] tracking-[-0.02em] text-[#1B1917] truncate">
                 {displayName}
               </h1>
               <p className="font-mono text-[12.5px] text-[#1B1917]/75 mt-1 truncate flex items-center gap-1.5">

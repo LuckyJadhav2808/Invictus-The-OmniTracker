@@ -162,4 +162,18 @@ describe("detectCategoryFromNote - Multi-Tier Intelligent Categorizer", () => {
     expect(detectCategoryFromNote("   ", mockCategories)).toBeNull();
     expect(detectCategoryFromNote("random alphanumeric xyz12345", mockCategories)).toBeNull();
   });
+
+  it("avoids false-positive substring collisions (word-boundary safety)", () => {
+    // "team" / "steam" must NOT match "tea" -> Food
+    expect(detectCategoryFromNote("team outing", mockCategories)).toBeNull();
+    expect(detectCategoryFromNote("steam wallet", mockCategories)).toBeNull();
+    // "expense" / "dependent" must NOT match "pen" -> Books & Tuition
+    expect(detectCategoryFromNote("general expense", mockCategories)).toBeNull();
+    // "business" must NOT match "bus" -> Transport
+    expect(detectCategoryFromNote("business misc", mockCategories)).toBeNull();
+    // "upgrade" must NOT match "pg" -> Rent/Housing
+    expect(detectCategoryFromNote("plan upgrade", mockCategories)).toBeNull();
+    // "modal" / "sandal" must NOT match "dal" -> Groceries
+    expect(detectCategoryFromNote("new sandals", mockCategories)).toBeNull();
+  });
 });

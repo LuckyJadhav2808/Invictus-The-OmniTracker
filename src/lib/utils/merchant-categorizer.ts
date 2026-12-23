@@ -24,10 +24,11 @@ export const KEYWORD_MAPPINGS: KeywordMapping[] = [
   // 2. Education / Books / Stationery / Tuition
   {
     keywords: [
-      "stationary", "stationery", "pen", "pencil", "notebook", "register", "photocopy",
-      "xerox", "printout", "print", "books", "book", "tuition", "coaching", "college",
-      "school", "exam", "test", "course", "udemy", "coursera", "fee", "fees",
-      "syllabus", "admission", "study", "education", "stationery & books"
+      "stationary", "stationery", "pen", "pens", "pencil", "pencils", "notebook", "notebooks",
+      "register", "photocopy", "xerox", "printout", "print", "books", "book", "textbook",
+      "textbooks", "semester", "tuition", "coaching", "college", "school", "exam", "test",
+      "course", "udemy", "coursera", "fee", "fees", "syllabus", "admission", "study",
+      "education", "stationery & books"
     ],
     categoryTerms: ["education", "books", "tuition", "study", "stationery"],
     suggestedIcon: "📚",
@@ -153,11 +154,15 @@ export function detectCategoryFromNote<T extends { id: string; name: string }>(
     }
   }
 
-  // Tier 2: Keyword & semantic dictionary mapping
+  // Tier 2: Keyword & semantic dictionary mapping (word-boundary safe for single tokens)
   for (const group of KEYWORD_MAPPINGS) {
     const hasKeyword = group.keywords.some((kw) => {
-      const regex = new RegExp(`\\b${kw}\\b`, "i");
-      return regex.test(lower) || lower.includes(kw);
+      if (kw.includes(" ")) {
+        return lower.includes(kw);
+      }
+      const escaped = kw.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      const regex = new RegExp(`\\b${escaped}\\b`, "i");
+      return regex.test(lower);
     });
 
     if (hasKeyword) {

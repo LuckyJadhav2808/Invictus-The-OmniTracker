@@ -74,7 +74,7 @@ export function NeobrutalistPDFStatement({
             <span className="size-6 rounded-lg bg-[#CEF431] border border-[#161514]/30 flex items-center justify-center font-black text-xs shrink-0">
               ⚡
             </span>
-            <span className="text-xs font-heading font-black tracking-wider uppercase text-[#161514]">
+            <span className="text-xs font-sans font-black tracking-wider uppercase text-[#161514]">
               INVICTUS OMNITRACKER
             </span>
           </div>
@@ -88,7 +88,7 @@ export function NeobrutalistPDFStatement({
 
         <div className="bg-[#CEF431] text-[#161514] px-3 py-1.5 rounded-xl border border-[#161514]/40 shrink-0 self-start sm:self-auto max-w-[160px]">
           <span className="text-[9px] font-mono font-bold uppercase tracking-wider block opacity-75">PERIOD</span>
-          <span className="text-xs font-heading font-black uppercase block tracking-wide truncate">{periodLabel}</span>
+          <span className="text-xs font-sans font-black uppercase block tracking-wide truncate">{periodLabel}</span>
         </div>
       </div>
 
@@ -157,7 +157,7 @@ export function NeobrutalistPDFStatement({
 
       {/* ─── 4. ITEMIZED TRANSACTION TABLE (CLEAN BANK STATEMENT LAYOUT) ─── */}
       <div className="space-y-2 pt-1">
-        <span className="text-[10px] font-heading font-black uppercase tracking-wider text-[#161514] block">
+        <span className="text-[10px] font-sans font-black uppercase tracking-wider text-[#161514] block">
           Itemized Transactions ({sortedTxs.length})
         </span>
 
@@ -200,7 +200,7 @@ export function NeobrutalistPDFStatement({
                       <div className="min-w-0 flex flex-col justify-center">
                         <span
                           title={category?.name || "Uncategorized"}
-                          className="font-heading font-black text-xs text-[#161514] truncate leading-tight"
+                          className="font-sans font-black text-xs text-[#161514] truncate leading-tight"
                         >
                           {category?.name || "Uncategorized"}
                         </span>

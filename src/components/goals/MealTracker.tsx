@@ -300,7 +300,7 @@ export function MealTracker() {
             setIsTargetsOpen(true);
             soundFX.playPop();
           }}
-          className="text-[11px] font-heading font-black text-[#161514] dark:text-stone-200 bg-white dark:bg-[#1C1A18] hover:bg-[#FAF8F5] dark:hover:bg-[#252321] px-3.5 py-1.5 rounded-xl cursor-pointer transition-all border border-[#E8E5DF] dark:border-[#2A2724] shadow-xs hover:-translate-y-0.5 flex items-center gap-1.5 self-start sm:self-auto"
+          className="text-[11px] font-sans font-black text-[#161514] dark:text-stone-200 bg-white dark:bg-[#1C1A18] hover:bg-[#FAF8F5] dark:hover:bg-[#252321] px-3.5 py-1.5 rounded-xl cursor-pointer transition-all border border-[#E8E5DF] dark:border-[#2A2724] shadow-xs hover:-translate-y-0.5 flex items-center gap-1.5 self-start sm:self-auto"
         >
           <Target className="size-3.5 stroke-[2.2]" />
           <span>Edit Macro Goals</span>
@@ -383,7 +383,7 @@ export function MealTracker() {
         <div className="flex items-center justify-between flex-wrap gap-2">
           <div className="flex items-center gap-2">
             <span className="text-sm">⚡</span>
-            <span className="text-xs font-heading font-black text-[#161514] dark:text-stone-100 uppercase tracking-wider">
+            <span className="text-xs font-sans font-black text-[#161514] dark:text-stone-100 uppercase tracking-wider">
               Caloric Ratio Breakdown:
             </span>
           </div>
@@ -440,7 +440,7 @@ export function MealTracker() {
       <div className="bg-[#FAF8F5] dark:bg-[#1C1A18] rounded-xl p-3 sm:p-3.5 border border-[#E8E5DF] dark:border-[#2A2724] flex flex-col sm:flex-row sm:items-center justify-between gap-3 w-full min-w-0 shadow-none">
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-2">
-            <span className="text-xs sm:text-sm font-heading font-black text-[#161514] dark:text-stone-100">
+            <span className="text-xs sm:text-sm font-sans font-black text-[#161514] dark:text-stone-100">
               Today&apos;s Consumed Meals
             </span>
             <span className="bg-[#161514] dark:bg-stone-800 text-white text-[10px] font-mono font-bold px-2 py-0.5 rounded-full">
@@ -459,7 +459,7 @@ export function MealTracker() {
               setIsChoiceOpen(true);
               soundFX.playPop();
             }}
-            className="bg-[#161514] hover:bg-[#2A2724] dark:bg-white dark:hover:bg-stone-200 text-white dark:text-[#161514] font-heading font-black rounded-xl py-2 px-3.5 text-xs border border-[#161514] dark:border-white shadow-xs hover:-translate-y-0.5 active:translate-y-0 cursor-pointer flex items-center gap-1.5 transition-all whitespace-nowrap"
+            className="bg-[#161514] hover:bg-[#2A2724] dark:bg-white dark:hover:bg-stone-200 text-white dark:text-[#161514] font-sans font-black rounded-xl py-2 px-3.5 text-xs border border-[#161514] dark:border-white shadow-xs hover:-translate-y-0.5 active:translate-y-0 cursor-pointer flex items-center gap-1.5 transition-all whitespace-nowrap"
           >
             <Plus className="size-3.5 stroke-[2.5]" />
             <span>+ Log Fuel / Meal</span>
@@ -477,7 +477,7 @@ export function MealTracker() {
             <div className="space-y-1">
               <div className="flex items-center gap-2">
                 <span className="size-2 rounded-full bg-[#03D26F] animate-pulse" />
-                <h4 className="text-sm font-heading font-black text-[#161514] dark:text-stone-100 uppercase tracking-wider">
+                <h4 className="text-sm font-sans font-black text-[#161514] dark:text-stone-100 uppercase tracking-wider">
                   Start Today&apos;s Nutrition Log 🥗
                 </h4>
                 <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-800 dark:text-emerald-300 border border-emerald-500/20 font-bold">
@@ -494,7 +494,7 @@ export function MealTracker() {
                 setIsChoiceOpen(true);
                 soundFX.playPop();
               }}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#161514] text-white hover:bg-[#2A2724] dark:bg-white dark:text-[#161514] dark:hover:bg-stone-200 text-xs font-heading font-black shadow-xs cursor-pointer transition-all self-start sm:self-auto shrink-0"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#161514] text-white hover:bg-[#2A2724] dark:bg-white dark:text-[#161514] dark:hover:bg-stone-200 text-xs font-sans font-black shadow-xs cursor-pointer transition-all self-start sm:self-auto shrink-0"
             >
               <Sparkles className="size-3.5 text-[#03D26F]" />
               <span>Browse 1,000+ Dish Vault</span>
@@ -521,7 +521,7 @@ export function MealTracker() {
                         {pack.badge}
                       </span>
                     </div>
-                    <h5 className="font-heading font-black text-xs text-[#161514] dark:text-stone-100 group-hover:text-emerald-700 dark:group-hover:text-emerald-400 transition-colors">
+                    <h5 className="font-sans font-black text-xs text-[#161514] dark:text-stone-100 group-hover:text-emerald-700 dark:group-hover:text-emerald-400 transition-colors">
                       {pack.name}
                     </h5>
                     <p className="text-[11px] text-[#6B6B6B] dark:text-[#A8A29E] mt-1 line-clamp-2 leading-snug">
@@ -615,7 +615,7 @@ export function MealTracker() {
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-1.5 flex-wrap">
                         <span className="text-sm">{mealEmoji}</span>
-                        <h5 className="font-heading font-black text-xs sm:text-sm text-[#161514] dark:text-stone-100 leading-snug break-words line-clamp-2">
+                        <h5 className="font-sans font-black text-xs sm:text-sm text-[#161514] dark:text-stone-100 leading-snug break-words line-clamp-2">
                           {m.name}
                         </h5>
                         <span className="px-1.5 py-0.5 rounded text-[8.5px] font-mono font-bold bg-[#FAF8F5] dark:bg-[#252321] text-[#161514] dark:text-stone-300 border border-[#E8E5DF] dark:border-[#2A2724]">
@@ -756,7 +756,7 @@ export function MealTracker() {
 
           <Button
             type="submit"
-            className="w-full min-h-[44px] bg-[#161514] hover:bg-[#2A2724] dark:bg-white dark:text-[#161514] dark:hover:bg-stone-200 text-white font-heading font-black text-xs uppercase tracking-wider rounded-xl py-2.5 border border-[#161514] dark:border-white shadow-xs cursor-pointer mt-2"
+            className="w-full min-h-[44px] bg-[#161514] hover:bg-[#2A2724] dark:bg-white dark:text-[#161514] dark:hover:bg-stone-200 text-white font-sans font-black text-xs uppercase tracking-wider rounded-xl py-2.5 border border-[#161514] dark:border-white shadow-xs cursor-pointer mt-2"
           >
             Save Target Goals ➔
           </Button>
@@ -856,7 +856,7 @@ export function MealTracker() {
           <Button
             type="submit"
             disabled={updateMealMutation.isPending}
-            className="w-full min-h-[44px] bg-[#161514] hover:bg-[#2A2724] dark:bg-white dark:text-[#161514] dark:hover:bg-stone-200 text-white font-heading font-black text-xs rounded-xl py-2.5 mt-3 border border-[#161514] dark:border-white shadow-xs hover:-translate-y-0.5 active:translate-y-0 cursor-pointer transition-all uppercase tracking-wider"
+            className="w-full min-h-[44px] bg-[#161514] hover:bg-[#2A2724] dark:bg-white dark:text-[#161514] dark:hover:bg-stone-200 text-white font-sans font-black text-xs rounded-xl py-2.5 mt-3 border border-[#161514] dark:border-white shadow-xs hover:-translate-y-0.5 active:translate-y-0 cursor-pointer transition-all uppercase tracking-wider"
           >
             Save Changes
           </Button>

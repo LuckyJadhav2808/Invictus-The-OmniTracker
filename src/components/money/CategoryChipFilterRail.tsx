@@ -58,7 +58,7 @@ export function CategoryChipFilterRail({
       {!hideHeader && (
         <div className="flex items-center justify-between gap-2 flex-wrap">
           <div className="flex items-center gap-2">
-            <span className="text-xs font-heading font-black text-[#161514] dark:text-[#FAF8F5] tracking-tight flex items-center gap-1.5">
+            <span className="text-xs font-sans font-black text-[#161514] dark:text-[#FAF8F5] tracking-tight flex items-center gap-1.5">
               <Layers className="size-3.5 stroke-[2] text-[#6B6B6B] dark:text-[#A8A29E]" />
               <span>Category Envelopes</span>
             </span>
@@ -76,7 +76,7 @@ export function CategoryChipFilterRail({
                   soundFX.playPop();
                   onMoveMoney();
                 }}
-                className="flex items-center gap-1 px-2.5 py-1 rounded-xl bg-[#FAF8F5] dark:bg-[#252321] hover:bg-[#F1EFEA] dark:hover:bg-[#2E2B28] text-[#161514] dark:text-[#FAF8F5] text-[11px] font-heading font-bold border border-[#E8E5DF] dark:border-[#383531] shadow-xs active:scale-95 transition-all cursor-pointer shrink-0"
+                className="flex items-center gap-1 px-2.5 py-1 rounded-xl bg-[#FAF8F5] dark:bg-[#252321] hover:bg-[#F1EFEA] dark:hover:bg-[#2E2B28] text-[#161514] dark:text-[#FAF8F5] text-[11px] font-sans font-bold border border-[#E8E5DF] dark:border-[#383531] shadow-xs active:scale-95 transition-all cursor-pointer shrink-0"
                 title="Move Money between category envelopes"
               >
                 <ArrowRightLeft className="size-3 stroke-[2]" />
@@ -91,7 +91,7 @@ export function CategoryChipFilterRail({
                   soundFX.playPop();
                   onSendMoney();
                 }}
-                className="flex items-center gap-1 px-2.5 py-1 rounded-xl bg-[#FAF8F5] dark:bg-[#252321] hover:bg-[#F1EFEA] dark:hover:bg-[#2E2B28] text-[#161514] dark:text-[#FAF8F5] text-[11px] font-heading font-bold border border-[#E8E5DF] dark:border-[#383531] shadow-xs active:scale-95 transition-all cursor-pointer shrink-0"
+                className="flex items-center gap-1 px-2.5 py-1 rounded-xl bg-[#FAF8F5] dark:bg-[#252321] hover:bg-[#F1EFEA] dark:hover:bg-[#2E2B28] text-[#161514] dark:text-[#FAF8F5] text-[11px] font-sans font-bold border border-[#E8E5DF] dark:border-[#383531] shadow-xs active:scale-95 transition-all cursor-pointer shrink-0"
                 title="Send Money payout"
               >
                 <Send className="size-3 stroke-[2]" />
@@ -106,7 +106,7 @@ export function CategoryChipFilterRail({
                   soundFX.playPop();
                   onAddCategory();
                 }}
-                className="flex items-center gap-1 px-2.5 py-1 rounded-xl bg-[#161514] dark:bg-[#CEF431] hover:bg-[#2A2826] dark:hover:bg-[#d6f64d] text-white dark:text-[#161514] text-[11px] font-heading font-bold border border-[#161514] dark:border-[#CEF431] shadow-xs active:scale-95 transition-all cursor-pointer shrink-0"
+                className="flex items-center gap-1 px-2.5 py-1 rounded-xl bg-[#161514] dark:bg-[#CEF431] hover:bg-[#2A2826] dark:hover:bg-[#d6f64d] text-white dark:text-[#161514] text-[11px] font-sans font-bold border border-[#161514] dark:border-[#CEF431] shadow-xs active:scale-95 transition-all cursor-pointer shrink-0"
                 title="Create new category envelope"
               >
                 <Plus className="size-3 stroke-[2.5]" />
@@ -129,7 +129,7 @@ export function CategoryChipFilterRail({
             onSelectCategory("all");
           }}
           className={cn(
-            "px-3 py-1.5 rounded-xl text-xs font-heading font-black shrink-0 transition-all cursor-pointer border flex items-center gap-1.5 min-h-[32px] shadow-xs active:scale-95",
+            "px-3 py-1.5 rounded-xl text-xs font-sans font-black shrink-0 transition-all cursor-pointer border flex items-center gap-1.5 min-h-[32px] shadow-xs active:scale-95",
             !selectedCategoryId || selectedCategoryId === "all"
               ? "bg-[#161514] text-white dark:bg-[#CEF431] dark:text-[#161514] border-[#161514] dark:border-[#CEF431]"
               : "bg-[#FAF8F5] dark:bg-[#252321] text-[#161514] dark:text-[#FAF8F5] border-[#E8E5DF] dark:border-[#383531] hover:bg-[#F1EFEA] dark:hover:bg-[#2e2b28]"

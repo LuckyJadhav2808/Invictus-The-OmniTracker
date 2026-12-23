@@ -440,7 +440,7 @@ export default function AdminDashboardPage() {
               <ShieldCheck className="size-3.5" />
               System Admin
             </span>
-            <h1 className="font-heading text-[44px] sm:text-[52px] leading-[0.95] tracking-[-0.02em] text-[#1B1917]">
+            <h1 className="font-heading text-[44px] sm:text-[52px] leading-[1.05] tracking-[-0.02em] text-[#1B1917]">
               Control Panel
             </h1>
             <p className="font-mono text-[12.5px] text-[#1B1917]/75 truncate">

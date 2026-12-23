@@ -134,7 +134,7 @@ export function TactileHoldButton({
       onContextMenu={(e) => e.preventDefault()}
       className={cn(
         "relative overflow-hidden group select-none touch-none",
-        "px-4 py-2.5 rounded-xl border-2 font-heading font-black text-xs",
+        "px-4 py-2.5 rounded-xl border-2 font-sans font-black text-xs",
         "bg-white dark:bg-[#1C1A18] transition-all duration-150 cursor-pointer",
         "shadow-[2px_2px_0px_0px_#161514] dark:shadow-[2px_2px_0px_0px_#000000]",
         "active:translate-x-[1px] active:translate-y-[1px] active:shadow-none",

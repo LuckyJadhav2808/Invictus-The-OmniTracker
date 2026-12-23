@@ -365,7 +365,7 @@ export function BankSmsSettingsSection() {
 
   return (
     <div id="bank-sms" className="space-y-3 pt-2">
-      <span className="text-[10px] font-black text-[#161514]/70 dark:text-[#FAF8F5]/60 uppercase tracking-widest px-1 font-heading">
+      <span className="text-[10px] font-black text-[#161514]/70 dark:text-[#FAF8F5]/60 uppercase tracking-widest px-1 font-sans">
         BANK SMS & PARSER TELEMETRY
       </span>
 
@@ -379,7 +379,7 @@ export function BankSmsSettingsSection() {
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h4 className="font-black text-sm text-[#161514] dark:text-[#FAF8F5] uppercase font-heading">
+                <h4 className="font-black text-sm text-[#161514] dark:text-[#FAF8F5] uppercase font-sans">
                   Bank SMS Telemetry & Engine
                 </h4>
                 <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-black uppercase bg-emerald-100 dark:bg-emerald-950/50 text-emerald-800 dark:text-emerald-400 border border-emerald-400/40">
@@ -401,7 +401,7 @@ export function BankSmsSettingsSection() {
             disabled={isSyncing}
             onClick={handleSyncRecent}
             className={cn(
-              "px-3.5 py-1.5 rounded-xl font-heading font-black text-xs uppercase shadow-xs transition-all cursor-pointer whitespace-nowrap flex items-center gap-1.5 border border-[#161514] shrink-0",
+              "px-3.5 py-1.5 rounded-xl font-sans font-black text-xs uppercase shadow-xs transition-all cursor-pointer whitespace-nowrap flex items-center gap-1.5 border border-[#161514] shrink-0",
               isSyncing
                 ? "bg-neutral-200 dark:bg-neutral-800 text-neutral-400 cursor-not-allowed border-transparent"
                 : "bg-[#161514] text-white hover:bg-stone-800 dark:bg-white dark:text-[#161514] dark:hover:bg-neutral-200 active:scale-95"
@@ -438,7 +438,7 @@ export function BankSmsSettingsSection() {
               <Zap className="size-4" />
             </div>
             <div className="min-w-0">
-              <h5 className="font-black text-xs text-[#161514] dark:text-[#FAF8F5] uppercase font-heading truncate">
+              <h5 className="font-black text-xs text-[#161514] dark:text-[#FAF8F5] uppercase font-sans truncate">
                 Automatic Background Sync
               </h5>
             </div>
@@ -468,7 +468,7 @@ export function BankSmsSettingsSection() {
                 <Bell className="size-4" />
               </div>
               <div className="min-w-0">
-                <h5 className="font-black text-xs text-[#161514] dark:text-[#FAF8F5] uppercase font-heading truncate">
+                <h5 className="font-black text-xs text-[#161514] dark:text-[#FAF8F5] uppercase font-sans truncate">
                   24/7 Live Notification Listener
                 </h5>
                 <p className="text-xs text-muted-foreground truncate">
@@ -500,7 +500,7 @@ export function BankSmsSettingsSection() {
               <Sparkles className="size-4" />
             </div>
             <div className="min-w-0">
-              <h5 className="font-black text-xs text-[#161514] dark:text-[#FAF8F5] uppercase font-heading truncate">
+              <h5 className="font-black text-xs text-[#161514] dark:text-[#FAF8F5] uppercase font-sans truncate">
                 Learned Merchant Dictionary
               </h5>
             </div>
@@ -524,7 +524,7 @@ export function BankSmsSettingsSection() {
               <Calendar className="size-4" />
             </div>
             <div className="min-w-0">
-              <h5 className="font-black text-xs text-[#161514] dark:text-[#FAF8F5] uppercase font-heading truncate">
+              <h5 className="font-black text-xs text-[#161514] dark:text-[#FAF8F5] uppercase font-sans truncate">
                 Targeted Date Range Scanner
               </h5>
             </div>
@@ -549,7 +549,7 @@ export function BankSmsSettingsSection() {
               <RotateCcw className="size-4" />
             </div>
             <div className="min-w-0">
-              <h5 className="font-black text-xs text-[#161514] dark:text-[#FAF8F5] uppercase font-heading truncate">
+              <h5 className="font-black text-xs text-[#161514] dark:text-[#FAF8F5] uppercase font-sans truncate">
                 Full 30-Day SMS Re-Scan
               </h5>
             </div>
@@ -578,7 +578,7 @@ export function BankSmsSettingsSection() {
                 <Trash2 className="size-4" />
               </div>
               <div className="min-w-0">
-                <h5 className="font-black text-xs text-rose-700 dark:text-rose-400 uppercase font-heading truncate">
+                <h5 className="font-black text-xs text-rose-700 dark:text-rose-400 uppercase font-sans truncate">
                   Purge SMS Scan Batch
                 </h5>
               </div>
@@ -631,7 +631,7 @@ export function BankSmsSettingsSection() {
                 <Zap className="size-3.5" />
               </div>
               <div>
-                <h5 className="font-black text-xs text-[#161514] dark:text-[#FAF8F5] uppercase font-heading">
+                <h5 className="font-black text-xs text-[#161514] dark:text-[#FAF8F5] uppercase font-sans">
                   Bank SMS Parser Sandbox & Diagnostics
                 </h5>
               </div>

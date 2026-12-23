@@ -147,7 +147,7 @@ export default function GoalsAnalyticsPage() {
           {/* 30-Day Monthly Habit Heatmap */}
           <div className="bg-card rounded-2xl p-4 sm:p-5 border border-border shadow-xs space-y-3">
             <div className="flex items-center justify-between border-b border-border pb-2.5">
-              <h3 className="font-heading font-black text-xs sm:text-sm text-foreground uppercase tracking-wider flex items-center gap-2">
+              <h3 className="font-sans font-black text-xs sm:text-sm text-foreground uppercase tracking-wider flex items-center gap-2">
                 <Calendar className="size-4 text-muted-foreground" />
                 <span>{format(today, "MMMM yyyy")} Heatmap</span>
               </h3>
@@ -225,7 +225,7 @@ export default function GoalsAnalyticsPage() {
         <div className="space-y-3.5 animate-in fade-in duration-150">
           {/* Completion Rate Bar Chart */}
           <div className="bg-card rounded-2xl p-4 sm:p-5 border border-border shadow-xs space-y-3">
-            <h3 className="font-heading font-black text-xs sm:text-sm text-foreground uppercase tracking-wider">
+            <h3 className="font-sans font-black text-xs sm:text-sm text-foreground uppercase tracking-wider">
               Completion Rate by Day of Week (Past 4 Weeks)
             </h3>
             <div className="h-52 w-full">

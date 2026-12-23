@@ -529,7 +529,7 @@ export function HabitChoiceModal({
                 soundFX.playPop();
                 setView("menu");
               }}
-              className="text-xs font-heading font-black text-[#161514] dark:text-[#FAF8F5] bg-white dark:bg-[#1C1A18] hover:bg-[#FAF8F5] dark:hover:bg-[#252321] px-3 py-1.5 rounded-xl border border-[#E8E5DF] dark:border-[#2A2724] shadow-xs flex items-center gap-1.5 cursor-pointer active:scale-95 transition-all"
+              className="text-xs font-sans font-black text-[#161514] dark:text-[#FAF8F5] bg-white dark:bg-[#1C1A18] hover:bg-[#FAF8F5] dark:hover:bg-[#252321] px-3 py-1.5 rounded-xl border border-[#E8E5DF] dark:border-[#2A2724] shadow-xs flex items-center gap-1.5 cursor-pointer active:scale-95 transition-all"
             >
               <ArrowLeft className="size-3.5 stroke-[2.5]" />
               <span>Back to Options</span>
@@ -552,14 +552,14 @@ export function HabitChoiceModal({
                   </span>
                   <span className="text-xs">⚡</span>
                 </div>
-                <h4 className="font-heading font-black text-xs sm:text-sm text-[#161514] dark:text-[#FAF8F5]">
+                <h4 className="font-sans font-black text-xs sm:text-sm text-[#161514] dark:text-[#FAF8F5]">
                   Start with the Core 3 Habits
                 </h4>
               </div>
               <button
                 type="button"
                 onClick={handleInstallCoreTrio}
-                className="px-3.5 py-2 rounded-xl bg-[#03D26F] hover:bg-[#02b861] text-[#161514] font-heading font-black text-xs border border-[#161514] dark:border-[#FAF8F5] shadow-xs active:translate-y-0.5 transition-all whitespace-nowrap cursor-pointer shrink-0"
+                className="px-3.5 py-2 rounded-xl bg-[#03D26F] hover:bg-[#02b861] text-[#161514] font-sans font-black text-xs border border-[#161514] dark:border-[#FAF8F5] shadow-xs active:translate-y-0.5 transition-all whitespace-nowrap cursor-pointer shrink-0"
               >
                 1-Tap Install Trio ➔
               </button>
@@ -591,7 +591,7 @@ export function HabitChoiceModal({
                   </h4>
                 </div>
               </div>
-              <div className="mt-4 pt-3 border-t border-emerald-200/60 dark:border-emerald-800/30 flex items-center justify-between text-xs font-heading font-black text-[#161514] dark:text-[#FAF8F5]">
+              <div className="mt-4 pt-3 border-t border-emerald-200/60 dark:border-emerald-800/30 flex items-center justify-between text-xs font-sans font-black text-[#161514] dark:text-[#FAF8F5]">
                 <span>Browse Presets</span>
                 <span className="text-sm group-hover:translate-x-1 transition-transform">→</span>
               </div>
@@ -622,7 +622,7 @@ export function HabitChoiceModal({
                   </h4>
                 </div>
               </div>
-              <div className="mt-4 pt-3 border-t border-amber-200/60 dark:border-amber-800/30 flex items-center justify-between text-xs font-heading font-black text-[#161514] dark:text-[#FAF8F5]">
+              <div className="mt-4 pt-3 border-t border-amber-200/60 dark:border-amber-800/30 flex items-center justify-between text-xs font-sans font-black text-[#161514] dark:text-[#FAF8F5]">
                 <span>Build From Scratch</span>
                 <span className="text-sm group-hover:translate-x-1 transition-transform">→</span>
               </div>
@@ -653,7 +653,7 @@ export function HabitChoiceModal({
                   </h4>
                 </div>
               </div>
-              <div className="mt-4 pt-3 border-t border-purple-200/60 dark:border-purple-800/30 flex items-center justify-between text-xs font-heading font-black text-[#161514] dark:text-[#FAF8F5]">
+              <div className="mt-4 pt-3 border-t border-purple-200/60 dark:border-purple-800/30 flex items-center justify-between text-xs font-sans font-black text-[#161514] dark:text-[#FAF8F5]">
                 <span>Explore Packs</span>
                 <span className="text-sm group-hover:translate-x-1 transition-transform">→</span>
               </div>
@@ -671,7 +671,7 @@ export function HabitChoiceModal({
                 <div className="flex items-center gap-2">
                   <span className="text-sm">⚡</span>
                   <div>
-                    <h5 className="font-heading font-black text-xs text-[#161514] dark:text-[#FAF8F5] leading-none">
+                    <h5 className="font-sans font-black text-xs text-[#161514] dark:text-[#FAF8F5] leading-none">
                       Foundational Core Trio
                     </h5>
                     <p className="text-[11px] text-[#6B6B6B] dark:text-[#A8A29E] mt-0.5">
@@ -737,7 +737,7 @@ export function HabitChoiceModal({
                     setSelectedCategory(cat);
                   }}
                   className={cn(
-                    "text-[10px] font-heading font-black px-2.5 py-1 rounded-lg border whitespace-nowrap transition-all cursor-pointer",
+                    "text-[10px] font-sans font-black px-2.5 py-1 rounded-lg border whitespace-nowrap transition-all cursor-pointer",
                     selectedCategory === cat
                       ? "bg-[#161514] dark:bg-[#FAF8F5] text-[var(--pastel-gold)] dark:text-[#161514] border-[#161514] dark:border-[#FAF8F5] shadow-xs"
                       : "bg-white dark:bg-[#1C1A18] text-[#161514]/70 dark:text-[#A8A29E] border-[#E8E5DF] dark:border-[#2A2724] hover:bg-[#FAF8F5] dark:hover:bg-[#252321]"
@@ -752,7 +752,7 @@ export function HabitChoiceModal({
             <div className="max-h-[380px] overflow-y-auto space-y-2 pr-1 no-scrollbar">
               {filteredPresets.length === 0 ? (
                 <div className="bg-[#FAF8F5] dark:bg-[#1C1A18] rounded-xl p-6 border border-dashed border-[#E8E5DF] dark:border-[#2A2724] text-center space-y-1">
-                  <p className="text-xs font-heading font-black text-[#161514] dark:text-[#FAF8F5]">No presets match your search</p>
+                  <p className="text-xs font-sans font-black text-[#161514] dark:text-[#FAF8F5]">No presets match your search</p>
                   <p className="text-[10px] text-[#6B6B6B] dark:text-[#A8A29E]">Try searching for a different keyword or create a custom habit.</p>
                 </div>
               ) : (
@@ -787,7 +787,7 @@ export function HabitChoiceModal({
                         </div>
                         <div className="min-w-0 flex-1">
                           <div className="flex items-center gap-1.5 flex-wrap">
-                            <h5 className="font-heading font-black text-xs text-[#161514] dark:text-[#FAF8F5] leading-snug break-words">
+                            <h5 className="font-sans font-black text-xs text-[#161514] dark:text-[#FAF8F5] leading-snug break-words">
                               {preset.title}
                             </h5>
                             <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-[#FAF7F2] dark:bg-[#262422] text-[#57524C] dark:text-[#B3ACA2] font-mono font-medium text-[9.5px]">
@@ -811,7 +811,7 @@ export function HabitChoiceModal({
                         onClick={() => handleAddPresetClick(preset)}
                         disabled={isPending}
                         className={cn(
-                          "px-3 py-1.5 rounded-lg font-heading font-black text-xs cursor-pointer active:scale-95 transition-all shrink-0 flex items-center gap-1 shadow-xs",
+                          "px-3 py-1.5 rounded-lg font-sans font-black text-xs cursor-pointer active:scale-95 transition-all shrink-0 flex items-center gap-1 shadow-xs",
                           isAdded
                             ? "bg-[#03D26F]/20 text-[#047857] dark:text-[#03D26F] border border-[#03D26F]/40"
                             : "bg-[#161514] hover:bg-[#252321] dark:bg-[#FAF8F5] dark:hover:bg-[#E8E5DF] text-white dark:text-[#161514]"
@@ -842,7 +842,7 @@ export function HabitChoiceModal({
           <form onSubmit={handleCustomFormSubmit} className="space-y-3.5">
             {/* Title & Category */}
             <div className="space-y-1">
-              <label className="text-[10px] font-heading font-black uppercase tracking-wider text-[#161514] dark:text-[#FAF8F5]">
+              <label className="text-[10px] font-sans font-black uppercase tracking-wider text-[#161514] dark:text-[#FAF8F5]">
                 Habit Title *
               </label>
               <input
@@ -857,7 +857,7 @@ export function HabitChoiceModal({
 
             {/* Icon Picker (Compact Grid) */}
             <div className="space-y-1">
-              <label className="text-[10px] font-heading font-black uppercase tracking-wider text-[#161514] dark:text-[#FAF8F5]">
+              <label className="text-[10px] font-sans font-black uppercase tracking-wider text-[#161514] dark:text-[#FAF8F5]">
                 Icon Archetype
               </label>
               <div className="grid grid-cols-7 sm:grid-cols-10 gap-1.5">
@@ -889,7 +889,7 @@ export function HabitChoiceModal({
 
             {/* Color Accent Picker */}
             <div className="space-y-1">
-              <label className="text-[10px] font-heading font-black uppercase tracking-wider text-[#161514] dark:text-[#FAF8F5]">
+              <label className="text-[10px] font-sans font-black uppercase tracking-wider text-[#161514] dark:text-[#FAF8F5]">
                 Color Accent
               </label>
               <div className="flex items-center gap-2">
@@ -914,7 +914,7 @@ export function HabitChoiceModal({
 
             {/* Frequency Selection */}
             <div className="space-y-1.5">
-              <label className="text-[10px] font-heading font-black uppercase tracking-wider text-[#161514] dark:text-[#FAF8F5]">
+              <label className="text-[10px] font-sans font-black uppercase tracking-wider text-[#161514] dark:text-[#FAF8F5]">
                 Frequency & Schedule
               </label>
               <div className="grid grid-cols-3 gap-2">
@@ -927,7 +927,7 @@ export function HabitChoiceModal({
                       setCustomFrequencyType(mode);
                     }}
                     className={cn(
-                      "py-1.5 rounded-xl border text-[10px] font-heading font-black uppercase transition-all cursor-pointer shadow-xs",
+                      "py-1.5 rounded-xl border text-[10px] font-sans font-black uppercase transition-all cursor-pointer shadow-xs",
                       customFrequencyType === mode
                         ? "bg-[#161514] dark:bg-[#FAF8F5] text-white dark:text-[#161514] border-[#161514] dark:border-[#FAF8F5]"
                         : "bg-white dark:bg-[#1C1A18] text-[#161514]/70 dark:text-[#A8A29E] border-[#E8E5DF] dark:border-[#2A2724] hover:bg-[#FAF8F5] dark:hover:bg-[#252321]"
@@ -949,7 +949,7 @@ export function HabitChoiceModal({
                           type="button"
                           onClick={() => toggleDay(d.value)}
                           className={cn(
-                            "py-1.5 rounded-lg border text-xs font-heading font-black transition-all cursor-pointer",
+                            "py-1.5 rounded-lg border text-xs font-sans font-black transition-all cursor-pointer",
                             isSelected
                               ? "bg-[var(--pastel-gold)] text-[#161514] border-[#161514] shadow-xs"
                               : "bg-[#FAF8F5] dark:bg-[#1C1A18] text-[#161514]/50 dark:text-[#FAF8F5]/40 border-[#E8E5DF] dark:border-[#2A2724]"
@@ -967,7 +967,7 @@ export function HabitChoiceModal({
             {/* Reminder & Optional Numeric Goals */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               <div className="space-y-1">
-                <label className="text-[9px] font-heading font-black uppercase text-[#161514]/80 dark:text-[#FAF8F5]/80">
+                <label className="text-[9px] font-sans font-black uppercase text-[#161514]/80 dark:text-[#FAF8F5]/80">
                   Daily Reminder Time
                 </label>
                 <input
@@ -980,7 +980,7 @@ export function HabitChoiceModal({
               </div>
 
               <div className="space-y-1">
-                <label className="text-[9px] font-heading font-black uppercase text-[#161514]/80 dark:text-[#FAF8F5]/80">
+                <label className="text-[9px] font-sans font-black uppercase text-[#161514]/80 dark:text-[#FAF8F5]/80">
                   Target Metric (Optional)
                 </label>
                 <div className="flex gap-1.5">
@@ -1005,7 +1005,7 @@ export function HabitChoiceModal({
             {/* Grace Skip Toggle */}
             <div className="flex items-center justify-between p-2.5 rounded-xl bg-[#FAF8F5] dark:bg-[#1C1A18] border border-[#E8E5DF] dark:border-[#2A2724]">
               <div>
-                <span className="text-xs font-heading font-black text-[#161514] dark:text-[#FAF8F5] block">
+                <span className="text-xs font-sans font-black text-[#161514] dark:text-[#FAF8F5] block">
                   Autonomous Grace Skip Shield
                 </span>
                 <span className="text-[10px] text-[#6B6B6B] dark:text-[#A8A29E] font-medium">
@@ -1033,7 +1033,7 @@ export function HabitChoiceModal({
             <button
               type="submit"
               disabled={isPending || !customTitle.trim()}
-              className="w-full bg-[#161514] hover:bg-[#252321] dark:bg-[#FAF8F5] dark:hover:bg-[#E8E5DF] text-white dark:text-[#161514] font-heading font-black rounded-xl py-2.5 px-4 text-xs shadow-xs active:scale-95 cursor-pointer flex items-center justify-center gap-1.5 transition-all disabled:opacity-50"
+              className="w-full bg-[#161514] hover:bg-[#252321] dark:bg-[#FAF8F5] dark:hover:bg-[#E8E5DF] text-white dark:text-[#161514] font-sans font-black rounded-xl py-2.5 px-4 text-xs shadow-xs active:scale-95 cursor-pointer flex items-center justify-center gap-1.5 transition-all disabled:opacity-50"
             >
               <Plus className="size-4 stroke-[3]" />
               <span>Create & Lock In Habit</span>
@@ -1053,7 +1053,7 @@ export function HabitChoiceModal({
                   <div>
                     <div className="flex items-center gap-2">
                       <span className="text-xl">{pack.icon}</span>
-                      <h4 className="font-heading font-black text-sm text-[#161514] dark:text-[#FAF8F5]">
+                      <h4 className="font-sans font-black text-sm text-[#161514] dark:text-[#FAF8F5]">
                         {pack.name}
                       </h4>
                     </div>
@@ -1070,7 +1070,7 @@ export function HabitChoiceModal({
 
                 {/* Items in Pack */}
                 <div className="bg-[#FAF8F5] dark:bg-[#161514] rounded-xl p-2.5 border border-[#E8E5DF] dark:border-[#2A2724] space-y-1.5">
-                  <div className="text-[9.5px] font-heading font-black uppercase text-[#6B6B6B] dark:text-[#A8A29E] tracking-wider">
+                  <div className="text-[9.5px] font-sans font-black uppercase text-[#6B6B6B] dark:text-[#A8A29E] tracking-wider">
                     Included Habits ({pack.items.length}):
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-1">
@@ -1095,7 +1095,7 @@ export function HabitChoiceModal({
                     onApplyPresetPack(pack);
                   }}
                   disabled={isPending}
-                  className="w-full bg-[#161514] hover:bg-[#252321] dark:bg-[#FAF8F5] dark:hover:bg-[#E8E5DF] text-white dark:text-[#161514] font-heading font-black rounded-xl py-2 px-3 text-xs shadow-xs active:scale-95 cursor-pointer flex items-center justify-center gap-1.5 transition-all"
+                  className="w-full bg-[#161514] hover:bg-[#252321] dark:bg-[#FAF8F5] dark:hover:bg-[#E8E5DF] text-white dark:text-[#161514] font-sans font-black rounded-xl py-2 px-3 text-xs shadow-xs active:scale-95 cursor-pointer flex items-center justify-center gap-1.5 transition-all"
                 >
                   <Sparkles className="size-3.5" />
                   <span>Apply Entire &apos;{pack.name}&apos; Stack ({pack.items.length} Habits)</span>

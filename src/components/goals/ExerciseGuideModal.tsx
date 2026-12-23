@@ -266,7 +266,7 @@ export function ExerciseGuideModal({
               <Target className="h-4 w-4 text-rose-600 dark:text-rose-400 stroke-[2.5]" />
               <span>Anatomical Muscle Activation</span>
             </div>
-            <span className="text-[10px] font-heading font-black px-2 py-0.5 rounded-md bg-[var(--pastel-gold)] text-[#161514] border border-[#161514] shadow-xs">
+            <span className="text-[10px] font-sans font-black px-2 py-0.5 rounded-md bg-[var(--pastel-gold)] text-[#161514] border border-[#161514] shadow-xs">
               {anatomy.dominantName} Focus
             </span>
           </div>

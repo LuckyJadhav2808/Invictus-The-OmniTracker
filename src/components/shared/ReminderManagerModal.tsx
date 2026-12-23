@@ -172,7 +172,7 @@ export function ReminderManagerModal({
               <div className="size-8 rounded-lg bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-600 dark:text-emerald-400 shrink-0">
                 <Wallet className="size-4 stroke-[2.2]" />
               </div>
-              <span className="text-xs font-heading font-bold text-[#161514] dark:text-[#FAF8F5]">
+              <span className="text-xs font-sans font-bold text-[#161514] dark:text-[#FAF8F5]">
                 Money & Expense Log Reminder
               </span>
             </div>
@@ -201,7 +201,7 @@ export function ReminderManagerModal({
               <div className="size-8 rounded-lg bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-600 dark:text-amber-400 shrink-0">
                 <CheckSquare className="size-4 stroke-[2.2]" />
               </div>
-              <span className="text-xs font-heading font-bold text-[#161514] dark:text-[#FAF8F5]">
+              <span className="text-xs font-sans font-bold text-[#161514] dark:text-[#FAF8F5]">
                 Habits & Streaks Check-in
               </span>
             </div>
@@ -252,7 +252,7 @@ export function ReminderManagerModal({
         {/* Submit Save */}
         <button
           type="submit"
-          className="w-full bg-[#03D26F] hover:bg-[#02b35d] text-[#161514] font-heading font-bold text-xs rounded-xl py-2.5 border border-[#03D26F] shadow-xs hover:-translate-y-0.5 active:translate-y-0 transition-all flex items-center justify-center gap-2 mt-2 cursor-pointer"
+          className="w-full bg-[#03D26F] hover:bg-[#02b35d] text-[#161514] font-sans font-bold text-xs rounded-xl py-2.5 border border-[#03D26F] shadow-xs hover:-translate-y-0.5 active:translate-y-0 transition-all flex items-center justify-center gap-2 mt-2 cursor-pointer"
         >
           <CheckCircle2 className="h-4 w-4 stroke-[2.5]" />
           <span>Save Reminder Settings</span>

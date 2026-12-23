@@ -96,7 +96,7 @@ export function HabitsHeroPager({
           <div className="space-y-3">
             <div className="flex items-end justify-between gap-4">
               <div>
-                <div className="font-heading text-[60px] leading-[0.9] tracking-[-0.02em] text-[var(--ink)] tabular-nums">
+                <div className="font-heading text-[60px] leading-[1.05] tracking-[-0.02em] text-[var(--ink)] tabular-nums">
                   {dailyCompletionPercent}%
                 </div>
                 <p className="text-[14.5px] font-medium text-[var(--ink)]/75 mt-1.5">
@@ -128,7 +128,7 @@ export function HabitsHeroPager({
         {activeSlide === 1 && (
           <div className="space-y-3">
             <div className="flex items-baseline justify-between">
-              <div className="font-heading text-[52px] leading-[0.9] text-[var(--ink)] tabular-nums">
+              <div className="font-heading text-[52px] leading-[1.05] text-[var(--ink)] tabular-nums">
                 {weeklyAveragePercent}%
               </div>
               <span className="text-[13.5px] font-medium text-[var(--ink)]/70">
@@ -159,7 +159,7 @@ export function HabitsHeroPager({
         {activeSlide === 2 && (
           <div className="space-y-2.5">
             <div className="flex items-baseline gap-2.5">
-              <span className="font-heading text-[56px] leading-[0.9] text-[var(--ink)] tabular-nums">
+              <span className="font-heading text-[56px] leading-[1.05] text-[var(--ink)] tabular-nums">
                 {longestStreakValue}
               </span>
               <span className="font-heading text-[26px] leading-none text-[var(--ink)]/75">

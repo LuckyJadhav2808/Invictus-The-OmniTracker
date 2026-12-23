@@ -124,7 +124,7 @@ export default function QuickLogPage() {
           <button
             type="button"
             onClick={() => setModalOpen(true)}
-            className="w-full py-3 rounded-2xl bg-[#161514] text-[var(--pastel-mint)] dark:bg-[var(--pastel-mint)] dark:text-[#161514] font-heading font-black text-sm border border-[#ECE7DF] dark:border-white/10 shadow-xs active:translate-x-0.5 active:translate-y-0.5 active:shadow-none transition-all flex items-center justify-center gap-2 cursor-pointer"
+            className="w-full py-3 rounded-2xl bg-[#161514] text-[var(--pastel-mint)] dark:bg-[var(--pastel-mint)] dark:text-[#161514] font-sans font-black text-sm border border-[#ECE7DF] dark:border-white/10 shadow-xs active:translate-x-0.5 active:translate-y-0.5 active:shadow-none transition-all flex items-center justify-center gap-2 cursor-pointer"
           >
             <Sparkles className="size-4" />
             <span>Open Transaction Modal</span>
@@ -133,7 +133,7 @@ export default function QuickLogPage() {
           <button
             type="button"
             onClick={handleExit}
-            className="w-full py-2.5 rounded-2xl bg-[#FAF8F5] dark:bg-[#252321] text-[#161514] dark:text-[#FAF8F5] font-heading font-bold text-xs border border-[#E8E5DF] dark:border-[#383531] hover:border-[#161514] transition-all flex items-center justify-center gap-1.5 cursor-pointer"
+            className="w-full py-2.5 rounded-2xl bg-[#FAF8F5] dark:bg-[#252321] text-[#161514] dark:text-[#FAF8F5] font-sans font-bold text-xs border border-[#E8E5DF] dark:border-[#383531] hover:border-[#161514] transition-all flex items-center justify-center gap-1.5 cursor-pointer"
           >
             <ArrowLeft className="size-3.5" />
             <span>Return to Invictus</span>

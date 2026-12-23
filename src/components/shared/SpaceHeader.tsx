@@ -258,7 +258,7 @@ export function SpaceHeader() {
             >
               {/* User Account Info */}
               <div className="px-2.5 py-2 border-b border-[#E8E5DF] dark:border-[#2A2724]">
-                <p className="text-xs font-heading font-black text-[#161514] dark:text-[#FAF8F5] truncate">
+                <p className="text-xs font-sans font-black text-[#161514] dark:text-[#FAF8F5] truncate">
                   {user?.displayName || "Invictus User"}
                 </p>
                 <p className="text-[10px] text-[#8C8882] dark:text-[#A8A29E] truncate font-mono">
@@ -269,7 +269,7 @@ export function SpaceHeader() {
               {/* Navigation & Controls */}
               <DropdownMenuItem
                 onClick={() => router.push("/profile")}
-                className="flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-xs font-heading font-bold cursor-pointer hover:bg-secondary focus:bg-secondary"
+                className="flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-xs font-sans font-bold cursor-pointer hover:bg-secondary focus:bg-secondary"
               >
                 <User className="size-3.5 stroke-[2] text-[#8C8882] dark:text-[#A8A29E]" />
                 <span>Profile & Activity</span>
@@ -277,7 +277,7 @@ export function SpaceHeader() {
 
               <DropdownMenuItem
                 onClick={() => router.push("/settings")}
-                className="flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-xs font-heading font-bold cursor-pointer hover:bg-secondary focus:bg-secondary"
+                className="flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-xs font-sans font-bold cursor-pointer hover:bg-secondary focus:bg-secondary"
               >
                 <Settings className="size-3.5 stroke-[2] text-[#8C8882] dark:text-[#A8A29E]" />
                 <span>Settings & Backups</span>
@@ -285,7 +285,7 @@ export function SpaceHeader() {
 
               <DropdownMenuItem
                 onClick={() => router.push("/analytics")}
-                className="flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-xs font-heading font-bold cursor-pointer hover:bg-secondary focus:bg-secondary"
+                className="flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-xs font-sans font-bold cursor-pointer hover:bg-secondary focus:bg-secondary"
               >
                 <BarChart2 className="size-3.5 stroke-[2] text-[#8C8882] dark:text-[#A8A29E]" />
                 <span>Analytics Hub</span>
@@ -293,7 +293,7 @@ export function SpaceHeader() {
 
               <DropdownMenuItem
                 onClick={() => setIsReminderModalOpen(true)}
-                className="flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-xs font-heading font-bold cursor-pointer hover:bg-secondary focus:bg-secondary"
+                className="flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-xs font-sans font-bold cursor-pointer hover:bg-secondary focus:bg-secondary"
               >
                 <Bell className="size-3.5 stroke-[2] text-[#8C8882] dark:text-[#A8A29E]" />
                 <span>Manage Reminders</span>
@@ -301,7 +301,7 @@ export function SpaceHeader() {
 
               <DropdownMenuItem
                 onClick={() => setIsSyncDrawerOpen(true)}
-                className="flex items-center justify-between px-2.5 py-2 rounded-xl text-xs font-heading font-bold cursor-pointer hover:bg-secondary focus:bg-secondary"
+                className="flex items-center justify-between px-2.5 py-2 rounded-xl text-xs font-sans font-bold cursor-pointer hover:bg-secondary focus:bg-secondary"
               >
                 <div className="flex items-center gap-2.5">
                   <RefreshCw className={cn("size-3.5 stroke-[2] text-[#8C8882] dark:text-[#A8A29E]", isSyncing && "animate-spin")} />
@@ -324,7 +324,7 @@ export function SpaceHeader() {
                     y: rect.top + rect.height / 2,
                   });
                 }}
-                className="flex items-center justify-between px-2.5 py-2 rounded-xl text-xs font-heading font-bold cursor-pointer hover:bg-secondary focus:bg-secondary"
+                className="flex items-center justify-between px-2.5 py-2 rounded-xl text-xs font-sans font-bold cursor-pointer hover:bg-secondary focus:bg-secondary"
               >
                 <div className="flex items-center gap-2.5">
                   <Sparkles className="size-3.5 stroke-[2] text-[#03D26F]" />
@@ -340,7 +340,7 @@ export function SpaceHeader() {
                   const next = soundFX.toggleMute();
                   setSoundMuted(next);
                 }}
-                className="flex items-center justify-between px-2.5 py-2 rounded-xl text-xs font-heading font-bold cursor-pointer hover:bg-secondary focus:bg-secondary"
+                className="flex items-center justify-between px-2.5 py-2 rounded-xl text-xs font-sans font-bold cursor-pointer hover:bg-secondary focus:bg-secondary"
               >
                 <div className="flex items-center gap-2.5">
                   {soundMuted ? (
@@ -359,7 +359,7 @@ export function SpaceHeader() {
                 user?.email?.toLowerCase() === "luckymanojjadhav@gmail.com") && (
                 <DropdownMenuItem
                   onClick={() => router.push("/admin")}
-                  className="flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-xs font-heading font-bold text-amber-700 dark:text-amber-300 bg-amber-500/10 cursor-pointer"
+                  className="flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-xs font-sans font-bold text-amber-700 dark:text-amber-300 bg-amber-500/10 cursor-pointer"
                 >
                   <ShieldCheck className="size-3.5 stroke-[2]" />
                   <span>Admin Console</span>
@@ -373,7 +373,7 @@ export function SpaceHeader() {
                   await signOut();
                   router.push("/login");
                 }}
-                className="flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-xs font-heading font-bold text-rose-600 dark:text-rose-400 cursor-pointer hover:bg-rose-50 dark:hover:bg-rose-950/30"
+                className="flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-xs font-sans font-bold text-rose-600 dark:text-rose-400 cursor-pointer hover:bg-rose-50 dark:hover:bg-rose-950/30"
               >
                 <LogOut className="size-3.5 stroke-[2]" />
                 <span>Sign Out</span>

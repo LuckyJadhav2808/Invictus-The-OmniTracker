@@ -51,7 +51,7 @@ export function TactileStepper({
   return (
     <div className={cn("space-y-2.5", className)}>
       {label && (
-        <span className="block font-heading font-black text-xs text-muted-foreground uppercase tracking-wider">
+        <span className="block font-sans font-black text-xs text-muted-foreground uppercase tracking-wider">
           {label}
         </span>
       )}

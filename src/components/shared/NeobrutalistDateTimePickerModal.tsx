@@ -115,7 +115,7 @@ export function NeobrutalistDateTimePickerModal({
               <Calendar className="size-4 text-[#161514] stroke-[2.5]" />
             </div>
             <div>
-              <h2 className="font-heading font-black text-sm sm:text-base text-[#161514] dark:text-[#FAF8F5] uppercase tracking-wide">
+              <h2 className="font-sans font-black text-sm sm:text-base text-[#161514] dark:text-[#FAF8F5] uppercase tracking-wide">
                 {title}
               </h2>
               <span className="font-mono text-[11px] font-bold text-[#FF4F17] dark:text-[#FF6B3D]">
@@ -153,7 +153,7 @@ export function NeobrutalistDateTimePickerModal({
                   type="button"
                   onClick={() => handleSelectPreset(preset.days)}
                   className={cn(
-                    "py-1.5 px-1 rounded-lg border text-[11px] font-heading font-black transition-all cursor-pointer shadow-xs active:translate-y-0.5 text-center",
+                    "py-1.5 px-1 rounded-lg border text-[11px] font-sans font-black transition-all cursor-pointer shadow-xs active:translate-y-0.5 text-center",
                     isSelected
                       ? "bg-[var(--pastel-mint)] text-[#161514] border-[var(--pastel-mint)]"
                       : "bg-white dark:bg-[#1C1A18] text-[#161514]/80 dark:text-[#FAF8F5]/80 hover:bg-[#F1EFEA] dark:hover:bg-[#252321] border-[#E8E5DF] dark:border-[#2A2724]"
@@ -181,7 +181,7 @@ export function NeobrutalistDateTimePickerModal({
               <ChevronLeft className="size-4 stroke-[2.5]" />
             </button>
 
-            <span className="font-heading font-black text-xs sm:text-sm text-[#161514] dark:text-[#FAF8F5] uppercase tracking-wider">
+            <span className="font-sans font-black text-xs sm:text-sm text-[#161514] dark:text-[#FAF8F5] uppercase tracking-wider">
               {format(currentMonth, "MMMM yyyy")}
             </span>
 
@@ -267,7 +267,7 @@ export function NeobrutalistDateTimePickerModal({
                   soundFX.playPop();
                   setSelectedTime(format(new Date(), "HH:mm"));
                 }}
-                className="px-2.5 py-1.5 rounded-lg bg-[#FAF8F5] dark:bg-[#252321] border border-[#E8E5DF] dark:border-[#2A2724] text-[10px] font-heading font-black text-[#161514] dark:text-[#FAF8F5] shadow-xs hover:bg-[var(--pastel-mint)] dark:hover:bg-[var(--pastel-mint)] hover:text-[#161514] transition-colors cursor-pointer shrink-0"
+                className="px-2.5 py-1.5 rounded-lg bg-[#FAF8F5] dark:bg-[#252321] border border-[#E8E5DF] dark:border-[#2A2724] text-[10px] font-sans font-black text-[#161514] dark:text-[#FAF8F5] shadow-xs hover:bg-[var(--pastel-mint)] dark:hover:bg-[var(--pastel-mint)] hover:text-[#161514] transition-colors cursor-pointer shrink-0"
               >
                 Now ⚡
               </button>
@@ -280,14 +280,14 @@ export function NeobrutalistDateTimePickerModal({
           <button
             type="button"
             onClick={() => onOpenChange(false)}
-            className="w-1/3 py-2.5 rounded-xl border border-[#E8E5DF] dark:border-[#2A2724] bg-white dark:bg-[#1C1A18] hover:bg-[#F1EFEA] dark:hover:bg-[#252321] text-xs font-heading font-black text-[#161514] dark:text-[#FAF8F5] transition-all cursor-pointer shadow-xs active:translate-y-0.5"
+            className="w-1/3 py-2.5 rounded-xl border border-[#E8E5DF] dark:border-[#2A2724] bg-white dark:bg-[#1C1A18] hover:bg-[#F1EFEA] dark:hover:bg-[#252321] text-xs font-sans font-black text-[#161514] dark:text-[#FAF8F5] transition-all cursor-pointer shadow-xs active:translate-y-0.5"
           >
             Cancel
           </button>
           <button
             type="button"
             onClick={handleApply}
-            className="w-2/3 py-2.5 rounded-xl border border-[#03D26F] bg-[#03D26F] hover:bg-[#10E57E] text-xs font-heading font-black text-[#161514] uppercase tracking-wider transition-all cursor-pointer shadow-xs active:translate-y-0.5 flex items-center justify-center gap-2"
+            className="w-2/3 py-2.5 rounded-xl border border-[#03D26F] bg-[#03D26F] hover:bg-[#10E57E] text-xs font-sans font-black text-[#161514] uppercase tracking-wider transition-all cursor-pointer shadow-xs active:translate-y-0.5 flex items-center justify-center gap-2"
           >
             <Check className="size-4 stroke-[3]" />
             <span>Apply Date</span>

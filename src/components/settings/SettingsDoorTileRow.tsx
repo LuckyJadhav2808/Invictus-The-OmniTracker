@@ -87,7 +87,7 @@ export function SettingsDoorTileRow({
               <Icon className={cn("size-4 stroke-[2.2]", tile.iconColor)} />
             </div>
             <div className="mt-1 w-full min-w-0">
-              <p className="text-[10px] sm:text-[11px] font-heading font-black text-[#161514] dark:text-[#FAF8F5] truncate leading-tight">
+              <p className="text-[10px] sm:text-[11px] font-sans font-black text-[#161514] dark:text-[#FAF8F5] truncate leading-tight">
                 {tile.label}
               </p>
               <p className="text-[9px] sm:text-[10px] font-mono font-bold uppercase tracking-wider text-muted-foreground truncate leading-tight mt-0.5">

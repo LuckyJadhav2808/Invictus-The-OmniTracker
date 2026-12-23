@@ -108,7 +108,7 @@ export function TemplateSelectionModal({
                 <Plus className="size-6 stroke-[3] text-amber-900 dark:text-amber-200" />
               </div>
               <div>
-                <span className="text-sm font-heading font-black uppercase tracking-wider text-[#161514] dark:text-[#FAF8F5] block" style={{ fontFamily: "var(--font-heading)" }}>
+                <span className="text-sm font-sans font-black uppercase tracking-wider text-[#161514] dark:text-[#FAF8F5] block" style={{ fontFamily: "var(--font-sans)" }}>
                   {blankLabel}
                 </span>
                 <span className="text-[10px] font-bold text-[#161514]/60 dark:text-[#FAF8F5]/60 uppercase tracking-wide block mt-0.5">
@@ -133,7 +133,7 @@ export function TemplateSelectionModal({
                 <BookOpen className="size-6 stroke-[2.5] text-amber-900 dark:text-amber-200" />
               </div>
               <div>
-                <span className="text-sm font-heading font-black uppercase tracking-wider text-[#161514] dark:text-[#FAF8F5] block" style={{ fontFamily: "var(--font-heading)" }}>
+                <span className="text-sm font-sans font-black uppercase tracking-wider text-[#161514] dark:text-[#FAF8F5] block" style={{ fontFamily: "var(--font-sans)" }}>
                   {templatesLabel}
                 </span>
                 <span className="text-[10px] font-bold text-[#161514]/60 dark:text-[#FAF8F5]/60 uppercase tracking-wide block mt-0.5">
@@ -153,7 +153,7 @@ export function TemplateSelectionModal({
               soundFX.playPop();
               setView("choice");
             }}
-            className="flex items-center gap-1.5 text-xs font-heading font-black text-[#161514] dark:text-[#FAF8F5] hover:underline cursor-pointer"
+            className="flex items-center gap-1.5 text-xs font-sans font-black text-[#161514] dark:text-[#FAF8F5] hover:underline cursor-pointer"
           >
             <ArrowLeft className="size-4 stroke-[2.5]" />
             <span>Back to options</span>
@@ -178,9 +178,9 @@ export function TemplateSelectionModal({
                       </span>
                       <div>
                         <div className="flex items-center gap-2 flex-wrap">
-                          <h4 className="text-sm font-heading font-black text-[#161514] dark:text-[#FAF8F5] tracking-tight">{pack.name}</h4>
+                          <h4 className="text-sm font-sans font-black text-[#161514] dark:text-[#FAF8F5] tracking-tight">{pack.name}</h4>
                           {pack.badge && (
-                            <span className="bg-amber-300/30 dark:bg-amber-400/20 text-amber-900 dark:text-amber-200 text-[9px] font-heading font-black uppercase px-2 py-0.5 rounded-md border border-amber-400/40 whitespace-nowrap shrink-0">
+                            <span className="bg-amber-300/30 dark:bg-amber-400/20 text-amber-900 dark:text-amber-200 text-[9px] font-sans font-black uppercase px-2 py-0.5 rounded-md border border-amber-400/40 whitespace-nowrap shrink-0">
                               {pack.badge}
                             </span>
                           )}
@@ -194,7 +194,7 @@ export function TemplateSelectionModal({
                         <button
                           type="button"
                           onClick={() => handleUnapply(pack)}
-                          className="bg-rose-500/10 hover:bg-rose-500/20 text-rose-700 dark:text-rose-400 border border-rose-300 dark:border-rose-900 px-2.5 py-1.5 rounded-lg text-xs font-heading font-bold shadow-xs active:translate-y-0.5 cursor-pointer transition-all flex items-center gap-1 whitespace-nowrap shrink-0"
+                          className="bg-rose-500/10 hover:bg-rose-500/20 text-rose-700 dark:text-rose-400 border border-rose-300 dark:border-rose-900 px-2.5 py-1.5 rounded-lg text-xs font-sans font-bold shadow-xs active:translate-y-0.5 cursor-pointer transition-all flex items-center gap-1 whitespace-nowrap shrink-0"
                         >
                           <span>Unapply</span>
                         </button>
@@ -202,7 +202,7 @@ export function TemplateSelectionModal({
                       <button
                         type="button"
                         onClick={() => handleApply(pack)}
-                        className="bg-[var(--pastel-mint)] hover:bg-[#bde325] text-[#161514] border border-[var(--pastel-mint)] px-3 py-1.5 rounded-lg text-xs font-heading font-black shadow-xs active:translate-y-0.5 cursor-pointer transition-all flex items-center gap-1 whitespace-nowrap shrink-0"
+                        className="bg-[var(--pastel-mint)] hover:bg-[#bde325] text-[#161514] border border-[var(--pastel-mint)] px-3 py-1.5 rounded-lg text-xs font-sans font-black shadow-xs active:translate-y-0.5 cursor-pointer transition-all flex items-center gap-1 whitespace-nowrap shrink-0"
                       >
                         <Sparkles className="size-3.5 stroke-[2.5]" />
                         <span>{isApplied ? "Re-Apply" : "Apply Pack"}</span>

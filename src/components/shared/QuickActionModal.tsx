@@ -532,7 +532,7 @@ export function QuickActionModal() {
             <button
               type="submit"
               disabled={addTransactionMutation.isPending}
-              className="flex-1 bg-[#161514] dark:bg-[var(--pastel-mint)] hover:bg-neutral-800 dark:hover:bg-[#b5da28] text-white dark:text-[#161514] font-medium text-xs rounded-xl py-3 shadow-xs cursor-pointer transition-colors flex items-center justify-center gap-2 font-heading font-black"
+              className="flex-1 bg-[#161514] dark:bg-[var(--pastel-mint)] hover:bg-neutral-800 dark:hover:bg-[#b5da28] text-white dark:text-[#161514] font-medium text-xs rounded-xl py-3 shadow-xs cursor-pointer transition-colors flex items-center justify-center gap-2 font-sans font-black"
             >
               <Zap className="size-3.5 stroke-[1.75]" />
               <span>

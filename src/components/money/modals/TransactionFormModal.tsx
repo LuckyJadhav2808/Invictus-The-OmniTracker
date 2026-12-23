@@ -410,7 +410,7 @@ export function TransactionFormModal({
                       soundFX.playPop();
                       setIsDatePickerOpen(true);
                     }}
-                    className="px-2 py-1 text-xs font-heading font-black flex items-center gap-1 cursor-pointer hover:opacity-80"
+                    className="px-2 py-1 text-xs font-sans font-black flex items-center gap-1 cursor-pointer hover:opacity-80"
                   >
                     <Calendar className="size-3 text-muted-foreground" />
                     <span>{formattedDateLabel}</span>
@@ -637,7 +637,7 @@ export function TransactionFormModal({
                           setPaymentMethod(m.id);
                         }}
                         className={cn(
-                          "py-2 px-2 rounded-xl border text-[11px] font-heading font-black transition-all flex items-center justify-center gap-1.5 shadow-xs active:translate-y-0.5 cursor-pointer",
+                          "py-2 px-2 rounded-xl border text-[11px] font-sans font-black transition-all flex items-center justify-center gap-1.5 shadow-xs active:translate-y-0.5 cursor-pointer",
                           isSelected
                             ? "bg-[#161514] text-white border-[#161514] dark:bg-white dark:text-[#161514] dark:border-white"
                             : "bg-[#FAF8F5] dark:bg-[#1C1A18] text-[#161514] dark:text-[#FAF8F5] border-[#E8E5DF] dark:border-[#2A2724] hover:bg-[#F1EFEA] dark:hover:bg-[#252321]"
@@ -661,7 +661,7 @@ export function TransactionFormModal({
                         onOpenChange(false);
                         onOpenReceiptScan();
                       }}
-                      className="flex-1 py-2 px-3 rounded-xl border border-[#E8E5DF] dark:border-[#2A2724] bg-[#FAF8F5] dark:bg-[#1C1A18] hover:bg-white dark:hover:bg-[#201D1A] text-xs font-heading font-bold flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
+                      className="flex-1 py-2 px-3 rounded-xl border border-[#E8E5DF] dark:border-[#2A2724] bg-[#FAF8F5] dark:bg-[#1C1A18] hover:bg-white dark:hover:bg-[#201D1A] text-xs font-sans font-bold flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
                     >
                       <Receipt className="size-3.5 text-purple-600 dark:text-purple-400" />
                       <span>Scan Receipt</span>
@@ -678,7 +678,7 @@ export function TransactionFormModal({
                           description: note || undefined,
                         });
                       }}
-                      className="flex-1 py-2 px-3 rounded-xl border border-[#E8E5DF] dark:border-[#2A2724] bg-[#FAF8F5] dark:bg-[#1C1A18] hover:bg-white dark:hover:bg-[#201D1A] text-xs font-heading font-bold flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
+                      className="flex-1 py-2 px-3 rounded-xl border border-[#E8E5DF] dark:border-[#2A2724] bg-[#FAF8F5] dark:bg-[#1C1A18] hover:bg-white dark:hover:bg-[#201D1A] text-xs font-sans font-bold flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
                     >
                       <Users className="size-3.5 text-amber-600 dark:text-amber-400" />
                       <span>Split / IOU</span>
@@ -690,7 +690,7 @@ export function TransactionFormModal({
                       type="button"
                       disabled={isDeleting}
                       onClick={handleDelete}
-                      className="py-2 px-3 rounded-xl bg-rose-50 dark:bg-rose-950/30 hover:bg-rose-100 dark:hover:bg-rose-950/50 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-900/40 text-xs font-heading font-black transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
+                      className="py-2 px-3 rounded-xl bg-rose-50 dark:bg-rose-950/30 hover:bg-rose-100 dark:hover:bg-rose-950/50 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-900/40 text-xs font-sans font-black transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
                     >
                       <Trash2 className="size-3.5 stroke-[2]" />
                       <span>{isDeleting ? "Deleting…" : "Delete"}</span>

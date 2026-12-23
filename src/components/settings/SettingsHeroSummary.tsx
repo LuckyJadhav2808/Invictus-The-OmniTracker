@@ -83,7 +83,7 @@ export function SettingsHeroSummary({
             <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#6B6B6B] dark:text-[#A8A29E]">
               Storage Mode
             </span>
-            <span className="text-xs font-heading font-black text-[#161514] dark:text-[#FAF8F5]">
+            <span className="text-xs font-sans font-black text-[#161514] dark:text-[#FAF8F5]">
               {isGuest ? "Local-First" : "Cloud Synced"}
             </span>
           </div>
@@ -111,7 +111,7 @@ export function SettingsHeroSummary({
             <HardDrive className="size-3 stroke-[2]" />
             <span className="hidden xs:inline">Vault</span>
           </span>
-          <span className="text-sm sm:text-base font-heading font-black tabular-nums text-foreground mt-0.5">
+          <span className="text-sm sm:text-base font-sans font-black tabular-nums text-foreground mt-0.5">
             {storageKb} <span className="text-xs font-sans font-normal text-muted-foreground">KB</span>
           </span>
         </button>
@@ -129,7 +129,7 @@ export function SettingsHeroSummary({
             <Sparkles className="size-3 stroke-[2]" />
             <span className="hidden xs:inline">Currency</span>
           </span>
-          <span className="text-sm sm:text-base font-heading font-black text-foreground mt-0.5">
+          <span className="text-sm sm:text-base font-sans font-black text-foreground mt-0.5">
             {currency}
           </span>
         </button>
@@ -147,7 +147,7 @@ export function SettingsHeroSummary({
             <Globe className="size-3 stroke-[2]" />
             <span className="hidden xs:inline">Region</span>
           </span>
-          <span className="text-sm sm:text-base font-heading font-black text-foreground truncate max-w-[76px] sm:max-w-[96px] mt-0.5">
+          <span className="text-sm sm:text-base font-sans font-black text-foreground truncate max-w-[76px] sm:max-w-[96px] mt-0.5">
             {shortTz}
           </span>
         </button>
@@ -158,7 +158,7 @@ export function SettingsHeroSummary({
             <ShieldCheck className="size-3 stroke-[2]" />
             <span className="hidden xs:inline">Engine</span>
           </span>
-          <span className="text-sm sm:text-base font-heading font-black tabular-nums text-foreground mt-0.5">
+          <span className="text-sm sm:text-base font-sans font-black tabular-nums text-foreground mt-0.5">
             v{version}
           </span>
         </div>

@@ -346,7 +346,7 @@ export default function SpendingRing({
       )}
     >
       <div className="flex items-baseline justify-between gap-4">
-        <p className="text-sm font-heading font-black tracking-tight text-[#161514] dark:text-[#FAF8F5]">
+        <p className="text-sm font-sans font-black tracking-tight text-[#161514] dark:text-[#FAF8F5]">
           {title}
         </p>
         <p className="font-mono font-black text-sm tabular-nums bg-[#CEF431] text-[#161514] px-2.5 py-0.5 rounded-lg border border-[#161514]">

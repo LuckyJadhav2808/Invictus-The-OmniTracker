@@ -54,7 +54,7 @@ export function DeleteConfirmationModal({
               soundFX.playPop();
               onOpenChange(false);
             }}
-            className="flex-1 min-h-[42px] bg-white dark:bg-[#161514] hover:bg-[#F1EFEA] dark:hover:bg-[#252321] text-[#161514] dark:text-[#FAF8F5] border border-[#E8E5DF] dark:border-[#2A2724] rounded-xl font-heading font-black text-xs shadow-xs transition-colors cursor-pointer flex items-center justify-center order-2 sm:order-1"
+            className="flex-1 min-h-[42px] bg-white dark:bg-[#161514] hover:bg-[#F1EFEA] dark:hover:bg-[#252321] text-[#161514] dark:text-[#FAF8F5] border border-[#E8E5DF] dark:border-[#2A2724] rounded-xl font-sans font-black text-xs shadow-xs transition-colors cursor-pointer flex items-center justify-center order-2 sm:order-1"
           >
             Cancel
           </button>
