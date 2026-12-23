@@ -6,30 +6,30 @@
   "releaseDate": "December 23, 2026",
   "minSupportedVersion": "1.0.0",
   "git": {
-    "commitHash": "0f36e7612380b7cd4bb1e418cef7d9b28f836c82",
-    "shortHash": "0f36e76",
+    "commitHash": "aa59dd7cde93ef8d6137817c2b6f18616ad5cda6",
+    "shortHash": "aa59dd7",
     "branch": "main",
     "commitAuthor": "Lucky Manoj Jadhav",
-    "commitDate": "2026-12-23 22:54:03 +0530",
-    "commitMessage": "chore(release): emit v1.8.12 telemetry and stage verified APK"
+    "commitDate": "2026-12-23 23:10:01 +0530",
+    "commitMessage": "fix(ui): portal mobile flower menu backdrop and clean up settings typography"
   },
   "apk": {
     "exists": true,
-    "isVersionVerified": false,
-    "binaryVersion": "1.8.12",
+    "isVersionVerified": true,
+    "binaryVersion": "1.8.13",
     "fileName": "Invictus.apk",
-    "sha256": "cffb651fc2eebb4bc36148b3823fb60d1756153ed198efeb376361058c4cfe64",
-    "sizeBytes": 28056712,
-    "sizeFormatted": "26.76 MB",
+    "sha256": "52832f08552ca604281b32483833252e8b39f45c28d885921dc3a406bb80a6ea",
+    "sizeBytes": 28304883,
+    "sizeFormatted": "26.99 MB",
     "directDownloadUrl": "https://invictus-the-omni-tracker.vercel.app/downloads/Invictus.apk",
     "githubReleaseAssetUrl": "https://github.com/LuckyJadhav2808/Invictus-The-OmniTracker/releases/download/v1.8.13/Invictus.apk"
   },
   "changelog": [
-    "Full pastel visual redesign across Today, Habits & Health, Tasks, Money, Analytics, Profile, Settings, and Auth screens",
-    "New dedicated sub-pages for creating tasks (/tasks/new), habits (/goals/new), money entries (/money/new), splits, allowance, body, reminders, streaks, and water",
-    "Fixed Safe Mode watchdog false-positive circuit breaker triggered by normal rapid route navigation in production",
-    "Fixed stale IndexedDB query hydration so newly created tasks and money entries appear immediately and persist across reloads",
-    "Deterministic post-save navigation to /tasks and /money instead of browser back(), plus ESLint cleanup"
+    "New native Android Strobi launcher icons (square, round, adaptive foreground) synced across all 5 mipmap densities with Warm Espresso #1B1917 background",
+    "New day & night Android splash screens: Warm Cream #FAF7F2 (day) and Velvet Obsidian #111110 (night) with die-cut Strobi sticker and INVICTUS wordmark",
+    "Explicit Android 12+ Theme.SplashScreen attributes (windowSplashScreenBackground, windowSplashScreenAnimatedIcon, postSplashScreenTheme) to eliminate cold-start flash",
+    "Updated Capacitor SplashScreen & StatusBar colors to match #FAF7F2 warm cream launch",
+    "Updated scripts/generate-android-icons.mjs as single source of truth for Strobi web, PWA, and Android icons"
   ],
   "links": {
     "repoUrl": "https://github.com/LuckyJadhav2808/Invictus-The-OmniTracker",
@@ -41,6 +41,6 @@
     "nodeVersion": "v24.12.0",
     "platform": "win32",
     "arch": "x64",
-    "generatedAt": "2026-12-23T17:27:59.943Z"
+    "generatedAt": "2026-12-23T17:40:35.095Z"
   }
 }
