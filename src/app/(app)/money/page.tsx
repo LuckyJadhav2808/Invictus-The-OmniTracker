@@ -1062,11 +1062,6 @@ function MoneyPageContent() {
             setDetailTx(nextTx);
             await updateTxMutation.mutateAsync({ id: detailTx.id, ...updates });
           }}
-          onEdit={(tx) => {
-            setDetailTx(null);
-            setEditingTx(tx);
-            setIsTxOpen(true);
-          }}
           onDuplicate={async (tx) => {
             try {
               await addTxMutation.mutateAsync({

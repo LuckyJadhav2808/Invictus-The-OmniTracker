@@ -2,7 +2,7 @@
 
 import { ResponsiveFormContainer } from "@/components/shared/ResponsiveFormContainer";
 import { type Transaction, type Category } from "@/types";
-import { ThermalReceiptSlip } from "@/components/money/ThermalReceiptSlip";
+import { ThermalReceiptSlip, type ReceiptQuickUpdates } from "@/components/money/ThermalReceiptSlip";
 
 interface TransactionDetailModalProps {
   open: boolean;
@@ -11,8 +11,8 @@ interface TransactionDetailModalProps {
   category?: Category | null;
   categories?: Category[];
   currencySymbol: string;
-  onEdit: (tx: Transaction) => void;
-  onQuickUpdate?: (updates: Partial<Pick<Transaction, "categoryId" | "paymentMethod">>) => Promise<void>;
+  onEdit?: (tx: Transaction) => void;
+  onQuickUpdate?: (updates: ReceiptQuickUpdates) => Promise<void>;
   onDuplicate: (tx: Transaction) => Promise<void>;
   onDelete: (id: string) => Promise<void>;
 }
@@ -36,7 +36,7 @@ export function TransactionDetailModal({
       open={open}
       onOpenChange={onOpenChange}
       title={transaction.type === "income" ? "Income" : "Expense"}
-      description="Receipt & quick actions"
+      description="Tap any field to edit"
     >
       <div className="pt-1">
         <ThermalReceiptSlip
@@ -44,10 +44,7 @@ export function TransactionDetailModal({
           category={category}
           categories={categories}
           currencySymbol={currencySymbol}
-          onEdit={(tx) => {
-            onOpenChange(false);
-            onEdit(tx);
-          }}
+          onEdit={onEdit}
           onQuickUpdate={onQuickUpdate}
           onDuplicate={onDuplicate}
           onDelete={onDelete}

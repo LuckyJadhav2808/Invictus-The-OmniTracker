@@ -1,12 +1,11 @@
 "use client";
 
-import React, { useState, useMemo } from "react";
+import React, { useState, useMemo, useEffect } from "react";
 import { type Transaction, type Category } from "@/types";
 import { format, parseISO } from "date-fns";
 import {
   Share2,
   Copy,
-  Edit2,
   Trash2,
   Check,
   Users,
@@ -14,6 +13,7 @@ import {
   ExternalLink,
   ChevronDown,
   ArrowRight,
+  RotateCcw,
 } from "lucide-react";
 import { soundFX } from "@/components/shared/SoundFX";
 import { strobiToast, toast } from "@/lib/utils/toasts";
@@ -22,14 +22,19 @@ import { CategoryIcon } from "@/components/money/MoneyQuickActionsAndCards";
 import { splitBill } from "@/lib/finance/money-math";
 import { useWhoOwesWhoStore } from "@/store/who-owes-who-store";
 import { generateReceiptPngBlob } from "@/lib/money/receipt-image";
+import { getReceiptPatch, parseReceiptAmount } from "@/lib/money/receipt-edit";
+
+export type ReceiptQuickUpdates = Partial<
+  Pick<Transaction, "categoryId" | "paymentMethod" | "amount" | "type" | "date" | "note">
+>;
 
 interface ThermalReceiptSlipProps {
   transaction: Transaction;
   category?: Category | null;
   categories?: Category[];
   currencySymbol: string;
-  onEdit: (tx: Transaction) => void;
-  onQuickUpdate?: (updates: Partial<Pick<Transaction, "categoryId" | "paymentMethod">>) => Promise<void>;
+  onEdit?: (tx: Transaction) => void;
+  onQuickUpdate?: (updates: ReceiptQuickUpdates) => Promise<void>;
   onDuplicate: (tx: Transaction) => Promise<void>;
   onDelete: (id: string) => Promise<void>;
   onClose?: () => void;
@@ -85,7 +90,6 @@ export function ThermalReceiptSlip({
   category,
   categories = [],
   currencySymbol,
-  onEdit,
   onQuickUpdate,
   onDuplicate,
   onDelete,
@@ -99,6 +103,21 @@ export function ThermalReceiptSlip({
   const [isCategoryPickerOpen, setIsCategoryPickerOpen] = useState(false);
   const [isUpdating, setIsUpdating] = useState(false);
 
+  // Direct inline edit draft state (View = Edit)
+  const [draftAmount, setDraftAmount] = useState<string>(String(transaction.amount ?? ""));
+  const [draftType, setDraftType] = useState<"income" | "expense">(
+    transaction.type === "income" ? "income" : "expense"
+  );
+  const [draftDate, setDraftDate] = useState<string>((transaction.date || "").slice(0, 10));
+  const [draftNote, setDraftNote] = useState<string>(transaction.note || "");
+
+  useEffect(() => {
+    setDraftAmount(String(transaction.amount ?? ""));
+    setDraftType(transaction.type === "income" ? "income" : "expense");
+    setDraftDate((transaction.date || "").slice(0, 10));
+    setDraftNote(transaction.note || "");
+  }, [transaction.id, transaction.amount, transaction.type, transaction.date, transaction.note]);
+
   const ious = useWhoOwesWhoStore((s) => s.ious);
   const addIOU = useWhoOwesWhoStore((s) => s.addIOU);
 
@@ -107,15 +126,39 @@ export function ThermalReceiptSlip({
     [ious, transaction.id]
   );
 
-  const isIncome = transaction.type === "income";
+  const canInlineEdit = Boolean(onQuickUpdate);
+  const isIncome = (canInlineEdit ? draftType : transaction.type) === "income";
 
-  React.useEffect(() => {
+  const parsedDraftAmount = parseReceiptAmount(draftAmount);
+  const pendingPatch = useMemo(
+    () =>
+      canInlineEdit
+        ? getReceiptPatch(
+            {
+              amount: Number(transaction.amount || 0),
+              type: transaction.type === "income" ? "income" : "expense",
+              date: (transaction.date || "").slice(0, 10),
+              note: transaction.note || "",
+            },
+            {
+              amountText: draftAmount,
+              type: draftType,
+              date: draftDate,
+              note: draftNote,
+            }
+          )
+        : null,
+    [canInlineEdit, transaction.amount, transaction.type, transaction.date, transaction.note, draftAmount, draftType, draftDate, draftNote]
+  );
+
+  useEffect(() => {
     soundFX.playPop();
   }, []);
 
-  let formattedDate = transaction.date;
+  const activeDateStr = canInlineEdit && draftDate ? draftDate : transaction.date;
+  let formattedDate = activeDateStr;
   try {
-    formattedDate = format(parseISO(transaction.date), "EEE, dd MMM yyyy");
+    formattedDate = format(parseISO(activeDateStr), "EEE, dd MMM yyyy");
   } catch {}
 
   let formattedTime: string | null = null;
@@ -128,7 +171,10 @@ export function ThermalReceiptSlip({
     } catch {}
   }
 
-  const totalAmount = Number(transaction.amount);
+  const totalAmount =
+    canInlineEdit && parsedDraftAmount !== null
+      ? parsedDraftAmount
+      : Number(transaction.amount);
   const splits = splitCount > 1 ? splitBill(totalAmount, splitCount) : [totalAmount];
   const perPersonShare = splits[0] || totalAmount;
 
@@ -139,9 +185,31 @@ export function ThermalReceiptSlip({
       : transaction.paymentMethod?.toUpperCase() || "UPI";
 
   const filteredCategories = useMemo(
-    () => categories.filter((c) => !c.type || c.type === transaction.type),
-    [categories, transaction.type]
+    () => categories.filter((c) => !c.type || c.type === draftType),
+    [categories, draftType]
   );
+
+  const handleSaveInlineChanges = async () => {
+    if (!onQuickUpdate || !pendingPatch || isUpdating) return;
+    setIsUpdating(true);
+    try {
+      soundFX.playCompleteChime();
+      await onQuickUpdate(pendingPatch);
+      strobiToast.money("Changes saved");
+    } catch {
+      strobiToast.error("Couldn't save changes");
+    } finally {
+      setIsUpdating(false);
+    }
+  };
+
+  const handleResetInlineDraft = () => {
+    soundFX.playPop();
+    setDraftAmount(String(transaction.amount ?? ""));
+    setDraftType(transaction.type === "income" ? "income" : "expense");
+    setDraftDate((transaction.date || "").slice(0, 10));
+    setDraftNote(transaction.note || "");
+  };
 
   const billBreakdown = formatReceiptShareText(
     transaction,
@@ -395,38 +463,127 @@ export function ThermalReceiptSlip({
             </div>
           )}
 
-          {/* Hero Total */}
+          {/* Hero Total — Direct Inline Editing (Amount, Type, Date, Note) */}
           <div
-            className="border-y border-dashed py-4 text-center space-y-1"
+            className="border-y border-dashed py-4 text-center space-y-1.5"
             style={{ borderColor: "var(--receipt-border)" }}
           >
-            <p
-              className="font-mono text-[10.5px] uppercase tracking-[0.08em]"
+            <div
+              className="flex items-center justify-center gap-1.5 flex-wrap font-mono text-[10.5px] uppercase tracking-[0.08em]"
               style={{ color: "var(--receipt-muted)" }}
             >
-              {isIncome ? "Received" : "Paid"} · {formattedDate}
-              {formattedTime ? ` · ${formattedTime}` : ""}
-            </p>
-            <p
-              className="font-heading text-[42px] leading-none tabular-nums"
-              style={{
-                color: isIncome ? "#4E9F69" : "var(--receipt-ink)",
-              }}
-            >
-              {isIncome ? "+" : "-"}
-              {currencySymbol}
-              {totalAmount.toLocaleString(undefined, {
-                minimumFractionDigits: 0,
-                maximumFractionDigits: 2,
-              })}
-            </p>
-            {transaction.note && (
+              {canInlineEdit ? (
+                <>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      soundFX.playPop();
+                      setDraftType((prev) => (prev === "income" ? "expense" : "income"));
+                    }}
+                    title="Tap to switch Income / Expense"
+                    className="px-2 py-0.5 rounded-full font-semibold cursor-pointer active:scale-95 transition-transform"
+                    style={{
+                      backgroundColor: isIncome ? "rgba(78,159,105,0.16)" : "var(--receipt-chip)",
+                      color: isIncome ? "#4E9F69" : "var(--receipt-ink)",
+                    }}
+                  >
+                    {isIncome ? "Received" : "Paid"}
+                  </button>
+                  <span>·</span>
+                  <label className="relative inline-flex items-center cursor-pointer hover:underline underline-offset-2">
+                    <span>{formattedDate}</span>
+                    <input
+                      type="date"
+                      aria-label="Transaction date"
+                      value={draftDate}
+                      onChange={(e) => setDraftDate(e.target.value)}
+                      className="absolute inset-0 opacity-0 cursor-pointer w-full h-full"
+                    />
+                  </label>
+                </>
+              ) : (
+                <span>
+                  {isIncome ? "Received" : "Paid"} · {formattedDate}
+                </span>
+              )}
+              {formattedTime ? <span>· {formattedTime}</span> : null}
+            </div>
+
+            {canInlineEdit ? (
+              <div className="flex items-center justify-center gap-0.5">
+                <span
+                  className="font-heading text-[36px] leading-none"
+                  style={{ color: isIncome ? "#4E9F69" : "var(--receipt-ink)" }}
+                >
+                  {isIncome ? "+" : "-"}
+                  {currencySymbol}
+                </span>
+                <input
+                  type="text"
+                  inputMode="decimal"
+                  aria-label="Transaction amount"
+                  value={draftAmount}
+                  onChange={(e) => setDraftAmount(e.target.value)}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" && pendingPatch) {
+                      e.preventDefault();
+                      handleSaveInlineChanges();
+                    }
+                  }}
+                  style={{
+                    color: isIncome ? "#4E9F69" : "var(--receipt-ink)",
+                    width: `${Math.max(2, draftAmount.length + 0.5)}ch`,
+                  }}
+                  className="font-heading text-[42px] leading-none tabular-nums bg-transparent text-center outline-none max-w-[190px] border-b border-transparent focus:border-dashed focus:border-current"
+                />
+              </div>
+            ) : (
               <p
-                className="text-[13.5px] font-medium pt-1"
-                style={{ color: "var(--receipt-muted)" }}
+                className="font-heading text-[42px] leading-none tabular-nums"
+                style={{
+                  color: isIncome ? "#4E9F69" : "var(--receipt-ink)",
+                }}
               >
-                &ldquo;{transaction.note}&rdquo;
+                {isIncome ? "+" : "-"}
+                {currencySymbol}
+                {totalAmount.toLocaleString(undefined, {
+                  minimumFractionDigits: 0,
+                  maximumFractionDigits: 2,
+                })}
               </p>
+            )}
+
+            {canInlineEdit && parsedDraftAmount === null && (
+              <p className="text-[11px] font-medium" style={{ color: "#B42318" }}>
+                Enter a valid amount
+              </p>
+            )}
+
+            {canInlineEdit ? (
+              <input
+                type="text"
+                aria-label="Transaction note"
+                value={draftNote}
+                placeholder="Add a note…"
+                onChange={(e) => setDraftNote(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" && pendingPatch) {
+                    e.preventDefault();
+                    handleSaveInlineChanges();
+                  }
+                }}
+                style={{ color: "var(--receipt-muted)" }}
+                className="w-full bg-transparent text-center text-[13.5px] font-medium pt-0.5 outline-none placeholder:opacity-55 border-b border-transparent focus:border-dashed focus:border-current"
+              />
+            ) : (
+              transaction.note && (
+                <p
+                  className="text-[13.5px] font-medium pt-1"
+                  style={{ color: "var(--receipt-muted)" }}
+                >
+                  &ldquo;{transaction.note}&rdquo;
+                </p>
+              )
             )}
           </div>
 
@@ -553,42 +710,64 @@ export function ThermalReceiptSlip({
         </svg>
       </div>
 
-      {/* Action Dock: Primary (Share PNG + Edit), Secondary (Duplicate + WhatsApp + Delete with Undo) */}
+      {/* Action Dock: Save bar when dirty, otherwise Share + WhatsApp + Duplicate + Delete */}
       <div className="max-w-sm mx-auto space-y-2">
+        {pendingPatch ? (
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              disabled={isUpdating}
+              onClick={handleSaveInlineChanges}
+              className="flex-1 h-11 rounded-full bg-[#1B1917] text-[#FAF7F2] dark:bg-[#F7F4EE] dark:text-[#141210] text-[13.5px] font-semibold inline-flex items-center justify-center gap-1.5 hover:opacity-90 active:scale-[0.98] transition-all cursor-pointer disabled:opacity-60"
+            >
+              <Check className="size-4 stroke-[2.6]" />
+              <span>{isUpdating ? "Saving…" : "Save changes"}</span>
+            </button>
+
+            <button
+              type="button"
+              disabled={isUpdating}
+              onClick={handleResetInlineDraft}
+              aria-label="Discard changes"
+              className="h-11 px-4 rounded-full bg-[#EFECE6] dark:bg-[#262421] text-ink text-[13px] font-semibold inline-flex items-center justify-center gap-1.5 active:scale-[0.98] transition-all cursor-pointer disabled:opacity-50"
+            >
+              <RotateCcw className="size-3.5" />
+              <span>Reset</span>
+            </button>
+          </div>
+        ) : (
+          <div className="grid grid-cols-2 gap-2">
+            <button
+              type="button"
+              disabled={isSharing}
+              onClick={handleShareImageOrText}
+              className="h-11 rounded-full bg-[#1B1917] text-[#FAF7F2] dark:bg-[#F7F4EE] dark:text-[#141210] text-[13px] font-semibold inline-flex items-center justify-center gap-1.5 hover:opacity-90 active:scale-[0.98] transition-all cursor-pointer disabled:opacity-60"
+            >
+              {copiedShare ? (
+                <>
+                  <Check className="size-4" />
+                  <span>Saved</span>
+                </>
+              ) : (
+                <>
+                  <Share2 className="size-4" />
+                  <span>{splitCount > 1 ? `Share PNG (${splitCount})` : "Share PNG"}</span>
+                </>
+              )}
+            </button>
+
+            <button
+              type="button"
+              onClick={handleWhatsAppDirect}
+              className="h-11 rounded-full bg-[var(--pastel-mint)] text-[#141210] text-[13px] font-semibold inline-flex items-center justify-center gap-1.5 active:scale-[0.98] transition-all cursor-pointer"
+            >
+              <MessageCircle className="size-4" />
+              <span>WhatsApp</span>
+            </button>
+          </div>
+        )}
+
         <div className="grid grid-cols-2 gap-2">
-          <button
-            type="button"
-            disabled={isSharing}
-            onClick={handleShareImageOrText}
-            className="h-11 rounded-full bg-[#1B1917] text-[#FAF7F2] dark:bg-[#F7F4EE] dark:text-[#141210] text-[13px] font-semibold inline-flex items-center justify-center gap-1.5 hover:opacity-90 active:scale-[0.98] transition-all cursor-pointer disabled:opacity-60"
-          >
-            {copiedShare ? (
-              <>
-                <Check className="size-4" />
-                <span>Saved</span>
-              </>
-            ) : (
-              <>
-                <Share2 className="size-4" />
-                <span>{splitCount > 1 ? `Share PNG (${splitCount})` : "Share PNG"}</span>
-              </>
-            )}
-          </button>
-
-          <button
-            type="button"
-            onClick={() => {
-              onClose?.();
-              onEdit(transaction);
-            }}
-            className="h-11 rounded-full bg-[#EFECE6] dark:bg-[#262421] text-ink text-[13px] font-semibold inline-flex items-center justify-center gap-1.5 active:scale-[0.98] transition-all cursor-pointer"
-          >
-            <Edit2 className="size-3.5" />
-            <span>Edit</span>
-          </button>
-        </div>
-
-        <div className="grid grid-cols-3 gap-2">
           <button
             type="button"
             disabled={isDuplicating}
@@ -597,15 +776,6 @@ export function ThermalReceiptSlip({
           >
             <Copy className="size-3.5" />
             <span>{isDuplicating ? "…" : "Duplicate"}</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={handleWhatsAppDirect}
-            className="h-10 rounded-full bg-[var(--pastel-mint)] text-[#141210] text-[12px] font-semibold inline-flex items-center justify-center gap-1.5 active:scale-95 transition-all cursor-pointer"
-          >
-            <MessageCircle className="size-3.5" />
-            <span>WhatsApp</span>
           </button>
 
           <button
