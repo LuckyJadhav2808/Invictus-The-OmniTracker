@@ -898,7 +898,7 @@ export default function TodayPage() {
                         }}
                         className={cn(
                           "w-full rounded-[20px] px-4 py-3.5 flex items-center justify-between gap-3 text-left transition-all active:scale-[0.99] cursor-pointer",
-                          isDone ? "bg-white/75" : "bg-surface hover:bg-white/95"
+                          isDone ? "bg-white/75" : "bg-surface hover:bg-surface-hover"
                         )}
                       >
                         <span className="flex items-center gap-3 min-w-0">
@@ -968,7 +968,7 @@ export default function TodayPage() {
                       }}
                       className={cn(
                         "w-full rounded-[20px] px-4 py-3.5 flex items-center justify-between gap-3 text-left transition-all active:scale-[0.99] cursor-pointer",
-                        isDone ? "bg-white/75" : "bg-surface hover:bg-white/95"
+                        isDone ? "bg-white/75" : "bg-surface hover:bg-surface-hover"
                       )}
                     >
                       <span className="flex items-center gap-3 min-w-0">
@@ -1263,7 +1263,7 @@ export default function TodayPage() {
                   "py-2.5 rounded-full flex flex-col items-center justify-center transition-all cursor-pointer active:scale-95",
                   isSelected
                     ? "bg-[#1B1917] text-[#FAF7F2]"
-                    : "text-[#57524C] hover:bg-[#EFECE6]"
+                    : "text-[#57524C] hover:bg-surface-hover"
                 )}
               >
                 <span className="text-[11px] font-medium leading-none">

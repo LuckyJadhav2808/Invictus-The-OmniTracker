@@ -238,7 +238,7 @@ function SubscriptionsPageContent() {
                     key={svc.name}
                     type="button"
                     onClick={() => handleAdd(svc.name, svc.amount, svc.day)}
-                    className="h-10 px-4 rounded-full bg-surface text-[13px] font-semibold text-ink hover:bg-[#FAF7F2] active:scale-95 transition-all cursor-pointer"
+                    className="h-10 px-4 rounded-full bg-surface text-[13px] font-semibold text-ink hover:bg-surface-hover active:scale-95 transition-all cursor-pointer"
                   >
                     + {svc.name} <span className="font-mono font-medium text-[#57524C]">₹{svc.amount.toLocaleString("en-IN")}</span>
                   </button>

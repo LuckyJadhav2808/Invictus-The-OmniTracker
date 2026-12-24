@@ -216,7 +216,7 @@ function NewMoneyEntryContent() {
               soundFX.playPop();
               setOpenSheet("category");
             }}
-            className="w-full px-5 py-4 flex items-center justify-between cursor-pointer hover:bg-[#FAF7F2]/60"
+            className="w-full px-5 py-4 flex items-center justify-between cursor-pointer hover:bg-surface-hover"
           >
             <span className="text-[15.5px] font-medium text-ink">Category</span>
             <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F2EEE8] px-3.5 py-1.5 text-[13.5px] font-semibold text-ink">
@@ -234,7 +234,7 @@ function NewMoneyEntryContent() {
               soundFX.playPop();
               setOpenSheet("date");
             }}
-            className="w-full px-5 py-4 flex items-center justify-between cursor-pointer hover:bg-[#FAF7F2]/60"
+            className="w-full px-5 py-4 flex items-center justify-between cursor-pointer hover:bg-surface-hover"
           >
             <span className="text-[15.5px] font-medium text-ink">Date</span>
             <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F2EEE8] px-3.5 py-1.5 text-[13.5px] font-semibold text-ink">
@@ -249,7 +249,7 @@ function NewMoneyEntryContent() {
               soundFX.playPop();
               setOpenSheet("method");
             }}
-            className="w-full px-5 py-4 flex items-center justify-between cursor-pointer hover:bg-[#FAF7F2]/60"
+            className="w-full px-5 py-4 flex items-center justify-between cursor-pointer hover:bg-surface-hover"
           >
             <span className="text-[15.5px] font-medium text-ink">Method</span>
             <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F2EEE8] px-3.5 py-1.5 text-[13.5px] font-semibold text-ink">

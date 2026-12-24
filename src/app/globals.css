@@ -297,6 +297,17 @@
   background-image: radial-gradient(ellipse 80% 42% at 62% -6%, var(--dark-glow-rose), transparent 72%);
 }
 
+/* Dark hover safety net: prevents light hover:* utilities from flashing white behind alabaster ink */
+.dark [class*="hover:bg-white"]:hover,
+.dark [class*="hover:bg-[#FAF7F2]"]:hover,
+.dark [class*="hover:bg-[#F5F2EC]"]:hover,
+.dark [class*="hover:bg-[#F7F4EF]"]:hover,
+.dark [class*="hover:bg-[#EFECE6]"]:hover,
+.dark [class*="hover:bg-[#F2EEE8]"]:hover,
+.dark [class*="hover:bg-[#F0ECE6]"]:hover {
+  background-color: var(--surface-hover) !important;
+}
+
 /* Elevated Dark Neutral Surfaces (Sidebar, secondary cards, pills, sheets) */
 .dark [class~="bg-white"] {
   background-color: #1B1A18;

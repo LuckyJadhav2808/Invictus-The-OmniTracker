@@ -442,7 +442,7 @@ export default function GymPage() {
                       key={split}
                       type="button"
                       onClick={() => handleApplySplit(idx)}
-                      className="h-11 rounded-full bg-surface text-ink text-[13px] font-semibold hover:bg-white/90 active:scale-95 transition-all cursor-pointer"
+                      className="h-11 rounded-full bg-surface text-ink text-[13px] font-semibold hover:bg-surface-hover active:scale-95 transition-all cursor-pointer"
                     >
                       <span className="sm:hidden">{split.replace(" Day", "")}</span>
                       <span className="hidden sm:inline">{split}</span>

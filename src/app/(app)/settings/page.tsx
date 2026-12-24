@@ -884,7 +884,7 @@ function SettingsPageContent() {
                 type="button"
                 disabled={isExporting}
                 onClick={handleExportBackup}
-                className="w-full px-5 py-4 flex items-center justify-between gap-3 text-left hover:bg-[#FAF7F2]/60 cursor-pointer disabled:opacity-50"
+                className="w-full px-5 py-4 flex items-center justify-between gap-3 text-left hover:bg-surface-hover cursor-pointer disabled:opacity-50"
               >
                 <span className="flex items-center gap-3.5 min-w-0">
                   <span className="size-10 rounded-full bg-[var(--pastel-mint)] flex items-center justify-center shrink-0">
@@ -906,7 +906,7 @@ function SettingsPageContent() {
                 type="button"
                 disabled={isImporting}
                 onClick={() => fileInputRef.current?.click()}
-                className="w-full px-5 py-4 flex items-center justify-between gap-3 text-left hover:bg-[#FAF7F2]/60 cursor-pointer disabled:opacity-50"
+                className="w-full px-5 py-4 flex items-center justify-between gap-3 text-left hover:bg-surface-hover cursor-pointer disabled:opacity-50"
               >
                 <span className="flex items-center gap-3.5 min-w-0">
                   <span className="size-10 rounded-full bg-[var(--pastel-sky)] flex items-center justify-center shrink-0">
@@ -938,7 +938,7 @@ function SettingsPageContent() {
                       soundFX.playPop();
                       item.action();
                     }}
-                    className="w-full px-5 py-4 flex items-center justify-between gap-3 text-left hover:bg-[#FAF7F2]/60 cursor-pointer"
+                    className="w-full px-5 py-4 flex items-center justify-between gap-3 text-left hover:bg-surface-hover cursor-pointer"
                   >
                     <span className="flex items-center gap-3.5 min-w-0">
                       <span className="size-10 rounded-full bg-[#F2EEE8] flex items-center justify-center shrink-0">

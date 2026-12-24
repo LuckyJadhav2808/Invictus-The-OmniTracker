@@ -401,7 +401,7 @@ interface MealPlanEntry {
                     key={preset.name}
                     type="button"
                     onClick={() => handleQuickAddMeal(preset)}
-                    className="h-11 rounded-full bg-surface text-ink text-[13px] font-semibold hover:bg-white/90 active:scale-95 transition-all cursor-pointer"
+                    className="h-11 rounded-full bg-surface text-ink text-[13px] font-semibold hover:bg-surface-hover active:scale-95 transition-all cursor-pointer"
                   >
                     <span className="sm:hidden">{preset.short}</span>
                     <span className="hidden sm:inline">{preset.label}</span>

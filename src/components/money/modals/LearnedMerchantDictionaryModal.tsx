@@ -250,7 +250,7 @@ export function LearnedMerchantDictionaryModal({
                       <button
                         type="button"
                         onClick={() => setEditingMerchant(rule.merchantPattern)}
-                        className="h-8 px-3 rounded-full bg-surface text-ink text-[12px] font-semibold inline-flex items-center gap-1.5 hover:bg-[#EFECE6] transition-colors cursor-pointer"
+                        className="h-8 px-3 rounded-full bg-surface text-ink text-[12px] font-semibold inline-flex items-center gap-1.5 hover:bg-surface-hover transition-colors cursor-pointer"
                       >
                         <span>{rule.categoryName}</span>
                         <RefreshCw className="size-3 text-[#6F6A62]" />

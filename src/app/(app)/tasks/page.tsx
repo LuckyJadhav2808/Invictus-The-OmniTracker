@@ -577,7 +577,7 @@ function TasksPageContent() {
               <button
                 type="button"
                 onClick={handleCheckAll}
-                className="h-8 px-3 rounded-full bg-white/75 hover:bg-white text-ink text-[12px] font-semibold inline-flex items-center gap-1.5 active:scale-95 transition-all cursor-pointer"
+                className="h-8 px-3 rounded-full bg-white/75 hover:bg-surface-hover text-ink text-[12px] font-semibold inline-flex items-center gap-1.5 active:scale-95 transition-all cursor-pointer"
               >
                 <CheckCheck className="size-3.5" />
                 <span>{isAllCompleted ? "Reopen all" : "Check all"}</span>

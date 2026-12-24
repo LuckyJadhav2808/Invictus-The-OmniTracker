@@ -223,7 +223,7 @@ function SidebarContent() {
                   "flex items-center gap-2.5 px-3 py-2.5 rounded-full text-[14px] transition-colors cursor-pointer",
                   pathname.startsWith("/admin")
                     ? "bg-surface dark:bg-[#2D2925] text-ink dark:text-[#FAF7F2] font-semibold"
-                    : "text-[#57524C] dark:text-[#A9A298] font-medium hover:bg-[#EFECE6]"
+                    : "text-[#57524C] dark:text-[#A9A298] font-medium hover:bg-surface-hover"
                 )}
               >
                 <ShieldCheck className="size-[18px] stroke-[1.9]" />

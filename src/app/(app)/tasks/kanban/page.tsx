@@ -252,7 +252,7 @@ function KanbanPageContent() {
                   key={s.title}
                   type="button"
                   onClick={() => addStarter(s.title, s.tag)}
-                  className="h-9 px-3 rounded-full border border-dashed border-[#1B1917]/30 bg-white/45 text-[12px] font-medium text-[#1B1917]/85 hover:bg-white/80 hover:text-[#1B1917] active:scale-95 transition-all cursor-pointer truncate"
+                  className="h-9 px-3 rounded-full border border-dashed border-[#1B1917]/30 bg-white/45 text-[12px] font-medium text-[#1B1917]/85 hover:bg-surface-hover hover:text-[#1B1917] active:scale-95 transition-all cursor-pointer truncate"
                 >
                   <span className="lg:hidden">+ {s.short}</span>
                   <span className="hidden lg:inline">+ {s.title}</span>

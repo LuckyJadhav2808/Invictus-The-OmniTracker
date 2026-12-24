@@ -535,7 +535,7 @@ export function RetroStickyScratchpad({
                 type="button"
                 onClick={handleCreateTaskFromNote}
                 title="Save line as task"
-                className="h-8 px-2.5 rounded-full bg-white/70 dark:bg-white/10 hover:bg-white text-[#1B1917]/75 dark:text-[#FAF7F2]/80 text-[11.5px] font-medium active:scale-95 transition-all cursor-pointer"
+                className="h-8 px-2.5 rounded-full bg-white/70 dark:bg-white/10 hover:bg-surface-hover text-[#1B1917]/75 dark:text-[#FAF7F2]/80 text-[11.5px] font-medium active:scale-95 transition-all cursor-pointer"
               >
                 Task
               </button>
@@ -545,7 +545,7 @@ export function RetroStickyScratchpad({
                 type="button"
                 onClick={handleCreateHabitFromNote}
                 title="Log line as habit"
-                className="h-8 px-2.5 rounded-full bg-white/70 dark:bg-white/10 hover:bg-white text-[#1B1917]/75 dark:text-[#FAF7F2]/80 text-[11.5px] font-medium active:scale-95 transition-all cursor-pointer"
+                className="h-8 px-2.5 rounded-full bg-white/70 dark:bg-white/10 hover:bg-surface-hover text-[#1B1917]/75 dark:text-[#FAF7F2]/80 text-[11.5px] font-medium active:scale-95 transition-all cursor-pointer"
               >
                 Habit
               </button>
@@ -555,7 +555,7 @@ export function RetroStickyScratchpad({
                 type="button"
                 onClick={handleCreateExpenseFromNote}
                 title="Log line as expense"
-                className="h-8 px-2.5 rounded-full bg-white/70 dark:bg-white/10 hover:bg-white text-[#1B1917]/75 dark:text-[#FAF7F2]/80 text-[11.5px] font-medium active:scale-95 transition-all cursor-pointer"
+                className="h-8 px-2.5 rounded-full bg-white/70 dark:bg-white/10 hover:bg-surface-hover text-[#1B1917]/75 dark:text-[#FAF7F2]/80 text-[11.5px] font-medium active:scale-95 transition-all cursor-pointer"
               >
                 Expense
               </button>
@@ -569,7 +569,7 @@ export function RetroStickyScratchpad({
                 "size-8 rounded-full flex items-center justify-center transition-all cursor-pointer",
                 showExamples
                   ? "bg-[#1B1917] text-[#FAF7F2]"
-                  : "bg-white/70 dark:bg-white/10 text-[#1B1917]/65 dark:text-[#FAF7F2]/70 hover:bg-white"
+                  : "bg-white/70 dark:bg-white/10 text-[#1B1917]/65 dark:text-[#FAF7F2]/70 hover:bg-surface-hover"
               )}
             >
               <Sparkles className="size-3.5" />
@@ -585,7 +585,7 @@ export function RetroStickyScratchpad({
                 key={ex}
                 type="button"
                 onClick={() => handleInsertExample(ex)}
-                className="px-3 py-1 rounded-full bg-white/85 dark:bg-white/10 hover:bg-white text-ink dark:text-[#FAF7F2] text-[11.5px] font-medium active:scale-95 transition-all cursor-pointer"
+                className="px-3 py-1 rounded-full bg-white/85 dark:bg-white/10 hover:bg-surface-hover text-ink dark:text-[#FAF7F2] text-[11.5px] font-medium active:scale-95 transition-all cursor-pointer"
               >
                 + {ex}
               </button>

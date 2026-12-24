@@ -302,7 +302,7 @@ export default function HabitVaultPage() {
                     key={pack.id}
                     type="button"
                     onClick={() => handleAddQuickPack(pack.label, pack.items)}
-                    className="h-11 rounded-full bg-surface text-ink text-[13px] font-semibold hover:bg-white/90 active:scale-95 transition-all cursor-pointer"
+                    className="h-11 rounded-full bg-surface text-ink text-[13px] font-semibold hover:bg-surface-hover active:scale-95 transition-all cursor-pointer"
                   >
                     <span className="sm:hidden">{pack.short}</span>
                     <span className="hidden sm:inline">{pack.label}</span>

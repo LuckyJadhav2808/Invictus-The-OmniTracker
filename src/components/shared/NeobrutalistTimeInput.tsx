@@ -178,7 +178,7 @@ export function NeobrutalistTimeInput({ value, onChange, label }: NeobrutalistTi
                   "px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-lg text-[10px] sm:text-xs font-black transition-all border-2 cursor-pointer uppercase tracking-wider",
                   isActive
                     ? "bg-[var(--pastel-gold)] text-ink border-[#161514] shadow-xs scale-105"
-                    : "bg-transparent text-[#161514]/60 border-transparent hover:text-[#161514] hover:bg-white"
+                    : "bg-transparent text-[#161514]/60 border-transparent hover:text-[#161514] hover:bg-surface-hover"
                 )}
               >
                 {p}

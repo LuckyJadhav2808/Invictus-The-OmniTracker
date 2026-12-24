@@ -181,7 +181,7 @@ function NewTaskPageContent() {
               soundFX.playPop();
               setOpenSheet("priority");
             }}
-            className="w-full px-5 py-4 flex items-center justify-between cursor-pointer hover:bg-[#FAF7F2]/60 transition-colors"
+            className="w-full px-5 py-4 flex items-center justify-between cursor-pointer hover:bg-surface-hover transition-colors"
           >
             <span className="text-[15.5px] font-medium text-ink">Priority</span>
             <span className="inline-flex items-center gap-2 rounded-full bg-[#F2EEE8] px-3.5 py-1.5 text-[13.5px] font-semibold text-ink">
@@ -197,7 +197,7 @@ function NewTaskPageContent() {
               soundFX.playPop();
               setOpenSheet("due");
             }}
-            className="w-full px-5 py-4 flex items-center justify-between cursor-pointer hover:bg-[#FAF7F2]/60 transition-colors"
+            className="w-full px-5 py-4 flex items-center justify-between cursor-pointer hover:bg-surface-hover transition-colors"
           >
             <span className="text-[15.5px] font-medium text-ink">Due</span>
             <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F2EEE8] px-3.5 py-1.5 text-[13.5px] font-semibold text-ink">
@@ -212,7 +212,7 @@ function NewTaskPageContent() {
               soundFX.playPop();
               setOpenSheet("tag");
             }}
-            className="w-full px-5 py-4 flex items-center justify-between cursor-pointer hover:bg-[#FAF7F2]/60 transition-colors"
+            className="w-full px-5 py-4 flex items-center justify-between cursor-pointer hover:bg-surface-hover transition-colors"
           >
             <span className="text-[15.5px] font-medium text-ink">Stream</span>
             <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F2EEE8] px-3.5 py-1.5 text-[13.5px] font-semibold text-ink">

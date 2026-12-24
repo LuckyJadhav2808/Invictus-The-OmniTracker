@@ -124,7 +124,7 @@ function RemindersPageContent() {
                     soundFX.playPop();
                     setEditing({ kind: "habit", id: h.id, title: h.title, time: h.reminderTime || "" });
                   }}
-                  className="w-full px-5 py-3.5 flex items-center justify-between gap-3 text-left hover:bg-[#FAF7F2]/60 cursor-pointer"
+                  className="w-full px-5 py-3.5 flex items-center justify-between gap-3 text-left hover:bg-surface-hover cursor-pointer"
                 >
                   <span className="text-[15px] font-medium text-ink truncate min-w-0">
                     {h.title}
@@ -170,7 +170,7 @@ function RemindersPageContent() {
                       soundFX.playPop();
                       setEditing({ kind: "task", id: t.id, title: t.title, time: reminderTime });
                     }}
-                    className="w-full px-5 py-3.5 flex items-center justify-between gap-3 text-left hover:bg-[#FAF7F2]/60 cursor-pointer"
+                    className="w-full px-5 py-3.5 flex items-center justify-between gap-3 text-left hover:bg-surface-hover cursor-pointer"
                   >
                     <span className="text-[15px] font-medium text-ink truncate min-w-0">
                       {t.title}

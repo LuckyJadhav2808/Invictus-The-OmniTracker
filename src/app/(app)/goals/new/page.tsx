@@ -165,7 +165,7 @@ function NewHabitPageContent() {
               setIsEmojiOpen(true);
             }}
             aria-label="Choose a sticker"
-            className="size-[76px] rounded-[22px] border-2 border-dashed border-[#1B1917]/35 bg-white/55 hover:bg-white/80 flex items-center justify-center shrink-0 transition-colors cursor-pointer"
+            className="size-[76px] rounded-[22px] border-2 border-dashed border-[#1B1917]/35 bg-white/55 hover:bg-surface-hover flex items-center justify-center shrink-0 transition-colors cursor-pointer"
           >
             <span className="text-[38px] leading-none drop-shadow-[0_2px_4px_rgba(23,21,19,0.12)] select-none">
               {emoji}
@@ -208,7 +208,7 @@ function NewHabitPageContent() {
               soundFX.playPop();
               setIsRepeatOpen(true);
             }}
-            className="w-full px-5 py-4 flex items-center justify-between cursor-pointer hover:bg-[#FAF7F2]/60 transition-colors"
+            className="w-full px-5 py-4 flex items-center justify-between cursor-pointer hover:bg-surface-hover transition-colors"
           >
             <span className="text-[15.5px] font-medium text-ink">Repeat</span>
             <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F2EEE8] px-3.5 py-1.5 text-[13.5px] font-semibold text-ink">
@@ -223,7 +223,7 @@ function NewHabitPageContent() {
               soundFX.playPop();
               setIsReminderOpen(true);
             }}
-            className="w-full px-5 py-4 flex items-center justify-between cursor-pointer hover:bg-[#FAF7F2]/60 transition-colors"
+            className="w-full px-5 py-4 flex items-center justify-between cursor-pointer hover:bg-surface-hover transition-colors"
           >
             <span className="text-[15.5px] font-medium text-ink">Reminder</span>
             <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F2EEE8] px-3.5 py-1.5 text-[13.5px] font-semibold text-ink">

@@ -565,7 +565,7 @@ export default function AdminDashboardPage() {
                       const isSelf = u.uid === user?.uid;
                       const statusVal = u.status || "active";
                       return (
-                        <tr key={u.uid} className="hover:bg-[#FAF7F2]/60 transition-colors">
+                        <tr key={u.uid} className="hover:bg-surface-hover transition-colors">
                           <td className="py-3 px-2">
                             <div className="flex items-center gap-3">
                               <span className="size-9 rounded-full bg-[var(--pastel-gold)] text-ink font-heading text-[16px] flex items-center justify-center shrink-0">

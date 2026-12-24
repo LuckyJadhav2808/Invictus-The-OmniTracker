@@ -233,7 +233,7 @@ function MatrixPageContent() {
                       subtasks: [],
                     });
                   }}
-                  className="h-11 px-3 rounded-full bg-surface text-[13px] font-semibold text-ink hover:bg-[#FAF7F2] active:scale-95 transition-all cursor-pointer truncate"
+                  className="h-11 px-3 rounded-full bg-surface text-[13px] font-semibold text-ink hover:bg-surface-hover active:scale-95 transition-all cursor-pointer truncate"
                 >
                   <span className="lg:hidden">+ {s.short}</span>
                   <span className="hidden lg:inline">+ {s.title}</span>

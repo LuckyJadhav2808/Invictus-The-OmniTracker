@@ -613,7 +613,7 @@ function MoneyPageContent() {
                       setHideBalances((v) => !v);
                     }
                   }}
-                  className="size-8 rounded-full bg-white/55 hover:bg-white/80 flex items-center justify-center shrink-0 cursor-pointer"
+                  className="size-8 rounded-full bg-white/55 hover:bg-surface-hover flex items-center justify-center shrink-0 cursor-pointer"
                 >
                   {hideBalances ? (
                     <EyeOff className="size-4 text-ink" />
@@ -843,7 +843,7 @@ function MoneyPageContent() {
                       soundFX.playPop();
                       setDetailTx(tx);
                     }}
-                    className="w-full rounded-[22px] bg-surface px-4 py-3.5 flex items-center justify-between gap-3 text-left shadow-[0_2px_8px_rgba(23,21,19,0.04)] hover:bg-white/95 active:scale-[0.99] transition-all cursor-pointer group"
+                    className="w-full rounded-[22px] bg-surface px-4 py-3.5 flex items-center justify-between gap-3 text-left shadow-[0_2px_8px_rgba(23,21,19,0.04)] hover:bg-surface-hover active:scale-[0.99] transition-all cursor-pointer group"
                   >
                     <span className="flex items-center gap-3 min-w-0 flex-1">
                       <span

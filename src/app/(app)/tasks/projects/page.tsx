@@ -213,7 +213,7 @@ function ProjectsPageContent() {
                     subtasks: [],
                   });
                 }}
-                className="h-11 px-3 rounded-full bg-surface text-[13px] font-semibold text-ink hover:bg-[#FAF7F2] active:scale-95 transition-all cursor-pointer truncate"
+                className="h-11 px-3 rounded-full bg-surface text-[13px] font-semibold text-ink hover:bg-surface-hover active:scale-95 transition-all cursor-pointer truncate"
               >
                 <span className="lg:hidden">{s.short}</span>
                 <span className="hidden lg:inline">{s.label}</span>
@@ -231,7 +231,7 @@ function ProjectsPageContent() {
                   onClick={() => setSelectedTag(selectedTag === s.name ? "all" : s.name)}
                   className={cn(
                     "rounded-[22px] bg-surface p-4 text-left space-y-2 cursor-pointer transition-all",
-                    selectedTag === s.name ? "ring-2 ring-[#1B1917]" : "hover:bg-[#FAF7F2]"
+                    selectedTag === s.name ? "ring-2 ring-[#1B1917]" : "hover:bg-surface-hover"
                   )}
                 >
                   <div className="flex items-center justify-between">
