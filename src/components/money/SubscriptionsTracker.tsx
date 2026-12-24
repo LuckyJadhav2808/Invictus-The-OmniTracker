@@ -375,64 +375,85 @@ export function SubscriptionsTracker() {
         onApplyTemplatePack={handleApplySubPack}
       />
 
-      {/* Add Subscription Modal */}
+      {/* Add Subscription Modal (Calm Pastel Style) */}
       <ResponsiveFormContainer
         open={isAddOpen}
         onOpenChange={setIsAddOpen}
-        title="Add Subscription"
+        title="Add subscription"
       >
-        <form onSubmit={handleAddSub} className="space-y-4 pt-2">
-          <div className="space-y-1">
-            <label className="text-[11px] font-semibold text-[#161514] dark:text-[#FAF8F5] block">Service Name *</label>
+        <form onSubmit={handleAddSub} className="space-y-4 pt-1">
+          <div className="space-y-1.5">
+            <label className="text-[13px] font-semibold text-[#1B1917] dark:text-[#FAF7F2] block">
+              Name
+            </label>
             <input
               type="text"
               placeholder="e.g. Netflix, Gym, Notion"
               value={subName}
               onChange={(e) => setSubName(e.target.value)}
-              className="w-full bg-[#FAF8F5] dark:bg-[#1C1A18] rounded-xl border border-[#E8E5DF] dark:border-[#2A2724] px-3.5 py-2.5 text-xs font-medium text-[#161514] dark:text-[#FAF8F5] focus:outline-none focus:border-[#161514] dark:focus:border-white transition-all"
+              className="w-full h-12 rounded-[16px] bg-[#F7F4EF] dark:bg-[#262421] px-4 text-[15px] font-medium text-[#1B1917] dark:text-[#FAF7F2] outline-none"
               required
             />
           </div>
+
           <div className="grid grid-cols-2 gap-3">
-            <div className="space-y-1">
-              <label className="text-[11px] font-semibold text-[#161514] dark:text-[#FAF8F5] block">Amount (₹) *</label>
+            <div className="space-y-1.5">
+              <label className="text-[13px] font-semibold text-[#1B1917] dark:text-[#FAF7F2] block">
+                Amount (₹)
+              </label>
               <input
                 type="number"
-                placeholder="e.g. 499"
+                inputMode="decimal"
+                placeholder="499"
                 value={subAmount}
                 onChange={(e) => setSubAmount(e.target.value)}
-                className="w-full bg-[#FAF8F5] dark:bg-[#1C1A18] rounded-xl border border-[#E8E5DF] dark:border-[#2A2724] px-3.5 py-2.5 text-xs font-medium text-[#161514] dark:text-[#FAF8F5] focus:outline-none focus:border-[#161514] dark:focus:border-white transition-all"
+                className="w-full h-11 rounded-[14px] bg-[#F7F4EF] dark:bg-[#262421] px-3.5 text-[15px] font-semibold text-[#1B1917] dark:text-[#FAF7F2] tabular-nums outline-none"
                 required
               />
             </div>
-            <div className="space-y-1">
-              <label className="text-[11px] font-semibold text-[#161514] dark:text-[#FAF8F5] block">Billing Cycle</label>
-              <NeobrutalistSelect
-                value={subCycle}
-                onChange={(val) => setSubCycle(val as any)}
-                options={[
-                  { value: "monthly", label: "Monthly", icon: "Calendar" },
-                  { value: "yearly", label: "Yearly", icon: "Calendar" },
-                ]}
-              />
+
+            <div className="space-y-1.5">
+              <label className="text-[13px] font-semibold text-[#1B1917] dark:text-[#FAF7F2] block">
+                Cycle
+              </label>
+              <div className="grid grid-cols-2 p-1 rounded-full bg-[#F7F4EF] dark:bg-[#262421] h-11">
+                {(["monthly", "yearly"] as const).map((cycle) => (
+                  <button
+                    key={cycle}
+                    type="button"
+                    onClick={() => setSubCycle(cycle)}
+                    className={`rounded-full text-[12.5px] font-semibold capitalize cursor-pointer transition-colors ${
+                      subCycle === cycle
+                        ? "bg-[#1B1917] text-white dark:bg-[#F7F4EE] dark:text-[#141210]"
+                        : "text-[#57524C] dark:text-[#C4BDB3]"
+                    }`}
+                  >
+                    {cycle}
+                  </button>
+                ))}
+              </div>
             </div>
           </div>
-          <div className="space-y-1">
-            <label className="text-[11px] font-semibold text-[#161514] dark:text-[#FAF8F5] block">Next Renewal Date *</label>
+
+          <div className="space-y-1.5">
+            <label className="text-[13px] font-semibold text-[#1B1917] dark:text-[#FAF7F2] block">
+              Next renewal
+            </label>
             <input
               type="date"
               value={subDate}
               onChange={(e) => setSubDate(e.target.value)}
-              className="w-full bg-[#FAF8F5] dark:bg-[#1C1A18] rounded-xl border border-[#E8E5DF] dark:border-[#2A2724] px-3.5 py-2.5 text-xs font-medium text-[#161514] dark:text-[#FAF8F5] focus:outline-none focus:border-[#161514] dark:focus:border-white transition-all"
+              className="w-full h-11 rounded-[14px] bg-[#F7F4EF] dark:bg-[#262421] px-3.5 text-[14.5px] font-medium text-[#1B1917] dark:text-[#FAF7F2] outline-none"
               required
             />
           </div>
+
           <button
             type="submit"
             disabled={addSubMutation.isPending}
-            className="w-full bg-[#161514] hover:bg-[#2A2826] text-white dark:bg-[#FAF8F5] dark:text-[#161514] dark:hover:bg-[#E8E5DF] font-semibold text-xs rounded-xl py-2.5 mt-2 border border-[#161514] dark:border-white shadow-xs cursor-pointer transition-all"
+            className="w-full h-12 rounded-full bg-[#1B1917] dark:bg-[#F7F4EE] text-white dark:text-[#141210] text-[14.5px] font-semibold cursor-pointer active:scale-95 transition-transform disabled:opacity-40"
           >
-            {addSubMutation.isPending ? "Saving…" : "Save Subscription"}
+            {addSubMutation.isPending ? "Saving…" : "Save"}
           </button>
         </form>
       </ResponsiveFormContainer>
