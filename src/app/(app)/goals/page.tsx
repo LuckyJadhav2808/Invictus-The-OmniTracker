@@ -44,6 +44,7 @@ import { toast, strobiToast } from "@/lib/utils/toasts";
 import { useUIStore } from "@/store/ui-store";
 import { cn } from "@/lib/utils";
 import { getPastelBadgeStyle } from "@/lib/ui/category-colors";
+import { useIdlePrefetch } from "@/lib/hooks/useIdlePrefetch";
 import { useSearchParams, useRouter } from "next/navigation";
 import type { Habit } from "@/types";
 
@@ -58,6 +59,14 @@ function GoalsPageContent() {
   const { selectedDate, setSelectedDate } = useUIStore();
   const searchParams = useSearchParams();
   const router = useRouter();
+  useIdlePrefetch([
+    "/goals/new",
+    "/goals/gym",
+    "/goals/nutrition",
+    "/goals/water",
+    "/goals/streaks",
+    "/goals/reminders",
+  ]);
   const tabParam = searchParams.get("tab");
   const actionParam = searchParams.get("action");
   const todayStr = format(new Date(), "yyyy-MM-dd");

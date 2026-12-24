@@ -31,6 +31,7 @@ import { StrobiCompanion, type StrobiState } from "@/components/mascot/StrobiCom
 import { soundFX } from "@/components/shared/SoundFX";
 import { strobiToast, toast } from "@/lib/utils/toasts";
 import { cn } from "@/lib/utils";
+import { useIdlePrefetch } from "@/lib/hooks/useIdlePrefetch";
 
 const PRIORITY_ORDER: Record<TaskItem["priority"], number> = {
   p1: 0,
@@ -61,6 +62,12 @@ function TasksLoadingSkeleton() {
 
 function TasksPageContent() {
   const router = useRouter();
+  useIdlePrefetch([
+    "/tasks/new",
+    "/tasks/kanban",
+    "/tasks/matrix",
+    "/tasks/projects",
+  ]);
   const searchParams = useSearchParams();
   const actionParam = searchParams.get("action");
 
