@@ -1,12 +1,14 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import { ChevronLeft, MoreHorizontal, Plus, Timer } from "lucide-react";
-import { GymRoutineTracker } from "@/components/goals/GymRoutineTracker";
+import { GymRoutineTracker, DEFAULT_GYM_SPLIT_TITLES } from "@/components/goals/GymRoutineTracker";
+import { resolveExerciseAnatomy } from "@/components/goals/anatomy/muscle-mapping";
 import { useLiveActivityStore } from "@/store/live-activity-store";
 import { useWorkouts, useAddWorkout } from "@/lib/queries/goals";
+import { useGymRoutines } from "@/lib/queries/gym";
 import { BottomSheet } from "@/components/mobile/BottomSheet";
 import { ProgressJar } from "@/components/design";
 import { soundFX } from "@/components/shared/SoundFX";
@@ -19,29 +21,30 @@ const HumanMuscleAnatomy = dynamic(
   { ssr: false }
 );
 
-const DAY_SPLITS = [
-  "Rest & Mobility",
-  "Push · Chest & Triceps",
-  "Pull · Back & Biceps",
-  "Legs & Core",
-  "Upper Body Push",
-  "Lower Body Power",
-  "Full Body Conditioning",
-];
-
 export default function GymPage() {
   const { activeActivity, gymRest } = useLiveActivityStore();
   const isRestActive = activeActivity === "gym_rest" && gymRest.secondsLeft > 0;
   const today = new Date();
   const todayStr = format(today, "yyyy-MM-dd");
   const dayName = format(today, "EEEE");
-  const splitName = DAY_SPLITS[today.getDay()] || "Legs & Core";
 
   const { data: workouts = [] } = useWorkouts(todayStr);
+  const { data: routines = [] } = useGymRoutines();
   const addWorkoutMutation = useAddWorkout();
+
+  const todayRoutine = useMemo(
+    () => (routines as any[]).find((r) => r.dayOfWeek === dayName),
+    [routines, dayName]
+  );
+  const todayExercises = useMemo(
+    () => (Array.isArray(todayRoutine?.exercises) ? todayRoutine.exercises : []),
+    [todayRoutine]
+  );
+  const splitName = todayRoutine?.routineTitle || DEFAULT_GYM_SPLIT_TITLES[dayName] || "Daily Workout Split";
 
   const [activeTab, setActiveTab] = useState<"today" | "history">("today");
   const [showTracker, setShowTracker] = useState(false);
+  const [openChoiceSignal, setOpenChoiceSignal] = useState(0);
   const [isAnatomyOpen, setIsAnatomyOpen] = useState(false);
   const [isWhyOpen, setIsWhyOpen] = useState(false);
   const [isOptionsOpen, setIsOptionsOpen] = useState(false);
@@ -58,25 +61,24 @@ export default function GymPage() {
     } catch {}
   }, []);
 
-  type WorkoutWithSets = {
-    completed?: boolean;
-    sets?: Array<{ completed?: boolean }>;
-  };
-
-  const totalSets = (workouts as WorkoutWithSets[]).reduce(
-    (sum, w) => sum + (Array.isArray(w.sets) ? w.sets.length : 1),
-    0
-  );
-  const completedSets = (workouts as WorkoutWithSets[]).reduce(
-    (sum, w) =>
-      sum +
-      (Array.isArray(w.sets)
-        ? w.sets.filter((s) => s.completed).length
-        : w.completed
-        ? 1
-        : 0),
-    0
-  );
+  const { totalSets, completedSets, targetedMusclesCount } = useMemo(() => {
+    let total = 0;
+    let done = 0;
+    const muscles = new Set<string>();
+    for (const ex of todayExercises) {
+      const sets = Array.isArray(ex.sets) ? ex.sets : [];
+      total += sets.length;
+      done += sets.filter((s: any) => s.completed).length;
+      const anatomy = resolveExerciseAnatomy({
+        name: ex.name,
+        targetMuscle: ex.targetMuscle,
+        secondaryMuscles: ex.secondaryMuscles,
+      });
+      for (const pm of anatomy.primary || []) muscles.add(pm);
+      for (const sm of anatomy.secondary || []) muscles.add(sm);
+    }
+    return { totalSets: total, completedSets: done, targetedMusclesCount: muscles.size };
+  }, [todayExercises]);
   const completionPct = totalSets > 0 ? Math.round((completedSets / totalSets) * 100) : 0;
 
   const handleSaveWhy = (e: React.FormEvent) => {
@@ -350,7 +352,8 @@ export default function GymPage() {
               type="button"
               onClick={() => {
                 soundFX.playPop();
-                setShowTracker((prev) => !prev);
+                setShowTracker(true);
+                setOpenChoiceSignal((n) => n + 1);
               }}
               className="w-full rounded-[24px] bg-surface p-5 flex items-center gap-4 text-left transition-transform active:scale-[0.985] cursor-pointer"
             >
@@ -386,7 +389,7 @@ export default function GymPage() {
                 className="rounded-[24px] bg-surface p-5 sm:p-6 flex flex-col justify-between gap-2 min-h-[124px] text-left transition-transform active:scale-[0.98] cursor-pointer"
               >
                 <p className="font-heading text-[44px] sm:text-[48px] text-ink tabular-nums leading-none">
-                  {workouts.length > 0 ? workouts.length : "—"}
+                  {targetedMusclesCount > 0 ? targetedMusclesCount : "—"}
                 </p>
                 <p className="text-[13px] text-[#57524C]">muscles targeted</p>
               </button>
@@ -418,10 +421,14 @@ export default function GymPage() {
               </div>
             </section>
 
-            {/* Full Interactive Workout Routine Tracker (Expanded on demand or when workouts exist) */}
-            {(showTracker || workouts.length > 0) && (
+            {/* Full Interactive Workout Routine Tracker (Expanded on demand or when exercises exist) */}
+            {(showTracker || todayExercises.length > 0 || workouts.length > 0) && (
               <div className="rounded-[24px] bg-[#FAF7F2] p-4 sm:p-5">
-                <GymRoutineTracker />
+                <GymRoutineTracker
+                  openChoiceSignal={openChoiceSignal}
+                  hideAnatomyByDefault
+                  defaultRestSeconds={restSeconds}
+                />
               </div>
             )}
           </div>

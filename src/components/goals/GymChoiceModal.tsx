@@ -516,10 +516,10 @@ export function GymChoiceModal({
                                 setRecentExercises(recordRecentPick(RECENT_EXERCISES_KEY, item.title));
                                 onSelectExerciseFromLibrary(item);
                               }}
-                              className="text-[9px] font-black bg-[#03D26F] hover:bg-[#02b861] active:translate-y-0.5 text-ink px-2.5 py-1 rounded-lg border border-[#03D26F] shadow-xs flex items-center gap-1 cursor-pointer transition-all"
+                              className="text-[10px] font-semibold bg-[#1B1917] hover:bg-[#2E2B27] dark:bg-[#F7F4EE] dark:hover:bg-[#ECE7DF] active:scale-95 text-white dark:text-[#141210] px-3 py-1.5 rounded-full flex items-center gap-1 cursor-pointer transition-all"
                             >
                               <span>USE</span>
-                              <span className="font-black">➔</span>
+                              <span>➔</span>
                             </button>
                           </div>
                         </div>
@@ -654,7 +654,7 @@ export function GymChoiceModal({
                       onApplyPresetPack(pack);
                       soundFX.playPop();
                     }}
-                    className="px-3 py-1.5 rounded-xl bg-[#03D26F] hover:bg-[#02b861] text-ink font-sans font-black text-xs border border-[#03D26F] shadow-xs cursor-pointer transition-all active:translate-y-0.5 whitespace-nowrap"
+                    className="px-3.5 py-1.5 rounded-full bg-[#1B1917] hover:bg-[#2E2B27] dark:bg-[#F7F4EE] dark:hover:bg-[#ECE7DF] text-white dark:text-[#141210] font-sans font-semibold text-xs cursor-pointer transition-all active:scale-95 whitespace-nowrap"
                   >
                     Apply Split ➔
                   </button>

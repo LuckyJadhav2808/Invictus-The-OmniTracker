@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import { Dumbbell, Plus, Trash2, Edit3, CheckCircle2, Circle, Flame, Sparkles, Layers, Eye, ChevronDown, ChevronUp, Timer, Play, Pause, X } from "lucide-react";
 import { AdaptiveDrawerDialog } from "@/components/shared/AdaptiveDrawerDialog";
 import { soundFX } from "@/components/shared/SoundFX";
@@ -35,7 +35,27 @@ import { useWakeLock } from "@/lib/hooks/useWakeLock";
 
 const DAYS_OF_WEEK = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"] as const;
 
-export function GymRoutineTracker() {
+export const DEFAULT_GYM_SPLIT_TITLES: Record<string, string> = {
+  Monday: "Chest & Triceps Focus",
+  Tuesday: "Back & Biceps Hypertrophy",
+  Wednesday: "Legs & Core Power",
+  Thursday: "Shoulders & Arms Pump",
+  Friday: "Upper Body Strength",
+  Saturday: "Full Body & Cardio",
+  Sunday: "Active Recovery & Mobility",
+};
+
+export interface GymRoutineTrackerProps {
+  openChoiceSignal?: number;
+  hideAnatomyByDefault?: boolean;
+  defaultRestSeconds?: number;
+}
+
+export function GymRoutineTracker({
+  openChoiceSignal = 0,
+  hideAnatomyByDefault = false,
+  defaultRestSeconds = 60,
+}: GymRoutineTrackerProps = {}) {
   // Determine current day of week (e.g. "Monday")
   const currentDayName = useMemo(() => {
     const days = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
@@ -55,7 +75,7 @@ export function GymRoutineTracker() {
     stopGymRest,
   } = useLiveActivityStore();
 
-  const [defaultRestDuration, setDefaultRestDuration] = useState<number>(60);
+  const [defaultRestDuration, setDefaultRestDuration] = useState<number>(defaultRestSeconds);
   const restSecondsLeft =
     activeActivity === "gym_rest" && gymRest.secondsLeft > 0 ? gymRest.secondsLeft : null;
   const restDuration = activeActivity === "gym_rest" ? (gymRest.totalSeconds || defaultRestDuration) : defaultRestDuration;
@@ -91,7 +111,17 @@ export function GymRoutineTracker() {
   const [selectedGuideExercise, setSelectedGuideExercise] = useState<any | null>(null);
   const [collapsedExercises, setCollapsedExercises] = useState<Record<string, boolean>>({});
   const [isSplitAnatomyOpen, setIsSplitAnatomyOpen] = useState(false);
-  const [isAnatomyExpanded, setIsAnatomyExpanded] = useState(true);
+  const [isAnatomyExpanded, setIsAnatomyExpanded] = useState(!hideAnatomyByDefault);
+
+  useEffect(() => {
+    if (openChoiceSignal > 0) {
+      setIsChoiceOpen(true);
+    }
+  }, [openChoiceSignal]);
+
+  useEffect(() => {
+    setDefaultRestDuration(defaultRestSeconds);
+  }, [defaultRestSeconds]);
 
   const toggleCollapse = (exId: string) => {
     setCollapsedExercises((prev) => ({
@@ -185,16 +215,7 @@ export function GymRoutineTracker() {
 
   const [deleteExId, setDeleteExId] = useState<string | null>(null);
 
-  // Default suggested routines if day has no title yet
-  const defaultRoutineTitles: Record<string, string> = {
-    Monday: "Chest & Triceps Focus",
-    Tuesday: "Back & Biceps Hypertrophy",
-    Wednesday: "Legs & Core Power",
-    Thursday: "Shoulders & Arms Pump",
-    Friday: "Upper Body Strength",
-    Saturday: "Full Body & Cardio",
-    Sunday: "Active Recovery & Mobility",
-  };
+  const defaultRoutineTitles = DEFAULT_GYM_SPLIT_TITLES;
 
   // --- Handlers ---
 
@@ -558,7 +579,7 @@ export function GymRoutineTracker() {
             <Dumbbell className="size-5 stroke-[2]" />
           </div>
           <div>
-            <h3 className="text-base sm:text-lg font-heading font-bold text-ink dark:text-white tracking-tight">
+            <h3 className="text-base sm:text-lg font-sans font-bold text-ink dark:text-white tracking-tight">
               Gym Routine & Splits
             </h3>
             <p className="text-xs text-[#6E6B65] dark:text-[#9E9A90] font-normal mt-0.5 flex items-center gap-2 flex-wrap">
@@ -784,7 +805,7 @@ export function GymRoutineTracker() {
                 ))}
                 {splitAnatomy.primary.length === 0 && splitAnatomy.secondary.length === 0 && (
                   <span className="text-xs text-[#6E6B65] dark:text-[#9E9A90] italic">
-                    Add movements in Stage 3 below to light up muscle activation.
+                    Add a movement below to highlight targeted muscles.
                   </span>
                 )}
               </div>
@@ -801,7 +822,7 @@ export function GymRoutineTracker() {
               {selectedDay} Movements
             </span>
             <span className="bg-[#161514] dark:bg-white text-white dark:text-[#161514] text-[10px] font-mono font-medium px-2 py-0.5 rounded-full">
-              {currentExercises.length} Exercises
+              {currentExercises.length} {currentExercises.length === 1 ? "Exercise" : "Exercises"}
             </span>
           </div>
           <p className="text-xs text-[#6E6B65] dark:text-[#9E9A90] mt-0.5">
@@ -854,7 +875,7 @@ export function GymRoutineTracker() {
             <Dumbbell className="size-6 stroke-[1.8]" />
           </div>
           <div className="space-y-1">
-            <h4 className="font-heading font-bold text-base text-ink dark:text-white">
+            <h4 className="font-sans font-bold text-base text-ink dark:text-white">
               No workout scheduled for {selectedDay} yet
             </h4>
             <p className="text-xs text-[#6E6B65] dark:text-[#9E9A90] max-w-md mx-auto">
@@ -874,11 +895,11 @@ export function GymRoutineTracker() {
                 }}
                 className="p-3 rounded-xl bg-surface dark:bg-[#23201D] border border-[#E8E5DF] dark:border-[#2A2724] hover:border-[#161514] dark:hover:border-white/30 transition-all text-left shadow-xs cursor-pointer group"
               >
-                <div className="flex items-center justify-between">
+                <div className="flex items-start justify-between gap-2">
                   <span className="text-xs font-semibold text-ink dark:text-white group-hover:text-[#047857] dark:group-hover:text-[#03D26F] transition-colors">
                     {pack.name}
                   </span>
-                  <span className="text-[10px] font-mono text-[#6E6B65] dark:text-[#9E9A90]">
+                  <span className="text-[10px] font-mono text-[#6E6B65] dark:text-[#9E9A90] shrink-0 whitespace-nowrap">
                     {pack.items.length} moves
                   </span>
                 </div>
