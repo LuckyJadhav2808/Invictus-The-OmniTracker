@@ -763,92 +763,73 @@ export function MealTracker() {
         </form>
       </AdaptiveDrawerDialog>
 
-      {/* ─── EDIT MEAL MODAL ─── */}
+      {/* ─── EDIT MEAL MODAL (Minimal: Name + Type Chips + kcal / Protein) ─── */}
       <AdaptiveDrawerDialog
         open={editingMeal !== null}
         onOpenChange={(open) => {
           if (!open) setEditingMeal(null);
         }}
-        title="Edit Meal & Macros"
-        description="Update your logged food item"
+        title="Edit meal"
       >
         <form onSubmit={handleUpdateMealSubmit} className="space-y-4 pt-1">
           <div className="space-y-1.5">
-            <label className="text-xs font-mono font-bold uppercase tracking-wider text-[#161514] dark:text-stone-200">
-              Meal / Dish Name *
+            <label className="text-[13px] font-semibold text-[#1B1917] dark:text-[#FAF7F2]">
+              Meal name
             </label>
             <input
               type="text"
               value={editMealName}
               onChange={(e) => setEditMealName(e.target.value)}
-              className="w-full bg-[#FAF8F5] dark:bg-[#1C1A18] rounded-xl border border-[#E8E5DF] dark:border-[#2A2724] px-3.5 py-2.5 text-xs font-bold text-[#161514] dark:text-stone-100 shadow-none focus:border-[#161514] dark:focus:border-white outline-none"
+              className="w-full h-12 rounded-[16px] bg-[#F7F4EF] dark:bg-[#262421] px-4 text-[15px] font-medium text-[#1B1917] dark:text-[#FAF7F2] outline-none"
               required
             />
           </div>
 
-          <div className="grid grid-cols-2 gap-3">
-            <div className="space-y-1.5">
-              <label className="text-xs font-mono font-bold uppercase tracking-wider text-[#161514] dark:text-stone-200">
-                Meal Type
-              </label>
-              <NeobrutalistSelect
-                value={editMealType}
-                onChange={(val) => setEditMealType(val as any)}
-                options={MEAL_TYPES.map((t) => ({
-                  value: t,
-                  label: t,
-                  icon: t === "Breakfast" ? "🍳" : t === "Lunch" ? "🍱" : t === "Dinner" ? "🍲" : t === "Snack" ? "🥪" : "⚡",
-                }))}
-              />
-            </div>
-            <div className="space-y-1.5">
-              <label className="text-xs font-mono font-bold uppercase tracking-wider text-[#161514] dark:text-stone-200">
-                Time
-              </label>
-              <input
-                type="text"
-                value={editTime}
-                onChange={(e) => setEditTime(e.target.value)}
-                className="w-full bg-[#FAF8F5] dark:bg-[#1C1A18] rounded-xl border border-[#E8E5DF] dark:border-[#2A2724] px-3.5 py-2 text-xs font-bold text-[#161514] dark:text-stone-100 shadow-none focus:border-[#161514] dark:focus:border-white outline-none"
-              />
+          <div className="space-y-2">
+            <label className="text-[13px] font-semibold text-[#1B1917] dark:text-[#FAF7F2]">
+              Type
+            </label>
+            <div className="flex flex-wrap gap-2">
+              {MEAL_TYPES.map((t) => (
+                <button
+                  key={t}
+                  type="button"
+                  onClick={() => setEditMealType(t as any)}
+                  className={`h-9 px-3.5 rounded-full text-[13px] font-semibold cursor-pointer transition-colors ${
+                    editMealType === t
+                      ? "bg-[#1B1917] text-white dark:bg-[#F7F4EE] dark:text-[#141210]"
+                      : "bg-[#F2EEE8] text-[#57524C] dark:bg-[#262421] dark:text-[#C4BDB3]"
+                  }`}
+                >
+                  {t}
+                </button>
+              ))}
             </div>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-            <div className="space-y-1">
-              <label className="text-[10px] font-mono font-bold text-[#161514] dark:text-stone-200 uppercase">Calories</label>
+          <div className="grid grid-cols-2 gap-3">
+            <div className="space-y-1.5">
+              <label className="text-[13px] font-semibold text-[#1B1917] dark:text-[#FAF7F2]">
+                Calories (kcal)
+              </label>
               <input
                 type="number"
+                inputMode="numeric"
                 value={editCalories}
                 onChange={(e) => setEditCalories(e.target.value)}
-                className="w-full bg-[#FAF8F5] dark:bg-[#1C1A18] rounded-xl border border-[#E8E5DF] dark:border-[#2A2724] px-3 py-2 text-xs font-mono font-bold text-[#161514] dark:text-stone-100 shadow-none focus:border-[#161514] dark:focus:border-white outline-none"
+                className="w-full h-11 rounded-[14px] bg-[#F7F4EF] dark:bg-[#262421] px-3.5 font-sans text-[15px] font-semibold text-[#1B1917] dark:text-[#FAF7F2] tabular-nums outline-none"
               />
             </div>
-            <div className="space-y-1">
-              <label className="text-[10px] font-mono font-bold text-emerald-700 dark:text-emerald-400 uppercase">Protein (g)</label>
+            <div className="space-y-1.5">
+              <label className="text-[13px] font-semibold text-[#1B1917] dark:text-[#FAF7F2]">
+                Protein (g)
+              </label>
               <input
                 type="number"
+                inputMode="numeric"
                 value={editProtein}
                 onChange={(e) => setEditProtein(e.target.value)}
-                className="w-full bg-[#FAF8F5] dark:bg-[#1C1A18] rounded-xl border border-[#E8E5DF] dark:border-[#2A2724] px-3 py-2 text-xs font-mono font-bold text-[#161514] dark:text-stone-100 shadow-none focus:border-[#161514] dark:focus:border-white outline-none"
-              />
-            </div>
-            <div className="space-y-1">
-              <label className="text-[10px] font-mono font-bold text-amber-700 dark:text-amber-400 uppercase">Carbs (g)</label>
-              <input
-                type="number"
-                value={editCarbs}
-                onChange={(e) => setEditCarbs(e.target.value)}
-                className="w-full bg-[#FAF8F5] dark:bg-[#1C1A18] rounded-xl border border-[#E8E5DF] dark:border-[#2A2724] px-3 py-2 text-xs font-mono font-bold text-[#161514] dark:text-stone-100 shadow-none focus:border-[#161514] dark:focus:border-white outline-none"
-              />
-            </div>
-            <div className="space-y-1">
-              <label className="text-[10px] font-mono font-bold text-sky-700 dark:text-sky-400 uppercase">Fat (g)</label>
-              <input
-                type="number"
-                value={editFat}
-                onChange={(e) => setEditFat(e.target.value)}
-                className="w-full bg-[#FAF8F5] dark:bg-[#1C1A18] rounded-xl border border-[#E8E5DF] dark:border-[#2A2724] px-3 py-2 text-xs font-mono font-bold text-[#161514] dark:text-stone-100 shadow-none focus:border-[#161514] dark:focus:border-white outline-none"
+                className="w-full h-11 rounded-[14px] bg-[#F7F4EF] dark:bg-[#262421] px-3.5 font-sans text-[15px] font-semibold text-[#1B1917] dark:text-[#FAF7F2] tabular-nums outline-none"
               />
             </div>
           </div>
@@ -856,9 +837,9 @@ export function MealTracker() {
           <Button
             type="submit"
             disabled={updateMealMutation.isPending}
-            className="w-full min-h-[44px] bg-[#161514] hover:bg-[#2A2724] dark:bg-white dark:text-[#161514] dark:hover:bg-stone-200 text-white font-sans font-black text-xs rounded-xl py-2.5 mt-3 border border-[#161514] dark:border-white shadow-xs hover:-translate-y-0.5 active:translate-y-0 cursor-pointer transition-all uppercase tracking-wider"
+            className="w-full h-12 rounded-full bg-[#1B1917] hover:bg-[#2E2B27] dark:bg-[#F7F4EE] dark:text-[#141210] text-white text-[14.5px] font-semibold cursor-pointer active:scale-95 transition-transform"
           >
-            Save Changes
+            Save
           </Button>
         </form>
       </AdaptiveDrawerDialog>

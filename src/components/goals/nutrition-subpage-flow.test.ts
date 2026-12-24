@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { ATOMIC_HABITS_VAULT } from "@/components/goals/HabitChoiceModal";
+import { ATOMIC_HABITS_VAULT } from "@/lib/data/habits-vault";
 import { HABIT_TEMPLATE_PACKS, MEAL_TEMPLATE_PACKS } from "@/lib/templates-data";
 
 describe("Subpages Redesign & Habit Studio Flow Architecture", () => {

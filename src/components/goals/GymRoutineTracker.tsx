@@ -1217,89 +1217,81 @@ export function GymRoutineTracker() {
         isPending={addRoutineMutation.isPending || updateRoutineMutation.isPending}
       />
 
-      {/* Routine Title Modal */}
+      {/* Routine Title Modal (Minimal) */}
       <AdaptiveDrawerDialog
         open={isRoutineTitleOpen}
         onOpenChange={setIsRoutineTitleOpen}
-        title={`Set ${selectedDay} Routine Title`}
+        title={`${selectedDay} split`}
       >
         <form onSubmit={handleSaveRoutineTitle} className="space-y-4 pt-2">
           <div className="space-y-1.5">
-            <label className="text-xs font-sans font-black uppercase tracking-wider text-[#161514] dark:text-[#FAF8F5]">Routine Title</label>
+            <label className="text-[13px] font-semibold text-[#1B1917] dark:text-[#FAF7F2]">Name</label>
             <input
               type="text"
-              placeholder="e.g. Chest & Triceps Focus, Leg Day Blitz"
+              placeholder="e.g. Push day, Legs"
               value={routineTitleInput}
               onChange={(e) => setRoutineTitleInput(e.target.value)}
-              className="w-full bg-[#FAF8F5] dark:bg-[#1C1A18] rounded-xl border border-[#E8E5DF] dark:border-[#2A2724] px-4 py-2.5 text-base font-bold text-[#161514] dark:text-[#FAF8F5] shadow-xs focus:outline-none focus:ring-1 focus:ring-[#161514] dark:focus:ring-white"
+              className="w-full h-12 rounded-[16px] bg-[#F7F4EF] dark:bg-[#262421] px-4 text-[15px] font-medium text-[#1B1917] dark:text-[#FAF7F2] outline-none"
               required
             />
           </div>
           <Button
             type="submit"
             disabled={updateRoutineMutation.isPending || addRoutineMutation.isPending}
-            className="w-full min-h-[48px] bg-[#161514] hover:bg-[#252321] dark:bg-[#FAF8F5] dark:hover:bg-[#E8E5DF] text-[#FAF8F5] dark:text-[#161514] font-sans font-black text-sm rounded-xl py-3 mt-2 border border-[#161514] dark:border-[#FAF8F5] shadow-xs cursor-pointer active:translate-y-0.5 transition-all"
+            className="w-full h-12 rounded-full bg-[#1B1917] hover:bg-[#2E2B27] dark:bg-[#F7F4EE] dark:text-[#141210] text-white text-[14.5px] font-semibold cursor-pointer active:scale-95 transition-transform"
           >
-            Save Routine Title
+            Save
           </Button>
         </form>
       </AdaptiveDrawerDialog>
 
-      {/* Edit Exercise Modal */}
+      {/* Edit Exercise Modal (Minimal: Name + Muscle Group) */}
       <AdaptiveDrawerDialog
         open={editingExercise !== null}
         onOpenChange={(open) => {
           if (!open) setEditingExercise(null);
         }}
-        title="Edit Exercise Details"
+        title="Edit exercise"
       >
         <form onSubmit={handleUpdateExercise} className="space-y-4 pt-1">
           <div className="space-y-1.5">
-            <label className="text-xs font-sans font-black uppercase tracking-wider text-[#161514] dark:text-[#FAF8F5]">
-              Exercise Name
+            <label className="text-[13px] font-semibold text-[#1B1917] dark:text-[#FAF7F2]">
+              Name
             </label>
             <input
               type="text"
               value={editExName}
               onChange={(e) => setEditExName(e.target.value)}
-              className="w-full bg-[#FAF8F5] dark:bg-[#1C1A18] rounded-xl border border-[#E8E5DF] dark:border-[#2A2724] px-4 py-2.5 text-base font-bold text-[#161514] dark:text-[#FAF8F5] shadow-xs focus:outline-none focus:ring-1 focus:ring-[#161514] dark:focus:ring-white"
+              className="w-full h-12 rounded-[16px] bg-[#F7F4EF] dark:bg-[#262421] px-4 text-[15px] font-medium text-[#1B1917] dark:text-[#FAF7F2] outline-none"
               required
             />
           </div>
-          <div className="grid grid-cols-2 gap-3">
-            <div className="space-y-1.5">
-              <label className="text-xs font-sans font-black uppercase tracking-wider text-[#161514] dark:text-[#FAF8F5]">
-                Machine / Equipment
-              </label>
-              <input
-                type="text"
-                value={editExMachine}
-                onChange={(e) => setEditExMachine(e.target.value)}
-                className="w-full bg-[#FAF8F5] dark:bg-[#1C1A18] rounded-xl border border-[#E8E5DF] dark:border-[#2A2724] px-4 py-2.5 text-base font-bold text-[#161514] dark:text-[#FAF8F5] shadow-xs focus:outline-none focus:ring-1 focus:ring-[#161514] dark:focus:ring-white"
-              />
-            </div>
-            <div className="space-y-1.5">
-              <label className="text-xs font-sans font-black uppercase tracking-wider text-[#161514] dark:text-[#FAF8F5]">
-                Target Muscle
-              </label>
-              <select
-                value={editExTarget}
-                onChange={(e) => setEditExTarget(e.target.value)}
-                className="w-full bg-[#FAF8F5] dark:bg-[#1C1A18] rounded-xl border border-[#E8E5DF] dark:border-[#2A2724] px-4 py-2.5 text-base font-bold text-[#161514] dark:text-[#FAF8F5] shadow-xs focus:outline-none focus:ring-1 focus:ring-[#161514] dark:focus:ring-white"
-              >
-                {["Chest", "Back", "Shoulders", "Biceps", "Triceps", "Legs", "Abs/Core", "Cardio"].map((m) => (
-                  <option key={m} value={m}>
-                    {m}
-                  </option>
-                ))}
-              </select>
+          <div className="space-y-2">
+            <label className="text-[13px] font-semibold text-[#1B1917] dark:text-[#FAF7F2]">
+              Muscle group
+            </label>
+            <div className="flex flex-wrap gap-2">
+              {["Chest", "Back", "Shoulders", "Biceps", "Triceps", "Legs", "Abs/Core", "Cardio"].map((m) => (
+                <button
+                  key={m}
+                  type="button"
+                  onClick={() => setEditExTarget(m)}
+                  className={`h-9 px-3.5 rounded-full text-[13px] font-semibold cursor-pointer transition-colors ${
+                    editExTarget === m
+                      ? "bg-[#1B1917] text-white dark:bg-[#F7F4EE] dark:text-[#141210]"
+                      : "bg-[#F2EEE8] text-[#57524C] dark:bg-[#262421] dark:text-[#C4BDB3]"
+                  }`}
+                >
+                  {m}
+                </button>
+              ))}
             </div>
           </div>
           <Button
             type="submit"
-            className="w-full min-h-[48px] bg-[#161514] hover:bg-[#252321] dark:bg-[#FAF8F5] dark:hover:bg-[#E8E5DF] text-[#FAF8F5] dark:text-[#161514] font-sans font-black text-sm rounded-xl py-3 mt-2 border border-[#161514] dark:border-[#FAF8F5] shadow-xs cursor-pointer active:translate-y-0.5 transition-all"
+            className="w-full h-12 rounded-full bg-[#1B1917] hover:bg-[#2E2B27] dark:bg-[#F7F4EE] dark:text-[#141210] text-white text-[14.5px] font-semibold cursor-pointer active:scale-95 transition-transform"
           >
-            Save Changes
+            Save
           </Button>
         </form>
       </AdaptiveDrawerDialog>

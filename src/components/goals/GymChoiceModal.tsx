@@ -518,71 +518,52 @@ export function GymChoiceModal({
           </div>
         )}
 
-        {/* 3. CUSTOM EXERCISE FORM */}
+        {/* 3. CUSTOM EXERCISE FORM (Minimal: Name + Muscle Group) */}
         {view === "custom" && (
-          <form onSubmit={handleCustomSubmit} className="space-y-3.5 pt-1">
-            <div className="space-y-1">
-              <label className="text-[10px] font-sans font-black uppercase tracking-wider text-[#161514] dark:text-[#FAF8F5]">
-                Exercise Name *
+          <form onSubmit={handleCustomSubmit} className="space-y-4 pt-1">
+            <div className="space-y-1.5">
+              <label className="text-[13px] font-semibold text-[#1B1917] dark:text-[#FAF7F2]">
+                Exercise name
               </label>
               <input
                 type="text"
-                placeholder="e.g. Incline Dumbbell Bench Press, Lat Pulldown"
+                placeholder="e.g. Incline dumbbell press"
                 value={customName}
                 onChange={(e) => setCustomName(e.target.value)}
-                className="w-full bg-[#FAF8F5] dark:bg-[#1C1A18] rounded-xl border border-[#E8E5DF] dark:border-[#2A2724] px-3.5 py-2.5 text-xs font-bold text-[#161514] dark:text-[#FAF8F5] shadow-xs focus:border-[#161514] dark:focus:border-white outline-none"
+                className="w-full h-12 rounded-[16px] bg-[#F7F4EF] dark:bg-[#262421] px-4 text-[15px] font-medium text-[#1B1917] dark:text-[#FAF7F2] outline-none"
                 required
                 autoFocus
               />
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div className="space-y-1">
-                <label className="text-[10px] font-sans font-black uppercase tracking-wider text-[#161514] dark:text-[#FAF8F5]">
-                  Machine / Equipment
-                </label>
-                <input
-                  type="text"
-                  placeholder="e.g. Cable Station, Free Weights"
-                  value={customMachine}
-                  onChange={(e) => setCustomMachine(e.target.value)}
-                  className="w-full bg-[#FAF8F5] dark:bg-[#1C1A18] rounded-xl border border-[#E8E5DF] dark:border-[#2A2724] px-3.5 py-2 text-xs font-bold text-[#161514] dark:text-[#FAF8F5] shadow-xs focus:border-[#161514] dark:focus:border-white outline-none"
-                />
-              </div>
-
-              <div className="space-y-1">
-                <label className="text-[10px] font-sans font-black uppercase tracking-wider text-[#161514] dark:text-[#FAF8F5]">
-                  Target Muscle
-                </label>
-                <input
-                  type="text"
-                  placeholder="e.g. Chest, Back, Deltoids"
-                  value={customTargetMuscle}
-                  onChange={(e) => setCustomTargetMuscle(e.target.value)}
-                  className="w-full bg-[#FAF8F5] dark:bg-[#1C1A18] rounded-xl border border-[#E8E5DF] dark:border-[#2A2724] px-3.5 py-2 text-xs font-bold text-[#161514] dark:text-[#FAF8F5] shadow-xs focus:border-[#161514] dark:focus:border-white outline-none"
-                />
-              </div>
-            </div>
-
-            <div className="space-y-1">
-              <label className="text-[10px] font-sans font-black uppercase tracking-wider text-[#161514] dark:text-[#FAF8F5]">
-                Form Cue / Personal Notes
+            <div className="space-y-2">
+              <label className="text-[13px] font-semibold text-[#1B1917] dark:text-[#FAF7F2]">
+                Muscle group
               </label>
-              <input
-                type="text"
-                placeholder="e.g. Keep elbows at 45 degrees, slow 3-second negative"
-                value={customNotes}
-                onChange={(e) => setCustomNotes(e.target.value)}
-                className="w-full bg-[#FAF8F5] dark:bg-[#1C1A18] rounded-xl border border-[#E8E5DF] dark:border-[#2A2724] px-3.5 py-2 text-xs font-bold text-[#161514] dark:text-[#FAF8F5] shadow-xs focus:border-[#161514] dark:focus:border-white outline-none"
-              />
+              <div className="flex flex-wrap gap-2">
+                {["Chest", "Back", "Shoulders", "Arms", "Legs", "Core", "Cardio"].map((m) => (
+                  <button
+                    key={m}
+                    type="button"
+                    onClick={() => setCustomTargetMuscle(m)}
+                    className={`h-9 px-3.5 rounded-full text-[13px] font-semibold cursor-pointer transition-colors ${
+                      customTargetMuscle === m
+                        ? "bg-[#1B1917] text-white dark:bg-[#F7F4EE] dark:text-[#141210]"
+                        : "bg-[#F2EEE8] text-[#57524C] dark:bg-[#262421] dark:text-[#C4BDB3]"
+                    }`}
+                  >
+                    {m}
+                  </button>
+                ))}
+              </div>
             </div>
 
             <button
               type="submit"
               disabled={isPending || !customName.trim()}
-              className="w-full min-h-[46px] bg-[var(--pastel-gold)] hover:bg-[#D8F74E] text-[#161514] font-sans font-black text-xs uppercase tracking-wider rounded-xl py-3 border border-[#161514] shadow-xs cursor-pointer transition-all active:translate-y-0.5 disabled:opacity-50"
+              className="w-full h-12 bg-[#1B1917] text-white dark:bg-[#F7F4EE] dark:text-[#141210] text-[14.5px] font-semibold rounded-full cursor-pointer transition-transform active:scale-95 disabled:opacity-40"
             >
-              Add Custom Exercise to {selectedDay} ➔
+              Add to {selectedDay}
             </button>
           </form>
         )}

@@ -13,7 +13,7 @@ import {
   useStreakFreeze,
   useHabitLogs,
 } from "@/lib/queries/goals";
-import { ATOMIC_HABITS_VAULT } from "@/components/goals/HabitChoiceModal";
+import { ATOMIC_HABITS_VAULT } from "@/lib/data/habits-vault";
 import { HABIT_TEMPLATE_PACKS } from "@/lib/templates-data";
 import { BottomSheet } from "@/components/mobile/BottomSheet";
 import { soundFX } from "@/components/shared/SoundFX";

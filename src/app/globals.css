@@ -379,23 +379,61 @@
   }
 }
 
-/* Keep crisp dark espresso ink ON luminous jewel-pastel cards & sticker badges! */
-.dark [class*="bg-[var(--pastel-"]:not([class*="min-h-"]) [class*="text-[#1B1917]"],
-.dark [class*="bg-[var(--pastel-"]:not([class*="min-h-"])[class*="text-[#1B1917]"],
-.dark [class*="bg-[var(--pastel-"]:not([class*="min-h-"]) [class*="text-[#57524C]"],
-.dark [class*="bg-[var(--pastel-"]:not([class*="min-h-"]) [class*="text-[#6F6A62]"],
-.dark [class*="bg-[#F2A79A]"],
-.dark [class*="bg-[#E6BA62]"],
-.dark [class*="bg-[#67C7E4]"],
-.dark [class*="bg-[#8FD1A2]"] {
+/* Keep crisp dark espresso ink ON luminous jewel-pastel cards & sticker badges!
+   IMPORTANT: Use exact token match (~=) so mobile `bg-white lg:bg-[var(--pastel-*)]`
+   cards NEVER get black text on their dark #1B1A18 mobile surface! */
+.dark [class~="bg-[var(--pastel-gold)]"]:not([class*="min-h-"]) [class*="text-[#1B1917]"],
+.dark [class~="bg-[var(--pastel-sky)]"]:not([class*="min-h-"]) [class*="text-[#1B1917]"],
+.dark [class~="bg-[var(--pastel-coral)]"]:not([class*="min-h-"]) [class*="text-[#1B1917]"],
+.dark [class~="bg-[var(--pastel-mint)]"]:not([class*="min-h-"]) [class*="text-[#1B1917]"],
+.dark [class~="bg-[var(--pastel-lavender)]"]:not([class*="min-h-"]) [class*="text-[#1B1917]"],
+.dark [class~="bg-[var(--pastel-butter)]"]:not([class*="min-h-"]) [class*="text-[#1B1917]"],
+.dark [class~="bg-[var(--pastel-rose)]"]:not([class*="min-h-"]) [class*="text-[#1B1917]"],
+.dark [class~="bg-[var(--pastel-gold)]"]:not([class*="min-h-"])[class*="text-[#1B1917]"],
+.dark [class~="bg-[var(--pastel-sky)]"]:not([class*="min-h-"])[class*="text-[#1B1917]"],
+.dark [class~="bg-[var(--pastel-coral)]"]:not([class*="min-h-"])[class*="text-[#1B1917]"],
+.dark [class~="bg-[var(--pastel-mint)]"]:not([class*="min-h-"])[class*="text-[#1B1917]"],
+.dark [class~="bg-[var(--pastel-lavender)]"]:not([class*="min-h-"])[class*="text-[#1B1917]"],
+.dark [class~="bg-[var(--pastel-gold)]"]:not([class*="min-h-"]) [class*="text-[#57524C]"],
+.dark [class~="bg-[var(--pastel-sky)]"]:not([class*="min-h-"]) [class*="text-[#57524C]"],
+.dark [class~="bg-[var(--pastel-coral)]"]:not([class*="min-h-"]) [class*="text-[#57524C]"],
+.dark [class~="bg-[var(--pastel-mint)]"]:not([class*="min-h-"]) [class*="text-[#57524C]"],
+.dark [class~="bg-[var(--pastel-lavender)]"]:not([class*="min-h-"]) [class*="text-[#57524C]"],
+.dark [class~="bg-[var(--pastel-gold)]"]:not([class*="min-h-"]) [class*="text-[#6F6A62]"],
+.dark [class~="bg-[var(--pastel-sky)]"]:not([class*="min-h-"]) [class*="text-[#6F6A62]"],
+.dark [class~="bg-[var(--pastel-coral)]"]:not([class*="min-h-"]) [class*="text-[#6F6A62]"],
+.dark [class~="bg-[var(--pastel-mint)]"]:not([class*="min-h-"]) [class*="text-[#6F6A62]"],
+.dark [class~="bg-[var(--pastel-lavender)]"]:not([class*="min-h-"]) [class*="text-[#6F6A62]"],
+.dark [class~="bg-[#F2A79A]"],
+.dark [class~="bg-[#E6BA62]"],
+.dark [class~="bg-[#67C7E4]"],
+.dark [class~="bg-[#8FD1A2]"] {
   color: #141210 !important;
 }
-.dark [class*="bg-[var(--pastel-"]:not([class*="min-h-"]) [class*="text-[#1B1917]/70"],
-.dark [class*="bg-[var(--pastel-"]:not([class*="min-h-"]) [class*="text-[#1B1917]/75"],
-.dark [class*="bg-[var(--pastel-"]:not([class*="min-h-"]) [class*="text-[#1B1917]/80"] {
+.dark [class~="bg-[var(--pastel-gold)]"]:not([class*="min-h-"]) [class*="text-[#1B1917]/70"],
+.dark [class~="bg-[var(--pastel-sky)]"]:not([class*="min-h-"]) [class*="text-[#1B1917]/70"],
+.dark [class~="bg-[var(--pastel-coral)]"]:not([class*="min-h-"]) [class*="text-[#1B1917]/70"],
+.dark [class~="bg-[var(--pastel-mint)]"]:not([class*="min-h-"]) [class*="text-[#1B1917]/70"],
+.dark [class~="bg-[var(--pastel-lavender)]"]:not([class*="min-h-"]) [class*="text-[#1B1917]/70"],
+.dark [class~="bg-[var(--pastel-gold)]"]:not([class*="min-h-"]) [class*="text-[#1B1917]/75"],
+.dark [class~="bg-[var(--pastel-sky)]"]:not([class*="min-h-"]) [class*="text-[#1B1917]/75"],
+.dark [class~="bg-[var(--pastel-coral)]"]:not([class*="min-h-"]) [class*="text-[#1B1917]/75"],
+.dark [class~="bg-[var(--pastel-mint)]"]:not([class*="min-h-"]) [class*="text-[#1B1917]/75"],
+.dark [class~="bg-[var(--pastel-lavender)]"]:not([class*="min-h-"]) [class*="text-[#1B1917]/75"],
+.dark [class~="bg-[var(--pastel-gold)]"]:not([class*="min-h-"]) [class*="text-[#1B1917]/80"],
+.dark [class~="bg-[var(--pastel-sky)]"]:not([class*="min-h-"]) [class*="text-[#1B1917]/80"],
+.dark [class~="bg-[var(--pastel-coral)]"]:not([class*="min-h-"]) [class*="text-[#1B1917]/80"],
+.dark [class~="bg-[var(--pastel-mint)]"]:not([class*="min-h-"]) [class*="text-[#1B1917]/80"],
+.dark [class~="bg-[var(--pastel-lavender)]"]:not([class*="min-h-"]) [class*="text-[#1B1917]/80"] {
   color: rgba(20, 18, 16, 0.78) !important;
 }
-.dark [class*="bg-[var(--pastel-"]:not([class*="min-h-"]) svg {
+.dark [class~="bg-[var(--pastel-gold)]"]:not([class*="min-h-"]) svg,
+.dark [class~="bg-[var(--pastel-sky)]"]:not([class*="min-h-"]) svg,
+.dark [class~="bg-[var(--pastel-coral)]"]:not([class*="min-h-"]) svg,
+.dark [class~="bg-[var(--pastel-mint)]"]:not([class*="min-h-"]) svg,
+.dark [class~="bg-[var(--pastel-lavender)]"]:not([class*="min-h-"]) svg,
+.dark [class~="bg-[var(--pastel-butter)]"]:not([class*="min-h-"]) svg,
+.dark [class~="bg-[var(--pastel-rose)]"]:not([class*="min-h-"]) svg {
   color: #141210 !important;
 }
 

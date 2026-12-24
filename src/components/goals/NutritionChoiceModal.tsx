@@ -381,101 +381,72 @@ export function NutritionChoiceModal({
           </div>
         )}
 
-        {/* 3. CUSTOM MEAL / RECIPE BUILDER */}
+        {/* 3. CUSTOM MEAL FORM (Minimal: Name + Type Chips + kcal / Protein) */}
         {view === "custom" && (
-          <form onSubmit={handleCustomSubmit} className="space-y-3.5 pt-1">
-            <div className="space-y-1">
-              <label className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#161514] dark:text-stone-200">
-                Meal Name *
+          <form onSubmit={handleCustomSubmit} className="space-y-4 pt-1">
+            <div className="space-y-1.5">
+              <label className="text-[13px] font-semibold text-[#1B1917] dark:text-[#FAF7F2]">
+                Meal name
               </label>
               <input
                 type="text"
-                placeholder="e.g. Oatmeal with Whey & Almonds, Grilled Paneer Rice"
+                placeholder="e.g. Paneer rice bowl"
                 value={customName}
                 onChange={(e) => setCustomName(e.target.value)}
-                className="w-full bg-[#FAF8F5] dark:bg-[#1C1A18] rounded-xl border border-[#E8E5DF] dark:border-[#2A2724] px-3.5 py-2.5 text-xs font-bold text-[#161514] dark:text-stone-100 shadow-none focus:border-[#161514] dark:focus:border-white outline-none"
+                className="w-full h-12 rounded-[16px] bg-[#F7F4EF] dark:bg-[#262421] px-4 text-[15px] font-medium text-[#1B1917] dark:text-[#FAF7F2] outline-none"
                 required
                 autoFocus
               />
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div className="space-y-1">
-                <label className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#161514] dark:text-stone-200">
-                  Meal Type
-                </label>
-                <NeobrutalistSelect
-                  value={customMealType}
-                  onChange={(val) => setCustomMealType(val as MealTypeOption)}
-                  options={MEAL_TYPES.map((t) => ({
-                    value: t,
-                    label: t,
-                    icon: t === "Breakfast" ? "🍳" : t === "Lunch" ? "🍱" : t === "Dinner" ? "🍲" : t === "Snack" ? "🥪" : "⚡",
-                  }))}
-                />
-              </div>
-
-              <div className="space-y-1">
-                <label className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#161514] dark:text-stone-200">
-                  Time (Optional)
-                </label>
-                <input
-                  type="text"
-                  placeholder="e.g. 01:30 PM"
-                  value={customTime}
-                  onChange={(e) => setCustomTime(e.target.value)}
-                  className="w-full bg-[#FAF8F5] dark:bg-[#1C1A18] rounded-xl border border-[#E8E5DF] dark:border-[#2A2724] px-3.5 py-2 text-xs font-bold text-[#161514] dark:text-stone-100 shadow-none focus:border-[#161514] dark:focus:border-white outline-none"
-                />
+            <div className="space-y-2">
+              <label className="text-[13px] font-semibold text-[#1B1917] dark:text-[#FAF7F2]">
+                Type
+              </label>
+              <div className="flex flex-wrap gap-2">
+                {MEAL_TYPES.map((t) => (
+                  <button
+                    key={t}
+                    type="button"
+                    onClick={() => setCustomMealType(t)}
+                    className={`h-9 px-3.5 rounded-full text-[13px] font-semibold cursor-pointer transition-colors ${
+                      customMealType === t
+                        ? "bg-[#1B1917] text-white dark:bg-[#F7F4EE] dark:text-[#141210]"
+                        : "bg-[#F2EEE8] text-[#57524C] dark:bg-[#262421] dark:text-[#C4BDB3]"
+                    }`}
+                  >
+                    {t}
+                  </button>
+                ))}
               </div>
             </div>
 
-            {/* Macro Inputs Grid */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-              <div className="space-y-1">
-                <label className="text-[9px] font-mono font-bold uppercase text-[#161514] dark:text-stone-200">Calories (kcal)</label>
+            <div className="grid grid-cols-2 gap-3">
+              <div className="space-y-1.5">
+                <label className="text-[13px] font-semibold text-[#1B1917] dark:text-[#FAF7F2]">
+                  Calories (kcal)
+                </label>
                 <input
                   type="number"
                   placeholder="450"
                   inputMode="numeric"
                   value={customCalories}
                   onChange={(e) => setCustomCalories(e.target.value)}
-                  className="w-full bg-[#FAF8F5] dark:bg-[#1C1A18] rounded-xl border border-[#E8E5DF] dark:border-[#2A2724] px-3 py-2 text-xs font-mono font-bold text-[#161514] dark:text-stone-100 shadow-none focus:border-[#161514] dark:focus:border-white outline-none"
+                  className="w-full h-11 rounded-[14px] bg-[#F7F4EF] dark:bg-[#262421] px-3.5 font-sans text-[15px] font-semibold text-[#1B1917] dark:text-[#FAF7F2] tabular-nums outline-none"
                 />
               </div>
 
-              <div className="space-y-1">
-                <label className="text-[9px] font-mono font-bold uppercase text-emerald-700 dark:text-emerald-400">Protein (g)</label>
+              <div className="space-y-1.5">
+                <label className="text-[13px] font-semibold text-[#1B1917] dark:text-[#FAF7F2]">
+                  Protein (g)
+                </label>
                 <input
                   type="number"
-                  placeholder="35"
+                  placeholder="30"
                   inputMode="numeric"
                   value={customProtein}
                   onChange={(e) => setCustomProtein(e.target.value)}
-                  className="w-full bg-[#FAF8F5] dark:bg-[#1C1A18] rounded-xl border border-[#E8E5DF] dark:border-[#2A2724] px-3 py-2 text-xs font-mono font-bold text-[#161514] dark:text-stone-100 shadow-none focus:border-[#161514] dark:focus:border-white outline-none"
-                />
-              </div>
-
-              <div className="space-y-1">
-                <label className="text-[9px] font-mono font-bold uppercase text-amber-700 dark:text-amber-400">Carbs (g)</label>
-                <input
-                  type="number"
-                  placeholder="50"
-                  inputMode="numeric"
-                  value={customCarbs}
-                  onChange={(e) => setCustomCarbs(e.target.value)}
-                  className="w-full bg-[#FAF8F5] dark:bg-[#1C1A18] rounded-xl border border-[#E8E5DF] dark:border-[#2A2724] px-3 py-2 text-xs font-mono font-bold text-[#161514] dark:text-stone-100 shadow-none focus:border-[#161514] dark:focus:border-white outline-none"
-                />
-              </div>
-
-              <div className="space-y-1">
-                <label className="text-[9px] font-mono font-bold uppercase text-sky-700 dark:text-sky-400">Fat (g)</label>
-                <input
-                  type="number"
-                  placeholder="12"
-                  inputMode="numeric"
-                  value={customFat}
-                  onChange={(e) => setCustomFat(e.target.value)}
-                  className="w-full bg-[#FAF8F5] dark:bg-[#1C1A18] rounded-xl border border-[#E8E5DF] dark:border-[#2A2724] px-3 py-2 text-xs font-mono font-bold text-[#161514] dark:text-stone-100 shadow-none focus:border-[#161514] dark:focus:border-white outline-none"
+                  className="w-full h-11 rounded-[14px] bg-[#F7F4EF] dark:bg-[#262421] px-3.5 font-sans text-[15px] font-semibold text-[#1B1917] dark:text-[#FAF7F2] tabular-nums outline-none"
                 />
               </div>
             </div>
@@ -483,9 +454,9 @@ export function NutritionChoiceModal({
             <button
               type="submit"
               disabled={isPending || !customName.trim()}
-              className="w-full min-h-[44px] bg-[#161514] hover:bg-[#2A2724] dark:bg-white dark:text-[#161514] dark:hover:bg-stone-200 text-white font-sans font-black text-xs uppercase tracking-wider rounded-xl py-2.5 border border-[#161514] dark:border-white shadow-xs cursor-pointer transition-all active:translate-y-0 disabled:opacity-50"
+              className="w-full h-12 bg-[#1B1917] text-white dark:bg-[#F7F4EE] dark:text-[#141210] text-[14.5px] font-semibold rounded-full cursor-pointer transition-transform active:scale-95 disabled:opacity-40"
             >
-              Log Custom Meal &amp; Save Macros ➔
+              Log meal
             </button>
           </form>
         )}

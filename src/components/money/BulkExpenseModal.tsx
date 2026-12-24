@@ -30,6 +30,7 @@ import {
   ParsedExpenseItem,
 } from "@/lib/utils/ocr-expense-parser";
 import { useBulkAddTransactions } from "@/lib/queries/money";
+import { categorizeTransaction } from "@/lib/finance/categorize-transaction";
 import { type Category } from "@/types";
 import { CategoryIcon } from "@/components/money/MoneyQuickActionsAndCards";
 import {
@@ -515,7 +516,18 @@ export function BulkExpenseModal({
   // --- Turbo Grid Handlers ---
   const handleTurboRowChange = (id: string, field: keyof TurboGridRow, value: string) => {
     setTurboRows((prev) =>
-      prev.map((row) => (row.id === id ? { ...row, [field]: value } : row))
+      prev.map((row) => {
+        if (row.id !== id) return row;
+        const nextRow = { ...row, [field]: value };
+        // Auto-categorize via unified pipeline when user edits note
+        if (field === "note" && value.trim().length >= 2) {
+          const match = categorizeTransaction(value, expenseCategories, "expense");
+          if (match) {
+            nextRow.categoryId = match.categoryId;
+          }
+        }
+        return nextRow;
+      })
     );
   };
 
@@ -736,33 +748,33 @@ export function BulkExpenseModal({
         {!isReviewMode ? (
           <>
             {/* Minimal Segmented Control */}
-            <div className="grid grid-cols-2 p-1 bg-[#F1EFEA] dark:bg-[#1C1A18] rounded-xl border border-[#E8E5DF] dark:border-[#2A2724] shadow-xs gap-1">
+            <div className="grid grid-cols-2 p-1 bg-[#F7F4EF] dark:bg-[#262421] rounded-full gap-1">
               <button
                 type="button"
                 onClick={() => setActiveTab("ocr")}
                 className={cn(
-                  "py-2 px-3 rounded-lg text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer",
+                  "h-10 px-3 rounded-full text-[13px] font-semibold transition-all flex items-center justify-center gap-1.5 cursor-pointer",
                   activeTab === "ocr"
-                    ? "bg-[#161514] dark:bg-[#FAF8F5] text-white dark:text-[#161514] shadow-xs"
-                    : "text-[#161514]/70 dark:text-[#FAF8F5]/70 hover:bg-white dark:hover:bg-[#252321]"
+                    ? "bg-[#1B1917] dark:bg-[#F7F4EE] text-white dark:text-[#141210]"
+                    : "text-[#57524C] dark:text-[#C4BDB3] hover:text-[#1B1917]"
                 )}
               >
-                <Camera className="h-3.5 w-3.5 stroke-[2.5]" />
-                <span>Scan Receipt</span>
+                <Camera className="h-3.5 w-3.5 stroke-[2.3]" />
+                <span>Scan</span>
               </button>
 
               <button
                 type="button"
                 onClick={() => setActiveTab("grid")}
                 className={cn(
-                  "py-2 px-3 rounded-lg text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer",
+                  "h-10 px-3 rounded-full text-[13px] font-semibold transition-all flex items-center justify-center gap-1.5 cursor-pointer",
                   activeTab === "grid"
-                    ? "bg-[#161514] dark:bg-[#FAF8F5] text-white dark:text-[#161514] shadow-xs"
-                    : "text-[#161514]/70 dark:text-[#FAF8F5]/70 hover:bg-white dark:hover:bg-[#252321]"
+                    ? "bg-[#1B1917] dark:bg-[#F7F4EE] text-white dark:text-[#141210]"
+                    : "text-[#57524C] dark:text-[#C4BDB3] hover:text-[#1B1917]"
                 )}
               >
-                <Zap className="h-3.5 w-3.5 stroke-[2.5]" />
-                <span>Quick Batch</span>
+                <Zap className="h-3.5 w-3.5 stroke-[2.3]" />
+                <span>Batch</span>
               </button>
             </div>
 
@@ -1038,10 +1050,10 @@ export function BulkExpenseModal({
                 <button
                   type="button"
                   onClick={handleConvertTurboToReview}
-                  className="w-full py-2.5 bg-[#03D26F] hover:bg-[#02b35d] text-[#161514] font-black text-xs rounded-xl border border-[#03D26F] shadow-xs cursor-pointer flex items-center justify-center gap-1.5 transition-all active:translate-y-0.5"
+                  className="w-full h-12 bg-[#1B1917] dark:bg-[#F7F4EE] text-white dark:text-[#141210] text-[14px] font-semibold rounded-full cursor-pointer flex items-center justify-center gap-1.5 transition-transform active:scale-95"
                 >
-                  <span>Review Items</span>
-                  <ArrowRight className="h-3.5 w-3.5 stroke-[2.5]" />
+                  <span>Review items</span>
+                  <ArrowRight className="h-4 w-4 stroke-[2.3]" />
                 </button>
               </div>
             )}
