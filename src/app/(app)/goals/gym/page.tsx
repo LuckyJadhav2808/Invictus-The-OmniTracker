@@ -8,7 +8,8 @@ import { GymRoutineTracker, DEFAULT_GYM_SPLIT_TITLES } from "@/components/goals/
 import { resolveExerciseAnatomy } from "@/components/goals/anatomy/muscle-mapping";
 import { useLiveActivityStore } from "@/store/live-activity-store";
 import { useWorkouts, useAddWorkout } from "@/lib/queries/goals";
-import { useGymRoutines } from "@/lib/queries/gym";
+import { useGymRoutines, useAddGymRoutine, useUpdateGymRoutine } from "@/lib/queries/gym";
+import { GYM_TEMPLATE_PACKS } from "@/lib/templates-data";
 import { BottomSheet } from "@/components/mobile/BottomSheet";
 import { ProgressJar } from "@/components/design";
 import { soundFX } from "@/components/shared/SoundFX";
@@ -30,6 +31,8 @@ export default function GymPage() {
 
   const { data: workouts = [] } = useWorkouts(todayStr);
   const { data: routines = [] } = useGymRoutines();
+  const addRoutineMutation = useAddGymRoutine();
+  const updateRoutineMutation = useUpdateGymRoutine();
   const addWorkoutMutation = useAddWorkout();
 
   const todayRoutine = useMemo(
@@ -107,10 +110,36 @@ export default function GymPage() {
     }
   };
 
-  const handleApplySplit = (splitLabel: string) => {
+  const handleApplySplit = (splitIdx: number) => {
+    const pack = GYM_TEMPLATE_PACKS[splitIdx];
+    if (!pack) return;
     soundFX.playPop();
+    const newExercises = pack.items.map((item, idx) => ({
+      id: `ex_${Date.now()}_${idx}`,
+      name: item.title,
+      machineName: "Free Weight / Cable",
+      targetMuscle: "Chest",
+      sets: [
+        { id: `set_${Date.now()}_${idx}_1`, setNumber: 1, reps: 10, weight: 20, completed: false },
+        { id: `set_${Date.now()}_${idx}_2`, setNumber: 2, reps: 10, weight: 20, completed: false },
+        { id: `set_${Date.now()}_${idx}_3`, setNumber: 3, reps: 10, weight: 20, completed: false },
+      ],
+    }));
+    if (todayRoutine) {
+      updateRoutineMutation.mutate({
+        id: todayRoutine.id,
+        routineTitle: pack.name,
+        exercises: newExercises,
+      });
+    } else {
+      addRoutineMutation.mutate({
+        dayOfWeek: dayName,
+        routineTitle: pack.name,
+        exercises: newExercises,
+      });
+    }
     setShowTracker(true);
-    strobiToast.habits(`Opened ${splitLabel} tracker`);
+    strobiToast.habits(`Loaded ${pack.name} (${pack.items.length} moves)`);
   };
 
   return (
@@ -178,7 +207,7 @@ export default function GymPage() {
               }}
               className="text-[13.5px] font-medium text-[#1B1917]/75 hover:text-[#1B1917] cursor-pointer"
             >
-              {dayName} · {splitName} · {restSeconds}s rest
+              {dayName} · {splitName}
             </button>
           </div>
 
@@ -395,41 +424,40 @@ export default function GymPage() {
               </button>
             </section>
 
-            {/* Quick Split Presets */}
-            <section className="flex flex-col gap-3.5">
-              <div className="flex items-center justify-between">
-                <h3 className="text-[17px] font-semibold text-ink">
-                  Each movement
-                </h3>
-                <span className="text-[13px] text-[#1B1917]/75">
-                  tap to log set
-                </span>
-              </div>
+            {/* Quick Split Presets (only when today has no exercises yet) */}
+            {todayExercises.length === 0 && (
+              <section className="flex flex-col gap-3.5">
+                <div className="flex items-center justify-between">
+                  <h3 className="text-[17px] font-semibold text-ink">
+                    Quick splits
+                  </h3>
+                  <span className="text-[13px] text-[#1B1917]/75">
+                    1-tap load
+                  </span>
+                </div>
 
-              <div className="grid grid-cols-3 gap-2.5 sm:gap-3">
-                {["Push Day", "Pull Day", "Legs Day"].map((split) => (
-                  <button
-                    key={split}
-                    type="button"
-                    onClick={() => handleApplySplit(split)}
-                    className="h-11 rounded-full bg-surface text-ink text-[13px] font-semibold hover:bg-white/90 active:scale-95 transition-all cursor-pointer"
-                  >
-                    <span className="sm:hidden">{split.replace(" Day", "")}</span>
-                    <span className="hidden sm:inline">{split}</span>
-                  </button>
-                ))}
-              </div>
-            </section>
+                <div className="grid grid-cols-3 gap-2.5 sm:gap-3">
+                  {["Push Day", "Pull Day", "Legs Day"].map((split, idx) => (
+                    <button
+                      key={split}
+                      type="button"
+                      onClick={() => handleApplySplit(idx)}
+                      className="h-11 rounded-full bg-surface text-ink text-[13px] font-semibold hover:bg-white/90 active:scale-95 transition-all cursor-pointer"
+                    >
+                      <span className="sm:hidden">{split.replace(" Day", "")}</span>
+                      <span className="hidden sm:inline">{split}</span>
+                    </button>
+                  ))}
+                </div>
+              </section>
+            )}
 
-            {/* Full Interactive Workout Routine Tracker (Expanded on demand or when exercises exist) */}
+            {/* Direct Flat Routine Tracker (No triple nested card wrapper) */}
             {(showTracker || todayExercises.length > 0 || workouts.length > 0) && (
-              <div className="rounded-[24px] bg-[#FAF7F2] p-4 sm:p-5">
-                <GymRoutineTracker
-                  openChoiceSignal={openChoiceSignal}
-                  hideAnatomyByDefault
-                  defaultRestSeconds={restSeconds}
-                />
-              </div>
+              <GymRoutineTracker
+                openChoiceSignal={openChoiceSignal}
+                defaultRestSeconds={restSeconds}
+              />
             )}
           </div>
         )}

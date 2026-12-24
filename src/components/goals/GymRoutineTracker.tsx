@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useMemo, useEffect } from "react";
-import { Dumbbell, Plus, Trash2, Edit3, CheckCircle2, Circle, Flame, Sparkles, Layers, Eye, ChevronDown, ChevronUp, Timer, Play, Pause, X } from "lucide-react";
+import { Dumbbell, Plus, Trash2, Edit3, CheckCircle2, Circle, Flame, Layers, Eye, ChevronDown, ChevronUp, Timer, Play, Pause, X } from "lucide-react";
 import { AdaptiveDrawerDialog } from "@/components/shared/AdaptiveDrawerDialog";
 import { soundFX } from "@/components/shared/SoundFX";
 import { TemplatePack } from "@/components/shared/TemplateSelectionModal";
@@ -30,7 +30,6 @@ import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 import { useLiveActivityStore } from "@/store/live-activity-store";
 import { useGymRoutines, useAddGymRoutine, useUpdateGymRoutine } from "@/lib/queries/gym";
-import { getFriendlyWeekLabel } from "@/lib/utils/gym-rollover";
 import { useWakeLock } from "@/lib/hooks/useWakeLock";
 
 const DAYS_OF_WEEK = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"] as const;
@@ -47,13 +46,11 @@ export const DEFAULT_GYM_SPLIT_TITLES: Record<string, string> = {
 
 export interface GymRoutineTrackerProps {
   openChoiceSignal?: number;
-  hideAnatomyByDefault?: boolean;
   defaultRestSeconds?: number;
 }
 
 export function GymRoutineTracker({
   openChoiceSignal = 0,
-  hideAnatomyByDefault = false,
   defaultRestSeconds = 60,
 }: GymRoutineTrackerProps = {}) {
   // Determine current day of week (e.g. "Monday")
@@ -111,7 +108,6 @@ export function GymRoutineTracker({
   const [selectedGuideExercise, setSelectedGuideExercise] = useState<any | null>(null);
   const [collapsedExercises, setCollapsedExercises] = useState<Record<string, boolean>>({});
   const [isSplitAnatomyOpen, setIsSplitAnatomyOpen] = useState(false);
-  const [isAnatomyExpanded, setIsAnatomyExpanded] = useState(!hideAnatomyByDefault);
 
   useEffect(() => {
     if (openChoiceSignal > 0) {
@@ -571,53 +567,9 @@ export function GymRoutineTracker({
   };
 
   return (
-    <div className="bg-surface dark:bg-[#161514] rounded-2xl sm:rounded-3xl p-4 sm:p-6 border border-[#E8E5DF] dark:border-[#2A2724] shadow-xs space-y-5">
-      {/* Tracker Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-[#E8E5DF] dark:border-[#2A2724]">
-        <div className="flex items-center gap-3">
-          <div className="size-10 rounded-xl bg-[#03D26F]/10 border border-[#03D26F]/20 text-[#047857] dark:text-[#03D26F] flex items-center justify-center shrink-0">
-            <Dumbbell className="size-5 stroke-[2]" />
-          </div>
-          <div>
-            <h3 className="text-base sm:text-lg font-sans font-bold text-ink dark:text-white tracking-tight">
-              Gym Routine & Splits
-            </h3>
-            <p className="text-xs text-[#6E6B65] dark:text-[#9E9A90] font-normal mt-0.5 flex items-center gap-2 flex-wrap">
-              <span>
-                Logged sets: <strong className="text-ink dark:text-white font-semibold font-mono">{totalCompletedSets} / {totalSets} sets</strong>
-              </span>
-              <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-[#03D26F]/10 text-[#047857] dark:text-[#03D26F] text-[10px] font-mono border border-[#03D26F]/20">
-                <span className="size-1.5 rounded-full bg-[#03D26F] animate-pulse" />
-                {getFriendlyWeekLabel()}
-              </span>
-            </p>
-          </div>
-        </div>
-
-        <div className="flex items-center gap-2">
-          {totalSets > 0 && (
-            <button
-              onClick={handleResetWeeklyTicks}
-              className="text-xs font-medium text-ink dark:text-white bg-[#F1EFEA] hover:bg-[#E8E5DF] dark:bg-[#23201D] dark:hover:bg-[#2A2724] px-3 py-1.5 rounded-xl cursor-pointer transition-all border border-[#E8E5DF] dark:border-[#2A2724] shadow-xs active:scale-95"
-              title="Uncheck all sets to re-log without losing weights/reps"
-            >
-              Reset Sets
-            </button>
-          )}
-          <button
-            onClick={() => {
-              setRoutineTitleInput(currentRoutine?.routineTitle || defaultRoutineTitles[selectedDay]);
-              setIsRoutineTitleOpen(true);
-            }}
-            className="text-xs font-medium text-ink dark:text-white bg-surface hover:bg-[#F1EFEA] dark:bg-[#1C1A18] px-3.5 py-1.5 rounded-xl cursor-pointer transition-all border border-[#E8E5DF] dark:border-[#2A2724] shadow-xs hover:border-[#161514]/30 flex items-center gap-1.5 active:scale-95"
-          >
-            <Edit3 className="size-3.5 stroke-[2]" /> Split Title
-          </button>
-        </div>
-      </div>
-
-      {/* Day Split Selector Bar (Monday - Sunday) */}
-      <div className="flex items-center gap-1.5 overflow-x-auto pb-1.5 no-scrollbar">
+    <div className="space-y-4">
+      {/* Compact Day Split Selector Bar (Monday - Sunday) */}
+      <div className="flex items-center gap-1.5 overflow-x-auto pb-1 no-scrollbar">
         {DAYS_OF_WEEK.map((day) => {
           const isSelected = selectedDay === day;
           const isToday = currentDayName === day;
@@ -629,220 +581,47 @@ export function GymRoutineTracker({
               key={day}
               onClick={() => setSelectedDay(day)}
               className={cn(
-                "px-3.5 py-2 rounded-xl text-xs font-medium transition-all cursor-pointer flex items-center gap-1.5 shrink-0 border select-none active:scale-95",
+                "px-3.5 py-2 rounded-full text-xs font-semibold transition-all cursor-pointer flex items-center gap-1.5 shrink-0 select-none active:scale-95",
                 isSelected
-                  ? "border-[#161514] dark:border-white bg-[#161514] text-white dark:bg-white dark:text-[#161514] shadow-xs"
-                  : "border-[#E8E5DF] dark:border-[#2A2724] bg-surface dark:bg-[#1C1A18] text-[#6E6B65] dark:text-[#9E9A90] hover:text-[#161514] hover:bg-[#F1EFEA] dark:hover:bg-white/5"
+                  ? "bg-[#1B1917] text-[#FAF7F2] dark:bg-[#F7F4EE] dark:text-[#141210]"
+                  : "bg-surface/85 text-[#57524C] dark:text-[#C4BDB3] hover:text-ink"
               )}
             >
               <span>{day.slice(0, 3)}</span>
               {isToday && (
-                <span className="size-1.5 rounded-full bg-rose-500 animate-pulse" title="Today" />
+                <span className="size-1.5 rounded-full bg-rose-500" title="Today" />
               )}
               {hasExercises && !isToday && (
-                <span className="size-1.5 rounded-full bg-[#03D26F]" />
+                <span className="size-1.5 rounded-full bg-[#4E9F69]" />
               )}
             </button>
           );
         })}
       </div>
 
-      {/* Rest Duration Presets Bar */}
-      <div className="bg-[#FAF8F5] dark:bg-[#1C1A18] border border-[#E8E5DF] dark:border-[#2A2724] rounded-2xl p-3 shadow-none flex items-center justify-between gap-2 flex-wrap">
-        <div className="flex items-center gap-2">
-          <Timer className="size-4 text-ink dark:text-white stroke-[2]" />
-          <span className="text-xs font-medium text-ink dark:text-white">
-            Auto Rest Duration:
+      {/* Compact Exercises Toolbar (Single line, zero nested banners) */}
+      <div className="flex items-center justify-between gap-2">
+        <div className="flex items-center gap-2 min-w-0">
+          <h3 className="text-[16px] font-semibold text-ink truncate">
+            {selectedDay} · {currentRoutine?.routineTitle || defaultRoutineTitles[selectedDay]}
+          </h3>
+          <span className="bg-surface/90 text-ink text-[11px] font-mono font-medium px-2 py-0.5 rounded-full shrink-0 tabular-nums">
+            {currentExercises.length}
           </span>
         </div>
-        <div className="flex items-center gap-1.5 flex-wrap">
-          {[30, 45, 60, 90, 120].map((sec) => (
-            <button
-              key={sec}
-              type="button"
-              onClick={() => {
-                setDefaultRestDuration(sec);
-                soundFX.playPop();
-                toast.success(`Default rest timer set to ${sec}s`);
-              }}
-              className={cn(
-                "text-xs font-mono font-medium px-2.5 py-1 rounded-lg border transition-all cursor-pointer active:scale-95",
-                restDuration === sec
-                  ? "border-[#161514] dark:border-white bg-[#161514] text-white dark:bg-white dark:text-[#161514] shadow-xs"
-                  : "border-[#E8E5DF] dark:border-[#2A2724] bg-surface dark:bg-[#23201D] text-[#6E6B65] dark:text-[#9E9A90] hover:text-[#161514]"
-              )}
-            >
-              {sec}s
-            </button>
-          ))}
-        </div>
-      </div>
 
-      {/* Stage 1 Sub-Banner: Routine Split Title & Telemetry Progress */}
-      <div className="bg-[#FAF8F5] dark:bg-[#1C1A18] border border-[#E8E5DF] dark:border-[#2A2724] rounded-2xl p-4 shadow-none space-y-3">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div className="min-w-0 flex-1">
-            <span className="text-[10px] font-mono text-[#6E6B65] dark:text-[#9E9A90] block">
-              {selectedDay} Workout Split
-            </span>
-            <h4 className="text-base sm:text-lg font-heading font-bold text-ink dark:text-white mt-0.5 leading-snug break-words">
-              {currentRoutine?.routineTitle || defaultRoutineTitles[selectedDay]}
-            </h4>
-          </div>
-
-          {/* Quick Telemetry Chips */}
-          <div className="flex items-center gap-2 flex-wrap">
-            <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-surface dark:bg-[#23201D] border border-[#E8E5DF] dark:border-[#2A2724] shadow-xs text-xs font-mono font-medium text-ink dark:text-white">
-              <Flame className="size-3.5 fill-rose-500 text-rose-600" />
-              <span>{splitAnatomy.primary.length + splitAnatomy.secondary.length} Focus Areas</span>
-            </div>
-            {isTimerRunning && (
-              <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-[#161514] text-white border border-white/10 shadow-xs text-xs font-mono font-medium animate-pulse">
-                <Timer className="size-3.5 text-white/80" />
-                <span>REST: {gymRest.secondsLeft}s</span>
-              </div>
-            )}
-          </div>
-        </div>
-
-        {/* Sets Progress Bar */}
-        <div className="space-y-1.5 pt-1">
-          <div className="flex items-center justify-between text-xs font-mono text-[#6E6B65] dark:text-[#9E9A90]">
-            <span>Workout Completion</span>
-            <span className="text-ink dark:text-white font-medium">
-              {totalSets > 0 ? Math.round((totalCompletedSets / totalSets) * 100) : 0}% Complete ({totalCompletedSets}/{totalSets} sets)
-            </span>
-          </div>
-          <div className="h-2 w-full bg-[#E8E5DF] dark:bg-[#2A2724] rounded-full overflow-hidden p-0.5">
-            <div
-              className="h-full bg-[#03D26F] rounded-full transition-all duration-300"
-              style={{ width: `${totalSets > 0 ? (totalCompletedSets / totalSets) * 100 : 0}%` }}
-            />
-          </div>
-        </div>
-      </div>
-
-      {/* ─── STAGE 2: TARGET MUSCLE BODY SVG STAGE (EMBEDDED IN PAGE) ─── */}
-      <div className="bg-surface dark:bg-[#161514] border border-[#E8E5DF] dark:border-[#2A2724] rounded-2xl p-4 sm:p-5 shadow-xs space-y-3.5">
-        <div className="flex items-center justify-between gap-3 pb-2 border-b border-[#E8E5DF] dark:border-[#2A2724] flex-wrap">
-          <div className="flex items-center gap-2.5">
-            <div className="size-9 rounded-xl bg-[#03D26F]/10 border border-[#03D26F]/20 text-[#047857] dark:text-[#03D26F] flex items-center justify-center text-sm font-semibold shrink-0">
-              🧬
-            </div>
-            <div>
-              <h4 className="font-sans font-bold text-sm text-ink dark:text-white leading-tight flex items-center gap-2">
-                <span>Target Muscle Anatomy & Activation</span>
-                <span className="text-[10px] font-mono font-semibold bg-[#03D26F]/15 text-[#047857] dark:text-[#03D26F] px-2 py-0.5 rounded-full border border-[#03D26F]/30">
-                  Real-time
-                </span>
-              </h4>
-              <p className="text-xs text-[#6E6B65] dark:text-[#9E9A90]">
-                {splitAnatomy.primary.length + splitAnatomy.secondary.length > 0
-                  ? `${splitAnatomy.primary.length + splitAnatomy.secondary.length} muscle groups illuminated in today's split`
-                  : "No movements logged yet for today. Add exercises below to illuminate your anatomical heatmap!"}
-              </p>
-            </div>
-          </div>
-
-          <button
-            type="button"
-            onClick={() => setIsAnatomyExpanded(!isAnatomyExpanded)}
-            className="text-xs font-medium px-3 py-1.5 rounded-xl border border-[#E8E5DF] dark:border-[#2A2724] bg-[#FAF8F5] dark:bg-[#1C1A18] hover:bg-[#F1EFEA] text-ink dark:text-white shadow-xs cursor-pointer transition-all flex items-center gap-1.5 active:scale-95"
-          >
-            {isAnatomyExpanded ? (
-              <>
-                <ChevronUp className="size-3.5 stroke-[2]" />
-                <span>Hide Anatomy</span>
-              </>
-            ) : (
-              <>
-                <ChevronDown className="size-3.5 stroke-[2]" />
-                <span>Inspect Anatomy ({splitAnatomy.primary.length + splitAnatomy.secondary.length})</span>
-              </>
-            )}
-          </button>
-        </div>
-
-        {/* Embedded Body Model */}
-        {isAnatomyExpanded && (
-          <div className="space-y-3 pt-1 animate-in fade-in duration-200">
-            <div className="flex justify-center py-2 bg-[#FAF8F5] dark:bg-[#1C1A18] rounded-xl border border-[#E8E5DF] dark:border-[#2A2724]">
-              <HumanMuscleAnatomy
-                highlightedMuscles={splitAnatomy}
-                size="md"
-                interactive={true}
-                showViewToggle={true}
-                showLegend={true}
-              />
-            </div>
-
-            {/* Focus Area Badges Strip */}
-            <div className="bg-[#FAF8F5] dark:bg-[#1C1A18] p-3 rounded-xl border border-[#E8E5DF] dark:border-[#2A2724] space-y-2">
-              <div className="flex items-center justify-between text-xs font-medium text-ink dark:text-white">
-                <span>Active Split Focus Areas:</span>
-                <span className="text-[#047857] dark:text-[#03D26F] font-mono text-[11px]">
-                  {splitAnatomy.primary.length} Primary &bull; {splitAnatomy.secondary.length} Secondary
-                </span>
-              </div>
-              <div className="flex flex-wrap gap-1.5">
-                {splitAnatomy.primary.map((m) => (
-                  <span
-                    key={m}
-                    className="px-2.5 py-1 rounded-lg bg-rose-50 dark:bg-rose-950/40 text-rose-800 dark:text-rose-300 border border-rose-200 dark:border-rose-800/40 text-xs font-medium flex items-center gap-1.5"
-                  >
-                    <Flame className="size-3 fill-rose-500 text-rose-600" />
-                    <span>{m}</span>
-                  </span>
-                ))}
-                {splitAnatomy.secondary.map((m) => (
-                  <span
-                    key={m}
-                    className="px-2.5 py-1 rounded-lg bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800/40 text-xs font-medium flex items-center gap-1.5"
-                  >
-                    <Sparkles className="size-3 text-amber-600" />
-                    <span>{m}</span>
-                  </span>
-                ))}
-                {splitAnatomy.primary.length === 0 && splitAnatomy.secondary.length === 0 && (
-                  <span className="text-xs text-[#6E6B65] dark:text-[#9E9A90] italic">
-                    Add a movement below to highlight targeted muscles.
-                  </span>
-                )}
-              </div>
-            </div>
-          </div>
-        )}
-      </div>
-
-      {/* ─── STAGE 3: IN BETWEEN: IMMERSIVE MOVEMENT CHOICE & ACTION BAR ─── */}
-      <div className="bg-[#FAF8F5] dark:bg-[#1C1A18] rounded-2xl p-3.5 sm:p-4 border border-[#E8E5DF] dark:border-[#2A2724] shadow-none flex flex-col sm:flex-row sm:items-center justify-between gap-3 w-full min-w-0">
-        <div className="min-w-0 flex-1">
-          <div className="flex items-center gap-2">
-            <span className="text-sm font-sans font-bold text-ink dark:text-white">
-              {selectedDay} Movements
-            </span>
-            <span className="bg-[#161514] dark:bg-white text-white dark:text-[#161514] text-[10px] font-mono font-medium px-2 py-0.5 rounded-full">
-              {currentExercises.length} {currentExercises.length === 1 ? "Exercise" : "Exercises"}
-            </span>
-          </div>
-          <p className="text-xs text-[#6E6B65] dark:text-[#9E9A90] mt-0.5">
-            Log sets, weights, and reps below. Tap '+ Add Movement' to choose from 4,300+ exercises or pick a proven split.
-          </p>
-        </div>
-
-        {/* Action Buttons with flex-wrap ensuring ZERO OVERFLOW */}
-        <div className="flex flex-wrap items-center justify-end gap-2 shrink min-w-0 w-full sm:w-auto">
+        <div className="flex items-center gap-1.5 shrink-0">
           {currentExercises.length > 1 && (
             <button
               type="button"
               onClick={toggleAllCollapse}
-              className="bg-surface dark:bg-[#23201D] hover:bg-[#F1EFEA] text-ink dark:text-white font-medium rounded-xl py-2 px-3 text-xs border border-[#E8E5DF] dark:border-[#2A2724] shadow-xs cursor-pointer transition-all flex items-center gap-1 active:scale-95 whitespace-nowrap"
+              className="bg-surface/90 hover:bg-surface text-ink font-medium rounded-full py-1.5 px-3 text-xs cursor-pointer transition-all flex items-center gap-1 active:scale-95 whitespace-nowrap"
               title={isAllCollapsed ? "Expand all exercises" : "Collapse all exercises"}
             >
               {isAllCollapsed ? (
                 <>
                   <ChevronDown className="size-3.5 stroke-[2]" />
-                  <span>Expand All</span>
+                  <span>Expand</span>
                 </>
               ) : (
                 <>
@@ -852,34 +631,42 @@ export function GymRoutineTracker({
               )}
             </button>
           )}
-
+          {totalSets > 0 && (
+            <button
+              type="button"
+              onClick={handleResetWeeklyTicks}
+              className="bg-surface/90 hover:bg-surface text-ink font-medium rounded-full py-1.5 px-3 text-xs cursor-pointer transition-all active:scale-95 whitespace-nowrap"
+              title="Uncheck all sets without losing weights or reps"
+            >
+              Reset
+            </button>
+          )}
           <button
+            type="button"
             onClick={() => {
-              setIsChoiceOpen(true);
-              soundFX.playPop();
+              setRoutineTitleInput(currentRoutine?.routineTitle || defaultRoutineTitles[selectedDay]);
+              setIsRoutineTitleOpen(true);
             }}
-            className="bg-[#161514] hover:bg-[#2A2724] dark:bg-white dark:hover:bg-white/90 text-white dark:text-[#161514] font-medium rounded-xl py-2 px-4 text-xs shadow-xs cursor-pointer flex items-center gap-1.5 transition-all whitespace-nowrap active:scale-95"
+            className="bg-surface/90 hover:bg-surface text-ink p-1.5 rounded-full cursor-pointer transition-all active:scale-95"
+            title="Rename split"
+            aria-label="Rename split"
           >
-            <Plus className="size-3.5 stroke-[2.5]" />
-            <span>Add Movement</span>
+            <Edit3 className="size-3.5 stroke-[2]" />
           </button>
         </div>
       </div>
 
       {/* Exercise & Machine Cards List */}
       {isLoading ? (
-        <div className="h-24 animate-pulse bg-[#FAF8F5] dark:bg-[#1C1A18] rounded-2xl border border-[#E8E5DF] dark:border-[#2A2724]" />
+        <div className="h-24 animate-pulse bg-surface/60 rounded-[24px]" />
       ) : currentExercises.length === 0 ? (
-        <div className="bg-[#FAF8F5] dark:bg-[#1C1A18] rounded-2xl p-6 border border-[#E8E5DF] dark:border-[#2A2724] text-center space-y-4">
-          <div className="size-12 rounded-2xl bg-[#03D26F]/10 border border-[#03D26F]/20 text-[#047857] dark:text-[#03D26F] flex items-center justify-center mx-auto">
-            <Dumbbell className="size-6 stroke-[1.8]" />
-          </div>
+        <div className="bg-surface rounded-[24px] p-6 text-center space-y-4">
           <div className="space-y-1">
-            <h4 className="font-sans font-bold text-base text-ink dark:text-white">
-              No workout scheduled for {selectedDay} yet
+            <h4 className="font-sans font-semibold text-[15.5px] text-ink">
+              Nothing logged for {selectedDay} yet
             </h4>
-            <p className="text-xs text-[#6E6B65] dark:text-[#9E9A90] max-w-md mx-auto">
-              Start your session in seconds. Apply a workout preset in one tap or select movements from our 4,300+ exercise library.
+            <p className="text-[13px] text-[#57524C] max-w-sm mx-auto">
+              Tap a split below to load it in one tap, or browse the exercise library above.
             </p>
           </div>
 
@@ -893,35 +680,21 @@ export function GymRoutineTracker({
                   handleApplyGymPack(pack);
                   soundFX.playPop();
                 }}
-                className="p-3 rounded-xl bg-surface dark:bg-[#23201D] border border-[#E8E5DF] dark:border-[#2A2724] hover:border-[#161514] dark:hover:border-white/30 transition-all text-left shadow-xs cursor-pointer group"
+                className="p-3 rounded-[16px] bg-[#FAF7F2] dark:bg-[#262421] hover:bg-[#EFECE6] dark:hover:bg-[#2E2B27] transition-all text-left cursor-pointer"
               >
                 <div className="flex items-start justify-between gap-2">
-                  <span className="text-xs font-semibold text-ink dark:text-white group-hover:text-[#047857] dark:group-hover:text-[#03D26F] transition-colors">
+                  <span className="text-xs font-semibold text-ink">
                     {pack.name}
                   </span>
-                  <span className="text-[10px] font-mono text-[#6E6B65] dark:text-[#9E9A90] shrink-0 whitespace-nowrap">
+                  <span className="text-[10px] font-mono text-[#57524C] dark:text-[#C4BDB3] shrink-0 whitespace-nowrap">
                     {pack.items.length} moves
                   </span>
                 </div>
-                <p className="text-[10px] text-[#6E6B65] dark:text-[#9E9A90] mt-1 line-clamp-1">
+                <p className="text-[11px] text-[#57524C] dark:text-[#C4BDB3] mt-1 line-clamp-1">
                   {pack.tagline}
                 </p>
               </button>
             ))}
-          </div>
-
-          <div className="pt-2 flex items-center justify-center gap-2">
-            <button
-              type="button"
-              onClick={() => {
-                setIsChoiceOpen(true);
-                soundFX.playPop();
-              }}
-              className="px-4 py-2 rounded-xl bg-[#161514] text-white font-medium text-xs shadow-xs hover:bg-[#2A2724] transition-all cursor-pointer flex items-center gap-1.5 active:scale-95"
-            >
-              <Plus className="size-3.5" />
-              <span>Browse 4,300+ Exercise Library</span>
-            </button>
           </div>
         </div>
       ) : (
