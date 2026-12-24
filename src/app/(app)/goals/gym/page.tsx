@@ -93,7 +93,7 @@ export default function GymPage() {
       localStorage.setItem("invictus_gym_why", cleaned);
     } catch {}
     setIsWhyOpen(false);
-    strobiToast.habits(cleaned ? "Saved your why!" : "Cleared your why");
+    strobiToast.habits(cleaned ? "Saved" : "Cleared");
   };
 
   const handleLogPastSession = async () => {
@@ -104,9 +104,9 @@ export default function GymPage() {
         name: splitName,
         notes: "Logged without the app",
       } as any);
-      strobiToast.habits("Session added — it still counts!");
+      strobiToast.habits("Session logged");
     } catch {
-      strobiToast.habits("Session logged locally!");
+      strobiToast.habits("Session saved offline");
     }
   };
 

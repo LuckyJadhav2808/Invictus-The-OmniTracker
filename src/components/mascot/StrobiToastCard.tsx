@@ -50,7 +50,7 @@ const TONE_META: Record<
   }
 > = {
   today: {
-    label: "Strobi",
+    label: "Today",
     pillBg: "bg-[var(--pastel-gold)]",
     defaultState: "idle",
     defaultGear: "gladiator",
@@ -58,7 +58,7 @@ const TONE_META: Record<
     bubbleBg: "bg-[#FFFFFF] dark:bg-[#24211E]",
   },
   habits: {
-    label: "Strobi · Habits",
+    label: "Habits",
     pillBg: "bg-[var(--pastel-sky)]",
     defaultState: "fire",
     defaultGear: "fitness",
@@ -66,7 +66,7 @@ const TONE_META: Record<
     bubbleBg: "bg-[#FFFFFF] dark:bg-[#24211E]",
   },
   tasks: {
-    label: "Strobi · Tasks",
+    label: "Tasks",
     pillBg: "bg-[var(--pastel-coral)]",
     defaultState: "focus",
     defaultGear: "tasks",
@@ -74,7 +74,7 @@ const TONE_META: Record<
     bubbleBg: "bg-[#FFFFFF] dark:bg-[#24211E]",
   },
   money: {
-    label: "Strobi · Money",
+    label: "Money",
     pillBg: "bg-[var(--pastel-mint)]",
     defaultState: "celebrate",
     defaultGear: "money",
@@ -82,7 +82,7 @@ const TONE_META: Record<
     bubbleBg: "bg-[#FFFFFF] dark:bg-[#24211E]",
   },
   success: {
-    label: "Strobi",
+    label: "Done",
     pillBg: "bg-[var(--pastel-mint)]",
     defaultState: "celebrate",
     defaultGear: "gladiator",
@@ -90,7 +90,7 @@ const TONE_META: Record<
     bubbleBg: "bg-[#FFFFFF] dark:bg-[#24211E]",
   },
   info: {
-    label: "Strobi",
+    label: "Note",
     pillBg: "bg-[var(--pastel-lavender)]",
     defaultState: "idle",
     defaultGear: "gladiator",
@@ -106,7 +106,7 @@ const TONE_META: Record<
     bubbleBg: "bg-[#FFFFFF] dark:bg-[#24211E]",
   },
   error: {
-    label: "Strobi",
+    label: "Error",
     pillBg: "bg-[var(--pastel-coral)]",
     defaultState: "sleep",
     defaultGear: "none",

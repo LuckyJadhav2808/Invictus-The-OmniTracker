@@ -76,7 +76,7 @@ export function useSyncNativeQuickLogs(remainingBudget?: number) {
           await NativeQuickLogBridge.clearPendingExpenses();
           await queryClient.invalidateQueries({ queryKey: ["transactions"] });
 
-          toast.success(`⚡ Synced ${pending.length} quick expense${pending.length > 1 ? "s" : ""} from Ambient Logger!`, {
+          toast.success(`Synced ${pending.length} ${pending.length === 1 ? "expense" : "expenses"}`, {
             description: "Your daily budget telemetry is fully updated.",
           });
         }

@@ -107,7 +107,7 @@ export async function executeOfflineMutation<TVariables, TResult = any>(
 
       await syncEngine.updatePendingCount();
 
-      toast.info(`Saved locally (Offline) ⚡ [${label}]`, {
+      toast.info(`Saved offline`, {
         duration: 3000,
         description: "Will automatically sync to cloud when you reconnect.",
         style: {

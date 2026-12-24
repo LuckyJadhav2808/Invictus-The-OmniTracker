@@ -90,7 +90,7 @@ export function GladiatorCloseoutCard({
       confettiBurst();
     } catch {}
 
-    toast.success("Day Sealed! Today's progress archived into history.");
+    toast.success("Day wrapped up");
 
     if (onSealComplete) {
       onSealComplete();

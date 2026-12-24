@@ -125,7 +125,7 @@ class OfflineSyncEngine {
   private handleOnline() {
     this.isOnline = true;
     this.notify();
-    toast.success("Back Online! ⚡ Reconnecting to cloud...", { duration: 2500 });
+    toast.success("Back online", { duration: 2500 });
     this.pingHealth().catch(() => {});
     this.flushQueue();
   }
@@ -134,7 +134,7 @@ class OfflineSyncEngine {
     this.isOnline = false;
     this.serverStatus = "disconnected";
     this.notify();
-    toast.warning("You are offline 📴 Changes will be saved locally and auto-synced.", {
+    toast.warning("Offline — saved locally", {
       duration: 3500,
     });
   }
@@ -209,7 +209,7 @@ class OfflineSyncEngine {
         this.queryClientInvalidator(Array.from(syncedTypes));
       }
 
-      toast.success(`Synced ${syncedCount} offline action${syncedCount > 1 ? "s" : ""} to cloud! ☁️`, {
+      toast.success(`Synced ${syncedCount} ${syncedCount === 1 ? "change" : "changes"}`, {
         duration: 3500,
         style: {
           background: "#CEF431",

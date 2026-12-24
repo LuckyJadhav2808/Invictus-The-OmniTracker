@@ -20,7 +20,7 @@ export async function enableWebPushNotifications(
   config?: any
 ) {
   if (typeof window === "undefined" || !("serviceWorker" in navigator) || !("PushManager" in window)) {
-    toast.error("Push Notifications are not supported on this browser.");
+    toast.error("Push not supported");
     return false;
   }
 
@@ -28,7 +28,7 @@ export async function enableWebPushNotifications(
     // 1. Request permission
     const permission = await Notification.requestPermission();
     if (permission !== "granted") {
-      toast.error("Notification permission denied by browser.");
+      toast.error("Notification permission denied");
       return false;
     }
 
@@ -64,7 +64,7 @@ export async function enableWebPushNotifications(
 
     if (!res.ok) throw new Error("Failed to store push token");
 
-    toast.success("Background Push Notifications Active! 🔔 (Fires even when app is closed)");
+    toast.success("Push notifications enabled");
     return true;
   } catch (err: any) {
     console.error("Enable web push error:", err);
@@ -105,7 +105,7 @@ export async function triggerTestPushNotification(userId: string = "guest") {
 
     const data = await res.json();
     if (!res.ok) throw new Error(data.error || "Failed to trigger test push");
-    toast.success("Test notification sent to your device status bar! 📲");
+    toast.success("Test notification sent");
   } catch (err: any) {
     toast.error(err?.message || "Failed to send push test");
   }

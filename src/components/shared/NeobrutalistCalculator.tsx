@@ -105,14 +105,14 @@ export function NeobrutalistCalculator({
     } catch {}
     triggerHaptic("medium");
     soundFX.play("pop");
-    toast.info(`Calculation tape cleared (${count} calculation${count === 1 ? "" : "s"}) 🗑️`);
+    toast.info(`Cleared tape (${count})`);
   };
 
   const toggleSound = () => {
     const next = soundFX.toggleMute();
     setSoundMuted(next);
     triggerHaptic("light");
-    toast.info(next ? "Calculator sound muted 🔇" : "Calculator sound enabled 🔊");
+    toast.info(next ? "Sound muted" : "Sound on");
   };
 
   // ─── TACTILE ACTIONS WITH AUDIO & HAPTIC SYNTHESIS ───
@@ -186,7 +186,7 @@ export function NeobrutalistCalculator({
     setCopied(true);
     soundFX.play("coin");
     triggerHaptic("success");
-    toast.success(`Copied ${state.displayValue} to clipboard! 📋`);
+    toast.success(`Copied ${state.displayValue}`);
     setTimeout(() => setCopied(false), 1500);
   };
 
@@ -201,7 +201,7 @@ export function NeobrutalistCalculator({
     setShowHistory(false);
     soundFX.play("pop");
     triggerHaptic("light");
-    toast.info(`Recalled ${item.result} into active display`);
+    toast.info(`Recalled ${item.result}`);
   };
 
   // ─── PHYSICAL KEYBOARD & NUMPAD NAVIGATION ───

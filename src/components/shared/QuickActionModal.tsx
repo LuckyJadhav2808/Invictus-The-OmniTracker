@@ -243,7 +243,7 @@ export function QuickActionModal() {
           const shownKey = `invictus_sms_prompted_${latest.dedupSignature}`;
           if (sessionStorage.getItem(shownKey) === "1") return;
           sessionStorage.setItem(shownKey, "1");
-          toast.info(`⚡ New SMS Expense: ₹${latest.amount.toLocaleString()} (${latest.merchant})`, {
+          toast.info(`New SMS: ₹${latest.amount.toLocaleString()} (${latest.merchant})`, {
             description: `${pending.length} pending transaction${pending.length > 1 ? "s" : ""} ready to log`,
             action: {
               label: "Review",
@@ -299,7 +299,7 @@ export function QuickActionModal() {
     e.preventDefault();
     const numAmount = parseFloat(amount);
     if (isNaN(numAmount) || numAmount <= 0) {
-      toast.error("Please enter a valid amount (₹) 💰");
+      toast.error("Enter a valid amount");
       return;
     }
 
@@ -323,7 +323,7 @@ export function QuickActionModal() {
       });
 
       setSessionLoggedCount((prev) => prev + 1);
-      toast.success(`Logged ₹${numAmount.toLocaleString("en-IN")} expense! 💸`);
+      toast.success(`Logged ₹${numAmount.toLocaleString("en-IN")}`);
       
       // Clear input fields for seamless successive entries
       setAmount("");
@@ -356,9 +356,9 @@ export function QuickActionModal() {
       const targetHabit = habits.find((h) => h.id === habitId);
       const title = targetHabit ? targetHabit.title : "Habit";
       if (!isDone) {
-        toast.success(`Logged "${title}"! Streak glowing 🔥`);
+        toast.success(`Logged "${title}"`);
       } else {
-        toast.info(`Unchecked "${title}" for today`);
+        toast.info(`Unchecked "${title}"`);
       }
     } catch {
       toast.error("Failed to update habit");

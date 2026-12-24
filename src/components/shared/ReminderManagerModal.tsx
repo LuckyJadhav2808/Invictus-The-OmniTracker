@@ -71,7 +71,7 @@ export function ReminderManagerModal({
 
     const activeCount = [config.moneyEnabled, config.habitsEnabled].filter(Boolean).length;
     saveReminderConfig(config);
-    toast.success(`Daily schedule calibrated (${activeCount} active alert${activeCount === 1 ? "" : "s"}) ⏰`, {
+    toast.success(`Saved schedule (${activeCount} active)`, {
       description: "Hardware alarms & local schedule synchronized",
     });
     onOpenChange(false);
@@ -92,9 +92,9 @@ export function ReminderManagerModal({
         "/today"
       );
       await triggerTestPushNotification().catch(() => {});
-      toast.success("Test notification dispatched to status bar");
+      toast.success("Test notification sent");
     } else {
-      toast.error("Notification permission denied by browser settings.");
+      toast.error("Notifications blocked in browser");
     }
   };
 
@@ -152,9 +152,9 @@ export function ReminderManagerModal({
                   setPermissionState(granted ? "granted" : "denied");
                   if (granted) {
                     await enableWebPushNotifications().catch(() => {});
-                    toast.success("Notifications Enabled! 🎉");
+                    toast.success("Notifications enabled");
                   } else {
-                    toast.error("Permission denied in browser.");
+                    toast.error("Permission denied");
                   }
                 }
               }}

@@ -80,7 +80,7 @@ export default function HabitVaultPage() {
     setNewTitle("");
     setNewTime("");
     setIsCreateOpen(false);
-    strobiToast.habits("Habit added to your vault!");
+    strobiToast.habits("Habit added");
   };
 
   const handleAddQuickPack = (packLabel: string, items: string[]) => {
@@ -95,7 +95,7 @@ export default function HabitVaultPage() {
         isGoalStyle: false,
       });
     });
-    strobiToast.habits(`Added '${packLabel}' pack!`);
+    strobiToast.habits(`Added ${packLabel}`);
   };
 
   const handleSaveFocus = (e: React.FormEvent) => {
@@ -107,7 +107,7 @@ export default function HabitVaultPage() {
     } catch {}
     setIsFocusOpen(false);
     soundFX.playPop();
-    strobiToast.habits(cleaned ? "Focus saved!" : "Focus cleared");
+    strobiToast.habits(cleaned ? "Focus saved" : "Focus cleared");
   };
 
   const saversCount = streakFreeze?.tokensAvailable ?? 2;

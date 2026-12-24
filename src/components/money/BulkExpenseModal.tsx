@@ -347,7 +347,7 @@ export function BulkExpenseModal({
   const processImageFile = useCallback(
     async (file: File) => {
       if (!file.type.startsWith("image/")) {
-        toast.error("Please choose a valid image (PNG, JPG, WEBP)");
+        toast.error("Choose a PNG, JPG, or WEBP image");
         return;
       }
 
@@ -433,7 +433,7 @@ export function BulkExpenseModal({
           const parsed = parseRawOCRText(extractedText, expenseCategories);
 
           if (parsed.length === 0) {
-            toast.warning("No amounts detected. You can enter them manually.");
+            toast.warning("No amounts found");
             setReviewItems([
               {
                 id: `item_${Date.now()}`,
@@ -452,7 +452,7 @@ export function BulkExpenseModal({
             setReviewItems(parsed);
             const phantomFound = parsed.filter((p) => p.phantomRupeeDetected).length;
             if (phantomFound > 0) {
-              toast.info(`Found ${parsed.length} items (${phantomFound} with fused '₹' amounts ready for 1-tap fix)`);
+              toast.info(`Found ${parsed.length} items (${phantomFound} to fix)`);
             } else {
               toast.success(`Found ${parsed.length} transaction${parsed.length === 1 ? "" : "s"}`);
             }
@@ -461,7 +461,7 @@ export function BulkExpenseModal({
           setIsReviewMode(true);
         } catch (err: any) {
           console.error("OCR Error:", err);
-          toast.error("Could not scan image locally. Try quick batch entry instead.");
+          toast.error("Could not scan image");
         } finally {
           setIsOcrProcessing(false);
         }
@@ -485,7 +485,7 @@ export function BulkExpenseModal({
           const file = items[i].getAsFile();
           if (file) {
             e.preventDefault();
-            toast.info("Processing pasted screenshot...");
+            toast.info("Scanning image");
             processImageFile(file);
             break;
           }
@@ -503,7 +503,7 @@ export function BulkExpenseModal({
 
     const parsed = parseRawOCRText(smsInputText, expenseCategories);
     if (parsed.length === 0) {
-      toast.warning("Could not identify amounts in text.");
+      toast.warning("No amounts found");
       return;
     }
 
@@ -555,7 +555,7 @@ export function BulkExpenseModal({
   const handleConvertTurboToReview = () => {
     const validRows = turboRows.filter((r) => parseFloat(r.amount) > 0);
     if (validRows.length === 0) {
-      toast.error("Please enter an amount for at least one transaction.");
+      toast.error("Enter at least one amount");
       return;
     }
 
@@ -584,7 +584,7 @@ export function BulkExpenseModal({
       prev.map((it) => {
         if (it.id === id) {
           if (!it.selected && (it.amount <= 0 || isNaN(it.amount))) {
-            toast.warning("Please enter an amount before selecting this transaction.");
+            toast.warning("Enter an amount first");
             return it;
           }
           return { ...it, selected: !it.selected };
@@ -706,14 +706,14 @@ export function BulkExpenseModal({
       })
     );
     if (count > 0) {
-      toast.success(`Corrected ${count} fused Rupee amount${count === 1 ? "" : "s"}!`);
+      toast.success(`Fixed ${count} amount${count === 1 ? "" : "s"}`);
     }
   };
 
   // --- Save All Selected to Ledger ---
   const handleSaveAll = async () => {
     if (selectedReviewItems.length === 0) {
-      toast.error("No valid transactions selected.");
+      toast.error("No valid items selected");
       return;
     }
 

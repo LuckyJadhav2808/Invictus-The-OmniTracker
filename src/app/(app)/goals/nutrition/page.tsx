@@ -124,7 +124,7 @@ interface MealPlanEntry {
       localStorage.setItem("invictus_nutrition_targets", JSON.stringify(next));
     } catch {}
     soundFX.playPop();
-    strobiToast.habits("Daily targets saved!");
+    strobiToast.habits("Targets saved");
     setIsTargetOpen(false);
   };
 
@@ -160,7 +160,7 @@ interface MealPlanEntry {
         carbs: preset.carbs,
         fat: preset.fat,
       } as any);
-      strobiToast.habits(`Added ${preset.name}!`);
+      strobiToast.habits(`Added ${preset.name}`);
     } catch {
       strobiToast.error("Could not log meal");
     }
@@ -186,7 +186,7 @@ interface MealPlanEntry {
       setMealCarbs("");
       setMealFat("");
       setIsMealModalOpen(false);
-      strobiToast.habits("Meal logged!");
+      strobiToast.habits("Meal logged");
     } catch {
       strobiToast.error("Could not log meal");
     }

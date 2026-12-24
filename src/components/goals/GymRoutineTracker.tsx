@@ -166,7 +166,7 @@ export function GymRoutineTracker({
           exercises: updatedExercises,
         });
       }
-      toast.success(`Exercise '${custom.name}' added to ${selectedDay}! 💪`);
+      toast.success(`Added "${custom.name}"`);
       setCollapsedExercises((prev) => ({ ...prev, [newExercise.id]: false }));
       setIsChoiceOpen(false);
     } catch {
@@ -200,7 +200,7 @@ export function GymRoutineTracker({
         exercises: newExercises,
       });
     }
-    toast.success(`Applied ${pack.name} to ${selectedDay}!`);
+    toast.success(`Applied ${pack.name}`);
   };
 
   const [editingExercise, setEditingExercise] = useState<any | null>(null);
@@ -232,7 +232,7 @@ export function GymRoutineTracker({
           exercises: [],
         });
       }
-      toast.success(`${selectedDay} routine updated! 🏋️`);
+      toast.success(`${selectedDay} updated`);
       setIsRoutineTitleOpen(false);
     } catch {
       toast.error("Failed to update routine title");
@@ -277,7 +277,7 @@ export function GymRoutineTracker({
           exercises: updatedExercises,
         });
       }
-      toast.success(`Added '${item.title}' to ${selectedDay}! 💪`);
+      toast.success(`Added "${item.title}"`);
       setCollapsedExercises((prev) => ({ ...prev, [newExercise.id]: false }));
       setIsChoiceOpen(false);
     } catch {
@@ -307,7 +307,7 @@ export function GymRoutineTracker({
         id: currentRoutine.id,
         exercises: updatedExercises,
       });
-      toast.success(`Updated "${editExName.trim() || "Exercise"}" details! 📝`);
+      toast.success(`Updated "${editExName.trim() || "Exercise"}"`);
       setEditingExercise(null);
     } catch {
       toast.error(`Failed to update "${editExName.trim() || "exercise"}"`);
@@ -325,7 +325,7 @@ export function GymRoutineTracker({
         id: currentRoutine.id,
         exercises: updatedExercises,
       });
-      toast.info(`Removed ${exName} from ${selectedDay} routine 🗑️`);
+      toast.info(`Removed ${exName}`);
       setDeleteExId(null);
     } catch {
       toast.error(`Failed to remove ${exName}`);
@@ -397,7 +397,7 @@ export function GymRoutineTracker({
         id: currentRoutine.id,
         exercises: updatedExercises,
       });
-      toast.success(`Set added to ${exName}! 💪`);
+      toast.success(`Added set to ${exName}`);
     } catch {
       toast.error(`Failed to add set to ${exName}`);
     }
@@ -421,7 +421,7 @@ export function GymRoutineTracker({
         id: currentRoutine.id,
         exercises: updatedExercises,
       });
-      toast.info(`Set removed from ${exName}`);
+      toast.info(`Removed set from ${exName}`);
     } catch {
       toast.error(`Failed to remove set from ${exName}`);
     }
@@ -471,7 +471,7 @@ export function GymRoutineTracker({
           const thisExCompleted = thisEx && (thisEx.sets || []).length > 0 && (thisEx.sets || []).every((s: any) => s.completed);
           if (thisExCompleted) {
             soundFX.playCompleteChime();
-            toast.success(`'${thisEx.name}' sets crushed! 🎯`);
+            toast.success(`Finished ${thisEx.name}`);
             // Auto-collapse completed exercise smoothly
             setTimeout(() => {
               setCollapsedExercises((prev) => ({ ...prev, [exId]: true }));
@@ -482,7 +482,7 @@ export function GymRoutineTracker({
             (e.sets || []).every((s: any) => s.completed)
           );
           if (allDone && updatedExercises.length > 0) {
-            toast.success(`Crushed it! All ${selectedDay} sets completed! 🏆🔥`);
+            toast.success(`${selectedDay} complete`);
           }
         } else {
           soundFX.playPop();
@@ -505,7 +505,7 @@ export function GymRoutineTracker({
         id: currentRoutine.id,
         exercises: updatedExercises,
       });
-      toast.success(`Checkmarks reset for ${selectedDay}! Ready for a fresh workout 🏋️`);
+      toast.success(`Reset ${selectedDay}`);
     } catch {
       toast.error("Failed to reset ticks");
     }

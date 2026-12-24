@@ -105,7 +105,7 @@ export function useCreateTask() {
       queryClient.setQueryData<TaskItem[]>(["tasks"], (old = []) => [task, ...old]);
       queryClient.invalidateQueries({ queryKey: ["tasks"] });
       queryClient.invalidateQueries({ queryKey: ["tasks", userId] });
-      strobiToast.tasks(`Created "${task.title}"! 🎯`, {
+      strobiToast.tasks(`Added "${task.title}"`, {
         description: `Added to #${task.projectTag || "General"}`,
       });
     },
@@ -195,12 +195,12 @@ export function useUpdateTask() {
         old.map((t) => (t.id === updatedTask.id ? updatedTask : t))
       );
       if (updatedTask.status === "completed") {
-        strobiToast.tasks(`Conquered "${updatedTask.title}"! ⚡`, {
+        strobiToast.tasks(`Done: "${updatedTask.title}"`, {
           description: "Marked as completed • Queue yields to your focus 🎯",
           quip: "Queue yields to your focus 🎯",
         });
       } else {
-        toast.success(`Updated "${updatedTask.title}"! ✨`, {
+        toast.success(`Updated "${updatedTask.title}"`, {
           description: "Task parameters updated successfully.",
         });
       }
@@ -263,7 +263,7 @@ export function useDeleteTask() {
                     console.warn("Undo sync warning:", e);
                   }
                 }
-                toast.success(`Restored "${task.title}"! 📋`, {
+                toast.success(`Restored "${task.title}"`, {
                   description: "Restored to active workflow queue.",
                 });
               },

@@ -17,7 +17,7 @@ export function SafeModeScreen({ onDismiss }: SafeModeScreenProps) {
   const handlePurge = () => {
     safeModeWatchdog.purgeVolatileCaches();
     setPurged(true);
-    toast.success("Volatile caches purged! Reloading...");
+    toast.success("Cache cleared. Reloading");
     setTimeout(() => {
       window.location.reload();
     }, 800);
@@ -34,9 +34,9 @@ export function SafeModeScreen({ onDismiss }: SafeModeScreenProps) {
       document.body.appendChild(downloadAnchor);
       downloadAnchor.click();
       downloadAnchor.remove();
-      toast.success("Diagnostic package exported! 📋");
+      toast.success("Diagnostics exported");
     } catch {
-      toast.error("Failed to export diagnostic package");
+      toast.error("Export failed");
     }
   };
 
