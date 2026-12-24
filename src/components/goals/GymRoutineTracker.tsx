@@ -191,7 +191,7 @@ export function GymRoutineTracker({
     if (currentRoutine) {
       updateRoutineMutation.mutate({
         id: currentRoutine.id,
-        exercises: [...currentRoutine.exercises, ...newExercises],
+        exercises: [...(currentRoutine.exercises ?? []), ...newExercises],
       });
     } else {
       addRoutineMutation.mutate({

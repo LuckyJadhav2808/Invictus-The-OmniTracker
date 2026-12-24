@@ -3,24 +3,25 @@
 import { useMemo } from "react";
 import { useTasks } from "@/lib/queries/tasks";
 import { useHabits, useHabitLogs, useWaterLog } from "@/lib/queries/goals";
+import type { TaskItem, Habit } from "@/types";
 import { format, subDays, getHours, getDay } from "date-fns";
 
 export interface TodayOverviewData {
   activeDate: string; // "YYYY-MM-DD"
   isNightOwlWindow: boolean;
   tasks: {
-    all: any[];
-    dueToday: any[];
-    overdue: any[];
-    completedToday: any[];
+    all: TaskItem[];
+    dueToday: TaskItem[];
+    overdue: TaskItem[];
+    completedToday: TaskItem[];
     completionPercent: number;
   };
   habits: {
-    all: any[];
-    dueToday: any[];
-    completedToday: any[];
-    pendingToday: any[];
-    restDayHabits: any[];
+    all: Habit[];
+    dueToday: Habit[];
+    completedToday: Habit[];
+    pendingToday: Habit[];
+    restDayHabits: Habit[];
     dailyCompletionPercent: number;
     isAllDueCompleted: boolean;
   };
@@ -94,7 +95,7 @@ export function useTodayOverview(
   const habitsMetrics = useMemo(() => {
     const dayOfWeek = getDay(new Date(activeDate));
 
-    const isRestDay = (h: any) => {
+    const isRestDay = (h: Habit) => {
       if (
         h.frequency?.type === "customDays" &&
         Array.isArray(h.frequency.daysOfWeek) &&

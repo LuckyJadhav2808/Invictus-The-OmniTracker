@@ -1,7 +1,54 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useAuth } from "@/components/shared/AuthProvider";
 
-const isGuestMode = (user?: any) => {
+interface MinimalUser {
+  uid?: string | null;
+}
+
+export interface GymSetEntry {
+  id?: string;
+  setNumber: number;
+  weight?: number;
+  weightKg?: number;
+  reps?: number;
+  completed?: boolean;
+}
+
+export interface GymExerciseEntry {
+  id: string;
+  name: string;
+  machineName?: string;
+  machine?: string;
+  targetMuscle?: string;
+  equipment?: string;
+  instructions?: string[];
+  images?: string[];
+  gifUrl?: string;
+  secondaryMuscles?: string[];
+  notes?: string;
+  sets: GymSetEntry[];
+}
+
+export interface GymRoutineEntry {
+  id?: string;
+  dayOfWeek: string;
+  routineTitle?: string;
+  exercises?: GymExerciseEntry[];
+  updatedAt?: string;
+}
+
+export interface MealPlanEntry {
+  id?: string;
+  date?: string;
+  name?: string;
+  calories?: number;
+  protein?: number;
+  carbs?: number;
+  fat?: number;
+  [key: string]: unknown;
+}
+
+const isGuestMode = (user?: MinimalUser | null) => {
   if (user?.uid && user.uid !== "guest-user") return false;
   if (typeof window === "undefined") return false;
   return localStorage.getItem("invictus_guest_mode") === "true";
@@ -12,13 +59,13 @@ const isGuestMode = (user?: any) => {
 export function useGymRoutines(dayOfWeek?: string) {
   const { user } = useAuth();
 
-  return useQuery({
+  return useQuery<GymRoutineEntry[]>({
     queryKey: ["gymRoutines", user?.uid, dayOfWeek],
     queryFn: async () => {
       if (isGuestMode(user)) {
         const local = localStorage.getItem("invictus_gym_routines");
-        const list = local ? JSON.parse(local) : [];
-        if (dayOfWeek) return list.filter((r: any) => r.dayOfWeek === dayOfWeek);
+        const list: GymRoutineEntry[] = local ? JSON.parse(local) : [];
+        if (dayOfWeek) return list.filter((r) => r.dayOfWeek === dayOfWeek);
         return list;
       }
       if (!user) return [];
@@ -39,12 +86,12 @@ export function useAddGymRoutine() {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: async (routine: any) => {
+    mutationFn: async (routine: GymRoutineEntry) => {
       if (isGuestMode(user)) {
         const local = localStorage.getItem("invictus_gym_routines");
-        const list = local ? JSON.parse(local) : [];
-        const existingIdx = list.findIndex((r: any) => r.dayOfWeek === routine.dayOfWeek);
-        let updated;
+        const list: GymRoutineEntry[] = local ? JSON.parse(local) : [];
+        const existingIdx = list.findIndex((r) => r.dayOfWeek === routine.dayOfWeek);
+        let updated: GymRoutineEntry;
         if (existingIdx > -1) {
           list[existingIdx] = { ...list[existingIdx], ...routine };
           updated = list[existingIdx];
@@ -77,11 +124,11 @@ export function useUpdateGymRoutine() {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: async (routine: any) => {
+    mutationFn: async (routine: Partial<GymRoutineEntry> & { id?: string }) => {
       if (isGuestMode(user)) {
         const local = localStorage.getItem("invictus_gym_routines");
-        const list = local ? JSON.parse(local) : [];
-        const idx = list.findIndex((r: any) => r.id === routine.id);
+        const list: GymRoutineEntry[] = local ? JSON.parse(local) : [];
+        const idx = list.findIndex((r) => r.id === routine.id);
         if (idx > -1) {
           list[idx] = { ...list[idx], ...routine };
           localStorage.setItem("invictus_gym_routines", JSON.stringify(list));
@@ -113,8 +160,8 @@ export function useDeleteGymRoutine() {
     mutationFn: async (routineId: string) => {
       if (isGuestMode(user)) {
         const local = localStorage.getItem("invictus_gym_routines");
-        const list = local ? JSON.parse(local) : [];
-        const filtered = list.filter((r: any) => r.id !== routineId);
+        const list: GymRoutineEntry[] = local ? JSON.parse(local) : [];
+        const filtered = list.filter((r) => r.id !== routineId);
         localStorage.setItem("invictus_gym_routines", JSON.stringify(filtered));
         return routineId;
       }
@@ -138,13 +185,13 @@ export function useDeleteGymRoutine() {
 export function useMealPlans(date?: string) {
   const { user } = useAuth();
 
-  return useQuery({
+  return useQuery<MealPlanEntry[]>({
     queryKey: ["mealPlans", user?.uid, date],
     queryFn: async () => {
       if (isGuestMode(user)) {
         const local = localStorage.getItem("invictus_meal_plans");
-        const list = local ? JSON.parse(local) : [];
-        if (date) return list.filter((m: any) => m.date === date);
+        const list: MealPlanEntry[] = local ? JSON.parse(local) : [];
+        if (date) return list.filter((m) => m.date === date);
         return list;
       }
       if (!user) return [];
@@ -165,11 +212,11 @@ export function useAddMealPlan() {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: async (meal: any) => {
+    mutationFn: async (meal: MealPlanEntry) => {
       if (isGuestMode(user)) {
         const local = localStorage.getItem("invictus_meal_plans");
-        const list = local ? JSON.parse(local) : [];
-        const newMeal = { ...meal, id: `meal_${Date.now()}` };
+        const list: MealPlanEntry[] = local ? JSON.parse(local) : [];
+        const newMeal: MealPlanEntry = { ...meal, id: `meal_${Date.now()}` };
         list.push(newMeal);
         localStorage.setItem("invictus_meal_plans", JSON.stringify(list));
         return newMeal;
@@ -196,11 +243,11 @@ export function useUpdateMealPlan() {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: async (meal: any) => {
+    mutationFn: async (meal: Partial<MealPlanEntry> & { id: string }) => {
       if (isGuestMode(user)) {
         const local = localStorage.getItem("invictus_meal_plans");
-        const list = local ? JSON.parse(local) : [];
-        const idx = list.findIndex((m: any) => m.id === meal.id);
+        const list: MealPlanEntry[] = local ? JSON.parse(local) : [];
+        const idx = list.findIndex((m) => m.id === meal.id);
         if (idx > -1) {
           list[idx] = { ...list[idx], ...meal };
           localStorage.setItem("invictus_meal_plans", JSON.stringify(list));
@@ -232,8 +279,8 @@ export function useDeleteMealPlan() {
     mutationFn: async (mealId: string) => {
       if (isGuestMode(user)) {
         const local = localStorage.getItem("invictus_meal_plans");
-        const list = local ? JSON.parse(local) : [];
-        const filtered = list.filter((m: any) => m.id !== mealId);
+        const list: MealPlanEntry[] = local ? JSON.parse(local) : [];
+        const filtered = list.filter((m) => m.id !== mealId);
         localStorage.setItem("invictus_meal_plans", JSON.stringify(filtered));
         return mealId;
       }

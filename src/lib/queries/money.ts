@@ -8,7 +8,7 @@ import {
   getActiveUserId as resolveActiveUserId,
 } from "@/lib/queries/session-context";
 
-const getActiveUserId = (user: any) =>
+const getActiveUserId = (user?: { uid?: string | null } | null) =>
   resolveActiveUserId(user, "user-admin-default");
 
 const DEFAULT_CATEGORIES: Category[] = [
@@ -44,8 +44,8 @@ export function useCategories() {
           localStorage.setItem("invictus_categories", JSON.stringify(DEFAULT_CATEGORIES));
           return DEFAULT_CATEGORIES;
         }
-        const parsed = JSON.parse(local).filter((c: any) => !c.archived);
-        return parsed.map((c: any, idx: number) => ({
+        const parsed = JSON.parse(local).filter((c: Category) => !c.archived);
+        return parsed.map((c: Category & { _id?: string }, idx: number) => ({
           ...c,
           color: c.color || ["orange", "amber", "mint", "lavender", "coral", "indigo"][idx % 6],
         }));
@@ -67,7 +67,7 @@ export function useCategories() {
         );
         return DEFAULT_CATEGORIES;
       }
-      return list.map((c: any, idx: number) => ({
+      return list.map((c: Category & { _id?: string }, idx: number) => ({
         ...c,
         id: c.id || c._id,
         color: c.color || ["orange", "amber", "mint", "lavender", "coral", "indigo"][idx % 6],
@@ -152,7 +152,7 @@ export function useUpdateCategory() {
       if (isGuestMode(user)) {
         const local = localStorage.getItem("invictus_categories");
         const list = local ? JSON.parse(local) : [...DEFAULT_CATEGORIES];
-        const idx = list.findIndex((c: any) => c.id === category.id);
+        const idx = list.findIndex((c: Category) => c.id === category.id);
         if (idx > -1) {
           list[idx] = { ...list[idx], ...category };
           localStorage.setItem("invictus_categories", JSON.stringify(list));
@@ -206,7 +206,7 @@ export function useDeleteCategory() {
       if (isGuestMode(user)) {
         const local = localStorage.getItem("invictus_categories");
         const list = local ? JSON.parse(local) : [...DEFAULT_CATEGORIES];
-        const filtered = list.filter((c: any) => c.id !== categoryId);
+        const filtered = list.filter((c: Category) => c.id !== categoryId);
         localStorage.setItem("invictus_categories", JSON.stringify(filtered));
         return categoryId;
       }
@@ -291,7 +291,7 @@ export function useTransactions(options?: UseTransactionsOptions) {
       const res = await fetch(`/api/money/transactions?${params.toString()}`);
       if (!res.ok) return [];
       const list = await res.json();
-      return list.map((t: any) => ({ ...t, id: t.id || t._id }));
+      return list.map((t: Transaction & { _id?: string }) => ({ ...t, id: t.id || t._id || "" }));
     },
     enabled: !!userId || isGuestMode(),
     staleTime: 60 * 1000,
@@ -427,7 +427,7 @@ export function useDeleteTransaction() {
       const userId = getActiveUserId(user);
       if (isGuestMode(user)) {
         const list = getLocalTransactions();
-        const filtered = list.filter((t: any) => t.id !== transactionId);
+        const filtered = list.filter((t: Transaction) => t.id !== transactionId);
         saveLocalTransactions(filtered);
         return transactionId;
       }
@@ -475,7 +475,7 @@ export function useUpdateTransaction() {
       const userId = getActiveUserId(user);
       if (isGuestMode(user)) {
         const list = getLocalTransactions();
-        const idx = list.findIndex((t: any) => t.id === transaction.id);
+        const idx = list.findIndex((t: Transaction) => t.id === transaction.id);
         if (idx > -1) {
           list[idx] = { ...list[idx], ...transaction, updatedAt: new Date().toISOString() };
           saveLocalTransactions(list);
@@ -837,7 +837,7 @@ export function useUpdateDebt() {
       if (isGuestMode(user)) {
         const local = localStorage.getItem("invictus_debts");
         const list = local ? JSON.parse(local) : [];
-        const idx = list.findIndex((d: any) => d.id === updatedDebt.id);
+        const idx = list.findIndex((d: Debt) => d.id === updatedDebt.id);
         if (idx > -1) {
           list[idx] = { ...list[idx], ...updatedDebt, updatedAt: new Date().toISOString() };
           localStorage.setItem("invictus_debts", JSON.stringify(list));
@@ -871,7 +871,7 @@ export function useSettleDebt() {
       if (isGuestMode(user)) {
         const local = localStorage.getItem("invictus_debts");
         const list = local ? JSON.parse(local) : [];
-        const idx = list.findIndex((d: any) => d.id === id);
+        const idx = list.findIndex((d: Debt) => d.id === id);
         if (idx > -1) {
           list[idx].status = "settled";
           list[idx].settledAt = new Date().toISOString();
@@ -907,7 +907,7 @@ export function useDeleteDebt() {
       if (isGuestMode(user)) {
         const local = localStorage.getItem("invictus_debts");
         const list = local ? JSON.parse(local) : [];
-        const filtered = list.filter((d: any) => d.id !== id);
+        const filtered = list.filter((d: Debt) => d.id !== id);
         localStorage.setItem("invictus_debts", JSON.stringify(filtered));
         return;
       }

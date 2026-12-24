@@ -25,16 +25,16 @@ export function useHabits() {
     queryFn: async () => {
       if (isGuestMode(user)) {
         const list = getLocalHabits();
-        return list.filter((h: any) => !h.archived);
+        return list.filter((h) => !h.archived);
       }
       if (!user) return [];
 
       const res = await fetch(`/api/goals/habits?userId=${user.uid}`);
       if (!res.ok) return [];
       const list = await res.json();
-      return list.map((h: any) => ({
+      return list.map((h: Habit & { _id?: string }) => ({
         ...h,
-        id: h.id || h._id,
+        id: h.id || h._id || "",
       }));
     },
     enabled: !!user || isGuestMode(user),
@@ -92,7 +92,7 @@ export function useUpdateHabit() {
     mutationFn: async (habit: Partial<Habit> & { id: string }) => {
       if (isGuestMode(user)) {
         const list = getLocalHabits();
-        const idx = list.findIndex((h: any) => h.id === habit.id);
+        const idx = list.findIndex((h) => h.id === habit.id);
         if (idx > -1) {
           list[idx] = { ...list[idx], ...habit, updatedAt: new Date().toISOString() };
           saveLocalHabits(list);
@@ -125,7 +125,7 @@ export function useDeleteHabit() {
     mutationFn: async (habitId: string) => {
       if (isGuestMode(user)) {
         const list = getLocalHabits();
-        const filtered = list.filter((h: any) => h.id !== habitId);
+        const filtered = list.filter((h) => h.id !== habitId);
         saveLocalHabits(filtered);
         return;
       }
@@ -156,7 +156,7 @@ export function useHabitLogs(date: string) {
       if (isGuestMode(user)) {
         const local = localStorage.getItem("invictus_habit_logs");
         const logs = local ? JSON.parse(local) : [];
-        return logs.filter((l: any) => l.date === date);
+        return logs.filter((l: HabitLog) => l.date === date);
       }
       if (!user) return [];
       const res = await fetch(`/api/goals/logs?userId=${user.uid}&date=${date}`);
@@ -177,13 +177,13 @@ export function useMonthHabitLogs(startDate: string, endDate: string) {
       if (isGuestMode(user)) {
         const local = localStorage.getItem("invictus_habit_logs");
         const logs = local ? JSON.parse(local) : [];
-        return logs.filter((l: any) => l.date >= startDate && l.date <= endDate && l.completed);
+        return logs.filter((l: HabitLog) => l.date >= startDate && l.date <= endDate && l.completed);
       }
       if (!user) return [];
       const res = await fetch(`/api/goals/logs?userId=${user.uid}&startDate=${startDate}&endDate=${endDate}`);
       if (!res.ok) throw new Error("Failed to fetch range logs from MongoDB");
       const logs = await res.json();
-      return logs.filter((l: any) => l.completed);
+      return logs.filter((l: HabitLog) => l.completed);
     },
     enabled: !!user || isGuestMode(user),
   });
@@ -246,8 +246,8 @@ export function useStreaks() {
       });
 
       const todayStr = format(new Date(), "yyyy-MM-dd");
-      const habitsMap = new Map(habitsList.map((h: any) => [h.id || h._id, h]));
-      const allHabitIds = new Set([...Object.keys(habitGroup), ...habitsList.map((h: any) => h.id || h._id)]);
+      const habitsMap = new Map(habitsList.map((h: Habit & { _id?: string }) => [h.id || h._id || "", h]));
+      const allHabitIds = new Set([...Object.keys(habitGroup), ...habitsList.map((h: Habit & { _id?: string }) => h.id || h._id || "")]);
 
       allHabitIds.forEach((habitId) => {
         const completedDates = habitGroup[habitId] || [];
@@ -302,7 +302,7 @@ export function useToggleHabitLog() {
         const logId = `${habitId}_${date}`;
 
         if (completed) {
-          const idx = logs.findIndex((l: any) => l.id === logId);
+          const idx = logs.findIndex((l: HabitLog) => l.id === logId);
           if (idx > -1) {
             logs[idx].completed = true;
             logs[idx].countLogged = countLogged;
@@ -321,14 +321,14 @@ export function useToggleHabitLog() {
             });
           }
         } else {
-          logs = logs.filter((l: any) => l.id !== logId);
+          logs = logs.filter((l: HabitLog) => l.id !== logId);
         }
         localStorage.setItem("invictus_habit_logs", JSON.stringify(logs));
 
         // Recalculate streak
         const completedDates = logs
-          .filter((l: any) => l.habitId === habitId && l.completed)
-          .map((l: any) => l.date);
+          .filter((l: HabitLog) => l.habitId === habitId && l.completed)
+          .map((l: HabitLog) => l.date);
 
         const { currentStreak, longestStreak } = calculateStreak(completedDates, format(new Date(), "yyyy-MM-dd"));
 
@@ -369,14 +369,14 @@ export function useToggleHabitLog() {
       await queryClient.cancelQueries({ queryKey: ["habitLogsRange"] });
       await queryClient.cancelQueries({ queryKey: ["habitLogs"] });
 
-      const previousRanges = queryClient.getQueriesData<any[]>({ queryKey: ["habitLogsRange"] });
-      const previousDays = queryClient.getQueriesData<any[]>({ queryKey: ["habitLogs"] });
+      const previousRanges = queryClient.getQueriesData<HabitLog[]>({ queryKey: ["habitLogsRange"] });
+      const previousDays = queryClient.getQueriesData<HabitLog[]>({ queryKey: ["habitLogs"] });
       const logId = `${variables.habitId}_${variables.date}`;
 
-      const applyToggle = (old: any[] | undefined) => {
+      const applyToggle = (old: HabitLog[] | undefined) => {
         const list = Array.isArray(old) ? [...old] : [];
         const idx = list.findIndex(
-          (l: any) => l.id === logId || (l.habitId === variables.habitId && l.date === variables.date)
+          (l) => l.id === logId || (l.habitId === variables.habitId && l.date === variables.date)
         );
         if (variables.completed) {
           if (idx > -1) {
@@ -388,17 +388,17 @@ export function useToggleHabitLog() {
               date: variables.date,
               completed: true,
               countLogged: variables.countLogged ?? 0,
-            });
+            } as HabitLog);
           }
           return list;
         }
         return list.filter(
-          (l: any) => !(l.id === logId || (l.habitId === variables.habitId && l.date === variables.date))
+          (l) => !(l.id === logId || (l.habitId === variables.habitId && l.date === variables.date))
         );
       };
 
-      queryClient.setQueriesData({ queryKey: ["habitLogsRange"] }, applyToggle);
-      queryClient.setQueriesData({ queryKey: ["habitLogs"] }, (old: any[] | undefined) => {
+      queryClient.setQueriesData<HabitLog[]>({ queryKey: ["habitLogsRange"] }, applyToggle);
+      queryClient.setQueriesData<HabitLog[]>({ queryKey: ["habitLogs"] }, (old) => {
         if (!Array.isArray(old)) return old;
         return applyToggle(old);
       });
@@ -573,7 +573,7 @@ export function useLogWater() {
     },
     onMutate: async ({ date, amount }) => {
       await queryClient.cancelQueries({ queryKey: ["waterLog", user?.uid, date] });
-      const prevData = queryClient.getQueryData<any>(["waterLog", user?.uid, date]);
+      const prevData = queryClient.getQueryData<WaterLog>(["waterLog", user?.uid, date]);
       const current = prevData?.amount !== undefined ? prevData.amount : 0;
       const next = Math.max(0, current + amount);
       queryClient.setQueryData(["waterLog", user?.uid, date], {
@@ -584,7 +584,7 @@ export function useLogWater() {
       });
       return { prevData };
     },
-    onError: (err, variables, context: any) => {
+    onError: (_err, variables, context: { prevData?: WaterLog; date?: string } | undefined) => {
       if (context?.prevData) {
         queryClient.setQueryData(["waterLog", user?.uid, variables.date], context.prevData);
       }
@@ -625,7 +625,7 @@ export function useSetWater() {
     },
     onMutate: async ({ date, amount, waterGoal }) => {
       await queryClient.cancelQueries({ queryKey: ["waterLog", user?.uid, date] });
-      const prevData = queryClient.getQueryData<any>(["waterLog", user?.uid, date]);
+      const prevData = queryClient.getQueryData<WaterLog>(["waterLog", user?.uid, date]);
       const next = Math.max(0, amount);
       queryClient.setQueryData(["waterLog", user?.uid, date], {
         ...prevData,
@@ -636,7 +636,7 @@ export function useSetWater() {
       });
       return { prevData };
     },
-    onError: (err, variables, context: any) => {
+    onError: (_err, variables, context: { prevData?: WaterLog; date?: string } | undefined) => {
       if (context?.prevData) {
         queryClient.setQueryData(["waterLog", user?.uid, variables.date], context.prevData);
       }
@@ -716,7 +716,7 @@ export function useToggleWorkout() {
       if (isGuestMode(user)) {
         const local = localStorage.getItem(`invictus_workouts_${date}`);
         const list = local ? JSON.parse(local) : [];
-        const idx = list.findIndex((w: any) => w.id === id);
+        const idx = list.findIndex((w: Workout) => w.id === id);
         if (idx > -1) {
           list[idx].completed = completed;
           localStorage.setItem(`invictus_workouts_${date}`, JSON.stringify(list));
@@ -752,7 +752,7 @@ export function useUpdateWorkout() {
       if (isGuestMode(user)) {
         const local = localStorage.getItem(`invictus_workouts_${date}`);
         const list = local ? JSON.parse(local) : [];
-        const idx = list.findIndex((w: any) => w.id === id);
+        const idx = list.findIndex((w: Workout) => w.id === id);
         if (idx > -1) {
           list[idx] = { ...list[idx], ...workout };
           localStorage.setItem(`invictus_workouts_${date}`, JSON.stringify(list));
@@ -786,7 +786,7 @@ export function useDeleteWorkout() {
       if (isGuestMode(user)) {
         const local = localStorage.getItem(`invictus_workouts_${date}`);
         const list = local ? JSON.parse(local) : [];
-        const filtered = list.filter((w: any) => w.id !== id);
+        const filtered = list.filter((w: Workout) => w.id !== id);
         localStorage.setItem(`invictus_workouts_${date}`, JSON.stringify(filtered));
         return { date, id };
       }
@@ -922,7 +922,7 @@ export function useToggleDiet() {
       if (isGuestMode(user)) {
         const local = localStorage.getItem(`invictus_diet_${date}`);
         const list = local ? JSON.parse(local) : [];
-        const idx = list.findIndex((d: any) => d.id === id);
+        const idx = list.findIndex((d: Diet) => d.id === id);
         if (idx > -1) {
           list[idx].completed = completed;
           localStorage.setItem(`invictus_diet_${date}`, JSON.stringify(list));
@@ -958,7 +958,7 @@ export function useUpdateDiet() {
       if (isGuestMode(user)) {
         const local = localStorage.getItem(`invictus_diet_${date}`);
         const list = local ? JSON.parse(local) : [];
-        const idx = list.findIndex((d: any) => d.id === id);
+        const idx = list.findIndex((d: Diet) => d.id === id);
         if (idx > -1) {
           list[idx] = { ...list[idx], ...dietItem };
           localStorage.setItem(`invictus_diet_${date}`, JSON.stringify(list));
@@ -992,7 +992,7 @@ export function useDeleteDiet() {
       if (isGuestMode(user)) {
         const local = localStorage.getItem(`invictus_diet_${date}`);
         const list = local ? JSON.parse(local) : [];
-        const filtered = list.filter((d: any) => d.id !== id);
+        const filtered = list.filter((d: Diet) => d.id !== id);
         localStorage.setItem(`invictus_diet_${date}`, JSON.stringify(filtered));
         return { date, id };
       }
@@ -1107,7 +1107,7 @@ export function useStreakFreeze() {
 
             const shieldResult = evaluateAutonomousStreakFreeze({
               habits,
-              completedLogs: logs.filter((l: any) => l.completed),
+              completedLogs: logs.filter((l: HabitLog) => l.completed),
               streakFreeze: {
                 tokensAvailable: sf.tokensAvailable,
                 frozenDates: sf.frozenDates || [],
