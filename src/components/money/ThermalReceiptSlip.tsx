@@ -11,8 +11,7 @@ import {
   Check,
   Users,
   MessageCircle,
-  Plus,
-  Minus,
+  ExternalLink,
 } from "lucide-react";
 import { soundFX } from "@/components/shared/SoundFX";
 import { strobiToast, toast } from "@/lib/utils/toasts";
@@ -75,10 +74,6 @@ export function formatReceiptShareText(
   return text;
 }
 
-const BARCODE_BARS = [
-  3, 1, 2, 4, 1, 2, 1, 3, 2, 4, 1, 3, 1, 2, 4, 2, 1, 3, 1, 2, 3, 1, 4, 2, 1, 3, 2, 1, 4, 1, 3, 2, 1, 3, 2,
-];
-
 export function ThermalReceiptSlip({
   transaction,
   category,
@@ -100,18 +95,30 @@ export function ThermalReceiptSlip({
   }, []);
 
   let formattedDate = transaction.date;
-  let formattedTime = "12:00 PM";
   try {
-    const d = parseISO(transaction.date);
-    formattedDate = format(d, "dd MMM yyyy");
-    formattedTime = format(new Date(), "h:mm a");
+    formattedDate = format(parseISO(transaction.date), "EEE, dd MMM yyyy");
   } catch {}
+
+  let formattedTime: string | null = null;
+  if (transaction.createdAt) {
+    try {
+      const parsed = new Date(transaction.createdAt);
+      if (!Number.isNaN(parsed.getTime())) {
+        formattedTime = format(parsed, "h:mm a");
+      }
+    } catch {}
+  }
 
   const totalAmount = Number(transaction.amount);
   const splits = splitCount > 1 ? splitBill(totalAmount, splitCount) : [totalAmount];
   const perPersonShare = splits[0] || totalAmount;
 
-  const categoryName = category?.name || "General Expense";
+  const categoryName = category?.name || (isIncome ? "Income" : "General Expense");
+  const paymentLabel =
+    transaction.paymentMethod === "cash"
+      ? "Cash"
+      : transaction.paymentMethod?.toUpperCase() || "UPI";
+
   const billBreakdown = formatReceiptShareText(
     transaction,
     categoryName,
@@ -188,68 +195,58 @@ export function ThermalReceiptSlip({
 
   return (
     <div className="space-y-4">
-      {/* Subtle Paper Receipt Card with Soft Sawtooth Edges */}
-      <div className="relative mx-auto max-w-sm drop-shadow-[0_14px_30px_rgba(27,25,23,0.1)] select-text">
-        {/* Top Perforated Edge */}
+      {/* Paper Receipt Card — inline light colors prevent dark-mode globals.css from mutating inner chips */}
+      <div className="relative mx-auto max-w-sm drop-shadow-[0_12px_26px_rgba(27,25,23,0.12)] select-text">
         <svg
-          className="w-full h-3 text-[#FFFDF8] fill-current block"
-          viewBox="0 0 300 12"
+          className="w-full h-2.5 block"
+          viewBox="0 0 300 10"
           preserveAspectRatio="none"
           aria-hidden="true"
+          style={{ color: "#FFFDF8", fill: "currentColor" }}
         >
-          <path d="M0,12 L6,2 L12,12 L18,2 L24,12 L30,2 L36,12 L42,2 L48,12 L54,2 L60,12 L66,2 L72,12 L78,2 L84,12 L90,2 L96,12 L102,2 L108,12 L114,2 L120,12 L126,2 L132,12 L138,2 L144,12 L150,2 L156,12 L162,2 L168,12 L174,2 L180,12 L186,2 L192,12 L198,2 L204,12 L210,2 L216,12 L222,2 L228,12 L234,2 L240,12 L246,2 L252,12 L258,2 L264,12 L270,2 L276,12 L282,2 L288,12 L294,2 L300,12 Z" />
+          <path d="M0,10 L6,2 L12,10 L18,2 L24,10 L30,2 L36,10 L42,2 L48,10 L54,2 L60,10 L66,2 L72,10 L78,2 L84,10 L90,2 L96,10 L102,2 L108,10 L114,2 L120,10 L126,2 L132,10 L138,2 L144,10 L150,2 L156,10 L162,2 L168,10 L174,2 L180,10 L186,2 L192,10 L198,2 L204,10 L210,2 L216,10 L222,2 L228,10 L234,2 L240,10 L246,2 L252,10 L258,2 L264,10 L270,2 L276,10 L282,2 L288,10 L294,2 L300,10 Z" />
         </svg>
 
-        {/* Paper Body */}
-        <div className="bg-[#FFFDF8] text-[#1B1917] px-5 sm:px-6 py-5 space-y-4">
-          {/* Header */}
-          <div className="text-center space-y-1 border-b border-dashed border-[#1B1917]/15 pb-3.5">
-            <span className="inline-flex items-center px-3 py-1 rounded-full bg-[#1B1917] text-[#FAF7F2] font-mono text-[10px] tracking-[0.12em] uppercase font-semibold">
-              Invictus Ledger
-            </span>
-            <p className="font-mono text-[11px] text-[#6F6A62] pt-1">
-              {formattedDate} · {formattedTime}
-            </p>
-          </div>
-
-          {/* Category & Payment Mode Pills */}
+        <div
+          className="px-5 py-4 space-y-3.5"
+          style={{ backgroundColor: "#FFFDF8", color: "#1B1917" }}
+        >
+          {/* Meta Header */}
           <div className="flex items-center justify-between gap-2">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FAF7F2] text-[#1B1917] text-[12px] font-semibold">
-              <CategoryIcon name={category?.icon} className="size-3.5 text-[#1B1917]" />
+            <span
+              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[12px] font-semibold"
+              style={{ backgroundColor: "#F2EEE8", color: "#1B1917" }}
+            >
+              <CategoryIcon name={category?.icon} className="size-3.5" />
               <span className="truncate max-w-[140px]">{categoryName}</span>
             </span>
 
             <span
-              className={cn(
-                "px-2.5 py-1 rounded-full font-mono text-[11px] font-semibold uppercase",
-                transaction.paymentMethod === "cash"
-                  ? "bg-[var(--pastel-mint)] text-[#1B1917]"
-                  : "bg-[var(--pastel-sky)] text-[#1B1917]"
-              )}
+              className="px-2.5 py-1 rounded-full font-mono text-[11px] font-semibold uppercase"
+              style={{
+                backgroundColor: transaction.paymentMethod === "cash" ? "#8FD1A2" : "#67C7E4",
+                color: "#141210",
+              }}
             >
-              {transaction.paymentMethod === "cash"
-                ? "Cash"
-                : transaction.paymentMethod?.toUpperCase() || "UPI"}
+              {paymentLabel}
             </span>
           </div>
 
-          {/* Note */}
-          {transaction.note && (
-            <p className="rounded-[14px] bg-[#FAF7F2] px-3.5 py-2.5 text-[13px] text-[#1B1917]/85 italic text-center">
-              &ldquo;{transaction.note}&rdquo;
-            </p>
-          )}
-
           {/* Hero Total */}
-          <div className="border-y border-dashed border-[#1B1917]/15 py-4 text-center space-y-1">
-            <p className="font-mono text-[10.5px] uppercase tracking-[0.1em] text-[#6F6A62]">
-              {isIncome ? "Amount received" : "Total paid"}
+          <div
+            className="border-y border-dashed py-4 text-center space-y-1"
+            style={{ borderColor: "rgba(27,25,23,0.14)" }}
+          >
+            <p
+              className="font-mono text-[10.5px] uppercase tracking-[0.08em]"
+              style={{ color: "#6F6A62" }}
+            >
+              {isIncome ? "Received" : "Paid"} · {formattedDate}
+              {formattedTime ? ` · ${formattedTime}` : ""}
             </p>
             <p
-              className={cn(
-                "font-heading text-[42px] leading-none tabular-nums",
-                isIncome ? "text-[#167A45]" : "text-[#1B1917]"
-              )}
+              className="font-heading text-[42px] leading-none tabular-nums"
+              style={{ color: isIncome ? "#167A45" : "#1B1917" }}
             >
               {isIncome ? "+" : "-"}
               {currencySymbol}
@@ -258,78 +255,61 @@ export function ThermalReceiptSlip({
                 maximumFractionDigits: 2,
               })}
             </p>
+            {transaction.note && (
+              <p className="text-[13.5px] font-medium pt-1" style={{ color: "#4A4640" }}>
+                &ldquo;{transaction.note}&rdquo;
+              </p>
+            )}
           </div>
 
-          {/* Split Bill Card (expenses only) */}
+          {/* Compact 1-Row Split Selector (expenses only) */}
           {!isIncome && (
-            <div className="rounded-[18px] bg-[#FAF7F2] p-3.5 space-y-2.5">
-              <div className="flex items-center justify-between text-[12px]">
-                <span className="inline-flex items-center gap-1.5 font-semibold text-[#1B1917]">
-                  <Users className="size-3.5" />
-                  <span>Split bill</span>
-                </span>
-                <span className="font-mono text-[11.5px] text-[#6F6A62]">
-                  {splitCount === 1 ? "Solo" : `${splitCount} people`}
-                </span>
-              </div>
-
+            <div className="space-y-2">
               <div className="flex items-center justify-between gap-2">
-                <div className="inline-flex items-center gap-1 rounded-full bg-white px-2 py-1 shadow-[0_1px_4px_rgba(27,25,23,0.06)]">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      soundFX.playPop();
-                      setSplitCount((prev) => Math.max(1, prev - 1));
-                    }}
-                    disabled={splitCount <= 1}
-                    className="size-6 rounded-full flex items-center justify-center hover:bg-[#EFECE6] disabled:opacity-30 cursor-pointer"
-                    aria-label="Decrease split count"
-                  >
-                    <Minus className="size-3" />
-                  </button>
-                  <span className="font-mono font-semibold text-[13px] min-w-6 text-center tabular-nums">
-                    {splitCount}
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      soundFX.playPop();
-                      setSplitCount((prev) => Math.min(10, prev + 1));
-                    }}
-                    disabled={splitCount >= 10}
-                    className="size-6 rounded-full flex items-center justify-center hover:bg-[#EFECE6] disabled:opacity-30 cursor-pointer"
-                    aria-label="Increase split count"
-                  >
-                    <Plus className="size-3" />
-                  </button>
-                </div>
+                <span
+                  className="inline-flex items-center gap-1.5 text-[12px] font-semibold"
+                  style={{ color: "#1B1917" }}
+                >
+                  <Users className="size-3.5" />
+                  Split
+                </span>
 
                 <div className="flex items-center gap-1">
-                  {[2, 3, 4, 5].map((count) => (
-                    <button
-                      key={count}
-                      type="button"
-                      onClick={() => {
-                        soundFX.playPop();
-                        setSplitCount(count);
-                      }}
-                      className={cn(
-                        "size-7 rounded-full font-mono text-[11.5px] font-semibold transition-colors cursor-pointer",
-                        splitCount === count
-                          ? "bg-[#1B1917] text-[#FAF7F2]"
-                          : "bg-white text-[#1B1917] hover:bg-[#EFECE6]"
-                      )}
-                    >
-                      {count}
-                    </button>
-                  ))}
+                  {[1, 2, 3, 4, 5].map((count) => {
+                    const active = splitCount === count;
+                    return (
+                      <button
+                        key={count}
+                        type="button"
+                        onClick={() => {
+                          soundFX.playPop();
+                          setSplitCount(count);
+                        }}
+                        style={{
+                          backgroundColor: active ? "#1B1917" : "#F2EEE8",
+                          color: active ? "#FAF7F2" : "#1B1917",
+                        }}
+                        className={cn(
+                          "h-7 min-w-7 px-2 rounded-full font-mono text-[11.5px] font-semibold transition-transform active:scale-95 cursor-pointer"
+                        )}
+                      >
+                        {count === 1 ? "1" : count}
+                      </button>
+                    );
+                  })}
                 </div>
               </div>
 
               {splitCount > 1 && (
-                <div className="pt-2 border-t border-dashed border-[#1B1917]/12 flex items-center justify-between">
-                  <span className="text-[12px] text-[#6F6A62]">Per person</span>
-                  <span className="px-2.5 py-0.5 rounded-full bg-[var(--pastel-mint)] text-[#1B1917] font-mono text-[13px] font-semibold tabular-nums">
+                <div
+                  className="rounded-full px-3 py-1.5 flex items-center justify-between text-[12px]"
+                  style={{ backgroundColor: "#F2EEE8", color: "#1B1917" }}
+                >
+                  <span style={{ color: "#6F6A62" }}>Each ({splitCount} ways)</span>
+                  <span
+                    className="font-mono font-semibold tabular-nums"
+                    style={{ color: "#1B1917" }}
+                  >
                     {currencySymbol}
                     {perPersonShare.toLocaleString()}
                   </span>
@@ -340,53 +320,53 @@ export function ThermalReceiptSlip({
 
           {/* Attached Photo */}
           {transaction.attachmentUrl && (
-            <div className="rounded-[16px] bg-[#FAF7F2] p-2.5 space-y-1.5">
-              <span className="font-mono text-[10px] uppercase tracking-wider text-[#6F6A62] block">
-                Attached photo
-              </span>
+            <div className="space-y-1.5">
               <img
                 src={transaction.attachmentUrl}
                 alt="Receipt proof"
                 className="w-full max-h-40 object-contain rounded-[12px]"
+                style={{ backgroundColor: "#F7F4EF" }}
               />
+              <a
+                href={transaction.attachmentUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[11.5px] font-semibold inline-flex items-center gap-1 underline underline-offset-2"
+                style={{ color: "#1B1917" }}
+              >
+                Open full image
+                <ExternalLink className="size-3" />
+              </a>
             </div>
           )}
 
-          {/* Minimalist Barcode */}
-          <div className="flex flex-col items-center justify-center pt-1">
-            <div className="flex items-center justify-center h-9 gap-[2px] opacity-80">
-              {BARCODE_BARS.map((w, idx) => (
-                <div
-                  key={idx}
-                  className="h-full bg-[#1B1917] rounded-full"
-                  style={{ width: `${w}px` }}
-                />
-              ))}
-            </div>
-            <span className="font-mono text-[9.5px] tracking-[0.18em] text-[#6F6A62] mt-1.5">
-              INV-{transaction.id.slice(-8).toUpperCase()}
-            </span>
-          </div>
+          {/* Compact Reference ID */}
+          <p
+            className="text-center font-mono text-[10px] tracking-[0.14em] uppercase pt-0.5"
+            style={{ color: "#8E877E" }}
+          >
+            REF · INV-{transaction.id.slice(-8).toUpperCase()}
+          </p>
         </div>
 
-        {/* Bottom Perforated Edge */}
         <svg
-          className="w-full h-3 text-[#FFFDF8] fill-current block"
-          viewBox="0 0 300 12"
+          className="w-full h-2.5 block"
+          viewBox="0 0 300 10"
           preserveAspectRatio="none"
           aria-hidden="true"
+          style={{ color: "#FFFDF8", fill: "currentColor" }}
         >
-          <path d="M0,0 L6,10 L12,0 L18,10 L24,0 L30,10 L36,0 L42,10 L48,0 L54,10 L60,0 L66,10 L72,0 L78,10 L84,0 L90,10 L96,0 L102,10 L108,0 L114,10 L120,0 L126,10 L132,0 L138,10 L144,0 L150,10 L156,0 L162,10 L168,0 L174,10 L180,0 L186,10 L192,0 L198,10 L204,0 L210,10 L216,0 L222,10 L228,0 L234,10 L240,0 L246,10 L252,0 L258,10 L264,0 L270,10 L276,0 L282,10 L288,0 L294,10 L300,0 Z" />
+          <path d="M0,0 L6,8 L12,0 L18,8 L24,0 L30,8 L36,0 L42,8 L48,0 L54,8 L60,0 L66,8 L72,0 L78,8 L84,0 L90,8 L96,0 L102,8 L108,0 L114,8 L120,0 L126,8 L132,0 L138,8 L144,0 L150,8 L156,0 L162,8 L168,0 L174,8 L180,0 L186,8 L192,0 L198,8 L204,0 L210,8 L216,0 L222,8 L228,0 L234,8 L240,0 L246,8 L252,0 L258,8 L264,0 L270,8 L276,0 L282,8 L288,0 L294,8 L300,0 Z" />
         </svg>
       </div>
 
-      {/* Clean Rounded-Full Action Dock */}
-      <div className="max-w-sm mx-auto space-y-2.5 pt-1">
+      {/* Action Dock: Primary (Share + Edit), Secondary (Copy + WhatsApp + Delete) */}
+      <div className="max-w-sm mx-auto space-y-2">
         <div className="grid grid-cols-2 gap-2">
           <button
             type="button"
             onClick={handleNativeShare}
-            className="h-11 rounded-full bg-[#1B1917] text-[#FAF7F2] text-[13px] font-semibold inline-flex items-center justify-center gap-1.5 hover:opacity-90 active:scale-[0.98] transition-all cursor-pointer"
+            className="h-11 rounded-full bg-[#1B1917] text-[#FAF7F2] dark:bg-[#F7F4EE] dark:text-[#141210] text-[13px] font-semibold inline-flex items-center justify-center gap-1.5 hover:opacity-90 active:scale-[0.98] transition-all cursor-pointer"
           >
             {copiedShare ? (
               <>
@@ -396,30 +376,9 @@ export function ThermalReceiptSlip({
             ) : (
               <>
                 <Share2 className="size-4" />
-                <span>{splitCount > 1 ? `Share split (${splitCount})` : "Share slip"}</span>
+                <span>{splitCount > 1 ? `Share (${splitCount})` : "Share"}</span>
               </>
             )}
-          </button>
-
-          <button
-            type="button"
-            onClick={handleWhatsAppDirect}
-            className="h-11 rounded-full bg-[var(--pastel-mint)] text-[#1B1917] text-[13px] font-semibold inline-flex items-center justify-center gap-1.5 hover:opacity-90 active:scale-[0.98] transition-all cursor-pointer"
-          >
-            <MessageCircle className="size-4" />
-            <span>WhatsApp</span>
-          </button>
-        </div>
-
-        <div className="grid grid-cols-3 gap-2">
-          <button
-            type="button"
-            disabled={isDuplicating}
-            onClick={handleDuplicate}
-            className="h-10 rounded-full bg-[#EFECE6] hover:bg-[#E7E2D9] text-[#1B1917] text-[12.5px] font-semibold inline-flex items-center justify-center gap-1.5 active:scale-95 transition-all cursor-pointer disabled:opacity-50"
-          >
-            <Copy className="size-3.5" />
-            <span>{isDuplicating ? "…" : "Copy"}</span>
           </button>
 
           <button
@@ -428,17 +387,38 @@ export function ThermalReceiptSlip({
               onClose?.();
               onEdit(transaction);
             }}
-            className="h-10 rounded-full bg-[#EFECE6] hover:bg-[#E7E2D9] text-[#1B1917] text-[12.5px] font-semibold inline-flex items-center justify-center gap-1.5 active:scale-95 transition-all cursor-pointer"
+            className="h-11 rounded-full bg-[#EFECE6] dark:bg-[#262421] text-ink text-[13px] font-semibold inline-flex items-center justify-center gap-1.5 active:scale-[0.98] transition-all cursor-pointer"
           >
             <Edit2 className="size-3.5" />
             <span>Edit</span>
+          </button>
+        </div>
+
+        <div className="grid grid-cols-3 gap-2">
+          <button
+            type="button"
+            disabled={isDuplicating}
+            onClick={handleDuplicate}
+            className="h-10 rounded-full bg-[#EFECE6] dark:bg-[#262421] text-ink text-[12px] font-semibold inline-flex items-center justify-center gap-1.5 active:scale-95 transition-all cursor-pointer disabled:opacity-50"
+          >
+            <Copy className="size-3.5" />
+            <span>{isDuplicating ? "…" : "Duplicate"}</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={handleWhatsAppDirect}
+            className="h-10 rounded-full bg-[var(--pastel-mint)] text-[#141210] text-[12px] font-semibold inline-flex items-center justify-center gap-1.5 active:scale-95 transition-all cursor-pointer"
+          >
+            <MessageCircle className="size-3.5" />
+            <span>WhatsApp</span>
           </button>
 
           <button
             type="button"
             disabled={isDeleting}
             onClick={handleDelete}
-            className="h-10 rounded-full bg-[#FDECEC] hover:bg-[#FADADA] text-[#B42318] text-[12.5px] font-semibold inline-flex items-center justify-center gap-1.5 active:scale-95 transition-all cursor-pointer disabled:opacity-50"
+            className="h-10 rounded-full bg-[#FDECEC] dark:bg-[#3B1E1E] text-[#B42318] dark:text-[#F9A8A8] text-[12px] font-semibold inline-flex items-center justify-center gap-1.5 active:scale-95 transition-all cursor-pointer disabled:opacity-50"
           >
             <Trash2 className="size-3.5" />
             <span>{isDeleting ? "…" : "Delete"}</span>
