@@ -58,15 +58,12 @@ import { strobiToast, toast } from "@/lib/utils/toasts";
 import { cn } from "@/lib/utils";
 import { isCashTransaction } from "@/lib/utils/budget-rollover";
 import { CategoryIcon } from "@/components/money/MoneyQuickActionsAndCards";
+import { TransactionDetailModal } from "@/components/money/modals/TransactionDetailModal";
 import { getPastelBadgeStyle, formatLedgerDateShort } from "@/lib/ui/category-colors";
 import type { Transaction } from "@/types";
 
 const TransactionFormModal = dynamic(
   () => import("@/components/money/modals/TransactionFormModal").then((m) => m.TransactionFormModal),
-  { ssr: false }
-);
-const TransactionDetailModal = dynamic(
-  () => import("@/components/money/modals/TransactionDetailModal").then((m) => m.TransactionDetailModal),
   { ssr: false }
 );
 const NeobrutalistCalculator = dynamic(
@@ -220,21 +217,68 @@ function MoneyPageContent() {
     }
   }, []);
 
-  // Budget preference hydration (matches /today exactly)
-  const localUpiBudget =
-    typeof window !== "undefined" ? Number(localStorage.getItem("invictus_monthly_upi_budget")) : 0;
-  const localCashBudget =
-    typeof window !== "undefined" ? Number(localStorage.getItem("invictus_monthly_cash_budget")) : 0;
-  const localCustomDaily =
-    typeof window !== "undefined" && localStorage.getItem("invictus_custom_daily_budget")
-      ? Number(localStorage.getItem("invictus_custom_daily_budget"))
-      : null;
-  const localRollover =
-    typeof window !== "undefined"
-      ? localStorage.getItem("invictus_budget_rollover_enabled") === "true"
-      : false;
-  const cashRefillDate =
-    typeof window !== "undefined" ? localStorage.getItem("invictus_cash_refilled_at") : null;
+  // Idle-prefetch hot /money sub-routes so taps open immediately from cache
+  useEffect(() => {
+    const routes = [
+      "/money/new",
+      "/money/allowance",
+      "/money/budgets",
+      "/money/categories",
+      "/money/subscriptions",
+      "/money/splits",
+      "/money/analytics",
+    ];
+    const run = () => {
+      routes.forEach((r) => router.prefetch(r));
+    };
+    const w = window as Window & {
+      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+      cancelIdleCallback?: (id: number) => void;
+    };
+    if (typeof w.requestIdleCallback === "function") {
+      const id = w.requestIdleCallback(run, { timeout: 1500 });
+      return () => w.cancelIdleCallback?.(id);
+    }
+    const timer = window.setTimeout(run, 400);
+    return () => window.clearTimeout(timer);
+  }, [router]);
+
+  // Budget preference hydration (memoized to avoid 5 synchronous localStorage reads per render)
+  const {
+    localUpiBudget,
+    localCashBudget,
+    localCustomDaily,
+    localRollover,
+    cashRefillDate,
+  } = useMemo(() => {
+    if (typeof window === "undefined") {
+      return {
+        localUpiBudget: 0,
+        localCashBudget: 0,
+        localCustomDaily: null as number | null,
+        localRollover: false,
+        cashRefillDate: null as string | null,
+      };
+    }
+    try {
+      const rawCustomDaily = localStorage.getItem("invictus_custom_daily_budget");
+      return {
+        localUpiBudget: Number(localStorage.getItem("invictus_monthly_upi_budget")) || 0,
+        localCashBudget: Number(localStorage.getItem("invictus_monthly_cash_budget")) || 0,
+        localCustomDaily: rawCustomDaily ? Number(rawCustomDaily) : null,
+        localRollover: localStorage.getItem("invictus_budget_rollover_enabled") === "true",
+        cashRefillDate: localStorage.getItem("invictus_cash_refilled_at"),
+      };
+    } catch {
+      return {
+        localUpiBudget: 0,
+        localCashBudget: 0,
+        localCustomDaily: null as number | null,
+        localRollover: false,
+        cashRefillDate: null as string | null,
+      };
+    }
+  }, [budgetPrefs]);
 
   const baseUpiBudget =
     budgetPrefs?.upiBudget && budgetPrefs.upiBudget > 0

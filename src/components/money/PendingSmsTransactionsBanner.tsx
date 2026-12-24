@@ -66,7 +66,7 @@ export function PendingSmsTransactionsBanner({
       if (document.visibilityState === "visible") {
         loadPending();
       }
-    }, 5000);
+    }, 30000);
 
     return () => {
       window.removeEventListener("focus", handleFocus);
