@@ -318,16 +318,18 @@
   background-color: #201E1B;
 }
 
-/* Primary solid espresso buttons -> Crisp warm alabaster pills with guaranteed dark ink */
+/* Primary solid espresso buttons & icon badges -> Crisp warm alabaster pills with guaranteed dark ink */
 .dark [class*="bg-[#1B1917]"] {
   background-color: #F7F4EE;
 }
 .dark button[class*="bg-[#1B1917]"],
 .dark a[class*="bg-[#1B1917]"],
+.dark span[class*="bg-[#1B1917]"],
 .dark button[class*="bg-[#1B1917]"] span,
 .dark a[class*="bg-[#1B1917]"] span,
 .dark button[class*="bg-[#1B1917]"] svg,
-.dark a[class*="bg-[#1B1917]"] svg {
+.dark a[class*="bg-[#1B1917]"] svg,
+.dark span[class*="bg-[#1B1917]"] svg {
   color: #141210;
 }
 

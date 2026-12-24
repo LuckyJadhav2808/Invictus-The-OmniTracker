@@ -365,7 +365,59 @@ export function useToggleHabitLog() {
         getOptimisticResult: () => ({ success: true, ...logPayload }),
       });
     },
-    onSuccess: (_, variables) => {
+    onMutate: async (variables) => {
+      await queryClient.cancelQueries({ queryKey: ["habitLogsRange"] });
+      await queryClient.cancelQueries({ queryKey: ["habitLogs"] });
+
+      const previousRanges = queryClient.getQueriesData<any[]>({ queryKey: ["habitLogsRange"] });
+      const previousDays = queryClient.getQueriesData<any[]>({ queryKey: ["habitLogs"] });
+      const logId = `${variables.habitId}_${variables.date}`;
+
+      const applyToggle = (old: any[] | undefined) => {
+        const list = Array.isArray(old) ? [...old] : [];
+        const idx = list.findIndex(
+          (l: any) => l.id === logId || (l.habitId === variables.habitId && l.date === variables.date)
+        );
+        if (variables.completed) {
+          if (idx > -1) {
+            list[idx] = { ...list[idx], completed: true, countLogged: variables.countLogged ?? 0 };
+          } else {
+            list.push({
+              id: logId,
+              habitId: variables.habitId,
+              date: variables.date,
+              completed: true,
+              countLogged: variables.countLogged ?? 0,
+            });
+          }
+          return list;
+        }
+        return list.filter(
+          (l: any) => !(l.id === logId || (l.habitId === variables.habitId && l.date === variables.date))
+        );
+      };
+
+      queryClient.setQueriesData({ queryKey: ["habitLogsRange"] }, applyToggle);
+      queryClient.setQueriesData({ queryKey: ["habitLogs"] }, (old: any[] | undefined) => {
+        if (!Array.isArray(old)) return old;
+        return applyToggle(old);
+      });
+
+      return { previousRanges, previousDays };
+    },
+    onError: (_, __, context) => {
+      if (context?.previousRanges) {
+        for (const [key, data] of context.previousRanges) {
+          queryClient.setQueryData(key, data);
+        }
+      }
+      if (context?.previousDays) {
+        for (const [key, data] of context.previousDays) {
+          queryClient.setQueryData(key, data);
+        }
+      }
+    },
+    onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["habitLogs"] });
       queryClient.invalidateQueries({ queryKey: ["habitLogsRange"] });
       queryClient.invalidateQueries({ queryKey: ["streaks"] });
