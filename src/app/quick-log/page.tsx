@@ -86,16 +86,16 @@ export default function QuickLogPage() {
   if (!mounted) {
     return (
       <div className="min-h-screen bg-[#FAF8F5] dark:bg-[#161514] flex flex-col items-center justify-center p-4">
-        <div className="w-full max-w-sm h-[520px] bg-white dark:bg-[#1C1A18] border border-[#ECE7DF] dark:border-white/10 rounded-3xl p-5 shadow-xs dark:shadow-xs animate-pulse" />
+        <div className="w-full max-w-sm h-[520px] bg-surface dark:bg-[#1C1A18] border border-[#ECE7DF] dark:border-white/10 rounded-3xl p-5 shadow-xs dark:shadow-xs animate-pulse" />
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-[#FAF8F5] dark:bg-[#161514] text-[#161514] dark:text-[#FAF8F5] flex flex-col items-center justify-center p-4 selection:bg-[var(--pastel-mint)] selection:text-[#161514]">
+    <div className="min-h-screen bg-[#FAF8F5] dark:bg-[#161514] text-ink dark:text-[#FAF8F5] flex flex-col items-center justify-center p-4 selection:bg-[var(--pastel-mint)] selection:text-[#161514]">
       {/* Background Ambient Studio Backdrop */}
-      <div className="w-full max-w-md p-6 bg-white dark:bg-[#1C1A18] border border-[#ECE7DF] dark:border-white/10 rounded-3xl shadow-xs dark:shadow-xs space-y-5 text-center">
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[var(--pastel-mint)] border border-[#161514] text-xs font-mono font-bold text-[#161514] shadow-xs">
+      <div className="w-full max-w-md p-6 bg-surface dark:bg-[#1C1A18] border border-[#ECE7DF] dark:border-white/10 rounded-3xl shadow-xs dark:shadow-xs space-y-5 text-center">
+        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[var(--pastel-mint)] border border-[#161514] text-xs font-mono font-bold text-ink shadow-xs">
           <Zap className="size-3.5 fill-[#161514]" />
           <span>STATUS BAR & FAST-LOG GATEWAY</span>
         </div>
@@ -133,7 +133,7 @@ export default function QuickLogPage() {
           <button
             type="button"
             onClick={handleExit}
-            className="w-full py-2.5 rounded-2xl bg-[#FAF8F5] dark:bg-[#252321] text-[#161514] dark:text-[#FAF8F5] font-sans font-bold text-xs border border-[#E8E5DF] dark:border-[#383531] hover:border-[#161514] transition-all flex items-center justify-center gap-1.5 cursor-pointer"
+            className="w-full py-2.5 rounded-2xl bg-[#FAF8F5] dark:bg-[#252321] text-ink dark:text-[#FAF8F5] font-sans font-bold text-xs border border-[#E8E5DF] dark:border-[#383531] hover:border-[#161514] transition-all flex items-center justify-center gap-1.5 cursor-pointer"
           >
             <ArrowLeft className="size-3.5" />
             <span>Return to Invictus</span>

@@ -112,14 +112,14 @@ export default function GymPage() {
   };
 
   return (
-    <div className="min-h-[100dvh] w-full bg-[var(--pastel-gold)] text-[#1B1917] select-none pb-28 lg:pb-12 transition-colors">
+    <div className="min-h-[100dvh] w-full bg-[var(--pastel-gold)] text-ink select-none pb-28 lg:pb-12 transition-colors">
       {/* Top Floating Circular Controls */}
       <header className="w-full max-w-[820px] mx-auto px-5 sm:px-8 pt-4 pb-2 flex items-center justify-between gap-3">
         <Link
           href="/goals"
           onClick={() => soundFX.playPop()}
           aria-label="Back to Habits and Health"
-          className="size-10 rounded-full bg-white text-[#1B1917] flex items-center justify-center shrink-0 transition-transform active:scale-95"
+          className="size-10 rounded-full bg-surface text-ink flex items-center justify-center shrink-0 transition-transform active:scale-95"
         >
           <ChevronLeft className="size-5 stroke-[2.2]" />
         </Link>
@@ -139,7 +139,7 @@ export default function GymPage() {
               soundFX.playPop();
               setIsOptionsOpen(true);
             }}
-            className="size-10 rounded-full bg-white text-[#1B1917] flex items-center justify-center shrink-0 transition-transform active:scale-95 cursor-pointer"
+            className="size-10 rounded-full bg-surface text-ink flex items-center justify-center shrink-0 transition-transform active:scale-95 cursor-pointer"
           >
             <MoreHorizontal className="size-5 stroke-[2.2]" />
           </button>
@@ -151,7 +151,7 @@ export default function GymPage() {
         {/* Hero Header */}
         <section className="flex items-center justify-between gap-5">
           <div className="flex flex-col items-start gap-2.5 min-w-0">
-            <h1 className="font-heading text-[48px] sm:text-[54px] leading-[1.05] tracking-[-0.02em] text-[#1B1917]">
+            <h1 className="font-heading text-[48px] sm:text-[54px] leading-[1.05] tracking-[-0.02em] text-ink">
               Gym
             </h1>
             <button
@@ -303,7 +303,7 @@ export default function GymPage() {
             className={cn(
               "pb-3 text-center text-[15.5px] font-semibold border-b-2 transition-colors cursor-pointer",
               activeTab === "today"
-                ? "text-[#1B1917] border-[#1B1917]"
+                ? "text-ink border-[#1B1917]"
                 : "text-[#1B1917]/60 border-transparent hover:text-[#1B1917]"
             )}
           >
@@ -318,7 +318,7 @@ export default function GymPage() {
             className={cn(
               "pb-3 text-center text-[15.5px] font-semibold border-b-2 transition-colors cursor-pointer",
               activeTab === "history"
-                ? "text-[#1B1917] border-[#1B1917]"
+                ? "text-ink border-[#1B1917]"
                 : "text-[#1B1917]/60 border-transparent hover:text-[#1B1917]"
             )}
           >
@@ -330,7 +330,7 @@ export default function GymPage() {
         {activeTab === "today" && (
           <div className="flex flex-col gap-6">
             <div className="flex items-center justify-between">
-              <h2 className="text-[17px] font-semibold text-[#1B1917]">
+              <h2 className="text-[17px] font-semibold text-ink">
                 Today&apos;s workout
               </h2>
               <button
@@ -352,13 +352,13 @@ export default function GymPage() {
                 soundFX.playPop();
                 setShowTracker((prev) => !prev);
               }}
-              className="w-full rounded-[24px] bg-white p-5 flex items-center gap-4 text-left transition-transform active:scale-[0.985] cursor-pointer"
+              className="w-full rounded-[24px] bg-surface p-5 flex items-center gap-4 text-left transition-transform active:scale-[0.985] cursor-pointer"
             >
               <span className="size-11 rounded-full bg-[#1B1917] text-[#FAF7F2] flex items-center justify-center shrink-0">
                 <Plus className="size-5 stroke-[2.4]" />
               </span>
               <span className="min-w-0">
-                <span className="block text-[16px] font-semibold text-[#1B1917] leading-snug">
+                <span className="block text-[16px] font-semibold text-ink leading-snug">
                   Add a movement
                 </span>
                 <span className="block text-[13.5px] text-[#57524C]">
@@ -369,8 +369,8 @@ export default function GymPage() {
 
             {/* 2-Column White Bento Stat Cards */}
             <section aria-label="Workout stats" className="grid grid-cols-2 gap-4">
-              <div className="rounded-[24px] bg-white p-5 sm:p-6 flex flex-col justify-between gap-2 min-h-[124px]">
-                <p className="font-heading text-[44px] sm:text-[48px] text-[#1B1917] tabular-nums leading-none">
+              <div className="rounded-[24px] bg-surface p-5 sm:p-6 flex flex-col justify-between gap-2 min-h-[124px]">
+                <p className="font-heading text-[44px] sm:text-[48px] text-ink tabular-nums leading-none">
                   {completionPct}%
                 </p>
                 <p className="text-[13px] text-[#57524C] tabular-nums">
@@ -383,9 +383,9 @@ export default function GymPage() {
                   soundFX.playPop();
                   setIsAnatomyOpen(true);
                 }}
-                className="rounded-[24px] bg-white p-5 sm:p-6 flex flex-col justify-between gap-2 min-h-[124px] text-left transition-transform active:scale-[0.98] cursor-pointer"
+                className="rounded-[24px] bg-surface p-5 sm:p-6 flex flex-col justify-between gap-2 min-h-[124px] text-left transition-transform active:scale-[0.98] cursor-pointer"
               >
-                <p className="font-heading text-[44px] sm:text-[48px] text-[#1B1917] tabular-nums leading-none">
+                <p className="font-heading text-[44px] sm:text-[48px] text-ink tabular-nums leading-none">
                   {workouts.length > 0 ? workouts.length : "—"}
                 </p>
                 <p className="text-[13px] text-[#57524C]">muscles targeted</p>
@@ -395,7 +395,7 @@ export default function GymPage() {
             {/* Quick Split Presets */}
             <section className="flex flex-col gap-3.5">
               <div className="flex items-center justify-between">
-                <h3 className="text-[17px] font-semibold text-[#1B1917]">
+                <h3 className="text-[17px] font-semibold text-ink">
                   Each movement
                 </h3>
                 <span className="text-[13px] text-[#1B1917]/75">
@@ -409,7 +409,7 @@ export default function GymPage() {
                     key={split}
                     type="button"
                     onClick={() => handleApplySplit(split)}
-                    className="h-11 rounded-full bg-white text-[#1B1917] text-[13px] font-semibold hover:bg-white/90 active:scale-95 transition-all cursor-pointer"
+                    className="h-11 rounded-full bg-surface text-ink text-[13px] font-semibold hover:bg-white/90 active:scale-95 transition-all cursor-pointer"
                   >
                     <span className="sm:hidden">{split.replace(" Day", "")}</span>
                     <span className="hidden sm:inline">{split}</span>
@@ -430,20 +430,20 @@ export default function GymPage() {
         {/* ==================== TAB 2: HISTORY ==================== */}
         {activeTab === "history" && (
           <div className="flex flex-col gap-6">
-            <h2 className="text-[17px] font-semibold text-[#1B1917]">
+            <h2 className="text-[17px] font-semibold text-ink">
               Recent days
             </h2>
 
             <button
               type="button"
               onClick={handleLogPastSession}
-              className="w-full rounded-[24px] bg-white p-5 flex items-center gap-4 text-left transition-transform active:scale-[0.985] cursor-pointer"
+              className="w-full rounded-[24px] bg-surface p-5 flex items-center gap-4 text-left transition-transform active:scale-[0.985] cursor-pointer"
             >
               <span className="size-11 rounded-full bg-[#1B1917] text-[#FAF7F2] flex items-center justify-center shrink-0">
                 <Plus className="size-5 stroke-[2.4]" />
               </span>
               <span className="min-w-0">
-                <span className="block text-[16px] font-semibold text-[#1B1917] leading-snug">
+                <span className="block text-[16px] font-semibold text-ink leading-snug">
                   Add a day you did it
                 </span>
                 <span className="block text-[13.5px] text-[#57524C]">
@@ -453,14 +453,14 @@ export default function GymPage() {
             </button>
 
             <section className="grid grid-cols-2 gap-4">
-              <div className="rounded-[24px] bg-white p-5 sm:p-6 flex flex-col justify-between gap-2 min-h-[124px]">
-                <p className="font-heading text-[44px] sm:text-[48px] text-[#1B1917] tabular-nums leading-none">
+              <div className="rounded-[24px] bg-surface p-5 sm:p-6 flex flex-col justify-between gap-2 min-h-[124px]">
+                <p className="font-heading text-[44px] sm:text-[48px] text-ink tabular-nums leading-none">
                   {workouts.length}
                 </p>
                 <p className="text-[13px] text-[#57524C]">sessions logged</p>
               </div>
-              <div className="rounded-[24px] bg-white p-5 sm:p-6 flex flex-col justify-between gap-2 min-h-[124px]">
-                <p className="font-heading text-[44px] sm:text-[48px] text-[#1B1917] tabular-nums leading-none">
+              <div className="rounded-[24px] bg-surface p-5 sm:p-6 flex flex-col justify-between gap-2 min-h-[124px]">
+                <p className="font-heading text-[44px] sm:text-[48px] text-ink tabular-nums leading-none">
                   {workouts.length >= 3 ? "48m" : "—"}
                 </p>
                 <p className="text-[13px] text-[#57524C]">
@@ -471,7 +471,7 @@ export default function GymPage() {
 
             {/* Jars Section (Signature Reference Metaphor) */}
             <section className="space-y-3">
-              <h3 className="text-[17px] font-semibold text-[#1B1917]">Jars</h3>
+              <h3 className="text-[17px] font-semibold text-ink">Jars</h3>
               <div className="rounded-[24px] bg-white/65 p-5 flex items-center gap-6">
                 <ProgressJar
                   filled={workouts.length}
@@ -480,7 +480,7 @@ export default function GymPage() {
                   color="#E6BA62"
                 />
                 <div className="space-y-1">
-                  <p className="text-[15px] font-semibold text-[#1B1917]">
+                  <p className="text-[15px] font-semibold text-ink">
                     Monthly gym jar
                   </p>
                   <p className="text-[13px] text-[#57524C] leading-relaxed">
@@ -518,7 +518,7 @@ export default function GymPage() {
             value={whyDraft}
             onChange={(e) => setWhyDraft(e.target.value)}
             placeholder="Feel stronger and sleep better"
-            className="w-full h-12 px-4 rounded-[16px] bg-[#EFECE6] text-[15px] text-[#1B1917] placeholder:text-[#A39D94] focus:outline-none focus:ring-2 focus:ring-[#1B1917]"
+            className="w-full h-12 px-4 rounded-[16px] bg-[#EFECE6] text-[15px] text-ink placeholder:text-[#A39D94] focus:outline-none focus:ring-2 focus:ring-[#1B1917]"
           />
           <button
             type="submit"
@@ -555,7 +555,7 @@ export default function GymPage() {
                     "h-11 rounded-full text-[13.5px] font-semibold transition-all cursor-pointer",
                     restSeconds === sec
                       ? "bg-[#1B1917] text-[#FAF7F2]"
-                      : "bg-[#EFECE6] text-[#1B1917]"
+                      : "bg-[#EFECE6] text-ink"
                   )}
                 >
                   {sec}s
@@ -571,7 +571,7 @@ export default function GymPage() {
               setIsOptionsOpen(false);
               setShowTracker(true);
             }}
-            className="w-full h-12 rounded-full bg-[#EFECE6] text-[#1B1917] text-[14.5px] font-semibold cursor-pointer"
+            className="w-full h-12 rounded-full bg-[#EFECE6] text-ink text-[14.5px] font-semibold cursor-pointer"
           >
             Open full routine builder
           </button>

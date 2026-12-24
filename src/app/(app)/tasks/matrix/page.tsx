@@ -72,7 +72,7 @@ function MatrixPageContent() {
   };
 
   return (
-    <div className="min-h-[100dvh] w-full bg-[var(--pastel-coral)] text-[#1B1917] pb-28 lg:pb-12">
+    <div className="min-h-[100dvh] w-full bg-[var(--pastel-coral)] text-ink pb-28 lg:pb-12">
       <div className="mx-auto w-full max-w-[960px] px-5 sm:px-8 pt-4 space-y-6">
         {/* Top Bar */}
         <header className="flex items-center justify-between">
@@ -83,16 +83,16 @@ function MatrixPageContent() {
               router.push("/tasks");
             }}
             aria-label="Back to Tasks"
-            className="size-11 rounded-full bg-white flex items-center justify-center shadow-[0_2px_8px_rgba(23,21,19,0.06)] active:scale-95 transition-transform cursor-pointer"
+            className="size-11 rounded-full bg-surface flex items-center justify-center shadow-[0_2px_8px_rgba(23,21,19,0.06)] active:scale-95 transition-transform cursor-pointer"
           >
-            <ChevronLeft className="size-5 text-[#1B1917] stroke-[2.4]" />
+            <ChevronLeft className="size-5 text-ink stroke-[2.4]" />
           </button>
         </header>
 
         {/* Hero Heading + Sticker */}
         <section className="flex items-start justify-between gap-4">
           <div className="space-y-2.5 min-w-0">
-            <h1 className="font-heading text-[52px] sm:text-[60px] leading-[1.05] tracking-[-0.02em] text-[#1B1917]">
+            <h1 className="font-heading text-[52px] sm:text-[60px] leading-[1.05] tracking-[-0.02em] text-ink">
               Matrix
             </h1>
             {editingRule ? (
@@ -106,7 +106,7 @@ function MatrixPageContent() {
                   if (e.key === "Enter") saveRule(e.currentTarget.value);
                   if (e.key === "Escape") setEditingRule(false);
                 }}
-                className="h-9 w-full max-w-[280px] rounded-full bg-white px-4 text-[13.5px] font-medium text-[#1B1917] outline-none"
+                className="h-9 w-full max-w-[280px] rounded-full bg-surface px-4 text-[13.5px] font-medium text-ink outline-none"
               />
             ) : (
               <button
@@ -143,7 +143,7 @@ function MatrixPageContent() {
               className={cn(
                 "pb-3 text-center text-[15.5px] font-semibold border-b-2 transition-colors cursor-pointer",
                 activeTab === tab
-                  ? "text-[#1B1917] border-[#1B1917]"
+                  ? "text-ink border-[#1B1917]"
                   : "text-[#1B1917]/55 border-transparent hover:text-[#1B1917]/80"
               )}
             >
@@ -155,7 +155,7 @@ function MatrixPageContent() {
         {activeTab === "quadrants" ? (
           <div className="space-y-5">
             <div className="flex items-center justify-between">
-              <h2 className="text-[16.5px] font-semibold text-[#1B1917]">Priority matrix</h2>
+              <h2 className="text-[16.5px] font-semibold text-ink">Priority matrix</h2>
               <span className="text-[13px] text-[#1B1917]/65">Urgency vs. impact</span>
             </div>
 
@@ -165,13 +165,13 @@ function MatrixPageContent() {
                 soundFX.playPop();
                 router.push("/tasks/new");
               }}
-              className="w-full rounded-[24px] bg-white p-5 flex items-center gap-4 text-left active:scale-[0.985] transition-transform cursor-pointer"
+              className="w-full rounded-[24px] bg-surface p-5 flex items-center gap-4 text-left active:scale-[0.985] transition-transform cursor-pointer"
             >
               <span className="size-11 rounded-full bg-[#1B1917] text-white flex items-center justify-center shrink-0">
                 <Plus className="size-5 stroke-[2.4]" />
               </span>
               <span className="min-w-0">
-                <span className="block text-[16px] font-semibold text-[#1B1917]">Add a task</span>
+                <span className="block text-[16px] font-semibold text-ink">Add a task</span>
                 <span className="block text-[13.5px] text-[#57524C]">
                   Sort into Do First, Schedule, Delegate, or Backlog, or pick a quick starter below.
                 </span>
@@ -180,14 +180,14 @@ function MatrixPageContent() {
 
             {/* Stat Pair */}
             <div className="grid grid-cols-2 gap-3.5">
-              <div className="rounded-[24px] bg-white p-5">
-                <div className="font-heading text-[42px] leading-none text-[#1B1917] tabular-nums">
+              <div className="rounded-[24px] bg-surface p-5">
+                <div className="font-heading text-[42px] leading-none text-ink tabular-nums">
                   {p1Tasks.length}
                 </div>
                 <p className="text-[13px] font-medium text-[#57524C] mt-1.5">do first (P1)</p>
               </div>
-              <div className="rounded-[24px] bg-white p-5">
-                <div className="font-heading text-[42px] leading-none text-[#1B1917] tabular-nums">
+              <div className="rounded-[24px] bg-surface p-5">
+                <div className="font-heading text-[42px] leading-none text-ink tabular-nums">
                   {p2Tasks.length}
                 </div>
                 <p className="text-[13px] font-medium text-[#57524C] mt-1.5">scheduled (P2)</p>
@@ -208,7 +208,7 @@ function MatrixPageContent() {
                     }}
                     className={cn(
                       "flex-1 h-9 rounded-full text-[12.5px] font-semibold cursor-pointer",
-                      mobilePrio === q.priority ? "bg-[#1B1917] text-white" : "bg-white text-[#1B1917]"
+                      mobilePrio === q.priority ? "bg-[#1B1917] text-white" : "bg-surface text-ink"
                     )}
                   >
                     {q.short} {count}
@@ -233,7 +233,7 @@ function MatrixPageContent() {
                       subtasks: [],
                     });
                   }}
-                  className="h-11 px-3 rounded-full bg-white text-[13px] font-semibold text-[#1B1917] hover:bg-[#FAF7F2] active:scale-95 transition-all cursor-pointer truncate"
+                  className="h-11 px-3 rounded-full bg-surface text-[13px] font-semibold text-ink hover:bg-[#FAF7F2] active:scale-95 transition-all cursor-pointer truncate"
                 >
                   <span className="lg:hidden">+ {s.short}</span>
                   <span className="hidden lg:inline">+ {s.title}</span>
@@ -246,9 +246,9 @@ function MatrixPageContent() {
               {QUADRANTS.map((q) => {
                 const qTasks = openTasks.filter((t) => t.priority === q.priority);
                 return (
-                  <div key={q.priority} className="rounded-[24px] bg-white p-5 min-h-[180px] flex flex-col gap-3">
+                  <div key={q.priority} className="rounded-[24px] bg-surface p-5 min-h-[180px] flex flex-col gap-3">
                     <div className="flex items-center justify-between">
-                      <span className="inline-flex items-center gap-2 text-[15px] font-semibold text-[#1B1917]">
+                      <span className="inline-flex items-center gap-2 text-[15px] font-semibold text-ink">
                         <span className={cn("size-2.5 rounded-full", q.dot)} />
                         <span>{q.label}</span>
                       </span>
@@ -262,7 +262,7 @@ function MatrixPageContent() {
                       <div className="space-y-2">
                         {qTasks.map((t) => (
                           <div key={t.id} className="rounded-[16px] bg-[#FAF7F2] px-3.5 py-2.5 flex items-center justify-between gap-2">
-                            <span className="text-[14px] font-semibold text-[#1B1917] truncate">{t.title}</span>
+                            <span className="text-[14px] font-semibold text-ink truncate">{t.title}</span>
                             <button
                               type="button"
                               aria-label="Complete task"
@@ -285,8 +285,8 @@ function MatrixPageContent() {
               {openTasks
                 .filter((t) => t.priority === mobilePrio)
                 .map((t) => (
-                  <div key={t.id} className="rounded-[22px] bg-white px-4 py-3.5 flex items-center justify-between gap-3">
-                    <span className="text-[15px] font-semibold text-[#1B1917] truncate">{t.title}</span>
+                  <div key={t.id} className="rounded-[22px] bg-surface px-4 py-3.5 flex items-center justify-between gap-3">
+                    <span className="text-[15px] font-semibold text-ink truncate">{t.title}</span>
                     <button
                       type="button"
                       onClick={() => completeTask(t)}
@@ -301,14 +301,14 @@ function MatrixPageContent() {
         ) : (
           <div className="space-y-2.5">
             {p1Tasks.length === 0 ? (
-              <div className="rounded-[24px] bg-white p-8 text-center text-[14.5px] text-[#57524C]">
+              <div className="rounded-[24px] bg-surface p-8 text-center text-[14.5px] text-[#57524C]">
                 Zero urgent fires right now. Focus on scheduled P2 work.
               </div>
             ) : (
               p1Tasks.map((t) => (
-                <div key={t.id} className="rounded-[22px] bg-white px-4 py-3.5 flex items-center justify-between gap-3">
+                <div key={t.id} className="rounded-[22px] bg-surface px-4 py-3.5 flex items-center justify-between gap-3">
                   <div className="min-w-0">
-                    <p className="text-[15px] font-semibold text-[#1B1917] truncate">{t.title}</p>
+                    <p className="text-[15px] font-semibold text-ink truncate">{t.title}</p>
                     <p className="text-[12.5px] text-[#57524C] mt-0.5">#{t.projectTag || "General"}</p>
                   </div>
                   <button

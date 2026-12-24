@@ -72,7 +72,7 @@ function TaskDetailPageContent() {
 
   if (!isLoading && !task) {
     return (
-      <div className="min-h-[100dvh] w-full bg-[var(--pastel-coral)] text-[#1B1917] flex flex-col items-center justify-center px-5 text-center gap-4">
+      <div className="min-h-[100dvh] w-full bg-[var(--pastel-coral)] text-ink flex flex-col items-center justify-center px-5 text-center gap-4">
         <h1 className="font-heading text-[40px] leading-none">Task not found</h1>
         <button
           type="button"
@@ -143,7 +143,7 @@ function TaskDetailPageContent() {
   };
 
   return (
-    <div className="min-h-[100dvh] w-full bg-[var(--pastel-coral)] text-[#1B1917] pb-28 lg:pb-12">
+    <div className="min-h-[100dvh] w-full bg-[var(--pastel-coral)] text-ink pb-28 lg:pb-12">
       <div className="mx-auto w-full max-w-[560px] px-5 pt-4 space-y-6">
         {/* Top Bar */}
         <header className="flex items-center justify-between gap-3">
@@ -154,9 +154,9 @@ function TaskDetailPageContent() {
               router.back();
             }}
             aria-label="Go back"
-            className="size-11 rounded-full bg-white flex items-center justify-center shadow-[0_2px_8px_rgba(23,21,19,0.06)] active:scale-95 transition-transform cursor-pointer"
+            className="size-11 rounded-full bg-surface flex items-center justify-center shadow-[0_2px_8px_rgba(23,21,19,0.06)] active:scale-95 transition-transform cursor-pointer"
           >
-            <ChevronLeft className="size-5 text-[#1B1917] stroke-[2.4]" />
+            <ChevronLeft className="size-5 text-ink stroke-[2.4]" />
           </button>
 
           <div className="flex items-center gap-2">
@@ -164,7 +164,7 @@ function TaskDetailPageContent() {
               type="button"
               aria-label="Delete task"
               onClick={handleDelete}
-              className="size-11 rounded-full bg-white flex items-center justify-center text-[#B42318] shadow-[0_2px_8px_rgba(23,21,19,0.06)] active:scale-95 transition-transform cursor-pointer"
+              className="size-11 rounded-full bg-surface flex items-center justify-center text-[#B42318] shadow-[0_2px_8px_rgba(23,21,19,0.06)] active:scale-95 transition-transform cursor-pointer"
             >
               <Trash2 className="size-4.5" />
             </button>
@@ -188,14 +188,14 @@ function TaskDetailPageContent() {
             placeholder="Task name"
             className={cn(
               "w-full bg-transparent font-heading text-[30px] sm:text-[46px] leading-[1.05] tracking-[-0.02em] outline-none",
-              isDone ? "text-[#1B1917]/50 line-through" : "text-[#1B1917]"
+              isDone ? "text-[#1B1917]/50 line-through" : "text-ink"
             )}
           />
         </section>
 
         {/* Optional Note */}
         <section className="space-y-2">
-          <label htmlFor="detail-note" className="block text-[15px] font-semibold text-[#1B1917]">
+          <label htmlFor="detail-note" className="block text-[15px] font-semibold text-ink">
             Note
           </label>
           <input
@@ -204,12 +204,12 @@ function TaskDetailPageContent() {
             value={notes}
             onChange={(e) => setNotes(e.target.value)}
             placeholder="Quick context (optional)"
-            className="w-full h-13 rounded-[18px] bg-white px-4 text-[15px] font-medium text-[#1B1917] placeholder:text-[#8E877E] outline-none shadow-[0_2px_8px_rgba(23,21,19,0.04)]"
+            className="w-full h-13 rounded-[18px] bg-surface px-4 text-[15px] font-medium text-ink placeholder:text-[#8E877E] outline-none shadow-[0_2px_8px_rgba(23,21,19,0.04)]"
           />
         </section>
 
         {/* Single Grouped White Settings Card */}
-        <section className="rounded-[24px] bg-white divide-y divide-[#F0ECE6] shadow-[0_2px_10px_rgba(23,21,19,0.04)] overflow-hidden">
+        <section className="rounded-[24px] bg-surface divide-y divide-[#F0ECE6] shadow-[0_2px_10px_rgba(23,21,19,0.04)] overflow-hidden">
           <button
             type="button"
             onClick={() => {
@@ -218,8 +218,8 @@ function TaskDetailPageContent() {
             }}
             className="w-full px-5 py-4 flex items-center justify-between cursor-pointer hover:bg-[#FAF7F2]/60 transition-colors"
           >
-            <span className="text-[15.5px] font-medium text-[#1B1917]">Stage</span>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F2EEE8] px-3.5 py-1.5 text-[13.5px] font-semibold text-[#1B1917]">
+            <span className="text-[15.5px] font-medium text-ink">Stage</span>
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F2EEE8] px-3.5 py-1.5 text-[13.5px] font-semibold text-ink">
               <span>{activeStage.label}</span>
               <ChevronDown className="size-3.5 stroke-[2.4]" />
             </span>
@@ -233,8 +233,8 @@ function TaskDetailPageContent() {
             }}
             className="w-full px-5 py-4 flex items-center justify-between cursor-pointer hover:bg-[#FAF7F2]/60 transition-colors"
           >
-            <span className="text-[15.5px] font-medium text-[#1B1917]">Priority</span>
-            <span className="inline-flex items-center gap-2 rounded-full bg-[#F2EEE8] px-3.5 py-1.5 text-[13.5px] font-semibold text-[#1B1917]">
+            <span className="text-[15.5px] font-medium text-ink">Priority</span>
+            <span className="inline-flex items-center gap-2 rounded-full bg-[#F2EEE8] px-3.5 py-1.5 text-[13.5px] font-semibold text-ink">
               <span className={cn("size-2 rounded-full", activePrio.dot)} />
               <span>{activePrio.label}</span>
               <ChevronDown className="size-3.5 stroke-[2.4]" />
@@ -249,8 +249,8 @@ function TaskDetailPageContent() {
             }}
             className="w-full px-5 py-4 flex items-center justify-between cursor-pointer hover:bg-[#FAF7F2]/60 transition-colors"
           >
-            <span className="text-[15.5px] font-medium text-[#1B1917]">Due</span>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F2EEE8] px-3.5 py-1.5 text-[13.5px] font-semibold text-[#1B1917]">
+            <span className="text-[15.5px] font-medium text-ink">Due</span>
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F2EEE8] px-3.5 py-1.5 text-[13.5px] font-semibold text-ink">
               <span>{dueLabel}</span>
               <ChevronDown className="size-3.5 stroke-[2.4]" />
             </span>
@@ -264,8 +264,8 @@ function TaskDetailPageContent() {
             }}
             className="w-full px-5 py-4 flex items-center justify-between cursor-pointer hover:bg-[#FAF7F2]/60 transition-colors"
           >
-            <span className="text-[15.5px] font-medium text-[#1B1917]">Stream</span>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F2EEE8] px-3.5 py-1.5 text-[13.5px] font-semibold text-[#1B1917]">
+            <span className="text-[15.5px] font-medium text-ink">Stream</span>
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F2EEE8] px-3.5 py-1.5 text-[13.5px] font-semibold text-ink">
               <span>#{projectTag}</span>
               <ChevronDown className="size-3.5 stroke-[2.4]" />
             </span>
@@ -273,9 +273,9 @@ function TaskDetailPageContent() {
         </section>
 
         {/* Checklist */}
-        <section className="rounded-[24px] bg-white p-4 space-y-2.5 shadow-[0_2px_8px_rgba(23,21,19,0.04)]">
+        <section className="rounded-[24px] bg-surface p-4 space-y-2.5 shadow-[0_2px_8px_rgba(23,21,19,0.04)]">
           <div className="flex items-center justify-between px-1">
-            <span className="text-[15px] font-semibold text-[#1B1917]">Checklist</span>
+            <span className="text-[15px] font-semibold text-ink">Checklist</span>
             <span className="font-mono text-[12px] text-[#57524C]">
               {(task?.subtasks || []).filter((s) => s.completed).length}/{(task?.subtasks || []).length}
             </span>
@@ -300,7 +300,7 @@ function TaskDetailPageContent() {
               >
                 {st.completed && <Check className="size-3 stroke-[3]" />}
               </span>
-              <span className={cn("text-[14px] font-medium truncate", st.completed ? "text-[#8E877E] line-through" : "text-[#1B1917]")}>
+              <span className={cn("text-[14px] font-medium truncate", st.completed ? "text-[#8E877E] line-through" : "text-ink")}>
                 {st.title}
               </span>
             </button>
@@ -318,7 +318,7 @@ function TaskDetailPageContent() {
                 }
               }}
               placeholder="Add a step…"
-              className="flex-1 h-10 rounded-full bg-[#F7F4EF] px-4 text-[14px] font-medium text-[#1B1917] outline-none"
+              className="flex-1 h-10 rounded-full bg-[#F7F4EF] px-4 text-[14px] font-medium text-ink outline-none"
             />
             <button
               type="button"
@@ -348,7 +348,7 @@ function TaskDetailPageContent() {
               },
             });
           }}
-          className="w-full h-13 rounded-full bg-white text-[#1B1917] text-[15px] font-semibold inline-flex items-center justify-center gap-2 cursor-pointer"
+          className="w-full h-13 rounded-full bg-surface text-ink text-[15px] font-semibold inline-flex items-center justify-center gap-2 cursor-pointer"
         >
           {isDone ? <RotateCcw className="size-4.5" /> : <Check className="size-4.5 stroke-[2.5]" />}
           <span>{isDone ? "Reopen task" : "Mark completed"}</span>
@@ -369,8 +369,8 @@ function TaskDetailPageContent() {
               }}
               className="w-full py-3.5 flex items-center justify-between text-left cursor-pointer"
             >
-              <span className="text-[15px] font-medium text-[#1B1917]">{s.label}</span>
-              {status === s.id && <Check className="size-4 text-[#1B1917] stroke-[2.6]" />}
+              <span className="text-[15px] font-medium text-ink">{s.label}</span>
+              {status === s.id && <Check className="size-4 text-ink stroke-[2.6]" />}
             </button>
           ))}
         </div>
@@ -390,11 +390,11 @@ function TaskDetailPageContent() {
               }}
               className="w-full py-3.5 flex items-center justify-between text-left cursor-pointer"
             >
-              <span className="inline-flex items-center gap-2.5 text-[15px] font-medium text-[#1B1917]">
+              <span className="inline-flex items-center gap-2.5 text-[15px] font-medium text-ink">
                 <span className={cn("size-3 rounded-full", p.dot)} />
                 <span>{p.label}</span>
               </span>
-              {priority === p.id && <Check className="size-4 text-[#1B1917] stroke-[2.6]" />}
+              {priority === p.id && <Check className="size-4 text-ink stroke-[2.6]" />}
             </button>
           ))}
         </div>
@@ -412,7 +412,7 @@ function TaskDetailPageContent() {
               }}
               className={cn(
                 "h-11 rounded-full text-[14px] font-semibold cursor-pointer",
-                dueDate === todayStr ? "bg-[#1B1917] text-white" : "bg-[#F2EEE8] text-[#1B1917]"
+                dueDate === todayStr ? "bg-[#1B1917] text-white" : "bg-[#F2EEE8] text-ink"
               )}
             >
               Today
@@ -424,7 +424,7 @@ function TaskDetailPageContent() {
                 setDueDate(tom);
                 setOpenSheet(null);
               }}
-              className="h-11 rounded-full bg-[#F2EEE8] text-[#1B1917] text-[14px] font-semibold cursor-pointer"
+              className="h-11 rounded-full bg-[#F2EEE8] text-ink text-[14px] font-semibold cursor-pointer"
             >
               Tomorrow
             </button>
@@ -433,7 +433,7 @@ function TaskDetailPageContent() {
             type="date"
             value={dueDate}
             onChange={(e) => setDueDate(e.target.value)}
-            className="w-full h-12 rounded-[16px] bg-[#F7F4EF] px-4 text-[15px] font-medium text-[#1B1917] outline-none"
+            className="w-full h-12 rounded-[16px] bg-[#F7F4EF] px-4 text-[15px] font-medium text-ink outline-none"
           />
           <button
             type="button"
@@ -459,8 +459,8 @@ function TaskDetailPageContent() {
               }}
               className="w-full py-3.5 flex items-center justify-between text-left cursor-pointer"
             >
-              <span className="text-[15px] font-medium text-[#1B1917]">#{tag}</span>
-              {projectTag === tag && <Check className="size-4 text-[#1B1917] stroke-[2.6]" />}
+              <span className="text-[15px] font-medium text-ink">#{tag}</span>
+              {projectTag === tag && <Check className="size-4 text-ink stroke-[2.6]" />}
             </button>
           ))}
         </div>

@@ -100,7 +100,7 @@ export function AutoUpdateBanner() {
           lg:bottom-24 lg:right-6 lg:left-auto lg:inset-x-auto lg:max-w-md
           animate-in fade-in slide-in-from-bottom-4"
       >
-        <div className="pointer-events-auto bg-white dark:bg-[#1B1A18] rounded-[22px] p-3 shadow-[0_12px_32px_rgba(27,25,23,0.16)] border border-[#ECE7DF] dark:border-white/10 select-none flex items-center justify-between gap-3">
+        <div className="pointer-events-auto bg-surface dark:bg-[#1B1A18] rounded-[22px] p-3 shadow-[0_12px_32px_rgba(27,25,23,0.16)] border border-[#ECE7DF] dark:border-white/10 select-none flex items-center justify-between gap-3">
           <button
             type="button"
             onClick={handleTriggerUpdate}
@@ -112,7 +112,7 @@ export function AutoUpdateBanner() {
             </span>
             <div className="min-w-0 flex-1">
               <div className="flex items-center gap-1.5">
-                <span className="font-semibold text-[13.5px] leading-none text-[#1B1917] dark:text-[#F4EFE6]">
+                <span className="font-semibold text-[13.5px] leading-none text-ink dark:text-[#F4EFE6]">
                   v{updateInfo.latestVersion} available
                 </span>
               </div>

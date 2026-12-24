@@ -235,7 +235,7 @@ export default function LiquidSlider({
       aria-valuenow={value}
       aria-valuetext={`${formatValue(value)} ${unit}`.trim()}
       className={cn(
-        "relative select-none overflow-hidden rounded-3xl border-2 border-[#161514] dark:border-[#38332E] bg-white dark:bg-[#1C1A18] text-[#161514] dark:text-[#FAF8F5] shadow-[3px_3px_0px_0px_#161514] dark:shadow-[3px_3px_0px_0px_#000000] outline-none focus-visible:outline-2 focus-visible:outline-[#161514] focus-visible:outline-offset-2",
+        "relative select-none overflow-hidden rounded-3xl border-2 border-[#161514] dark:border-[#38332E] bg-surface dark:bg-[#1C1A18] text-ink dark:text-[#FAF8F5] shadow-[3px_3px_0px_0px_#161514] dark:shadow-[3px_3px_0px_0px_#000000] outline-none focus-visible:outline-2 focus-visible:outline-[#161514] focus-visible:outline-offset-2",
         className
       )}
       onKeyDown={handleKeyDown}

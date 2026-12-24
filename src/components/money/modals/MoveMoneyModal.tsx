@@ -129,7 +129,7 @@ export function MoveMoneyModal({
             <button
               type="button"
               onClick={handleSwap}
-              className="h-8 px-3 rounded-full bg-white text-[#1B1917] text-[12px] font-semibold shadow-[0_2px_8px_rgba(27,25,23,0.06)] active:scale-95 transition-transform inline-flex items-center gap-1.5 cursor-pointer"
+              className="h-8 px-3 rounded-full bg-surface text-ink text-[12px] font-semibold shadow-[0_2px_8px_rgba(27,25,23,0.06)] active:scale-95 transition-transform inline-flex items-center gap-1.5 cursor-pointer"
               title="Swap envelopes"
             >
               <ArrowDownUp className="size-3.5" />
@@ -171,7 +171,7 @@ export function MoveMoneyModal({
               value={amount}
               onChange={(e) => setAmount(e.target.value)}
               placeholder="0"
-              className="w-full h-16 pl-12 pr-5 rounded-[22px] bg-[#FAF7F2] dark:bg-[#24211E] font-heading text-[34px] text-[#1B1917] dark:text-[#FAF7F2] outline-none tabular-nums [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+              className="w-full h-16 pl-12 pr-5 rounded-[22px] bg-[#FAF7F2] dark:bg-[#24211E] font-heading text-[34px] text-ink dark:text-[#FAF7F2] outline-none tabular-nums [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
             />
           </div>
 
@@ -181,7 +181,7 @@ export function MoveMoneyModal({
                 key={amt}
                 type="button"
                 onClick={() => handleAddAmount(amt)}
-                className="h-8 px-3 rounded-full bg-[#EFECE6] hover:bg-[var(--pastel-mint)] text-[#1B1917] font-mono text-[12px] font-semibold active:scale-95 transition-all cursor-pointer"
+                className="h-8 px-3 rounded-full bg-[#EFECE6] hover:bg-[var(--pastel-mint)] text-ink font-mono text-[12px] font-semibold active:scale-95 transition-all cursor-pointer"
               >
                 +{currencySymbol}
                 {amt.toLocaleString()}
@@ -210,7 +210,7 @@ export function MoveMoneyModal({
             value={note}
             onChange={(e) => setNote(e.target.value)}
             placeholder="e.g. Weekend rebalance"
-            className="w-full h-11 px-4 rounded-full bg-[#FAF7F2] dark:bg-[#24211E] text-[14px] text-[#1B1917] dark:text-[#FAF7F2] outline-none"
+            className="w-full h-11 px-4 rounded-full bg-[#FAF7F2] dark:bg-[#24211E] text-[14px] text-ink dark:text-[#FAF7F2] outline-none"
           />
         </div>
 

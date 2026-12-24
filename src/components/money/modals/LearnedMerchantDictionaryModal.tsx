@@ -127,13 +127,13 @@ export function LearnedMerchantDictionaryModal({
         {/* Compact Pastel Stats + Add Form */}
         <div className="shrink-0 rounded-[22px] bg-[#FAF7F2] dark:bg-[#24211E] p-3.5 space-y-3">
           <div className="flex items-center gap-2 flex-wrap">
-            <span className="px-2.5 py-0.5 rounded-full bg-white text-[#1B1917] font-mono text-[11px] font-semibold tabular-nums">
+            <span className="px-2.5 py-0.5 rounded-full bg-surface text-ink font-mono text-[11px] font-semibold tabular-nums">
               {stats.total} rules
             </span>
-            <span className="px-2.5 py-0.5 rounded-full bg-[var(--pastel-mint)] text-[#1B1917] font-mono text-[11px] font-semibold tabular-nums">
+            <span className="px-2.5 py-0.5 rounded-full bg-[var(--pastel-mint)] text-ink font-mono text-[11px] font-semibold tabular-nums">
               {stats.userLearned} learned
             </span>
-            <span className="px-2.5 py-0.5 rounded-full bg-[var(--pastel-sky)] text-[#1B1917] font-mono text-[11px] font-semibold tabular-nums">
+            <span className="px-2.5 py-0.5 rounded-full bg-[var(--pastel-sky)] text-ink font-mono text-[11px] font-semibold tabular-nums">
               {stats.totalHits} hits
             </span>
           </div>
@@ -145,7 +145,7 @@ export function LearnedMerchantDictionaryModal({
               placeholder="Merchant (e.g. Blue Tokai)"
               value={newMerchant}
               onChange={(e) => setNewMerchant(e.target.value)}
-              className="flex-1 min-w-[150px] h-10 px-4 text-[13.5px] bg-white dark:bg-[#1C1A18] rounded-full text-[#1B1917] dark:text-[#FAF7F2] outline-none"
+              className="flex-1 min-w-[150px] h-10 px-4 text-[13.5px] bg-surface dark:bg-[#1C1A18] rounded-full text-ink dark:text-[#FAF7F2] outline-none"
             />
             <div className="w-40">
               <NeobrutalistSelect
@@ -180,7 +180,7 @@ export function LearnedMerchantDictionaryModal({
             placeholder="Search merchants or categories…"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="w-full h-10 pl-11 pr-4 text-[13.5px] bg-[#FAF7F2] dark:bg-[#24211E] rounded-full text-[#1B1917] dark:text-[#FAF7F2] outline-none"
+            className="w-full h-10 pl-11 pr-4 text-[13.5px] bg-[#FAF7F2] dark:bg-[#24211E] rounded-full text-ink dark:text-[#FAF7F2] outline-none"
           />
         </div>
 
@@ -189,7 +189,7 @@ export function LearnedMerchantDictionaryModal({
           {filteredRules.length === 0 ? (
             <div className="flex flex-col items-center justify-center py-12 text-center text-[#6F6A62]">
               <Tag className="size-7 mb-2 stroke-[1.6]" />
-              <p className="text-[14px] font-semibold text-[#1B1917]">No rules found</p>
+              <p className="text-[14px] font-semibold text-ink">No rules found</p>
               <p className="text-[12px] mt-0.5">Add a rule above to auto-categorize entries.</p>
             </div>
           ) : (
@@ -202,16 +202,16 @@ export function LearnedMerchantDictionaryModal({
                   className="px-3.5 py-3 rounded-[20px] bg-[#FAF7F2] dark:bg-[#24211E] flex flex-col sm:flex-row sm:items-center justify-between gap-2.5"
                 >
                   <div className="flex items-center gap-3 min-w-0">
-                    <span className="size-9 rounded-full bg-white text-[#1B1917] flex items-center justify-center font-heading text-[16px] shrink-0">
+                    <span className="size-9 rounded-full bg-surface text-ink flex items-center justify-center font-heading text-[16px] shrink-0">
                       {rule.displayName.charAt(0).toUpperCase()}
                     </span>
                     <div className="min-w-0">
                       <div className="flex items-center gap-1.5">
-                        <span className="text-[14px] font-semibold truncate text-[#1B1917] dark:text-[#FAF7F2]">
+                        <span className="text-[14px] font-semibold truncate text-ink dark:text-[#FAF7F2]">
                           {rule.displayName}
                         </span>
                         {rule.isUserDefined && (
-                          <span className="px-2 py-0.5 rounded-full bg-[var(--pastel-mint)] text-[#1B1917] text-[10.5px] font-semibold">
+                          <span className="px-2 py-0.5 rounded-full bg-[var(--pastel-mint)] text-ink text-[10.5px] font-semibold">
                             Learned
                           </span>
                         )}
@@ -250,7 +250,7 @@ export function LearnedMerchantDictionaryModal({
                       <button
                         type="button"
                         onClick={() => setEditingMerchant(rule.merchantPattern)}
-                        className="h-8 px-3 rounded-full bg-white text-[#1B1917] text-[12px] font-semibold inline-flex items-center gap-1.5 hover:bg-[#EFECE6] transition-colors cursor-pointer"
+                        className="h-8 px-3 rounded-full bg-surface text-ink text-[12px] font-semibold inline-flex items-center gap-1.5 hover:bg-[#EFECE6] transition-colors cursor-pointer"
                       >
                         <span>{rule.categoryName}</span>
                         <RefreshCw className="size-3 text-[#6F6A62]" />

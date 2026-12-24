@@ -46,7 +46,7 @@ function AllowancePageContent() {
   };
 
   return (
-    <div className="min-h-[100dvh] w-full bg-[var(--pastel-mint)] text-[#1B1917] pb-28 lg:pb-12">
+    <div className="min-h-[100dvh] w-full bg-[var(--pastel-mint)] text-ink pb-28 lg:pb-12">
       <div className="mx-auto w-full max-w-[560px] px-5 pt-4 space-y-6">
         <header className="flex items-center justify-between">
           <button
@@ -56,9 +56,9 @@ function AllowancePageContent() {
               router.back();
             }}
             aria-label="Go back"
-            className="size-11 rounded-full bg-white flex items-center justify-center shadow-[0_2px_8px_rgba(23,21,19,0.06)] active:scale-95 transition-transform cursor-pointer"
+            className="size-11 rounded-full bg-surface flex items-center justify-center shadow-[0_2px_8px_rgba(23,21,19,0.06)] active:scale-95 transition-transform cursor-pointer"
           >
-            <ChevronLeft className="size-5 text-[#1B1917] stroke-[2.4]" />
+            <ChevronLeft className="size-5 text-ink stroke-[2.4]" />
           </button>
 
           <button
@@ -72,7 +72,7 @@ function AllowancePageContent() {
         </header>
 
         <section className="space-y-1.5">
-          <h1 className="font-heading text-[52px] sm:text-[60px] leading-[1.05] tracking-[-0.02em] text-[#1B1917]">
+          <h1 className="font-heading text-[52px] sm:text-[60px] leading-[1.05] tracking-[-0.02em] text-ink">
             Allowance
           </h1>
           <p className="text-[14px] font-medium text-[#1B1917]/75">
@@ -80,9 +80,9 @@ function AllowancePageContent() {
           </p>
         </section>
 
-        <section className="rounded-[24px] bg-white p-5 space-y-4">
+        <section className="rounded-[24px] bg-surface p-5 space-y-4">
           <div className="space-y-1.5">
-            <label htmlFor="upi-input" className="text-[14px] font-semibold text-[#1B1917]">
+            <label htmlFor="upi-input" className="text-[14px] font-semibold text-ink">
               UPI / Digital limit (₹)
             </label>
             <input
@@ -91,12 +91,12 @@ function AllowancePageContent() {
               inputMode="numeric"
               value={upi}
               onChange={(e) => setUpi(e.target.value)}
-              className="w-full h-12 rounded-[16px] bg-[#F7F4EF] px-4 font-mono text-[16px] font-semibold text-[#1B1917] outline-none"
+              className="w-full h-12 rounded-[16px] bg-[#F7F4EF] px-4 font-mono text-[16px] font-semibold text-ink outline-none"
             />
           </div>
 
           <div className="space-y-1.5">
-            <label htmlFor="cash-input" className="text-[14px] font-semibold text-[#1B1917]">
+            <label htmlFor="cash-input" className="text-[14px] font-semibold text-ink">
               Cash limit (₹)
             </label>
             <input
@@ -105,7 +105,7 @@ function AllowancePageContent() {
               inputMode="numeric"
               value={cash}
               onChange={(e) => setCash(e.target.value)}
-              className="w-full h-12 rounded-[16px] bg-[#F7F4EF] px-4 font-mono text-[16px] font-semibold text-[#1B1917] outline-none"
+              className="w-full h-12 rounded-[16px] bg-[#F7F4EF] px-4 font-mono text-[16px] font-semibold text-ink outline-none"
             />
           </div>
 
@@ -117,27 +117,27 @@ function AllowancePageContent() {
             }}
             className="w-full pt-2 flex items-center justify-between cursor-pointer"
           >
-            <span className="text-[15px] font-medium text-[#1B1917]">Roll over unspent balance</span>
+            <span className="text-[15px] font-medium text-ink">Roll over unspent balance</span>
             <span
               className={cn(
                 "w-12 h-7 rounded-full p-0.5 transition-colors flex items-center",
                 rollover ? "bg-[#1B1917] justify-end" : "bg-[#E7E1D8] justify-start"
               )}
             >
-              <span className="size-6 rounded-full bg-white shadow-xs" />
+              <span className="size-6 rounded-full bg-surface shadow-xs" />
             </span>
           </button>
         </section>
 
         <section className="grid grid-cols-2 gap-3.5">
-          <div className="rounded-[24px] bg-white p-5">
-            <div className="font-heading text-[34px] leading-none text-[#1B1917] tabular-nums">
+          <div className="rounded-[24px] bg-surface p-5">
+            <div className="font-heading text-[34px] leading-none text-ink tabular-nums">
               ₹{total.toLocaleString("en-IN")}
             </div>
             <p className="text-[13px] font-medium text-[#57524C] mt-1.5">monthly total</p>
           </div>
-          <div className="rounded-[24px] bg-white p-5">
-            <div className="font-heading text-[34px] leading-none text-[#1B1917] tabular-nums">
+          <div className="rounded-[24px] bg-surface p-5">
+            <div className="font-heading text-[34px] leading-none text-ink tabular-nums">
               ₹{safeDaily.toLocaleString("en-IN")}
             </div>
             <p className="text-[13px] font-medium text-[#57524C] mt-1.5">daily pace</p>

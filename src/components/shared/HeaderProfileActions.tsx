@@ -53,7 +53,7 @@ export function HeaderProfileActions({ className }: HeaderProfileActionsProps) {
         }}
         aria-label="Open settings"
         title="Settings"
-        className="size-10 rounded-full bg-white text-[#1B1917] flex items-center justify-center shadow-[0_2px_8px_rgba(23,21,19,0.06)] active:scale-95 transition-transform cursor-pointer"
+        className="size-10 rounded-full bg-surface text-ink flex items-center justify-center shadow-[0_2px_8px_rgba(23,21,19,0.06)] active:scale-95 transition-transform cursor-pointer"
       >
         <Settings className="size-4.5 stroke-[2.2]" />
       </button>

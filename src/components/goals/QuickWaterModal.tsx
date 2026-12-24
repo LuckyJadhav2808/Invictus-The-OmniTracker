@@ -125,7 +125,7 @@ export function QuickWaterModal({
                 "h-11 px-2.5 rounded-xl border border-[#ECE7DF] dark:border-white/10 font-mono font-black text-xs flex items-center justify-center gap-1 transition-all shadow-xs dark:shadow-xs active:translate-x-[1px] active:translate-y-[1px] active:shadow-none cursor-pointer shrink-0",
                 isCustomCapacityOpen
                   ? "bg-[#161514] text-[var(--pastel-sky)] dark:bg-[var(--pastel-sky)] dark:text-[#161514]"
-                  : "bg-white dark:bg-[#1C1A18] text-[#161514] dark:text-[#FAF8F5] hover:bg-sky-50 dark:hover:bg-[#252321]"
+                  : "bg-surface dark:bg-[#1C1A18] text-ink dark:text-[#FAF8F5] hover:bg-sky-50 dark:hover:bg-[#252321]"
               )}
               title="Set bottle capacity (custom Liters)"
             >
@@ -165,7 +165,7 @@ export function QuickWaterModal({
                     value={customLitersInput}
                     onChange={(e) => setCustomLitersInput(e.target.value)}
                     placeholder="e.g. 2.5"
-                    className="w-full h-9 px-3 pr-8 bg-white dark:bg-[#1C1A18] border border-[#ECE7DF] dark:border-white/10 rounded-xl text-xs font-mono font-bold text-foreground focus:outline-none focus:ring-2 focus:ring-[var(--pastel-sky)]"
+                    className="w-full h-9 px-3 pr-8 bg-surface dark:bg-[#1C1A18] border border-[#ECE7DF] dark:border-white/10 rounded-xl text-xs font-mono font-bold text-foreground focus:outline-none focus:ring-2 focus:ring-[var(--pastel-sky)]"
                   />
                   <span className="absolute right-3 top-1/2 -translate-y-1/2 text-[10px] font-mono text-muted-foreground font-bold">
                     L
@@ -198,7 +198,7 @@ export function QuickWaterModal({
                 key={vessel.id}
                 type="button"
                 onClick={() => handleVesselTap(vessel)}
-                className="group min-h-[64px] p-3.5 rounded-2xl border border-[#ECE7DF] dark:border-white/10 bg-white dark:bg-[#1C1A18] hover:bg-sky-50/60 dark:hover:bg-sky-950/30 text-foreground flex items-center justify-between shadow-xs dark:shadow-xs active:translate-x-[1.5px] active:translate-y-[1.5px] active:shadow-none hover:-translate-y-0.5 transition-all cursor-pointer"
+                className="group min-h-[64px] p-3.5 rounded-2xl border border-[#ECE7DF] dark:border-white/10 bg-surface dark:bg-[#1C1A18] hover:bg-sky-50/60 dark:hover:bg-sky-950/30 text-foreground flex items-center justify-between shadow-xs dark:shadow-xs active:translate-x-[1.5px] active:translate-y-[1.5px] active:shadow-none hover:-translate-y-0.5 transition-all cursor-pointer"
               >
                 <div className="flex items-center gap-2.5 min-w-0 flex-1 pr-2">
                   <span className="size-9 rounded-xl bg-sky-50 dark:bg-sky-950/60 text-sky-600 dark:text-sky-400 border border-sky-200 dark:border-sky-800 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">

@@ -135,14 +135,14 @@ export function WeeklyVelocityAndHabitMatrix() {
   return (
     <div className="space-y-4 my-4">
       {/* Top Banner: Peak Productivity Insight */}
-      <div className="bg-white dark:bg-[#1C1A18] rounded-xl p-5 border border-[#E8E5DF] dark:border-[#383531] shadow-[2px_2px_0px_0px_#161514] dark:shadow-[2px_2px_0px_0px_#000000] space-y-4">
+      <div className="bg-surface dark:bg-[#1C1A18] rounded-xl p-5 border border-[#E8E5DF] dark:border-[#383531] shadow-[2px_2px_0px_0px_#161514] dark:shadow-[2px_2px_0px_0px_#000000] space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <div className="size-9 rounded-lg bg-[#F1EFEA] dark:bg-[#252321] flex items-center justify-center text-[#161514] dark:text-[#CEF431] shrink-0 border border-[#E8E5DF] dark:border-[#383531]">
+            <div className="size-9 rounded-lg bg-[#F1EFEA] dark:bg-[#252321] flex items-center justify-center text-ink dark:text-[#CEF431] shrink-0 border border-[#E8E5DF] dark:border-[#383531]">
               <Zap className="size-4 stroke-[1.5]" />
             </div>
             <div>
-              <h3 className="text-[15px] sm:text-base font-sans font-semibold text-[#161514] dark:text-[#FAF8F5] tracking-tight flex items-center gap-2">
+              <h3 className="text-[15px] sm:text-base font-sans font-semibold text-ink dark:text-[#FAF8F5] tracking-tight flex items-center gap-2">
                 Weekly Consistency
               </h3>
               <p className="text-xs text-[#6B6B6B] dark:text-[#A8A29E] mt-0.5">
@@ -152,11 +152,11 @@ export function WeeklyVelocityAndHabitMatrix() {
           </div>
 
           <div className="flex items-center gap-2 self-start sm:self-auto">
-            <div className="bg-[#F1EFEA] dark:bg-[#252321] text-[#161514] dark:text-[#FAF8F5] px-3 py-1.5 rounded-lg border border-[#E8E5DF] dark:border-[#383531] text-center">
+            <div className="bg-[#F1EFEA] dark:bg-[#252321] text-ink dark:text-[#FAF8F5] px-3 py-1.5 rounded-lg border border-[#E8E5DF] dark:border-[#383531] text-center">
               <span className="text-sm font-sans font-semibold block leading-none font-mono tabular-nums">{total28DaysCompleted}</span>
               <span className="text-[10px] text-[#6B6B6B] dark:text-[#A8A29E] block mt-0.5">28d logs</span>
             </div>
-            <div className="bg-[#F1EFEA] dark:bg-[#252321] text-[#161514] dark:text-[#FAF8F5] px-3 py-1.5 rounded-lg border border-[#E8E5DF] dark:border-[#383531] text-center">
+            <div className="bg-[#F1EFEA] dark:bg-[#252321] text-ink dark:text-[#FAF8F5] px-3 py-1.5 rounded-lg border border-[#E8E5DF] dark:border-[#383531] text-center">
               <span className="text-sm font-sans font-semibold block leading-none font-mono tabular-nums">{habits.length}</span>
               <span className="text-[10px] text-[#6B6B6B] dark:text-[#A8A29E] block mt-0.5">Habits</span>
             </div>
@@ -166,12 +166,12 @@ export function WeeklyVelocityAndHabitMatrix() {
         {/* 4-Week Activity Heatmap Grid (28 Days) */}
         <div className="space-y-2 pt-2 border-t border-[#E8E5DF] dark:border-[#383531]">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-sans font-medium text-[#161514] dark:text-[#FAF8F5] flex items-center gap-1.5">
+            <span className="text-xs font-sans font-medium text-ink dark:text-[#FAF8F5] flex items-center gap-1.5">
               <Calendar className="size-3.5 stroke-[1.5]" /> 4-Week activity matrix
             </span>
             <div className="flex items-center gap-1 text-[10px] text-[#6B6B6B] dark:text-[#A8A29E]">
               <span>Less</span>
-              <div className="size-2.5 rounded-sm bg-white dark:bg-[#252321] border border-[#E8E5DF] dark:border-[#383531]" />
+              <div className="size-2.5 rounded-sm bg-surface dark:bg-[#252321] border border-[#E8E5DF] dark:border-[#383531]" />
               <div className="size-2.5 rounded-sm bg-[#DCFAE5]/50 dark:bg-[#03D26F]/20 border border-[#E8E5DF] dark:border-[#383531]" />
               <div className="size-2.5 rounded-sm bg-[#DCFAE5] dark:bg-[#03D26F]/50 border border-[#E8E5DF] dark:border-[#383531]" />
               <div className="size-2.5 rounded-sm bg-[#03D26F]" />
@@ -189,7 +189,7 @@ export function WeeklyVelocityAndHabitMatrix() {
                   onMouseLeave={() => setHoveredDay(null)}
                   className={cn(
                     "relative aspect-square sm:aspect-auto sm:h-11 rounded-lg border border-[#E8E5DF] dark:border-[#383531] p-1 flex flex-col items-center justify-center text-center transition-colors cursor-pointer select-none overflow-hidden",
-                    d.intensity === 0 && "bg-white dark:bg-[#252321] text-[#6B6B6B] dark:text-[#A8A29E]",
+                    d.intensity === 0 && "bg-surface dark:bg-[#252321] text-[#6B6B6B] dark:text-[#A8A29E]",
                     d.intensity === 1 && "bg-[#DCFAE5]/40 dark:bg-[#03D26F]/20 text-[#04250e] dark:text-[#03D26F]",
                     d.intensity === 2 && "bg-[#DCFAE5]/80 dark:bg-[#03D26F]/40 text-[#04250e] dark:text-[#03D26F]",
                     d.intensity === 3 && "bg-[#A7F3D0] dark:bg-[#03D26F]/70 text-[#04250e] dark:text-[#FAF8F5] font-medium",
@@ -236,9 +236,9 @@ export function WeeklyVelocityAndHabitMatrix() {
 
       {/* Habit Streak & Consistency Leaderboard */}
       {habitLeaderboard.length > 0 && (
-        <div className="bg-white dark:bg-[#1C1A18] rounded-xl p-5 border border-[#E8E5DF] dark:border-[#383531] shadow-[2px_2px_0px_0px_#161514] dark:shadow-[2px_2px_0px_0px_#000000] space-y-3">
+        <div className="bg-surface dark:bg-[#1C1A18] rounded-xl p-5 border border-[#E8E5DF] dark:border-[#383531] shadow-[2px_2px_0px_0px_#161514] dark:shadow-[2px_2px_0px_0px_#000000] space-y-3">
           <div className="flex items-center justify-between">
-            <h3 className="text-[15px] font-sans font-semibold text-[#161514] dark:text-[#FAF8F5] flex items-center gap-2">
+            <h3 className="text-[15px] font-sans font-semibold text-ink dark:text-[#FAF8F5] flex items-center gap-2">
               <Trophy className="size-4 text-amber-500 stroke-[1.5]" /> Habit consistency leaderboard
             </h3>
             <span className="text-xs font-mono text-[#6B6B6B] dark:text-[#A8A29E] bg-[#F1EFEA] dark:bg-[#252321] px-2 py-0.5 rounded border border-[#E8E5DF] dark:border-[#383531]">
@@ -254,18 +254,18 @@ export function WeeklyVelocityAndHabitMatrix() {
               return (
                 <div
                   key={h.id}
-                  className="p-3 rounded-lg border border-[#E8E5DF] dark:border-[#383531] bg-white dark:bg-[#252321] space-y-2 transition-colors hover:bg-[#FAF8F5] dark:hover:bg-[#2A2724]"
+                  className="p-3 rounded-lg border border-[#E8E5DF] dark:border-[#383531] bg-surface dark:bg-[#252321] space-y-2 transition-colors hover:bg-[#FAF8F5] dark:hover:bg-[#2A2724]"
                 >
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                     <div className="flex items-center gap-2.5 min-w-0">
-                      <div className="size-7 rounded-md bg-[#F1EFEA] dark:bg-[#1C1A18] flex items-center justify-center text-[#161514] dark:text-[#FAF8F5] shrink-0 border border-[#E8E5DF] dark:border-[#383531]">
+                      <div className="size-7 rounded-md bg-[#F1EFEA] dark:bg-[#1C1A18] flex items-center justify-center text-ink dark:text-[#FAF8F5] shrink-0 border border-[#E8E5DF] dark:border-[#383531]">
                         {isEmoji ? (
                           <span className="text-xs leading-none">{h.icon}</span>
                         ) : (
                           <IconComp className="size-3.5 stroke-[1.5]" />
                         )}
                       </div>
-                      <h4 className="font-sans font-medium text-xs sm:text-sm text-[#161514] dark:text-[#FAF8F5] truncate leading-snug">
+                      <h4 className="font-sans font-medium text-xs sm:text-sm text-ink dark:text-[#FAF8F5] truncate leading-snug">
                         {h.title}
                       </h4>
                     </div>

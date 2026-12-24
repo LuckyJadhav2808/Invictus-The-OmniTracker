@@ -64,24 +64,24 @@ export function WeeklyOverviewWidget() {
   const weekPercentage = totalPossibleThisWeek > 0 ? Math.round((totalCompletedWeek / totalPossibleThisWeek) * 100) : 0;
 
   return (
-    <div className="bg-white dark:bg-[#1C1A18] rounded-xl p-5 border border-[#E8E5DF] dark:border-[#383531] shadow-[2px_2px_0px_0px_#161514] dark:shadow-[2px_2px_0px_0px_#000000] space-y-4 my-4">
+    <div className="bg-surface dark:bg-[#1C1A18] rounded-xl p-5 border border-[#E8E5DF] dark:border-[#383531] shadow-[2px_2px_0px_0px_#161514] dark:shadow-[2px_2px_0px_0px_#000000] space-y-4 my-4">
       {/* Top Header Row */}
       <div className="flex items-center justify-between">
         <div>
           <div className="flex items-center gap-2">
-            <span className="text-xs font-medium px-2 py-0.5 rounded-md border border-[#E8E5DF] dark:border-[#383531] bg-[#F1EFEA] dark:bg-[#252321] text-[#161514] dark:text-[#FAF8F5]">
+            <span className="text-xs font-medium px-2 py-0.5 rounded-md border border-[#E8E5DF] dark:border-[#383531] bg-[#F1EFEA] dark:bg-[#252321] text-ink dark:text-[#FAF8F5]">
               Rhythm
             </span>
             <span className="text-xs font-mono text-[#6B6B6B] dark:text-[#A8A29E]">Mon to Sun</span>
           </div>
-          <h3 className="text-[15px] sm:text-base font-sans font-semibold text-[#161514] dark:text-[#FAF8F5] tracking-tight mt-1">
+          <h3 className="text-[15px] sm:text-base font-sans font-semibold text-ink dark:text-[#FAF8F5] tracking-tight mt-1">
             Weekly Overview
           </h3>
         </div>
 
         {/* Right % Week Box */}
         <div className="bg-[#F1EFEA] dark:bg-[#252321] border border-[#E8E5DF] dark:border-[#383531] px-3 py-1.5 rounded-lg text-center">
-          <span className="text-base font-sans font-semibold block leading-none font-mono tabular-nums text-[#161514] dark:text-[#FAF8F5]">{weekPercentage}%</span>
+          <span className="text-base font-sans font-semibold block leading-none font-mono tabular-nums text-ink dark:text-[#FAF8F5]">{weekPercentage}%</span>
           <span className="text-[10px] font-medium block text-[#6B6B6B] dark:text-[#A8A29E] mt-0.5">Week pace</span>
         </div>
       </div>
@@ -93,7 +93,7 @@ export function WeeklyOverviewWidget() {
             {/* Day Initials Label */}
             <span className={cn(
               "text-xs block",
-              d.isCurrentDay ? "text-[#161514] dark:text-[#FAF8F5] font-semibold" : "text-[#6B6B6B] dark:text-[#A8A29E] font-medium"
+              d.isCurrentDay ? "text-ink dark:text-[#FAF8F5] font-semibold" : "text-[#6B6B6B] dark:text-[#A8A29E] font-medium"
             )}>
               {d.dayLabel}
             </span>
@@ -105,7 +105,7 @@ export function WeeklyOverviewWidget() {
                 d.isCurrentDay
                   ? "bg-[#03D26F] text-white dark:text-[#161514] border-[#03D26F] font-semibold"
                   : d.isPastDay
-                  ? "bg-white dark:bg-[#252321] text-[#161514] dark:text-[#FAF8F5] border-[#E8E5DF] dark:border-[#383531]"
+                  ? "bg-surface dark:bg-[#252321] text-ink dark:text-[#FAF8F5] border-[#E8E5DF] dark:border-[#383531]"
                   : "bg-[#FAF8F5] dark:bg-[#161514] text-[#6B6B6B]/40 dark:text-[#A8A29E]/40 border-[#E8E5DF] dark:border-[#383531]"
               )}
             >
@@ -124,19 +124,19 @@ export function WeeklyOverviewWidget() {
       {/* Bottom 3 Summary Stat Cards */}
       <div className="grid grid-cols-3 gap-2.5 sm:gap-3.5 pt-1">
         {/* Card 1: Completed */}
-        <div className="bg-[#FAF8F5] dark:bg-[#252321] text-[#161514] dark:text-[#FAF8F5] border border-[#E8E5DF] dark:border-[#383531] p-3 rounded-lg text-center">
-          <span className="text-lg font-mono font-semibold block leading-none tabular-nums text-[#161514] dark:text-[#FAF8F5]">{totalCompletedWeek}</span>
+        <div className="bg-[#FAF8F5] dark:bg-[#252321] text-ink dark:text-[#FAF8F5] border border-[#E8E5DF] dark:border-[#383531] p-3 rounded-lg text-center">
+          <span className="text-lg font-mono font-semibold block leading-none tabular-nums text-ink dark:text-[#FAF8F5]">{totalCompletedWeek}</span>
           <span className="text-[11px] font-medium text-[#6B6B6B] dark:text-[#A8A29E] block mt-1">Completed</span>
         </div>
 
         {/* Card 2: Perfect Days */}
-        <div className="bg-[#FAF8F5] dark:bg-[#252321] text-[#161514] dark:text-[#FAF8F5] border border-[#E8E5DF] dark:border-[#383531] p-3 rounded-lg text-center">
-          <span className="text-lg font-mono font-semibold block leading-none tabular-nums text-[#161514] dark:text-[#FAF8F5]">{perfectDaysCount}</span>
+        <div className="bg-[#FAF8F5] dark:bg-[#252321] text-ink dark:text-[#FAF8F5] border border-[#E8E5DF] dark:border-[#383531] p-3 rounded-lg text-center">
+          <span className="text-lg font-mono font-semibold block leading-none tabular-nums text-ink dark:text-[#FAF8F5]">{perfectDaysCount}</span>
           <span className="text-[11px] font-medium text-[#6B6B6B] dark:text-[#A8A29E] block mt-1">Perfect days</span>
         </div>
 
         {/* Card 3: Today */}
-        <div className="bg-white dark:bg-[#252321] text-[#161514] dark:text-[#FAF8F5] border border-[#E8E5DF] dark:border-[#383531] p-3 rounded-lg text-center relative overflow-hidden">
+        <div className="bg-surface dark:bg-[#252321] text-ink dark:text-[#FAF8F5] border border-[#E8E5DF] dark:border-[#383531] p-3 rounded-lg text-center relative overflow-hidden">
           <div className="absolute top-0 inset-x-0 h-0.5 bg-[#03D26F]" />
           <span className="text-lg font-mono font-semibold block leading-none tabular-nums text-[#047857] dark:text-[#03D26F]">
             {todayStat.completedCount}/{activeHabitsCount}

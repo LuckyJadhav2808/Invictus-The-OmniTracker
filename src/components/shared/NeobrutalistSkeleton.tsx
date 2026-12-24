@@ -96,7 +96,7 @@ export function DoorTileRowSkeleton() {
       {Array.from({ length: 4 }).map((_, i) => (
         <div
           key={i}
-          className="p-3 sm:p-3.5 rounded-2xl border-2 border-[#161514] dark:border-[#383531] bg-white dark:bg-[#1C1A18] shadow-[2px_2px_0px_0px_#161514] dark:shadow-[2px_2px_0px_0px_#000000] flex flex-col justify-between h-24 sm:h-26"
+          className="p-3 sm:p-3.5 rounded-2xl border-2 border-[#161514] dark:border-[#383531] bg-surface dark:bg-[#1C1A18] shadow-[2px_2px_0px_0px_#161514] dark:shadow-[2px_2px_0px_0px_#000000] flex flex-col justify-between h-24 sm:h-26"
         >
           <div className="flex items-center justify-between">
             <SkeletonBox className="size-8 sm:size-9 rounded-xl bg-[#161514]/15 dark:bg-white/15" />
@@ -118,7 +118,7 @@ export function DoorTileRowSkeleton() {
 export function HorizonWeekStripSkeleton() {
   return (
     <div className="py-0.5">
-      <div className="flex items-center justify-between gap-1 sm:gap-2 px-1 py-2 bg-white dark:bg-[#1C1A18] rounded-2xl border-2 border-[#161514] dark:border-[#383531] shadow-[2px_2px_0px_0px_#161514] dark:shadow-[2px_2px_0px_0px_#000000]">
+      <div className="flex items-center justify-between gap-1 sm:gap-2 px-1 py-2 bg-surface dark:bg-[#1C1A18] rounded-2xl border-2 border-[#161514] dark:border-[#383531] shadow-[2px_2px_0px_0px_#161514] dark:shadow-[2px_2px_0px_0px_#000000]">
         {Array.from({ length: 7 }).map((_, i) => (
           <div
             key={i}
@@ -175,7 +175,7 @@ export function TelemetryGridSkeleton({ count = 3 }: { count?: number }) {
  */
 export function SpaceHeroSkeleton() {
   return (
-    <div className="w-full rounded-2xl sm:rounded-3xl bg-white dark:bg-[#1C1A18] border-2 border-[#161514] dark:border-[#383531] shadow-[3px_3px_0px_0px_#161514] dark:shadow-[3px_3px_0px_0px_#000000] p-4 sm:p-6 space-y-4 transition-colors">
+    <div className="w-full rounded-2xl sm:rounded-3xl bg-surface dark:bg-[#1C1A18] border-2 border-[#161514] dark:border-[#383531] shadow-[3px_3px_0px_0px_#161514] dark:shadow-[3px_3px_0px_0px_#000000] p-4 sm:p-6 space-y-4 transition-colors">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="space-y-2.5">
           <div className="flex items-center gap-2">
@@ -242,7 +242,7 @@ export function TodayCockpitSkeleton() {
       <TopAppBarSkeleton title="Today" />
 
       {/* Hero Pager Skeleton */}
-      <div className="bg-white dark:bg-[#1C1A18] rounded-3xl p-4 sm:p-6 border-2 border-[#161514] dark:border-[#383531] shadow-[3px_3px_0px_0px_#161514] dark:shadow-[3px_3px_0px_0px_#000000] space-y-4">
+      <div className="bg-surface dark:bg-[#1C1A18] rounded-3xl p-4 sm:p-6 border-2 border-[#161514] dark:border-[#383531] shadow-[3px_3px_0px_0px_#161514] dark:shadow-[3px_3px_0px_0px_#000000] space-y-4">
         <div className="flex items-center justify-between">
           <div className="space-y-1">
             <SkeletonBox className="h-3.5 w-28 rounded" />
@@ -294,7 +294,7 @@ export function TodayCockpitSkeleton() {
         {Array.from({ length: 4 }).map((_, i) => (
           <div
             key={i}
-            className="p-3.5 rounded-2xl border-2 border-[#161514] dark:border-[#383531] bg-white dark:bg-[#1C1A18] shadow-[2px_2px_0px_0px_#161514] dark:shadow-[2px_2px_0px_0px_#000000] flex items-center justify-between gap-3"
+            className="p-3.5 rounded-2xl border-2 border-[#161514] dark:border-[#383531] bg-surface dark:bg-[#1C1A18] shadow-[2px_2px_0px_0px_#161514] dark:shadow-[2px_2px_0px_0px_#000000] flex items-center justify-between gap-3"
           >
             <div className="flex items-center gap-3 min-w-0">
               <SkeletonBox className="size-6 rounded-lg border-2 border-[#161514]/20 shrink-0" />
@@ -326,7 +326,7 @@ export function TasksCockpitSkeleton() {
       <TopAppBarSkeleton title="Tasks" />
 
       {/* Tasks Hero Pager Skeleton */}
-      <div className="bg-white dark:bg-[#1C1A18] rounded-3xl p-4 sm:p-6 border-2 border-[#161514] dark:border-[#383531] shadow-[3px_3px_0px_0px_#161514] dark:shadow-[3px_3px_0px_0px_#000000] space-y-4">
+      <div className="bg-surface dark:bg-[#1C1A18] rounded-3xl p-4 sm:p-6 border-2 border-[#161514] dark:border-[#383531] shadow-[3px_3px_0px_0px_#161514] dark:shadow-[3px_3px_0px_0px_#000000] space-y-4">
         <div className="flex items-center justify-between">
           <div className="space-y-1.5">
             <div className="flex items-center gap-2">
@@ -360,7 +360,7 @@ export function TasksCockpitSkeleton() {
       <DoorTileRowSkeleton />
 
       {/* Rapid Inline Task Dock Skeleton */}
-      <div className="p-3 sm:p-4 rounded-2xl bg-white dark:bg-[#1C1A18] border-2 border-[#161514] dark:border-[#383531] shadow-[2.5px_2.5px_0px_0px_#161514] dark:shadow-[2.5px_2.5px_0px_0px_#000000] space-y-2.5">
+      <div className="p-3 sm:p-4 rounded-2xl bg-surface dark:bg-[#1C1A18] border-2 border-[#161514] dark:border-[#383531] shadow-[2.5px_2.5px_0px_0px_#161514] dark:shadow-[2.5px_2.5px_0px_0px_#000000] space-y-2.5">
         <div className="flex items-center justify-between">
           <SkeletonBox className="h-3 w-28 rounded" />
           <SkeletonBox className="h-2.5 w-20 rounded" />
@@ -396,7 +396,7 @@ export function TasksCockpitSkeleton() {
           {Array.from({ length: 4 }).map((_, i) => (
             <div
               key={i}
-              className="p-3.5 rounded-2xl border-2 border-[#161514] dark:border-[#383531] bg-white dark:bg-[#1C1A18] shadow-[2px_2px_0px_0px_#161514] dark:shadow-[2px_2px_0px_0px_#000000] flex items-center justify-between gap-3"
+              className="p-3.5 rounded-2xl border-2 border-[#161514] dark:border-[#383531] bg-surface dark:bg-[#1C1A18] shadow-[2px_2px_0px_0px_#161514] dark:shadow-[2px_2px_0px_0px_#000000] flex items-center justify-between gap-3"
             >
               <div className="flex items-center gap-3 min-w-0">
                 <SkeletonBox className="size-6 rounded-lg border-2 border-[#161514]/20 shrink-0" />
@@ -483,7 +483,7 @@ export function MoneyCockpitSkeleton() {
       <TopAppBarSkeleton title="Money" />
 
       {/* Financial Summary Cockpit Skeleton */}
-      <div className="bg-white dark:bg-[#1C1A18] rounded-3xl border-2 border-[#161514] dark:border-[#383531] shadow-[3px_3px_0px_0px_#161514] dark:shadow-[3px_3px_0px_0px_#000000] p-4 sm:p-5 space-y-4">
+      <div className="bg-surface dark:bg-[#1C1A18] rounded-3xl border-2 border-[#161514] dark:border-[#383531] shadow-[3px_3px_0px_0px_#161514] dark:shadow-[3px_3px_0px_0px_#000000] p-4 sm:p-5 space-y-4">
         {/* Available Funds Header Strip */}
         <div className="flex items-center justify-between pb-1">
           <div className="space-y-1">
@@ -533,7 +533,7 @@ export function MoneyCockpitSkeleton() {
           ].map((item, idx) => (
             <div
               key={idx}
-              className="p-2 sm:p-2.5 rounded-2xl border-2 border-[#161514] dark:border-[#383531] bg-white dark:bg-[#1C1A18] flex flex-col items-center justify-center gap-1.5 shadow-[1.5px_1.5px_0px_0px_#161514] dark:shadow-none"
+              className="p-2 sm:p-2.5 rounded-2xl border-2 border-[#161514] dark:border-[#383531] bg-surface dark:bg-[#1C1A18] flex flex-col items-center justify-center gap-1.5 shadow-[1.5px_1.5px_0px_0px_#161514] dark:shadow-none"
             >
               <div className={cn("size-9 sm:size-11 rounded-2xl animate-pulse", item.color)} />
               <SkeletonBox className="h-2.5 w-10 sm:w-12 rounded" />
@@ -556,7 +556,7 @@ export function MoneyCockpitSkeleton() {
           {Array.from({ length: 4 }).map((_, i) => (
             <div
               key={i}
-              className="p-3.5 rounded-2xl border-2 border-[#161514] dark:border-[#383531] bg-white dark:bg-[#1C1A18] shadow-[2px_2px_0px_0px_#161514] dark:shadow-[2px_2px_0px_0px_#000000] flex items-center justify-between gap-3"
+              className="p-3.5 rounded-2xl border-2 border-[#161514] dark:border-[#383531] bg-surface dark:bg-[#1C1A18] shadow-[2px_2px_0px_0px_#161514] dark:shadow-[2px_2px_0px_0px_#000000] flex items-center justify-between gap-3"
             >
               <div className="flex items-center gap-3 min-w-0">
                 <SkeletonBox className="size-10 rounded-xl bg-[#161514]/10 dark:bg-white/10 shrink-0" />
@@ -592,7 +592,7 @@ export function HabitsCockpitSkeleton() {
       <TopAppBarSkeleton title="Habits" />
 
       {/* Habits Hero Cockpit Deck Skeleton */}
-      <div className="bg-white dark:bg-[#1C1A18] rounded-3xl p-4 sm:p-6 border-2 border-[#161514] dark:border-[#383531] shadow-[3px_3px_0px_0px_#161514] dark:shadow-[3px_3px_0px_0px_#000000] space-y-4">
+      <div className="bg-surface dark:bg-[#1C1A18] rounded-3xl p-4 sm:p-6 border-2 border-[#161514] dark:border-[#383531] shadow-[3px_3px_0px_0px_#161514] dark:shadow-[3px_3px_0px_0px_#000000] space-y-4">
         <div className="flex items-center justify-between">
           <div className="space-y-1.5">
             <div className="flex items-center gap-2">
@@ -646,7 +646,7 @@ export function HabitsListSkeleton({ count = 4 }: { count?: number }) {
         {Array.from({ length: count }).map((_, i) => (
           <div
             key={i}
-            className="p-3.5 rounded-2xl border-2 border-[#161514] dark:border-[#383531] bg-white dark:bg-[#1C1A18] shadow-[2px_2px_0px_0px_#161514] dark:shadow-[2px_2px_0px_0px_#000000] flex items-center justify-between gap-3"
+            className="p-3.5 rounded-2xl border-2 border-[#161514] dark:border-[#383531] bg-surface dark:bg-[#1C1A18] shadow-[2px_2px_0px_0px_#161514] dark:shadow-[2px_2px_0px_0px_#000000] flex items-center justify-between gap-3"
           >
             <div className="flex items-center gap-3 min-w-0">
               <SkeletonBox className="size-8 rounded-xl bg-[#161514]/10 dark:bg-white/10 shrink-0" />
@@ -688,7 +688,7 @@ export function SettingsSkeleton() {
       <TopAppBarSkeleton title="Settings" />
 
       {/* Hero Summary Card Skeleton */}
-      <div className="bg-white dark:bg-[#1C1A18] rounded-3xl p-4 sm:p-6 border-2 border-[#161514] dark:border-[#383531] shadow-[3px_3px_0px_0px_#161514] dark:shadow-[3px_3px_0px_0px_#000000] space-y-4">
+      <div className="bg-surface dark:bg-[#1C1A18] rounded-3xl p-4 sm:p-6 border-2 border-[#161514] dark:border-[#383531] shadow-[3px_3px_0px_0px_#161514] dark:shadow-[3px_3px_0px_0px_#000000] space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3.5">
           <div className="flex items-center gap-3.5 min-w-0">
             <div className="size-13 sm:size-14 rounded-2xl bg-amber-400/40 border-2 border-[#161514] dark:border-[#383531] flex items-center justify-center animate-pulse shrink-0">
@@ -722,7 +722,7 @@ export function SettingsSkeleton() {
       </div>
 
       {/* Active Tab Preferences Card Skeleton */}
-      <div className="bg-white dark:bg-[#1C1A18] rounded-3xl p-4 sm:p-6 border-2 border-[#161514] dark:border-[#383531] shadow-[3px_3px_0px_0px_#161514] dark:shadow-[3px_3px_0px_0px_#000000] space-y-5">
+      <div className="bg-surface dark:bg-[#1C1A18] rounded-3xl p-4 sm:p-6 border-2 border-[#161514] dark:border-[#383531] shadow-[3px_3px_0px_0px_#161514] dark:shadow-[3px_3px_0px_0px_#000000] space-y-5">
         <div className="flex items-center justify-between border-b border-[#161514]/15 dark:border-[#383531] pb-3">
           <SkeletonBox className="h-4 w-44 rounded" />
           <SkeletonBox className="h-3 w-16 rounded" />
@@ -781,7 +781,7 @@ export function AnalyticsSkeleton() {
       <TopAppBarSkeleton title="Analytics" />
 
       {/* Header Card */}
-      <div className="bg-white dark:bg-[#1C1A18] rounded-3xl p-4 sm:p-6 border-2 border-[#161514] dark:border-[#383531] shadow-[3px_3px_0px_0px_#161514] dark:shadow-[3px_3px_0px_0px_#000000] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <div className="bg-surface dark:bg-[#1C1A18] rounded-3xl p-4 sm:p-6 border-2 border-[#161514] dark:border-[#383531] shadow-[3px_3px_0px_0px_#161514] dark:shadow-[3px_3px_0px_0px_#000000] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div className="space-y-1.5">
           <SkeletonBox className="h-4 w-28 rounded bg-[#7DD3FC]/30" />
           <SkeletonBox className="h-6 sm:h-7 w-48 sm:w-64 rounded-xl" />
@@ -809,7 +809,7 @@ export function AnalyticsSkeleton() {
       </div>
 
       {/* Big Chart Card */}
-      <div className="bg-white dark:bg-[#1C1A18] rounded-3xl p-4 sm:p-6 border-2 border-[#161514] dark:border-[#383531] shadow-[3px_3px_0px_0px_#161514] dark:shadow-[3px_3px_0px_0px_#000000] space-y-4">
+      <div className="bg-surface dark:bg-[#1C1A18] rounded-3xl p-4 sm:p-6 border-2 border-[#161514] dark:border-[#383531] shadow-[3px_3px_0px_0px_#161514] dark:shadow-[3px_3px_0px_0px_#000000] space-y-4">
         <div className="flex items-center justify-between border-b border-[#161514]/10 dark:border-[#383531] pb-3">
           <SkeletonBox className="h-4 w-36 rounded" />
           <SkeletonBox className="h-3 w-20 rounded" />
@@ -839,7 +839,7 @@ export function ProfileSkeleton() {
       <TopAppBarSkeleton title="Profile" />
 
       {/* User Info Card Skeleton */}
-      <div className="bg-white dark:bg-[#1C1A18] rounded-3xl p-4 sm:p-6 border-2 border-[#161514] dark:border-[#383531] shadow-[4px_4px_0px_0px_#161514] dark:shadow-[4px_4px_0px_0px_#000000] space-y-4">
+      <div className="bg-surface dark:bg-[#1C1A18] rounded-3xl p-4 sm:p-6 border-2 border-[#161514] dark:border-[#383531] shadow-[4px_4px_0px_0px_#161514] dark:shadow-[4px_4px_0px_0px_#000000] space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3.5">
           <div className="flex items-center gap-3.5 min-w-0">
             <div className="size-13 sm:size-16 rounded-2xl bg-amber-400/40 border-2 border-[#161514] dark:border-[#383531] flex items-center justify-center animate-pulse shrink-0">
@@ -860,7 +860,7 @@ export function ProfileSkeleton() {
       </div>
 
       {/* Yearly Activity Matrix Card Skeleton */}
-      <div className="bg-white dark:bg-[#1C1A18] rounded-3xl p-4 sm:p-6 border-2 border-[#161514] dark:border-[#383531] shadow-[3px_3px_0px_0px_#161514] dark:shadow-[3px_3px_0px_0px_#000000] space-y-3">
+      <div className="bg-surface dark:bg-[#1C1A18] rounded-3xl p-4 sm:p-6 border-2 border-[#161514] dark:border-[#383531] shadow-[3px_3px_0px_0px_#161514] dark:shadow-[3px_3px_0px_0px_#000000] space-y-3">
         <div className="flex items-center justify-between pb-2 border-b border-[#161514]/10 dark:border-[#383531]">
           <SkeletonBox className="h-4 w-44 rounded" />
           <SkeletonBox className="h-3 w-24 rounded" />

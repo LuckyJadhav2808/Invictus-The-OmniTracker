@@ -50,7 +50,7 @@ export function EveningCloseoutDrawer({
       <SheetContent
         side="bottom"
         showCloseButton={false}
-        className="bg-white dark:bg-[#161514] border-t-2 border-[#161514] dark:border-[#2A2724] rounded-t-2xl shadow-xl max-h-[92vh] overflow-y-auto sm:max-w-2xl sm:mx-auto p-4 sm:p-6 text-[#161514] dark:text-[#FAF8F5] space-y-4"
+        className="bg-surface dark:bg-[#161514] border-t-2 border-[#161514] dark:border-[#2A2724] rounded-t-2xl shadow-xl max-h-[92vh] overflow-y-auto sm:max-w-2xl sm:mx-auto p-4 sm:p-6 text-ink dark:text-[#FAF8F5] space-y-4"
       >
         <SheetHeader className="sr-only">
           <SheetTitle>Daily Evening Closeout</SheetTitle>

@@ -525,7 +525,7 @@ export function HumanMuscleAnatomy({
             className={cn(
               "px-3 py-1 rounded-lg font-medium text-xs transition-all cursor-pointer",
               activeView === "front"
-                ? "bg-white dark:bg-[#2A2724] text-[#161514] dark:text-white shadow-xs"
+                ? "bg-surface dark:bg-[#2A2724] text-ink dark:text-white shadow-xs"
                 : "bg-transparent text-[#6E6B65] dark:text-[#9E9A90] hover:text-[#161514]"
             )}
           >
@@ -540,7 +540,7 @@ export function HumanMuscleAnatomy({
             className={cn(
               "px-3 py-1 rounded-lg font-medium text-xs transition-all cursor-pointer",
               activeView === "back"
-                ? "bg-white dark:bg-[#2A2724] text-[#161514] dark:text-white shadow-xs"
+                ? "bg-surface dark:bg-[#2A2724] text-ink dark:text-white shadow-xs"
                 : "bg-transparent text-[#6E6B65] dark:text-[#9E9A90] hover:text-[#161514]"
             )}
           >
@@ -582,7 +582,7 @@ export function HumanMuscleAnatomy({
                 soundFX.playPop();
               }}
               title="Flip to opposite view"
-              className="absolute bottom-2.5 right-2.5 size-7 rounded-lg bg-white dark:bg-[#23201D] border border-[#E8E5DF] dark:border-[#2A2724] shadow-xs flex items-center justify-center text-[#161514] dark:text-white hover:bg-[#F1EFEA] dark:hover:bg-white/5 transition-all cursor-pointer active:scale-95"
+              className="absolute bottom-2.5 right-2.5 size-7 rounded-lg bg-surface dark:bg-[#23201D] border border-[#E8E5DF] dark:border-[#2A2724] shadow-xs flex items-center justify-center text-ink dark:text-white hover:bg-[#F1EFEA] dark:hover:bg-white/5 transition-all cursor-pointer active:scale-95"
             >
               <RotateCw className="size-3.5 stroke-[2]" />
             </button>
@@ -601,7 +601,7 @@ export function HumanMuscleAnatomy({
               </span>
             </span>
           ) : selectedMuscle ? (
-            <span className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-white dark:bg-[#1C1A18] text-[#161514] dark:text-white border border-[#E8E5DF] dark:border-[#2A2724] text-[11px] font-medium shadow-xs animate-in fade-in duration-150">
+            <span className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-surface dark:bg-[#1C1A18] text-ink dark:text-white border border-[#E8E5DF] dark:border-[#2A2724] text-[11px] font-medium shadow-xs animate-in fade-in duration-150">
               <span>Selected: {MUSCLE_REGISTRY[selectedMuscle as MuscleGroup]?.name || selectedMuscle}</span>
             </span>
           ) : (
@@ -614,8 +614,8 @@ export function HumanMuscleAnatomy({
 
       {/* Legend Chips */}
       {showLegend && (
-        <div className="flex flex-wrap items-center justify-center gap-2 mt-3 pt-2.5 border-t border-[#E8E5DF] dark:border-[#2A2724] text-xs text-[#161514] dark:text-white">
-          <div className="flex items-center gap-1.5 bg-white dark:bg-[#1C1A18] px-2.5 py-1 rounded-lg border border-[#E8E5DF] dark:border-[#2A2724] shadow-xs">
+        <div className="flex flex-wrap items-center justify-center gap-2 mt-3 pt-2.5 border-t border-[#E8E5DF] dark:border-[#2A2724] text-xs text-ink dark:text-white">
+          <div className="flex items-center gap-1.5 bg-surface dark:bg-[#1C1A18] px-2.5 py-1 rounded-lg border border-[#E8E5DF] dark:border-[#2A2724] shadow-xs">
             <span
               className={cn(
                 "size-2 rounded-full",
@@ -625,12 +625,12 @@ export function HumanMuscleAnatomy({
             <span className="text-xs font-normal">Primary Target</span>
           </div>
 
-          <div className="flex items-center gap-1.5 bg-white dark:bg-[#1C1A18] px-2.5 py-1 rounded-lg border border-[#E8E5DF] dark:border-[#2A2724] shadow-xs">
+          <div className="flex items-center gap-1.5 bg-surface dark:bg-[#1C1A18] px-2.5 py-1 rounded-lg border border-[#E8E5DF] dark:border-[#2A2724] shadow-xs">
             <span className="size-2 rounded-full bg-[#F59E0B]" />
             <span className="text-xs font-normal">Secondary Assist</span>
           </div>
 
-          <div className="flex items-center gap-1.5 bg-white dark:bg-[#1C1A18] px-2.5 py-1 rounded-lg border border-[#E8E5DF] dark:border-[#2A2724] shadow-xs">
+          <div className="flex items-center gap-1.5 bg-surface dark:bg-[#1C1A18] px-2.5 py-1 rounded-lg border border-[#E8E5DF] dark:border-[#2A2724] shadow-xs">
             <span className="size-2 rounded-full bg-[#E8E3D7]" />
             <span className="text-xs font-normal text-[#6E6B65] dark:text-[#9E9A90]">Rested</span>
           </div>

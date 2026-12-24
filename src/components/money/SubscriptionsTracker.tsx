@@ -171,16 +171,16 @@ export function SubscriptionsTracker() {
   }, 0);
 
   return (
-    <div className="bg-white dark:bg-[#161514] rounded-2xl p-5 border border-[#E8E5DF] dark:border-[#2A2724] shadow-xs space-y-4 my-4 transition-colors">
+    <div className="bg-surface dark:bg-[#161514] rounded-2xl p-5 border border-[#E8E5DF] dark:border-[#2A2724] shadow-xs space-y-4 my-4 transition-colors">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="flex items-center gap-3">
-          <div className="size-9 rounded-xl bg-[#F1EFEA] dark:bg-[#22201D] text-[#161514] dark:text-[#FAF8F5] flex items-center justify-center shrink-0 border border-[#E8E5DF] dark:border-[#2A2724]">
+          <div className="size-9 rounded-xl bg-[#F1EFEA] dark:bg-[#22201D] text-ink dark:text-[#FAF8F5] flex items-center justify-center shrink-0 border border-[#E8E5DF] dark:border-[#2A2724]">
             <CreditCard className="size-4.5 stroke-[1.5]" />
           </div>
           <div>
-            <h4 className="text-[15px] font-sans font-semibold text-[#161514] dark:text-[#FAF8F5] tracking-tight">Active Subscriptions</h4>
+            <h4 className="text-[15px] font-sans font-semibold text-ink dark:text-[#FAF8F5] tracking-tight">Active Subscriptions</h4>
             <p className="text-xs text-[#6B6B6B] dark:text-[#A8A29E]">
-              Monthly commitment: <strong className="text-[#161514] dark:text-[#FAF8F5] font-semibold font-mono tabular-nums">₹{totalMonthlyCommitment.toLocaleString()}</strong>
+              Monthly commitment: <strong className="text-ink dark:text-[#FAF8F5] font-semibold font-mono tabular-nums">₹{totalMonthlyCommitment.toLocaleString()}</strong>
             </p>
           </div>
         </div>
@@ -198,8 +198,8 @@ export function SubscriptionsTracker() {
         <div className="bg-[#CEF431]/20 dark:bg-[#CEF431]/10 rounded-xl p-4 border-2 border-[#161514] dark:border-[#CEF431]/60 shadow-[2px_2px_0px_0px_#161514] space-y-2.5">
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2">
-              <BellRing className="size-4 text-[#161514] dark:text-[#CEF431] shrink-0" />
-              <span className="text-xs font-sans font-black uppercase tracking-wider text-[#161514] dark:text-[#FAF8F5]">
+              <BellRing className="size-4 text-ink dark:text-[#CEF431] shrink-0" />
+              <span className="text-xs font-sans font-black uppercase tracking-wider text-ink dark:text-[#FAF8F5]">
                 Silent Recurring Detected ({silentRecurring.length})
               </span>
             </div>
@@ -211,10 +211,10 @@ export function SubscriptionsTracker() {
             {silentRecurring.slice(0, 4).map((item) => (
               <div
                 key={item.merchantKey}
-                className="bg-white dark:bg-[#1C1A18] rounded-lg p-2.5 border border-[#161514]/25 dark:border-[#383531] flex items-center justify-between gap-2"
+                className="bg-surface dark:bg-[#1C1A18] rounded-lg p-2.5 border border-[#161514]/25 dark:border-[#383531] flex items-center justify-between gap-2"
               >
                 <div className="min-w-0 flex-1">
-                  <div className="text-xs font-bold text-[#161514] dark:text-[#FAF8F5] truncate">
+                  <div className="text-xs font-bold text-ink dark:text-[#FAF8F5] truncate">
                     {item.displayName}
                   </div>
                   <div className="text-[10px] font-mono text-[#6B6B6B] dark:text-[#A8A29E] truncate">
@@ -243,11 +243,11 @@ export function SubscriptionsTracker() {
       ) : subscriptions.length === 0 ? (
         <div className="bg-[#FAF8F5] dark:bg-[#1C1A18] rounded-xl p-5 sm:p-6 border border-[#E8E5DF] dark:border-[#2A2724] space-y-4">
           <div className="flex items-start gap-3">
-            <div className="size-9 rounded-xl bg-[#E8E5DF] dark:bg-[#2A2724] flex items-center justify-center shrink-0 text-[#161514] dark:text-[#FAF8F5]">
+            <div className="size-9 rounded-xl bg-[#E8E5DF] dark:bg-[#2A2724] flex items-center justify-center shrink-0 text-ink dark:text-[#FAF8F5]">
               <Sparkles className="size-4.5 stroke-[1.5]" />
             </div>
             <div className="space-y-1">
-              <h5 className="text-sm font-semibold text-[#161514] dark:text-[#FAF8F5]">
+              <h5 className="text-sm font-semibold text-ink dark:text-[#FAF8F5]">
                 No recurring subscriptions tracked yet
               </h5>
               <p className="text-xs text-[#6B6B6B] dark:text-[#A8A29E] leading-relaxed">
@@ -258,17 +258,17 @@ export function SubscriptionsTracker() {
 
           {/* Quick Preset Packs */}
           <div className="space-y-2 pt-1 border-t border-[#E8E5DF] dark:border-[#2A2724]">
-            <span className="text-[11px] font-semibold text-[#161514] dark:text-[#FAF8F5] block">
+            <span className="text-[11px] font-semibold text-ink dark:text-[#FAF8F5] block">
               1-Tap Starter Packs
             </span>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               {SUBSCRIPTION_TEMPLATE_PACKS.map((pack) => (
                 <div
                   key={pack.id}
-                  className="bg-white dark:bg-[#22201D] p-3 rounded-xl border border-[#E8E5DF] dark:border-[#2A2724] flex items-center justify-between gap-3 hover:border-[#161514] dark:hover:border-white transition-colors"
+                  className="bg-surface dark:bg-[#22201D] p-3 rounded-xl border border-[#E8E5DF] dark:border-[#2A2724] flex items-center justify-between gap-3 hover:border-[#161514] dark:hover:border-white transition-colors"
                 >
                   <div className="min-w-0 flex-1">
-                    <span className="text-xs font-semibold text-[#161514] dark:text-[#FAF8F5] leading-snug break-words line-clamp-1 block">
+                    <span className="text-xs font-semibold text-ink dark:text-[#FAF8F5] leading-snug break-words line-clamp-1 block">
                       {pack.name}
                     </span>
                     <span className="text-[10px] text-[#6B6B6B] dark:text-[#A8A29E] line-clamp-1">
@@ -289,7 +289,7 @@ export function SubscriptionsTracker() {
 
           {/* Single Popular Quick Add Chips */}
           <div className="space-y-1.5 pt-1 border-t border-[#E8E5DF] dark:border-[#2A2724]">
-            <span className="text-[11px] font-semibold text-[#161514] dark:text-[#FAF8F5] block">
+            <span className="text-[11px] font-semibold text-ink dark:text-[#FAF8F5] block">
               Or add individual popular subscriptions:
             </span>
             <div className="flex flex-wrap gap-2">
@@ -298,7 +298,7 @@ export function SubscriptionsTracker() {
                   key={chip.name}
                   type="button"
                   onClick={() => handleQuickAddSub(chip)}
-                  className="bg-white dark:bg-[#22201D] hover:bg-[#F1EFEA] dark:hover:bg-[#2A2724] text-[#161514] dark:text-[#FAF8F5] text-xs font-medium px-3 py-1.5 rounded-lg border border-[#E8E5DF] dark:border-[#2A2724] transition-colors flex items-center gap-1.5 cursor-pointer shadow-xs"
+                  className="bg-surface dark:bg-[#22201D] hover:bg-[#F1EFEA] dark:hover:bg-[#2A2724] text-ink dark:text-[#FAF8F5] text-xs font-medium px-3 py-1.5 rounded-lg border border-[#E8E5DF] dark:border-[#2A2724] transition-colors flex items-center gap-1.5 cursor-pointer shadow-xs"
                 >
                   <Plus className="size-3 stroke-[2] text-[#6B6B6B] dark:text-[#A8A29E]" />
                   <span>{chip.name}</span>
@@ -317,12 +317,12 @@ export function SubscriptionsTracker() {
             return (
               <div
                 key={sub.id}
-                className="bg-white dark:bg-[#1C1A18] rounded-xl p-4 border border-[#E8E5DF] dark:border-[#2A2724] flex items-center justify-between gap-3 hover:bg-[#FAF8F5] dark:hover:bg-[#22201D] transition-colors shadow-none hover:shadow-xs"
+                className="bg-surface dark:bg-[#1C1A18] rounded-xl p-4 border border-[#E8E5DF] dark:border-[#2A2724] flex items-center justify-between gap-3 hover:bg-[#FAF8F5] dark:hover:bg-[#22201D] transition-colors shadow-none hover:shadow-xs"
               >
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-2">
-                    <h5 className="font-semibold text-xs text-[#161514] dark:text-[#FAF8F5] leading-snug break-words line-clamp-1 sm:line-clamp-2">{sub.name}</h5>
-                    <span className="bg-[#F1EFEA] dark:bg-[#2A2724] text-[#161514] dark:text-[#FAF8F5] text-[10px] font-medium px-2 py-0.5 rounded border border-[#E8E5DF] dark:border-[#383531]">
+                    <h5 className="font-semibold text-xs text-ink dark:text-[#FAF8F5] leading-snug break-words line-clamp-1 sm:line-clamp-2">{sub.name}</h5>
+                    <span className="bg-[#F1EFEA] dark:bg-[#2A2724] text-ink dark:text-[#FAF8F5] text-[10px] font-medium px-2 py-0.5 rounded border border-[#E8E5DF] dark:border-[#383531]">
                       {sub.category || "General"}
                     </span>
                   </div>
@@ -332,7 +332,7 @@ export function SubscriptionsTracker() {
                 </div>
 
                 <div className="flex items-center gap-2 shrink-0">
-                  <span className="text-sm font-semibold text-[#161514] dark:text-[#FAF8F5] font-mono tabular-nums">
+                  <span className="text-sm font-semibold text-ink dark:text-[#FAF8F5] font-mono tabular-nums">
                     ₹{cost.toLocaleString()} <span className="text-[10px] text-[#6B6B6B] dark:text-[#A8A29E] font-normal">/mo</span>
                   </span>
                   <button
@@ -383,7 +383,7 @@ export function SubscriptionsTracker() {
       >
         <form onSubmit={handleAddSub} className="space-y-4 pt-1">
           <div className="space-y-1.5">
-            <label className="text-[13px] font-semibold text-[#1B1917] dark:text-[#FAF7F2] block">
+            <label className="text-[13px] font-semibold text-ink dark:text-[#FAF7F2] block">
               Name
             </label>
             <input
@@ -391,14 +391,14 @@ export function SubscriptionsTracker() {
               placeholder="e.g. Netflix, Gym, Notion"
               value={subName}
               onChange={(e) => setSubName(e.target.value)}
-              className="w-full h-12 rounded-[16px] bg-[#F7F4EF] dark:bg-[#262421] px-4 text-[15px] font-medium text-[#1B1917] dark:text-[#FAF7F2] outline-none"
+              className="w-full h-12 rounded-[16px] bg-[#F7F4EF] dark:bg-[#262421] px-4 text-[15px] font-medium text-ink dark:text-[#FAF7F2] outline-none"
               required
             />
           </div>
 
           <div className="grid grid-cols-2 gap-3">
             <div className="space-y-1.5">
-              <label className="text-[13px] font-semibold text-[#1B1917] dark:text-[#FAF7F2] block">
+              <label className="text-[13px] font-semibold text-ink dark:text-[#FAF7F2] block">
                 Amount (₹)
               </label>
               <input
@@ -407,13 +407,13 @@ export function SubscriptionsTracker() {
                 placeholder="499"
                 value={subAmount}
                 onChange={(e) => setSubAmount(e.target.value)}
-                className="w-full h-11 rounded-[14px] bg-[#F7F4EF] dark:bg-[#262421] px-3.5 text-[15px] font-semibold text-[#1B1917] dark:text-[#FAF7F2] tabular-nums outline-none"
+                className="w-full h-11 rounded-[14px] bg-[#F7F4EF] dark:bg-[#262421] px-3.5 text-[15px] font-semibold text-ink dark:text-[#FAF7F2] tabular-nums outline-none"
                 required
               />
             </div>
 
             <div className="space-y-1.5">
-              <label className="text-[13px] font-semibold text-[#1B1917] dark:text-[#FAF7F2] block">
+              <label className="text-[13px] font-semibold text-ink dark:text-[#FAF7F2] block">
                 Cycle
               </label>
               <div className="grid grid-cols-2 p-1 rounded-full bg-[#F7F4EF] dark:bg-[#262421] h-11">
@@ -436,14 +436,14 @@ export function SubscriptionsTracker() {
           </div>
 
           <div className="space-y-1.5">
-            <label className="text-[13px] font-semibold text-[#1B1917] dark:text-[#FAF7F2] block">
+            <label className="text-[13px] font-semibold text-ink dark:text-[#FAF7F2] block">
               Next renewal
             </label>
             <input
               type="date"
               value={subDate}
               onChange={(e) => setSubDate(e.target.value)}
-              className="w-full h-11 rounded-[14px] bg-[#F7F4EF] dark:bg-[#262421] px-3.5 text-[14.5px] font-medium text-[#1B1917] dark:text-[#FAF7F2] outline-none"
+              className="w-full h-11 rounded-[14px] bg-[#F7F4EF] dark:bg-[#262421] px-3.5 text-[14.5px] font-medium text-ink dark:text-[#FAF7F2] outline-none"
               required
             />
           </div>

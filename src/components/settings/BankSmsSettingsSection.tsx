@@ -370,16 +370,16 @@ export function BankSmsSettingsSection() {
       </span>
 
       {/* Main Container Card */}
-      <div className="bg-white dark:bg-[#161514] rounded-3xl p-5 border border-[#E8E5DF] dark:border-[#2A2724] shadow-xs space-y-4">
+      <div className="bg-surface dark:bg-[#161514] rounded-3xl p-5 border border-[#E8E5DF] dark:border-[#2A2724] shadow-xs space-y-4">
         {/* Header telemetry badge */}
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E8E5DF] dark:border-[#2A2724] pb-3">
           <div className="flex items-center gap-3">
-            <div className="h-10 w-10 rounded-xl bg-[var(--pastel-mint)] border border-[#161514] flex items-center justify-center text-[#161514] shadow-xs shrink-0">
+            <div className="h-10 w-10 rounded-xl bg-[var(--pastel-mint)] border border-[#161514] flex items-center justify-center text-ink shadow-xs shrink-0">
               <Smartphone className="h-5 w-5 stroke-[2.5]" />
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h4 className="font-black text-sm text-[#161514] dark:text-[#FAF8F5] uppercase font-sans">
+                <h4 className="font-black text-sm text-ink dark:text-[#FAF8F5] uppercase font-sans">
                   Bank SMS Telemetry & Engine
                 </h4>
                 <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-black uppercase bg-emerald-100 dark:bg-emerald-950/50 text-emerald-800 dark:text-emerald-400 border border-emerald-400/40">
@@ -424,7 +424,7 @@ export function BankSmsSettingsSection() {
             <button
               type="button"
               onClick={handleRequestPermission}
-              className="px-3 py-1 rounded-xl bg-amber-400 text-[#161514] font-black text-xs uppercase border border-[#161514] shadow-xs active:scale-95 transition-all shrink-0 cursor-pointer"
+              className="px-3 py-1 rounded-xl bg-amber-400 text-ink font-black text-xs uppercase border border-[#161514] shadow-xs active:scale-95 transition-all shrink-0 cursor-pointer"
             >
               Grant Permission
             </button>
@@ -438,7 +438,7 @@ export function BankSmsSettingsSection() {
               <Zap className="size-4" />
             </div>
             <div className="min-w-0">
-              <h5 className="font-black text-xs text-[#161514] dark:text-[#FAF8F5] uppercase font-sans truncate">
+              <h5 className="font-black text-xs text-ink dark:text-[#FAF8F5] uppercase font-sans truncate">
                 Automatic Background Sync
               </h5>
             </div>
@@ -449,8 +449,8 @@ export function BankSmsSettingsSection() {
             className={cn(
               "px-3 py-1.5 rounded-xl border font-black text-xs uppercase shadow-xs transition-all cursor-pointer whitespace-nowrap shrink-0 flex items-center gap-1.5",
               autoSyncEnabled
-                ? "bg-[var(--pastel-mint)] text-[#161514] border-[#161514]"
-                : "bg-white dark:bg-[#252220] text-[#161514]/70 dark:text-[#FAF8F5]/60 border-[#E8E5DF] dark:border-[#2A2724]"
+                ? "bg-[var(--pastel-mint)] text-ink border-[#161514]"
+                : "bg-surface dark:bg-[#252220] text-[#161514]/70 dark:text-[#FAF8F5]/60 border-[#E8E5DF] dark:border-[#2A2724]"
             )}
           >
             <span>Auto-Fetch:</span>
@@ -468,7 +468,7 @@ export function BankSmsSettingsSection() {
                 <Bell className="size-4" />
               </div>
               <div className="min-w-0">
-                <h5 className="font-black text-xs text-[#161514] dark:text-[#FAF8F5] uppercase font-sans truncate">
+                <h5 className="font-black text-xs text-ink dark:text-[#FAF8F5] uppercase font-sans truncate">
                   24/7 Live Notification Listener
                 </h5>
                 <p className="text-xs text-muted-foreground truncate">
@@ -485,7 +485,7 @@ export function BankSmsSettingsSection() {
                 "px-3 py-1.5 rounded-full border font-black text-xs transition-all cursor-pointer whitespace-nowrap shrink-0",
                 hasNotifListener
                   ? "bg-[#03D26F]/20 text-[#047857] dark:text-[#03D26F] border-[#03D26F]/40"
-                  : "bg-[var(--pastel-mint)] text-[#161514] border-[#161514]"
+                  : "bg-[var(--pastel-mint)] text-ink border-[#161514]"
               )}
             >
               {hasNotifListener ? "Active (24/7)" : "Enable Access"}
@@ -500,7 +500,7 @@ export function BankSmsSettingsSection() {
               <Sparkles className="size-4" />
             </div>
             <div className="min-w-0">
-              <h5 className="font-black text-xs text-[#161514] dark:text-[#FAF8F5] uppercase font-sans truncate">
+              <h5 className="font-black text-xs text-ink dark:text-[#FAF8F5] uppercase font-sans truncate">
                 Learned Merchant Dictionary
               </h5>
             </div>
@@ -511,7 +511,7 @@ export function BankSmsSettingsSection() {
               soundFX.play("pop");
               setIsDictionaryOpen(true);
             }}
-            className="w-full sm:w-auto px-3 py-1.5 rounded-xl border border-[#161514] dark:border-[#2A2724] bg-white dark:bg-[#252220] hover:bg-[var(--pastel-mint)] dark:hover:bg-[var(--pastel-mint)] text-[#161514] dark:text-[#FAF8F5] dark:hover:text-[#161514] font-black text-xs uppercase shadow-xs hover:-translate-y-0.5 active:translate-y-0 transition-all cursor-pointer whitespace-nowrap shrink-0 text-center"
+            className="w-full sm:w-auto px-3 py-1.5 rounded-xl border border-[#161514] dark:border-[#2A2724] bg-surface dark:bg-[#252220] hover:bg-[var(--pastel-mint)] dark:hover:bg-[var(--pastel-mint)] text-ink dark:text-[#FAF8F5] dark:hover:text-[#161514] font-black text-xs uppercase shadow-xs hover:-translate-y-0.5 active:translate-y-0 transition-all cursor-pointer whitespace-nowrap shrink-0 text-center"
           >
             Manage Rules
           </button>
@@ -524,7 +524,7 @@ export function BankSmsSettingsSection() {
               <Calendar className="size-4" />
             </div>
             <div className="min-w-0">
-              <h5 className="font-black text-xs text-[#161514] dark:text-[#FAF8F5] uppercase font-sans truncate">
+              <h5 className="font-black text-xs text-ink dark:text-[#FAF8F5] uppercase font-sans truncate">
                 Targeted Date Range Scanner
               </h5>
             </div>
@@ -535,7 +535,7 @@ export function BankSmsSettingsSection() {
               soundFX.play("pop");
               setIsDateFilterOpen(true);
             }}
-            className="w-full sm:w-auto px-3 py-1.5 rounded-xl border border-[#E8E5DF] dark:border-[#2A2724] bg-white dark:bg-[#252220] hover:bg-neutral-50 dark:hover:bg-[#2e2a28] text-[#161514] dark:text-[#FAF8F5] font-black text-xs uppercase shadow-xs hover:-translate-y-0.5 active:translate-y-0 transition-all cursor-pointer whitespace-nowrap shrink-0 flex items-center justify-center gap-1.5"
+            className="w-full sm:w-auto px-3 py-1.5 rounded-xl border border-[#E8E5DF] dark:border-[#2A2724] bg-surface dark:bg-[#252220] hover:bg-neutral-50 dark:hover:bg-[#2e2a28] text-ink dark:text-[#FAF8F5] font-black text-xs uppercase shadow-xs hover:-translate-y-0.5 active:translate-y-0 transition-all cursor-pointer whitespace-nowrap shrink-0 flex items-center justify-center gap-1.5"
           >
             <Calendar className="size-3.5" />
             <span>Filter Dates</span>
@@ -549,7 +549,7 @@ export function BankSmsSettingsSection() {
               <RotateCcw className="size-4" />
             </div>
             <div className="min-w-0">
-              <h5 className="font-black text-xs text-[#161514] dark:text-[#FAF8F5] uppercase font-sans truncate">
+              <h5 className="font-black text-xs text-ink dark:text-[#FAF8F5] uppercase font-sans truncate">
                 Full 30-Day SMS Re-Scan
               </h5>
             </div>
@@ -561,7 +561,7 @@ export function BankSmsSettingsSection() {
               onClick={handleForceFullScan}
               className={cn(
                 "w-full sm:w-auto px-3 py-1.5 rounded-xl border border-[#161514] font-black text-xs uppercase shadow-xs hover:-translate-y-0.5 active:translate-y-0 transition-all cursor-pointer whitespace-nowrap flex items-center justify-center gap-1.5",
-                isSyncing ? "bg-neutral-200 dark:bg-neutral-800 text-neutral-400 cursor-not-allowed border-transparent" : "bg-[var(--pastel-mint)] text-[#161514] hover:opacity-90"
+                isSyncing ? "bg-neutral-200 dark:bg-neutral-800 text-neutral-400 cursor-not-allowed border-transparent" : "bg-[var(--pastel-mint)] text-ink hover:opacity-90"
               )}
             >
               <RefreshCw className={cn("size-3.5", isSyncing && "animate-spin")} />
@@ -590,7 +590,7 @@ export function BankSmsSettingsSection() {
                   soundFX.play("pop");
                   setShowPurgeConfirm(true);
                 }}
-                className="px-3 py-1.5 rounded-xl border border-rose-300 dark:border-rose-800/60 bg-white dark:bg-[#1C1A18] hover:bg-rose-100 dark:hover:bg-rose-900/30 text-rose-700 dark:text-rose-400 font-black text-xs uppercase shadow-xs hover:-translate-y-0.5 active:translate-y-0 transition-all cursor-pointer whitespace-nowrap shrink-0"
+                className="px-3 py-1.5 rounded-xl border border-rose-300 dark:border-rose-800/60 bg-surface dark:bg-[#1C1A18] hover:bg-rose-100 dark:hover:bg-rose-900/30 text-rose-700 dark:text-rose-400 font-black text-xs uppercase shadow-xs hover:-translate-y-0.5 active:translate-y-0 transition-all cursor-pointer whitespace-nowrap shrink-0"
               >
                 Reset Ledger
               </button>
@@ -607,7 +607,7 @@ export function BankSmsSettingsSection() {
                 <button
                   type="button"
                   onClick={() => setShowPurgeConfirm(false)}
-                  className="px-2.5 py-1.5 rounded-xl border border-[#E8E5DF] dark:border-[#2A2724] bg-white dark:bg-[#252220] text-[#161514] dark:text-[#FAF8F5] font-black text-xs uppercase hover:bg-neutral-100 dark:hover:bg-[#2e2a28] cursor-pointer"
+                  className="px-2.5 py-1.5 rounded-xl border border-[#E8E5DF] dark:border-[#2A2724] bg-surface dark:bg-[#252220] text-ink dark:text-[#FAF8F5] font-black text-xs uppercase hover:bg-neutral-100 dark:hover:bg-[#2e2a28] cursor-pointer"
                 >
                   Cancel
                 </button>
@@ -631,16 +631,16 @@ export function BankSmsSettingsSection() {
                 <Zap className="size-3.5" />
               </div>
               <div>
-                <h5 className="font-black text-xs text-[#161514] dark:text-[#FAF8F5] uppercase font-sans">
+                <h5 className="font-black text-xs text-ink dark:text-[#FAF8F5] uppercase font-sans">
                   Bank SMS Parser Sandbox & Diagnostics
                 </h5>
               </div>
             </div>
-            {isSandboxOpen ? <ChevronUp className="size-4 text-[#161514] dark:text-[#FAF8F5]" /> : <ChevronDown className="size-4 text-[#161514] dark:text-[#FAF8F5]" />}
+            {isSandboxOpen ? <ChevronUp className="size-4 text-ink dark:text-[#FAF8F5]" /> : <ChevronDown className="size-4 text-ink dark:text-[#FAF8F5]" />}
           </button>
 
           {isSandboxOpen && (
-            <div className="bg-white dark:bg-[#161514] p-4 border-t border-[#E8E5DF] dark:border-[#2A2724] space-y-3">
+            <div className="bg-surface dark:bg-[#161514] p-4 border-t border-[#E8E5DF] dark:border-[#2A2724] space-y-3">
               <div className="flex items-center justify-between">
                 <span className="text-[10px] font-black text-[#161514]/70 dark:text-[#FAF8F5]/60 uppercase">Test SMS Input</span>
                 <span className="text-[10px] text-[#161514]/50 dark:text-[#FAF8F5]/40 font-mono">100% On-Device execution</span>
@@ -650,7 +650,7 @@ export function BankSmsSettingsSection() {
                 aria-label="Test bank SMS input"
                 value={testSmsText}
                 onChange={(e) => setTestSmsText(e.target.value)}
-                className="w-full bg-[#FAF8F5] dark:bg-[#1C1A18] border border-[#E8E5DF] dark:border-[#2A2724] rounded-xl p-2.5 text-xs font-mono text-[#161514] dark:text-[#FAF8F5] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#161514] dark:focus-visible:ring-[var(--pastel-mint)] shadow-xs"
+                className="w-full bg-[#FAF8F5] dark:bg-[#1C1A18] border border-[#E8E5DF] dark:border-[#2A2724] rounded-xl p-2.5 text-xs font-mono text-ink dark:text-[#FAF8F5] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#161514] dark:focus-visible:ring-[var(--pastel-mint)] shadow-xs"
                 placeholder="Paste bank SMS text here..."
               />
 
@@ -670,7 +670,7 @@ export function BankSmsSettingsSection() {
                       <span>•</span>
                       <span>Category: {testResult.categoryName}</span>
                       {testResult.source === "cache" && (
-                        <span className="px-1.5 py-0.2 rounded bg-[var(--pastel-mint)] text-[#161514] text-[9px] font-black uppercase border border-[#161514]">
+                        <span className="px-1.5 py-0.2 rounded bg-[var(--pastel-mint)] text-ink text-[9px] font-black uppercase border border-[#161514]">
                           Learned Dict
                         </span>
                       )}
@@ -680,7 +680,7 @@ export function BankSmsSettingsSection() {
                     <button
                       type="button"
                       onClick={handleSimulatePaymentAlert}
-                      className="px-3 py-1.5 rounded-xl bg-[var(--pastel-mint)] text-[#161514] hover:opacity-90 text-xs font-black uppercase transition-all shadow-xs hover:-translate-y-0.5 active:translate-y-0 cursor-pointer flex items-center gap-1.5 border border-[#161514]"
+                      className="px-3 py-1.5 rounded-xl bg-[var(--pastel-mint)] text-ink hover:opacity-90 text-xs font-black uppercase transition-all shadow-xs hover:-translate-y-0.5 active:translate-y-0 cursor-pointer flex items-center gap-1.5 border border-[#161514]"
                     >
                       <Zap className="size-3.5 fill-[#161514]" />
                       <span>Simulate Alert</span>

@@ -153,10 +153,10 @@ export function ExerciseGuideModal({
         <div className="bg-[#FAF8F5] dark:bg-[#1C1A18] p-3.5 rounded-2xl border border-[#E8E5DF] dark:border-[#2A2724] shadow-xs">
           <div className="flex items-start justify-between gap-3">
             <div>
-              <span className="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-md bg-[var(--pastel-gold)] text-[#161514] border border-[#161514] inline-block mb-1.5 shadow-xs">
+              <span className="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-md bg-[var(--pastel-gold)] text-ink border border-[#161514] inline-block mb-1.5 shadow-xs">
                 {targetMuscle}
               </span>
-              <h2 className="text-base font-black text-[#161514] dark:text-[#FAF8F5] uppercase tracking-tight leading-tight">
+              <h2 className="text-base font-black text-ink dark:text-[#FAF8F5] uppercase tracking-tight leading-tight">
                 {title}
               </h2>
             </div>
@@ -166,17 +166,17 @@ export function ExerciseGuideModal({
           </div>
 
           {/* Quick Spec Tags */}
-          <div className="flex flex-wrap items-center gap-1.5 mt-2.5 pt-2.5 border-t border-[#E8E5DF] dark:border-[#2A2724] text-[11px] font-bold text-[#161514] dark:text-[#FAF8F5]">
-            <span className="bg-white dark:bg-[#252321] px-2 py-0.5 rounded-lg border border-[#E8E5DF] dark:border-[#2A2724] flex items-center gap-1 shadow-xs">
+          <div className="flex flex-wrap items-center gap-1.5 mt-2.5 pt-2.5 border-t border-[#E8E5DF] dark:border-[#2A2724] text-[11px] font-bold text-ink dark:text-[#FAF8F5]">
+            <span className="bg-surface dark:bg-[#252321] px-2 py-0.5 rounded-lg border border-[#E8E5DF] dark:border-[#2A2724] flex items-center gap-1 shadow-xs">
               <span className="text-gray-500 dark:text-[#A8A29E]">Equipment:</span> {equipment}
             </span>
             {details?.mechanic && (
-              <span className="bg-white dark:bg-[#252321] px-2 py-0.5 rounded-lg border border-[#E8E5DF] dark:border-[#2A2724] flex items-center gap-1 shadow-xs capitalize">
+              <span className="bg-surface dark:bg-[#252321] px-2 py-0.5 rounded-lg border border-[#E8E5DF] dark:border-[#2A2724] flex items-center gap-1 shadow-xs capitalize">
                 <span className="text-gray-500 dark:text-[#A8A29E]">Type:</span> {details.mechanic}
               </span>
             )}
             {details?.level && (
-              <span className="bg-white dark:bg-[#252321] px-2 py-0.5 rounded-lg border border-[#E8E5DF] dark:border-[#2A2724] flex items-center gap-1 shadow-xs capitalize">
+              <span className="bg-surface dark:bg-[#252321] px-2 py-0.5 rounded-lg border border-[#E8E5DF] dark:border-[#2A2724] flex items-center gap-1 shadow-xs capitalize">
                 <span className="text-gray-500 dark:text-[#A8A29E]">Level:</span> {details.level}
               </span>
             )}
@@ -219,7 +219,7 @@ export function ExerciseGuideModal({
                 <button
                   type="button"
                   onClick={() => setIsPlaying(!isPlaying)}
-                  className="absolute bottom-2 right-2 bg-white text-[#161514] px-2 py-1 rounded-lg border border-[#161514] text-[10px] font-black shadow-xs cursor-pointer hover:bg-amber-100 transition-all flex items-center gap-1"
+                  className="absolute bottom-2 right-2 bg-surface text-ink px-2 py-1 rounded-lg border border-[#161514] text-[10px] font-black shadow-xs cursor-pointer hover:bg-amber-100 transition-all flex items-center gap-1"
                 >
                   {isPlaying ? <Pause className="h-3 w-3" /> : <Play className="h-3 w-3" />}
                   <span>{isPlaying ? "Pause Loop" : "Play Loop"}</span>
@@ -250,7 +250,7 @@ export function ExerciseGuideModal({
         ) : (
           <div className="bg-[#FAF8F5] dark:bg-[#1C1A18] p-4 rounded-2xl border border-[#E8E5DF] dark:border-[#2A2724] text-center space-y-1.5 shadow-xs">
             <Dumbbell className="h-7 w-7 text-amber-600 dark:text-amber-400 mx-auto stroke-[2.5]" />
-            <p className="text-xs font-black text-[#161514] dark:text-[#FAF8F5] uppercase">
+            <p className="text-xs font-black text-ink dark:text-[#FAF8F5] uppercase">
               Custom Exercise Movement
             </p>
             <p className="text-[11px] font-bold text-gray-600 dark:text-[#A8A29E]">
@@ -262,11 +262,11 @@ export function ExerciseGuideModal({
         {/* Visual Human Muscle Anatomy & Target Activation Map */}
         <div className="bg-[#FAF8F5] dark:bg-[#1C1A18] p-3.5 sm:p-4 rounded-2xl border border-[#E8E5DF] dark:border-[#2A2724] shadow-xs space-y-3">
           <div className="flex items-center justify-between gap-2 flex-wrap">
-            <div className="flex items-center gap-2 text-xs font-black uppercase text-[#161514] dark:text-[#FAF8F5]">
+            <div className="flex items-center gap-2 text-xs font-black uppercase text-ink dark:text-[#FAF8F5]">
               <Target className="h-4 w-4 text-rose-600 dark:text-rose-400 stroke-[2.5]" />
               <span>Anatomical Muscle Activation</span>
             </div>
-            <span className="text-[10px] font-sans font-black px-2 py-0.5 rounded-md bg-[var(--pastel-gold)] text-[#161514] border border-[#161514] shadow-xs">
+            <span className="text-[10px] font-sans font-black px-2 py-0.5 rounded-md bg-[var(--pastel-gold)] text-ink border border-[#161514] shadow-xs">
               {anatomy.dominantName} Focus
             </span>
           </div>
@@ -288,7 +288,7 @@ export function ExerciseGuideModal({
 
           {/* Primary & Secondary Breakdown Cards */}
           <div className="grid grid-cols-2 gap-2 pt-1 text-xs">
-            <div className="bg-white dark:bg-[#252321] p-2.5 rounded-xl border border-[#E8E5DF] dark:border-[#2A2724] shadow-xs">
+            <div className="bg-surface dark:bg-[#252321] p-2.5 rounded-xl border border-[#E8E5DF] dark:border-[#2A2724] shadow-xs">
               <span className="text-[10px] font-black uppercase text-gray-500 dark:text-[#A8A29E] block mb-0.5">
                 Primary Driver
               </span>
@@ -298,11 +298,11 @@ export function ExerciseGuideModal({
               </span>
             </div>
 
-            <div className="bg-white dark:bg-[#252321] p-2.5 rounded-xl border border-[#E8E5DF] dark:border-[#2A2724] shadow-xs">
+            <div className="bg-surface dark:bg-[#252321] p-2.5 rounded-xl border border-[#E8E5DF] dark:border-[#2A2724] shadow-xs">
               <span className="text-[10px] font-black uppercase text-gray-500 dark:text-[#A8A29E] block mb-0.5">
                 Secondary Assists
               </span>
-              <span className="font-bold text-[#161514] dark:text-[#FAF8F5] capitalize truncate block">
+              <span className="font-bold text-ink dark:text-[#FAF8F5] capitalize truncate block">
                 {secondaryMuscles.length > 0
                   ? secondaryMuscles.join(", ")
                   : anatomy.secondary.length > 0
@@ -315,7 +315,7 @@ export function ExerciseGuideModal({
 
         {/* Step-by-Step Execution Instructions */}
         <div className="bg-[#FAF8F5] dark:bg-[#1C1A18] p-3.5 rounded-2xl border border-[#E8E5DF] dark:border-[#2A2724] shadow-xs space-y-2.5">
-          <div className="flex items-center gap-2 text-xs font-black uppercase text-[#161514] dark:text-[#FAF8F5]">
+          <div className="flex items-center gap-2 text-xs font-black uppercase text-ink dark:text-[#FAF8F5]">
             <Sparkles className="h-4 w-4 text-amber-600 dark:text-amber-400 stroke-[2.5]" />
             <span>How to Perform (Step-by-Step)</span>
           </div>
@@ -324,7 +324,7 @@ export function ExerciseGuideModal({
             {instructions.map((step: string, idx: number) => (
               <div
                 key={idx}
-                className="bg-white dark:bg-[#252321] p-2.5 rounded-xl border border-[#E8E5DF] dark:border-[#2A2724] shadow-xs flex items-start gap-2.5 text-xs text-[#161514] dark:text-[#FAF8F5]"
+                className="bg-surface dark:bg-[#252321] p-2.5 rounded-xl border border-[#E8E5DF] dark:border-[#2A2724] shadow-xs flex items-start gap-2.5 text-xs text-ink dark:text-[#FAF8F5]"
               >
                 <div className="h-5 w-5 rounded-full bg-[#161514] dark:bg-[#FAF8F5] text-[var(--pastel-gold)] dark:text-[#161514] font-black text-[10px] flex items-center justify-center shrink-0 mt-0.5">
                   {idx + 1}
@@ -350,7 +350,7 @@ export function ExerciseGuideModal({
         <button
           type="button"
           onClick={() => onOpenChange(false)}
-          className="w-full bg-[var(--pastel-gold)] hover:bg-[#bce41e] text-[#161514] font-black text-xs uppercase tracking-wider rounded-xl py-3 border border-[#161514] shadow-xs active:translate-y-0.5 cursor-pointer transition-all flex items-center justify-center gap-2 mt-2"
+          className="w-full bg-[var(--pastel-gold)] hover:bg-[#bce41e] text-ink font-black text-xs uppercase tracking-wider rounded-xl py-3 border border-[#161514] shadow-xs active:translate-y-0.5 cursor-pointer transition-all flex items-center justify-center gap-2 mt-2"
         >
           <span>Got It, Ready to Lift! 🚀</span>
         </button>

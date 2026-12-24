@@ -112,7 +112,7 @@ export function DraggableDashboardGrid({
       <div className="flex flex-wrap items-center justify-between px-1 py-1 gap-2">
         <div>
           {isEditMode ? (
-            <span className="bg-[#CEF431] text-[#161514] px-3 py-1 rounded-xl font-black text-xs uppercase tracking-wider flex items-center gap-1 border border-[#161514] shadow-[1.5px_1.5px_0px_0px_rgba(22,21,20,1)]">
+            <span className="bg-[#CEF431] text-ink px-3 py-1 rounded-xl font-black text-xs uppercase tracking-wider flex items-center gap-1 border border-[#161514] shadow-[1.5px_1.5px_0px_0px_rgba(22,21,20,1)]">
               <Sparkles className="h-3.5 w-3.5" /> Reordering & Customize Active
             </span>
           ) : (
@@ -127,7 +127,7 @@ export function DraggableDashboardGrid({
             <button
               type="button"
               onClick={() => setIsAddModalOpen(true)}
-              className="text-xs font-black text-[#161514] bg-[#CEF431] hover:bg-[#03D26F] px-3.5 py-1.5 rounded-xl border-2 border-[#161514] shadow-[1.5px_1.5px_0px_0px_rgba(22,21,20,1)] cursor-pointer transition-all flex items-center gap-1 hover:-translate-x-0.5 hover:-translate-y-0.5 active:translate-x-0.5 active:translate-y-0.5"
+              className="text-xs font-black text-ink bg-[#CEF431] hover:bg-[#03D26F] px-3.5 py-1.5 rounded-xl border-2 border-[#161514] shadow-[1.5px_1.5px_0px_0px_rgba(22,21,20,1)] cursor-pointer transition-all flex items-center gap-1 hover:-translate-x-0.5 hover:-translate-y-0.5 active:translate-x-0.5 active:translate-y-0.5"
             >
               <Plus className="h-3.5 w-3.5 stroke-[3]" /> Add Widgets from Spaces
             </button>
@@ -137,7 +137,7 @@ export function DraggableDashboardGrid({
             <button
               type="button"
               onClick={resetLayout}
-              className="text-xs font-black text-[#161514] bg-white hover:bg-amber-100 px-3 py-1 rounded-xl border border-[#161514] shadow-[1px_1px_0px_0px_rgba(22,21,20,1)] cursor-pointer transition-all flex items-center gap-1"
+              className="text-xs font-black text-ink bg-surface hover:bg-amber-100 px-3 py-1 rounded-xl border border-[#161514] shadow-[1px_1px_0px_0px_rgba(22,21,20,1)] cursor-pointer transition-all flex items-center gap-1"
               title="Reset default component order"
             >
               <RotateCcw className="h-3.5 w-3.5" /> Reset
@@ -155,7 +155,7 @@ export function DraggableDashboardGrid({
               "text-xs font-black px-3.5 py-1.5 rounded-xl border-2 border-[#161514] transition-all cursor-pointer flex items-center gap-1.5 shadow-[2px_2px_0px_0px_rgba(22,21,20,1)] hover:-translate-x-0.5 hover:-translate-y-0.5 active:translate-x-0.5 active:translate-y-0.5",
               isEditMode
                 ? "bg-[#161514] text-[#CEF431] hover:bg-[#014651]"
-                : "bg-white hover:bg-[#CEF431] text-[#161514]"
+                : "bg-surface hover:bg-[#CEF431] text-ink"
             )}
           >
             {isEditMode ? (
@@ -176,10 +176,10 @@ export function DraggableDashboardGrid({
       {/* Modal / Drawer for Pinned Widgets Selection */}
       {isAddModalOpen && (
         <div className="fixed inset-0 z-50 bg-[#161514]/40 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-3xl p-6 border-2.5 border-[#161514] shadow-[6px_6px_0px_0px_rgba(22,21,20,1)] max-w-lg w-full space-y-4 max-h-[85vh] overflow-y-auto">
+          <div className="bg-surface rounded-3xl p-6 border-2.5 border-[#161514] shadow-[6px_6px_0px_0px_rgba(22,21,20,1)] max-w-lg w-full space-y-4 max-h-[85vh] overflow-y-auto">
             <div className="flex items-center justify-between border-b-2 border-[#161514]/15 pb-3">
               <div>
-                <h3 className="text-base font-black text-[#161514] uppercase tracking-wider flex items-center gap-2">
+                <h3 className="text-base font-black text-ink uppercase tracking-wider flex items-center gap-2">
                   <Sparkles className="h-4 w-4 text-amber-500" /> Pin Widgets to Today's Dashboard
                 </h3>
                 <p className="text-xs text-[#161514]/70 font-bold mt-0.5">
@@ -189,7 +189,7 @@ export function DraggableDashboardGrid({
               <button
                 type="button"
                 onClick={() => setIsAddModalOpen(false)}
-                className="p-1 rounded-xl hover:bg-[#EAF4F4] text-[#161514] transition-colors"
+                className="p-1 rounded-xl hover:bg-[#EAF4F4] text-ink transition-colors"
               >
                 <X className="h-5 w-5 stroke-[2.5]" />
               </button>
@@ -201,14 +201,14 @@ export function DraggableDashboardGrid({
                 return (
                   <div
                     key={w.id}
-                    className="p-3.5 rounded-2xl border-2 border-[#161514] shadow-[2px_2px_0px_0px_rgba(22,21,20,1)] flex items-center justify-between gap-3 bg-white hover:bg-[#EAF4F4]/50 transition-all"
+                    className="p-3.5 rounded-2xl border-2 border-[#161514] shadow-[2px_2px_0px_0px_rgba(22,21,20,1)] flex items-center justify-between gap-3 bg-surface hover:bg-[#EAF4F4]/50 transition-all"
                   >
                     <div>
-                      <span className="text-xs font-black uppercase text-[#161514] block">
+                      <span className="text-xs font-black uppercase text-ink block">
                         {w.title}
                       </span>
                       {w.category && (
-                        <span className="text-[9px] font-black uppercase px-2 py-0.5 rounded-md bg-[#CEF431] text-[#161514] border border-[#161514] inline-block mt-1">
+                        <span className="text-[9px] font-black uppercase px-2 py-0.5 rounded-md bg-[#CEF431] text-ink border border-[#161514] inline-block mt-1">
                           {w.category} Space
                         </span>
                       )}
@@ -226,8 +226,8 @@ export function DraggableDashboardGrid({
                       className={cn(
                         "text-xs font-black px-3 py-1.5 rounded-xl border-2 border-[#161514] transition-all cursor-pointer shadow-[1.5px_1.5px_0px_0px_rgba(22,21,20,1)] flex items-center gap-1",
                         isPinned
-                          ? "bg-emerald-300 hover:bg-rose-300 text-[#161514]"
-                          : "bg-[#CEF431] hover:bg-[#03D26F] text-[#161514]"
+                          ? "bg-emerald-300 hover:bg-rose-300 text-ink"
+                          : "bg-[#CEF431] hover:bg-[#03D26F] text-ink"
                       )}
                     >
                       {isPinned ? (
@@ -283,8 +283,8 @@ export function DraggableDashboardGrid({
             {isEditMode && (
               <div className="flex flex-wrap items-center justify-between bg-[#161514] text-white px-4 py-2.5 rounded-t-3xl border-2 border-b-0 border-[#161514] shadow-[3px_3px_0px_0px_rgba(22,21,20,1)] select-none gap-2 animate-in fade-in duration-200">
                 <div className="flex items-center gap-2.5">
-                  <div className="flex items-center gap-1 bg-[#CEF431] text-[#161514] px-2 py-0.5 rounded-lg cursor-grab active:cursor-grabbing font-black text-[10px] border border-[#161514] shadow-[1px_1px_0px_0px_rgba(255,255,255,1)]">
-                    <GripVertical className="h-3.5 w-3.5 text-[#161514] stroke-[3]" />
+                  <div className="flex items-center gap-1 bg-[#CEF431] text-ink px-2 py-0.5 rounded-lg cursor-grab active:cursor-grabbing font-black text-[10px] border border-[#161514] shadow-[1px_1px_0px_0px_rgba(255,255,255,1)]">
+                    <GripVertical className="h-3.5 w-3.5 text-ink stroke-[3]" />
                     <span>DRAG</span>
                   </div>
                   <span className="text-xs font-black uppercase tracking-wider text-white">
@@ -297,7 +297,7 @@ export function DraggableDashboardGrid({
                     type="button"
                     onClick={() => moveWidget(index, index - 1)}
                     disabled={isFirst}
-                    className="bg-white hover:bg-[#03D26F] disabled:opacity-40 text-[#161514] font-black text-[10px] px-2 py-0.5 rounded-lg border border-[#161514] shadow-[1px_1px_0px_0px_rgba(22,21,20,1)] cursor-pointer flex items-center gap-1"
+                    className="bg-surface hover:bg-[#03D26F] disabled:opacity-40 text-ink font-black text-[10px] px-2 py-0.5 rounded-lg border border-[#161514] shadow-[1px_1px_0px_0px_rgba(22,21,20,1)] cursor-pointer flex items-center gap-1"
                   >
                     <ArrowUp className="h-3 w-3 stroke-[3]" /> UP
                   </button>
@@ -305,7 +305,7 @@ export function DraggableDashboardGrid({
                     type="button"
                     onClick={() => moveWidget(index, index + 1)}
                     disabled={isLast}
-                    className="bg-white hover:bg-[#03D26F] disabled:opacity-40 text-[#161514] font-black text-[10px] px-2 py-0.5 rounded-lg border border-[#161514] shadow-[1px_1px_0px_0px_rgba(22,21,20,1)] cursor-pointer flex items-center gap-1"
+                    className="bg-surface hover:bg-[#03D26F] disabled:opacity-40 text-ink font-black text-[10px] px-2 py-0.5 rounded-lg border border-[#161514] shadow-[1px_1px_0px_0px_rgba(22,21,20,1)] cursor-pointer flex items-center gap-1"
                   >
                     <ArrowDown className="h-3 w-3 stroke-[3]" /> DOWN
                   </button>

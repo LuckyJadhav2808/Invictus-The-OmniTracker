@@ -111,7 +111,7 @@ function NewMoneyEntryContent() {
   };
 
   return (
-    <div className="min-h-[100dvh] w-full bg-[var(--pastel-mint)] text-[#1B1917] pb-28 lg:pb-12">
+    <div className="min-h-[100dvh] w-full bg-[var(--pastel-mint)] text-ink pb-28 lg:pb-12">
       <div className="mx-auto w-full max-w-[560px] px-5 pt-4 space-y-6">
         {/* Top Bar */}
         <header className="flex items-center justify-between gap-3">
@@ -122,9 +122,9 @@ function NewMoneyEntryContent() {
               router.back();
             }}
             aria-label="Close"
-            className="size-11 rounded-full bg-white flex items-center justify-center shadow-[0_2px_8px_rgba(23,21,19,0.06)] active:scale-95 transition-transform cursor-pointer"
+            className="size-11 rounded-full bg-surface flex items-center justify-center shadow-[0_2px_8px_rgba(23,21,19,0.06)] active:scale-95 transition-transform cursor-pointer"
           >
-            <X className="size-5 text-[#1B1917] stroke-[2.4]" />
+            <X className="size-5 text-ink stroke-[2.4]" />
           </button>
 
           <span className="text-[15.5px] font-medium text-[#1B1917]/75">New entry</span>
@@ -179,13 +179,13 @@ function NewMoneyEntryContent() {
             onChange={(e) => setAmount(e.target.value)}
             placeholder="0"
             autoFocus
-            className="w-full bg-transparent font-heading text-[60px] sm:text-[68px] leading-none tracking-[-0.02em] text-[#1B1917] placeholder:text-[#1B1917]/30 outline-none tabular-nums [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+            className="w-full bg-transparent font-heading text-[60px] sm:text-[68px] leading-none tracking-[-0.02em] text-ink placeholder:text-[#1B1917]/30 outline-none tabular-nums [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
           />
         </section>
 
         {/* Note */}
         <section className="space-y-2">
-          <label htmlFor="tx-note" className="block text-[15px] font-semibold text-[#1B1917]">
+          <label htmlFor="tx-note" className="block text-[15px] font-semibold text-ink">
             Note
           </label>
           <input
@@ -194,12 +194,12 @@ function NewMoneyEntryContent() {
             value={note}
             onChange={(e) => handleNoteChange(e.target.value)}
             placeholder={type === "income" ? "Salary, freelance…" : "Coffee 149, Swiggy lunch, Uber…"}
-            className="w-full h-13 rounded-[18px] bg-white px-4 text-[15px] font-medium text-[#1B1917] placeholder:text-[#8E877E] outline-none shadow-[0_2px_8px_rgba(23,21,19,0.04)]"
+            className="w-full h-13 rounded-[18px] bg-surface px-4 text-[15px] font-medium text-ink placeholder:text-[#8E877E] outline-none shadow-[0_2px_8px_rgba(23,21,19,0.04)]"
           />
         </section>
 
         {/* Single Grouped White Settings Card */}
-        <section className="rounded-[24px] bg-white divide-y divide-[#F0ECE6] shadow-[0_2px_10px_rgba(23,21,19,0.04)] overflow-hidden">
+        <section className="rounded-[24px] bg-surface divide-y divide-[#F0ECE6] shadow-[0_2px_10px_rgba(23,21,19,0.04)] overflow-hidden">
           <button
             type="button"
             onClick={() => {
@@ -208,8 +208,8 @@ function NewMoneyEntryContent() {
             }}
             className="w-full px-5 py-4 flex items-center justify-between cursor-pointer hover:bg-[#FAF7F2]/60"
           >
-            <span className="text-[15.5px] font-medium text-[#1B1917]">Category</span>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F2EEE8] px-3.5 py-1.5 text-[13.5px] font-semibold text-[#1B1917]">
+            <span className="text-[15.5px] font-medium text-ink">Category</span>
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F2EEE8] px-3.5 py-1.5 text-[13.5px] font-semibold text-ink">
               {autoMatchedLabel && !manualCategoryPicked && (
                 <Sparkles className="size-3.5 text-[#2F855A] shrink-0" aria-label="Auto-categorized" />
               )}
@@ -226,8 +226,8 @@ function NewMoneyEntryContent() {
             }}
             className="w-full px-5 py-4 flex items-center justify-between cursor-pointer hover:bg-[#FAF7F2]/60"
           >
-            <span className="text-[15.5px] font-medium text-[#1B1917]">Date</span>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F2EEE8] px-3.5 py-1.5 text-[13.5px] font-semibold text-[#1B1917]">
+            <span className="text-[15.5px] font-medium text-ink">Date</span>
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F2EEE8] px-3.5 py-1.5 text-[13.5px] font-semibold text-ink">
               <span>{dateLabel}</span>
               <ChevronDown className="size-3.5 stroke-[2.4]" />
             </span>
@@ -241,8 +241,8 @@ function NewMoneyEntryContent() {
             }}
             className="w-full px-5 py-4 flex items-center justify-between cursor-pointer hover:bg-[#FAF7F2]/60"
           >
-            <span className="text-[15.5px] font-medium text-[#1B1917]">Method</span>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F2EEE8] px-3.5 py-1.5 text-[13.5px] font-semibold text-[#1B1917]">
+            <span className="text-[15.5px] font-medium text-ink">Method</span>
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F2EEE8] px-3.5 py-1.5 text-[13.5px] font-semibold text-ink">
               <span>{method}</span>
               <ChevronDown className="size-3.5 stroke-[2.4]" />
             </span>
@@ -266,8 +266,8 @@ function NewMoneyEntryContent() {
               }}
               className="w-full py-3.5 flex items-center justify-between text-left cursor-pointer"
             >
-              <span className="text-[15px] font-medium text-[#1B1917]">{c.name}</span>
-              {activeCat?.id === c.id && <Check className="size-4 text-[#1B1917] stroke-[2.6]" />}
+              <span className="text-[15px] font-medium text-ink">{c.name}</span>
+              {activeCat?.id === c.id && <Check className="size-4 text-ink stroke-[2.6]" />}
             </button>
           ))}
         </div>
@@ -282,7 +282,7 @@ function NewMoneyEntryContent() {
               setDate(todayStr);
               setOpenSheet(null);
             }}
-            className="w-full h-11 rounded-full bg-[#F2EEE8] text-[#1B1917] text-[14px] font-semibold cursor-pointer"
+            className="w-full h-11 rounded-full bg-[#F2EEE8] text-ink text-[14px] font-semibold cursor-pointer"
           >
             Today
           </button>
@@ -290,7 +290,7 @@ function NewMoneyEntryContent() {
             type="date"
             value={date}
             onChange={(e) => setDate(e.target.value)}
-            className="w-full h-12 rounded-[16px] bg-[#F7F4EF] px-4 text-[15px] font-medium text-[#1B1917] outline-none"
+            className="w-full h-12 rounded-[16px] bg-[#F7F4EF] px-4 text-[15px] font-medium text-ink outline-none"
           />
           <button
             type="button"
@@ -316,8 +316,8 @@ function NewMoneyEntryContent() {
               }}
               className="w-full py-3.5 flex items-center justify-between text-left cursor-pointer"
             >
-              <span className="text-[15px] font-medium text-[#1B1917]">{m}</span>
-              {method === m && <Check className="size-4 text-[#1B1917] stroke-[2.6]" />}
+              <span className="text-[15px] font-medium text-ink">{m}</span>
+              {method === m && <Check className="size-4 text-ink stroke-[2.6]" />}
             </button>
           ))}
         </div>

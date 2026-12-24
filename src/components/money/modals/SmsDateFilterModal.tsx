@@ -153,7 +153,7 @@ export function SmsDateFilterModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs animate-in fade-in duration-150">
-      <div className="bg-white dark:bg-[#1B1A18] rounded-[28px] w-full max-w-lg shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+      <div className="bg-surface dark:bg-[#1B1A18] rounded-[28px] w-full max-w-lg shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
         {/* Header */}
         <div className="px-5 py-4 border-b border-[#ECE7DF] dark:border-white/10 flex items-center justify-between">
           <div className="flex items-center gap-3">
@@ -161,7 +161,7 @@ export function SmsDateFilterModal({
               <Calendar className="size-4.5" />
             </div>
             <div>
-              <h3 className="text-[16px] font-semibold text-[#1B1917] dark:text-[#F4EFE6]">
+              <h3 className="text-[16px] font-semibold text-ink dark:text-[#F4EFE6]">
                 SMS Date Scanner
               </h3>
               <p className="text-[12px] text-[#57524C] dark:text-[#B3ACA2]">
@@ -176,7 +176,7 @@ export function SmsDateFilterModal({
               onClose();
             }}
             aria-label="Close scanner"
-            className="size-9 rounded-full bg-[#FAF7F2] dark:bg-[#262422] text-[#1B1917] dark:text-[#F4EFE6] flex items-center justify-center active:scale-95 transition-transform cursor-pointer"
+            className="size-9 rounded-full bg-[#FAF7F2] dark:bg-[#262422] text-ink dark:text-[#F4EFE6] flex items-center justify-center active:scale-95 transition-transform cursor-pointer"
           >
             <X className="size-4" />
           </button>
@@ -212,7 +212,7 @@ export function SmsDateFilterModal({
                       "p-3 rounded-[16px] text-left transition-all cursor-pointer active:scale-[0.98]",
                       isSelected
                         ? "bg-[var(--pastel-mint)] text-[#141210]"
-                        : "bg-[#FAF7F2] dark:bg-[#262422] text-[#1B1917] dark:text-[#F4EFE6] hover:bg-[#F3EFE8] dark:hover:bg-[#302D2A]"
+                        : "bg-[#FAF7F2] dark:bg-[#262422] text-ink dark:text-[#F4EFE6] hover:bg-[#F3EFE8] dark:hover:bg-[#302D2A]"
                     )}
                   >
                     <div className="text-[13px] font-semibold leading-tight">
@@ -246,7 +246,7 @@ export function SmsDateFilterModal({
                     value={customStartDate}
                     max={customEndDate || todayStr}
                     onChange={(e) => setCustomStartDate(e.target.value)}
-                    className="w-full h-10 px-3 text-[13px] font-mono bg-white dark:bg-[#1B1A18] text-[#1B1917] dark:text-[#F4EFE6] rounded-[12px] focus:outline-none focus:ring-2 focus:ring-[#1B1917] dark:focus:ring-[var(--pastel-mint)]"
+                    className="w-full h-10 px-3 text-[13px] font-mono bg-surface dark:bg-[#1B1A18] text-ink dark:text-[#F4EFE6] rounded-[12px] focus:outline-none focus:ring-2 focus:ring-[#1B1917] dark:focus:ring-[var(--pastel-mint)]"
                   />
                 </label>
                 <label className="space-y-1">
@@ -259,7 +259,7 @@ export function SmsDateFilterModal({
                     min={customStartDate}
                     max={todayStr}
                     onChange={(e) => setCustomEndDate(e.target.value)}
-                    className="w-full h-10 px-3 text-[13px] font-mono bg-white dark:bg-[#1B1A18] text-[#1B1917] dark:text-[#F4EFE6] rounded-[12px] focus:outline-none focus:ring-2 focus:ring-[#1B1917] dark:focus:ring-[var(--pastel-mint)]"
+                    className="w-full h-10 px-3 text-[13px] font-mono bg-surface dark:bg-[#1B1A18] text-ink dark:text-[#F4EFE6] rounded-[12px] focus:outline-none focus:ring-2 focus:ring-[#1B1917] dark:focus:ring-[var(--pastel-mint)]"
                   />
                 </label>
               </div>
@@ -271,7 +271,7 @@ export function SmsDateFilterModal({
               <Clock className="size-3.5" />
               <span>Span</span>
             </span>
-            <span className="font-semibold text-[#1B1917] dark:text-[#F4EFE6] truncate ml-2">
+            <span className="font-semibold text-ink dark:text-[#F4EFE6] truncate ml-2">
               {format(new Date(computedRange.startTime), "MMM d")} →{" "}
               {format(new Date(Math.min(computedRange.endTime, Date.now())), "MMM d")}
             </span>
@@ -279,28 +279,28 @@ export function SmsDateFilterModal({
 
           {lastResult && (
             <div className="p-3.5 bg-[var(--pastel-mint)]/20 rounded-[18px] space-y-2.5">
-              <div className="flex items-center gap-1.5 text-[#1B1917] dark:text-[#F4EFE6] font-semibold text-[13px]">
+              <div className="flex items-center gap-1.5 text-ink dark:text-[#F4EFE6] font-semibold text-[13px]">
                 <CheckCircle2 className="size-4 text-[#2F855A] dark:text-[#8AD4A0] shrink-0" />
                 <span>Scan Report · {computedRange.label}</span>
               </div>
               <div className="grid grid-cols-3 gap-2 text-center">
-                <div className="p-2 rounded-[12px] bg-white dark:bg-[#1B1A18]">
+                <div className="p-2 rounded-[12px] bg-surface dark:bg-[#1B1A18]">
                   <div className="text-[10px] text-[#57524C] dark:text-[#B3ACA2] font-mono uppercase">
                     Read
                   </div>
-                  <div className="text-[18px] font-heading text-[#1B1917] dark:text-[#F4EFE6] tabular-nums">
+                  <div className="text-[18px] font-heading text-ink dark:text-[#F4EFE6] tabular-nums">
                     {lastResult.scannedCount}
                   </div>
                 </div>
-                <div className="p-2 rounded-[12px] bg-white dark:bg-[#1B1A18]">
+                <div className="p-2 rounded-[12px] bg-surface dark:bg-[#1B1A18]">
                   <div className="text-[10px] text-[#57524C] dark:text-[#B3ACA2] font-mono uppercase">
                     Debits
                   </div>
-                  <div className="text-[18px] font-heading text-[#1B1917] dark:text-[#F4EFE6] tabular-nums">
+                  <div className="text-[18px] font-heading text-ink dark:text-[#F4EFE6] tabular-nums">
                     {lastResult.parsedCount}
                   </div>
                 </div>
-                <div className="p-2 rounded-[12px] bg-white dark:bg-[#1B1A18]">
+                <div className="p-2 rounded-[12px] bg-surface dark:bg-[#1B1A18]">
                   <div className="text-[10px] text-[#2F855A] dark:text-[#8AD4A0] font-mono uppercase">
                     Saved
                   </div>
@@ -325,7 +325,7 @@ export function SmsDateFilterModal({
           <button
             type="button"
             onClick={onClose}
-            className="h-11 px-5 rounded-full bg-[#FAF7F2] dark:bg-[#262422] text-[#1B1917] dark:text-[#F4EFE6] font-semibold text-[13.5px] cursor-pointer active:scale-95 transition-transform"
+            className="h-11 px-5 rounded-full bg-[#FAF7F2] dark:bg-[#262422] text-ink dark:text-[#F4EFE6] font-semibold text-[13.5px] cursor-pointer active:scale-95 transition-transform"
           >
             Close
           </button>

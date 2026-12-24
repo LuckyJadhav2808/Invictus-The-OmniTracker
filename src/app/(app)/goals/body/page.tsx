@@ -77,7 +77,7 @@ function BodyPageContent() {
   };
 
   return (
-    <div className="min-h-[100dvh] w-full bg-[var(--pastel-lavender)] text-[#1B1917] pb-28 lg:pb-12">
+    <div className="min-h-[100dvh] w-full bg-[var(--pastel-lavender)] text-ink pb-28 lg:pb-12">
       <div className="mx-auto w-full max-w-[680px] px-5 pt-4 space-y-6">
         {/* Top Bar */}
         <header className="flex items-center justify-between">
@@ -88,9 +88,9 @@ function BodyPageContent() {
               router.back();
             }}
             aria-label="Go back"
-            className="size-11 rounded-full bg-white flex items-center justify-center shadow-[0_2px_8px_rgba(23,21,19,0.06)] active:scale-95 transition-transform cursor-pointer"
+            className="size-11 rounded-full bg-surface flex items-center justify-center shadow-[0_2px_8px_rgba(23,21,19,0.06)] active:scale-95 transition-transform cursor-pointer"
           >
-            <ChevronLeft className="size-5 text-[#1B1917] stroke-[2.4]" />
+            <ChevronLeft className="size-5 text-ink stroke-[2.4]" />
           </button>
 
           <button
@@ -106,7 +106,7 @@ function BodyPageContent() {
         {/* Hero Heading + Die-Cut Heart Sticker */}
         <section className="flex items-start justify-between gap-4">
           <div className="space-y-2 min-w-0">
-            <h1 className="font-heading text-[56px] sm:text-[64px] leading-[1.05] tracking-[-0.02em] text-[#1B1917]">
+            <h1 className="font-heading text-[56px] sm:text-[64px] leading-[1.05] tracking-[-0.02em] text-ink">
               Body
             </h1>
             <p className="text-[14px] font-medium text-[#1B1917]/75">
@@ -135,8 +135,8 @@ function BodyPageContent() {
         </section>
 
         {/* Gender */}
-        <section className="rounded-[24px] bg-white p-5 space-y-3">
-          <h2 className="text-[15px] font-semibold text-[#1B1917]">Profile</h2>
+        <section className="rounded-[24px] bg-surface p-5 space-y-3">
+          <h2 className="text-[15px] font-semibold text-ink">Profile</h2>
           <div className="grid grid-cols-2 gap-2">
             {GENDER_OPTIONS.map((g) => {
               const active = gender === g;
@@ -150,7 +150,7 @@ function BodyPageContent() {
                   }}
                   className={cn(
                     "h-11 rounded-full px-4 text-[13.5px] font-semibold inline-flex items-center justify-center gap-1.5 cursor-pointer transition-colors",
-                    active ? "bg-[#1B1917] text-white" : "bg-[#F4F0FA] text-[#1B1917] hover:bg-[#EAE3F5]"
+                    active ? "bg-[#1B1917] text-white" : "bg-[#F4F0FA] text-ink hover:bg-[#EAE3F5]"
                   )}
                 >
                   {active && <Check className="size-3.5 stroke-[2.6]" />}
@@ -162,9 +162,9 @@ function BodyPageContent() {
         </section>
 
         {/* Age & Weight */}
-        <section className="rounded-[24px] bg-white p-5 space-y-4">
+        <section className="rounded-[24px] bg-surface p-5 space-y-4">
           <div className="space-y-1.5">
-            <label htmlFor="body-age" className="text-[14px] font-semibold text-[#1B1917]">
+            <label htmlFor="body-age" className="text-[14px] font-semibold text-ink">
               Age (years)
             </label>
             <input
@@ -174,12 +174,12 @@ function BodyPageContent() {
               max={120}
               value={age}
               onChange={(e) => setAge(e.target.value)}
-              className="w-full h-12 rounded-[16px] bg-[#F7F4EF] px-4 text-[16px] font-semibold text-[#1B1917] outline-none"
+              className="w-full h-12 rounded-[16px] bg-[#F7F4EF] px-4 text-[16px] font-semibold text-ink outline-none"
             />
           </div>
 
           <div className="space-y-1.5">
-            <label htmlFor="body-weight" className="text-[14px] font-semibold text-[#1B1917]">
+            <label htmlFor="body-weight" className="text-[14px] font-semibold text-ink">
               Current weight
             </label>
             <div className="flex gap-2">
@@ -191,7 +191,7 @@ function BodyPageContent() {
                 max={500}
                 value={weightVal}
                 onChange={(e) => setWeightVal(e.target.value)}
-                className="flex-1 h-12 rounded-[16px] bg-[#F7F4EF] px-4 text-[16px] font-semibold text-[#1B1917] outline-none"
+                className="flex-1 h-12 rounded-[16px] bg-[#F7F4EF] px-4 text-[16px] font-semibold text-ink outline-none"
               />
               <div className="flex rounded-[16px] bg-[#F7F4EF] p-1">
                 {(["kg", "lbs"] as const).map((u) => (
@@ -216,14 +216,14 @@ function BodyPageContent() {
         </section>
 
         {/* Computed Hydration Baseline */}
-        <section className="rounded-[24px] bg-white p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <section className="rounded-[24px] bg-surface p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-center gap-3.5">
             <span className="size-12 rounded-full bg-[#E3F5FC] flex items-center justify-center shrink-0">
               <Droplet className="size-5 text-[#1E7B9C] stroke-[2.2]" />
             </span>
             <div>
               <p className="text-[13px] font-medium text-[#57524C]">Suggested daily water</p>
-              <p className="font-heading text-[32px] leading-none text-[#1B1917] tabular-nums">
+              <p className="font-heading text-[32px] leading-none text-ink tabular-nums">
                 {suggestedWater.toLocaleString()}
                 <span className="font-sans text-[14px] font-semibold text-[#57524C] ml-1">ml</span>
               </p>

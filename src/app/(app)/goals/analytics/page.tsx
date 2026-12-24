@@ -80,7 +80,7 @@ export default function GoalsAnalyticsPage() {
       subtitle="30-day streak heatmaps, velocity pacing & day-of-week adherence"
       icon={BarChart2}
       rightAction={
-        <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-[#FAF8F5] dark:bg-[#1C1A18] border border-[#E8E5DF] dark:border-[#2A2724] font-mono text-[11px] font-bold text-[#161514] dark:text-stone-200">
+        <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-[#FAF8F5] dark:bg-[#1C1A18] border border-[#E8E5DF] dark:border-[#2A2724] font-mono text-[11px] font-bold text-ink dark:text-stone-200">
           <Sparkles className="size-3 text-amber-500 fill-amber-400" />
           <span>{activeStreaksList.length} FLAMES</span>
         </div>
@@ -178,7 +178,7 @@ export default function GoalsAnalyticsPage() {
 
                 let bgClass = "bg-muted/40 text-muted-foreground border-border";
                 if (completion === 100) {
-                  bgClass = "bg-[#03D26F] text-[#161514] font-black border-[#03D26F] shadow-xs";
+                  bgClass = "bg-[#03D26F] text-ink font-black border-[#03D26F] shadow-xs";
                 } else if (completion >= 50) {
                   bgClass = "bg-[#A7F3D0] dark:bg-emerald-800/50 text-emerald-950 dark:text-emerald-100 font-bold border-emerald-400 dark:border-emerald-700/50";
                 } else if (completion >= 20) {

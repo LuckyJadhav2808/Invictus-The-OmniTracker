@@ -294,10 +294,10 @@ export function TransactionFormModal({
         <SheetContent
           side="bottom"
           showCloseButton={false}
-          className="w-full sm:max-w-lg sm:mx-auto sm:mb-6 max-h-[90vh] rounded-t-[28px] sm:rounded-[28px] border-0 bg-white dark:bg-[#1B1A18] p-0 shadow-2xl flex flex-col overflow-hidden text-[#1B1917] dark:text-[#F4EFE6] focus:outline-none"
+          className="w-full sm:max-w-lg sm:mx-auto sm:mb-6 max-h-[90vh] rounded-t-[28px] sm:rounded-[28px] border-0 bg-surface dark:bg-[#1B1A18] p-0 shadow-2xl flex flex-col overflow-hidden text-ink dark:text-[#F4EFE6] focus:outline-none"
         >
           {/* ─── TOP GRAB HANDLE & NAVIGATION BAR ─── */}
-          <div className="shrink-0 px-5 pt-2.5 pb-3 border-b border-[#ECE7DF] dark:border-white/10 bg-white dark:bg-[#1B1A18]">
+          <div className="shrink-0 px-5 pt-2.5 pb-3 border-b border-[#ECE7DF] dark:border-white/10 bg-surface dark:bg-[#1B1A18]">
             <div className="w-12 h-1.5 bg-[#DDD7CE] dark:bg-white/20 rounded-full mx-auto mb-2.5 sm:hidden" />
             <div className="flex items-center justify-between">
               <button
@@ -308,7 +308,7 @@ export function TransactionFormModal({
                 Cancel
               </button>
 
-              <SheetTitle className="text-[15.5px] font-semibold tracking-tight text-[#1B1917] dark:text-[#F4EFE6]">
+              <SheetTitle className="text-[15.5px] font-semibold tracking-tight text-ink dark:text-[#F4EFE6]">
                 {modalTitle}
               </SheetTitle>
 
@@ -316,7 +316,7 @@ export function TransactionFormModal({
                 type="button"
                 disabled={isSubmitting || !isValidAmount}
                 onClick={() => handleSubmit()}
-                className="text-[13.5px] font-semibold text-[#1B1917] dark:text-[var(--pastel-mint)] hover:opacity-80 disabled:opacity-30 disabled:cursor-not-allowed transition-all cursor-pointer"
+                className="text-[13.5px] font-semibold text-ink dark:text-[var(--pastel-mint)] hover:opacity-80 disabled:opacity-30 disabled:cursor-not-allowed transition-all cursor-pointer"
               >
                 {isSubmitting ? "Saving…" : "Save"}
               </button>
@@ -330,7 +330,7 @@ export function TransactionFormModal({
             className="flex-1 flex flex-col min-h-0"
           >
             <div
-              className="flex-1 overflow-y-auto px-5 py-3.5 space-y-3.5 scrollbar-thin bg-white dark:bg-[#1B1A18]"
+              className="flex-1 overflow-y-auto px-5 py-3.5 space-y-3.5 scrollbar-thin bg-surface dark:bg-[#1B1A18]"
             >
               {/* 1. Compact Type Switcher + Date Stepper Row */}
               <div className="flex items-center justify-between gap-2">
@@ -347,7 +347,7 @@ export function TransactionFormModal({
                     className={cn(
                       "flex-1 py-1.5 rounded-lg text-xs font-black transition-all cursor-pointer flex items-center justify-center gap-1",
                       type === "expense"
-                        ? "bg-white dark:bg-[#252321] text-rose-600 dark:text-rose-400 border border-[#E8E5DF] dark:border-[#383531] shadow-xs"
+                        ? "bg-surface dark:bg-[#252321] text-rose-600 dark:text-rose-400 border border-[#E8E5DF] dark:border-[#383531] shadow-xs"
                         : "text-[#6B6B6B] dark:text-[#A8A29E] hover:text-[#161514] dark:hover:text-white"
                     )}
                   >
@@ -367,7 +367,7 @@ export function TransactionFormModal({
                     className={cn(
                       "flex-1 py-1.5 rounded-lg text-xs font-black transition-all cursor-pointer flex items-center justify-center gap-1",
                       type === "income"
-                        ? "bg-[#03D26F] text-[#161514] border border-[#03D26F] shadow-xs font-black"
+                        ? "bg-[#03D26F] text-ink border border-[#03D26F] shadow-xs font-black"
                         : "text-[#6B6B6B] dark:text-[#A8A29E] hover:text-[#161514] dark:hover:text-white"
                     )}
                   >
@@ -381,7 +381,7 @@ export function TransactionFormModal({
                   <button
                     type="button"
                     onClick={() => handleStepDate(-1)}
-                    className="size-7 rounded-lg bg-white dark:bg-[#252321] hover:bg-[#E8E5DF] dark:hover:bg-[#2e2b28] text-[#161514] dark:text-[#FAF8F5] flex items-center justify-center transition-colors cursor-pointer"
+                    className="size-7 rounded-lg bg-surface dark:bg-[#252321] hover:bg-[#E8E5DF] dark:hover:bg-[#2e2b28] text-ink dark:text-[#FAF8F5] flex items-center justify-center transition-colors cursor-pointer"
                     title="Previous day"
                   >
                     <ChevronLeft className="size-3.5 stroke-[2.5]" />
@@ -400,7 +400,7 @@ export function TransactionFormModal({
                   <button
                     type="button"
                     onClick={() => handleStepDate(1)}
-                    className="size-7 rounded-lg bg-white dark:bg-[#252321] hover:bg-[#E8E5DF] dark:hover:bg-[#2e2b28] text-[#161514] dark:text-[#FAF8F5] flex items-center justify-center transition-colors cursor-pointer"
+                    className="size-7 rounded-lg bg-surface dark:bg-[#252321] hover:bg-[#E8E5DF] dark:hover:bg-[#2e2b28] text-ink dark:text-[#FAF8F5] flex items-center justify-center transition-colors cursor-pointer"
                     title="Next day"
                   >
                     <ChevronRight className="size-3.5 stroke-[2.5]" />
@@ -411,7 +411,7 @@ export function TransactionFormModal({
               {/* 2. Compact Amount Hero Card */}
               <div className="bg-[#FAF8F5] dark:bg-[#1C1A18] p-3 rounded-2xl border border-[#E8E5DF] dark:border-[#2A2724] shadow-xs space-y-2">
                 <div className="flex items-center justify-between">
-                  <span className="px-2 py-0.5 rounded-lg bg-white dark:bg-[#252321] text-[11px] font-mono font-bold text-[#161514] dark:text-[#FAF8F5] border border-[#E8E5DF] dark:border-[#383531]">
+                  <span className="px-2 py-0.5 rounded-lg bg-surface dark:bg-[#252321] text-[11px] font-mono font-bold text-ink dark:text-[#FAF8F5] border border-[#E8E5DF] dark:border-[#383531]">
                     {currencySymbol}
                   </span>
 
@@ -428,7 +428,7 @@ export function TransactionFormModal({
                     <button
                       type="button"
                       onClick={() => setIsCalcOpen(true)}
-                      className="p-1.5 rounded-lg bg-white dark:bg-[#252321] text-[#161514] dark:text-[#FAF8F5] hover:bg-[#E8E5DF] dark:hover:bg-[#2E2B28] border border-[#E8E5DF] dark:border-[#383531] cursor-pointer transition-colors"
+                      className="p-1.5 rounded-lg bg-surface dark:bg-[#252321] text-ink dark:text-[#FAF8F5] hover:bg-[#E8E5DF] dark:hover:bg-[#2E2B28] border border-[#E8E5DF] dark:border-[#383531] cursor-pointer transition-colors"
                       title="Open Calculator"
                     >
                       <Calculator className="size-3.5 stroke-[2]" />
@@ -456,7 +456,7 @@ export function TransactionFormModal({
                       key={inc}
                       type="button"
                       onClick={() => handleQuickIncrement(inc)}
-                      className="px-3 py-1 rounded-full bg-white dark:bg-[#1B1A18] hover:bg-[var(--pastel-mint)] text-[#1B1917] dark:text-[#F4EFE6] hover:text-[#141210] text-[11px] font-mono font-semibold active:scale-95 transition-all shrink-0 cursor-pointer"
+                      className="px-3 py-1 rounded-full bg-surface dark:bg-[#1B1A18] hover:bg-[var(--pastel-mint)] text-ink dark:text-[#F4EFE6] hover:text-[#141210] text-[11px] font-mono font-semibold active:scale-95 transition-all shrink-0 cursor-pointer"
                     >
                       +{currencySymbol}{inc}
                     </button>
@@ -490,7 +490,7 @@ export function TransactionFormModal({
                   value={note}
                   onChange={(e) => handleNoteChange(e.target.value)}
                   placeholder="e.g. Swiggy dinner 450, Coffee 120, Metro..."
-                  className="w-full h-11 bg-[#FAF7F2] dark:bg-[#262422] rounded-[14px] px-3.5 text-[13.5px] text-[#1B1917] dark:text-[#F4EFE6] placeholder:text-[#A39D94] focus:outline-none focus:ring-2 focus:ring-[#1B1917] dark:focus:ring-[var(--pastel-mint)]"
+                  className="w-full h-11 bg-[#FAF7F2] dark:bg-[#262422] rounded-[14px] px-3.5 text-[13.5px] text-ink dark:text-[#F4EFE6] placeholder:text-[#A39D94] focus:outline-none focus:ring-2 focus:ring-[#1B1917] dark:focus:ring-[var(--pastel-mint)]"
                 />
               </div>
 
@@ -509,7 +509,7 @@ export function TransactionFormModal({
                         if (p.categoryId) setCategoryId(p.categoryId);
                         if (p.paymentMethod) setPaymentMethod(p.paymentMethod);
                       }}
-                      className="px-2.5 py-1 rounded-xl bg-[#FAF8F5] dark:bg-[#1C1A18] hover:bg-[#F1EFEA] dark:hover:bg-[#252321] text-[#161514] dark:text-[#FAF8F5] text-[11px] font-bold border border-[#E8E5DF] dark:border-[#2A2724] shrink-0 cursor-pointer transition-all active:scale-95 flex items-center gap-1.5"
+                      className="px-2.5 py-1 rounded-xl bg-[#FAF8F5] dark:bg-[#1C1A18] hover:bg-[#F1EFEA] dark:hover:bg-[#252321] text-ink dark:text-[#FAF8F5] text-[11px] font-bold border border-[#E8E5DF] dark:border-[#2A2724] shrink-0 cursor-pointer transition-all active:scale-95 flex items-center gap-1.5"
                     >
                       <span>{p.icon}</span>
                       <span className="truncate max-w-[100px]">{p.name}</span>
@@ -531,7 +531,7 @@ export function TransactionFormModal({
                     <button
                       type="button"
                       onClick={() => setShowAllCategories(!showAllCategories)}
-                      className="text-[10px] font-mono font-bold uppercase text-[#161514] dark:text-[#FAF8F5] hover:underline cursor-pointer bg-transparent border-none"
+                      className="text-[10px] font-mono font-bold uppercase text-ink dark:text-[#FAF8F5] hover:underline cursor-pointer bg-transparent border-none"
                     >
                       {showAllCategories ? "Compact Rail" : "Search All ▾"}
                     </button>
@@ -555,7 +555,7 @@ export function TransactionFormModal({
                             "px-3.5 py-1.5 rounded-full text-[12px] font-semibold transition-all cursor-pointer shrink-0 flex items-center gap-1.5 active:scale-95",
                             isSelected
                               ? "bg-[#1B1917] text-[#FAF7F2] dark:bg-[var(--pastel-mint)] dark:text-[#141210]"
-                              : "bg-[#FAF7F2] dark:bg-[#262422] text-[#1B1917] dark:text-[#F4EFE6] hover:bg-[#EFECE6] dark:hover:bg-white/10"
+                              : "bg-[#FAF7F2] dark:bg-[#262422] text-ink dark:text-[#F4EFE6] hover:bg-[#EFECE6] dark:hover:bg-white/10"
                           )}
                         >
                           <CategoryIcon name={cat.icon} className="size-3.5" />
@@ -571,7 +571,7 @@ export function TransactionFormModal({
                           soundFX.playPop();
                           onOpenAddCategory();
                         }}
-                        className="px-2.5 py-1.5 rounded-xl border border-dashed border-[#E8E5DF] dark:border-[#2A2724] bg-[#FAF8F5] dark:bg-[#1C1A18] hover:bg-[#FEF08A] dark:hover:bg-[#252321] text-[#161514] dark:text-[#FAF8F5] text-xs font-black transition-all cursor-pointer shrink-0 flex items-center gap-1"
+                        className="px-2.5 py-1.5 rounded-xl border border-dashed border-[#E8E5DF] dark:border-[#2A2724] bg-[#FAF8F5] dark:bg-[#1C1A18] hover:bg-[#FEF08A] dark:hover:bg-[#252321] text-ink dark:text-[#FAF8F5] text-xs font-black transition-all cursor-pointer shrink-0 flex items-center gap-1"
                         title="Create a new custom category"
                       >
                         <Plus className="size-3.5 stroke-[2.5]" />
@@ -622,7 +622,7 @@ export function TransactionFormModal({
                           "py-2 px-2 rounded-xl border text-[11px] font-sans font-black transition-all flex items-center justify-center gap-1.5 shadow-xs active:translate-y-0.5 cursor-pointer",
                           isSelected
                             ? "bg-[#161514] text-white border-[#161514] dark:bg-white dark:text-[#161514] dark:border-white"
-                            : "bg-[#FAF8F5] dark:bg-[#1C1A18] text-[#161514] dark:text-[#FAF8F5] border-[#E8E5DF] dark:border-[#2A2724] hover:bg-[#F1EFEA] dark:hover:bg-[#252321]"
+                            : "bg-[#FAF8F5] dark:bg-[#1C1A18] text-ink dark:text-[#FAF8F5] border-[#E8E5DF] dark:border-[#2A2724] hover:bg-[#F1EFEA] dark:hover:bg-[#252321]"
                         )}
                       >
                         <Icon className="size-3.5 stroke-[2]" />
@@ -683,7 +683,7 @@ export function TransactionFormModal({
             </div>
 
             {/* ─── STICKY HANDY MAIN CTA FOOTER ─── */}
-            <div className="shrink-0 px-5 py-3.5 border-t border-[#ECE7DF] dark:border-white/10 bg-white dark:bg-[#1B1A18]">
+            <div className="shrink-0 px-5 py-3.5 border-t border-[#ECE7DF] dark:border-white/10 bg-surface dark:bg-[#1B1A18]">
               <button
                 type="submit"
                 disabled={isSubmitting || !isValidAmount}

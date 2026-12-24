@@ -193,14 +193,14 @@ interface MealPlanEntry {
   };
 
   return (
-    <div className="min-h-[100dvh] w-full bg-[var(--pastel-sky)] text-[#1B1917] select-none pb-28 lg:pb-12 transition-colors">
+    <div className="min-h-[100dvh] w-full bg-[var(--pastel-sky)] text-ink select-none pb-28 lg:pb-12 transition-colors">
       {/* Top Floating Circular Controls */}
       <header className="w-full max-w-[820px] mx-auto px-5 sm:px-8 pt-4 pb-2 flex items-center justify-between gap-3">
         <Link
           href="/goals"
           onClick={() => soundFX.playPop()}
           aria-label="Back to Habits and Health"
-          className="size-10 rounded-full bg-white text-[#1B1917] flex items-center justify-center shrink-0 transition-transform active:scale-95"
+          className="size-10 rounded-full bg-surface text-ink flex items-center justify-center shrink-0 transition-transform active:scale-95"
         >
           <ChevronLeft className="size-5 stroke-[2.2]" />
         </Link>
@@ -212,7 +212,7 @@ interface MealPlanEntry {
             soundFX.playPop();
             setIsWeeklyOpen(true);
           }}
-          className="size-10 rounded-full bg-white text-[#1B1917] flex items-center justify-center shrink-0 transition-transform active:scale-95 cursor-pointer"
+          className="size-10 rounded-full bg-surface text-ink flex items-center justify-center shrink-0 transition-transform active:scale-95 cursor-pointer"
         >
           <MoreHorizontal className="size-5 stroke-[2.2]" />
         </button>
@@ -223,7 +223,7 @@ interface MealPlanEntry {
         {/* Hero Header */}
         <section className="flex items-center justify-between gap-5">
           <div className="flex flex-col items-start gap-2.5 min-w-0">
-            <h1 className="font-heading text-[48px] sm:text-[54px] leading-[1.05] tracking-[-0.02em] text-[#1B1917]">
+            <h1 className="font-heading text-[48px] sm:text-[54px] leading-[1.05] tracking-[-0.02em] text-ink">
               Diet &amp; Meals
             </h1>
             <button
@@ -293,7 +293,7 @@ interface MealPlanEntry {
             className={cn(
               "pb-3 text-center text-[15.5px] font-semibold border-b-2 transition-colors cursor-pointer",
               activeTab === "today"
-                ? "text-[#1B1917] border-[#1B1917]"
+                ? "text-ink border-[#1B1917]"
                 : "text-[#1B1917]/60 border-transparent hover:text-[#1B1917]"
             )}
           >
@@ -308,7 +308,7 @@ interface MealPlanEntry {
             className={cn(
               "pb-3 text-center text-[15.5px] font-semibold border-b-2 transition-colors cursor-pointer",
               activeTab === "macros"
-                ? "text-[#1B1917] border-[#1B1917]"
+                ? "text-ink border-[#1B1917]"
                 : "text-[#1B1917]/60 border-transparent hover:text-[#1B1917]"
             )}
           >
@@ -320,7 +320,7 @@ interface MealPlanEntry {
         {activeTab === "today" && (
           <div className="flex flex-col gap-6">
             <div className="flex items-center justify-between">
-              <h2 className="text-[17px] font-semibold text-[#1B1917]">
+              <h2 className="text-[17px] font-semibold text-ink">
                 Today&apos;s fuel
               </h2>
               <button
@@ -342,13 +342,13 @@ interface MealPlanEntry {
                 soundFX.playPop();
                 setIsMealModalOpen(true);
               }}
-              className="w-full rounded-[24px] bg-white p-5 flex items-center gap-4 text-left transition-transform active:scale-[0.985] cursor-pointer"
+              className="w-full rounded-[24px] bg-surface p-5 flex items-center gap-4 text-left transition-transform active:scale-[0.985] cursor-pointer"
             >
               <span className="size-11 rounded-full bg-[#1B1917] text-[#FAF7F2] flex items-center justify-center shrink-0">
                 <Plus className="size-5 stroke-[2.4]" />
               </span>
               <span className="min-w-0">
-                <span className="block text-[16px] font-semibold text-[#1B1917] leading-snug">
+                <span className="block text-[16px] font-semibold text-ink leading-snug">
                   Log a meal
                 </span>
                 <span className="block text-[13.5px] text-[#57524C]">
@@ -359,8 +359,8 @@ interface MealPlanEntry {
 
             {/* 2-Column White Bento Stat Cards */}
             <section aria-label="Nutrition stats" className="grid grid-cols-2 gap-4">
-              <div className="rounded-[24px] bg-white p-5 sm:p-6 flex flex-col justify-between gap-2 min-h-[124px]">
-                <p className="font-heading text-[44px] sm:text-[48px] text-[#1B1917] tabular-nums leading-none">
+              <div className="rounded-[24px] bg-surface p-5 sm:p-6 flex flex-col justify-between gap-2 min-h-[124px]">
+                <p className="font-heading text-[44px] sm:text-[48px] text-ink tabular-nums leading-none">
                   {caloriesRemaining}
                 </p>
                 <p className="text-[13px] text-[#57524C] tabular-nums">
@@ -374,8 +374,8 @@ interface MealPlanEntry {
                     )}
                 </p>
               </div>
-              <div className="rounded-[24px] bg-white p-5 sm:p-6 flex flex-col justify-between gap-2 min-h-[124px]">
-                <p className="font-heading text-[44px] sm:text-[48px] text-[#1B1917] tabular-nums leading-none">
+              <div className="rounded-[24px] bg-surface p-5 sm:p-6 flex flex-col justify-between gap-2 min-h-[124px]">
+                <p className="font-heading text-[44px] sm:text-[48px] text-ink tabular-nums leading-none">
                   {consumedProtein}g
                 </p>
                 <p className="text-[13px] text-[#57524C] tabular-nums">
@@ -387,7 +387,7 @@ interface MealPlanEntry {
             {/* Quick Presets */}
             <section className="flex flex-col gap-3.5">
               <div className="flex items-center justify-between">
-                <h3 className="text-[17px] font-semibold text-[#1B1917]">
+                <h3 className="text-[17px] font-semibold text-ink">
                   Each meal
                 </h3>
                 <span className="text-[13px] text-[#1B1917]/75">
@@ -401,7 +401,7 @@ interface MealPlanEntry {
                     key={preset.name}
                     type="button"
                     onClick={() => handleQuickAddMeal(preset)}
-                    className="h-11 rounded-full bg-white text-[#1B1917] text-[13px] font-semibold hover:bg-white/90 active:scale-95 transition-all cursor-pointer"
+                    className="h-11 rounded-full bg-surface text-ink text-[13px] font-semibold hover:bg-white/90 active:scale-95 transition-all cursor-pointer"
                   >
                     <span className="sm:hidden">{preset.short}</span>
                     <span className="hidden sm:inline">{preset.label}</span>
@@ -414,10 +414,10 @@ interface MealPlanEntry {
                   {todayMeals.map((meal) => (
                     <div
                       key={meal.id}
-                      className="group rounded-[20px] bg-white px-4 py-3.5 flex items-center justify-between gap-3"
+                      className="group rounded-[20px] bg-surface px-4 py-3.5 flex items-center justify-between gap-3"
                     >
                       <div className="min-w-0">
-                        <p className="text-[15.5px] font-semibold text-[#1B1917] truncate">
+                        <p className="text-[15.5px] font-semibold text-ink truncate">
                           {meal.name}
                         </p>
                         <p className="text-[12.5px] text-[#57524C] tabular-nums mt-0.5">
@@ -425,7 +425,7 @@ interface MealPlanEntry {
                         </p>
                       </div>
                       <div className="flex items-center gap-2 shrink-0">
-                        <span className="font-mono text-[13px] font-medium text-[#1B1917] tabular-nums">
+                        <span className="font-mono text-[13px] font-medium text-ink tabular-nums">
                           {meal.calories} kcal
                         </span>
                         <button
@@ -451,7 +451,7 @@ interface MealPlanEntry {
         {/* ==================== TAB 2: MACROS ==================== */}
         {activeTab === "macros" && (
           <div className="flex flex-col gap-6">
-            <h2 className="text-[17px] font-semibold text-[#1B1917]">
+            <h2 className="text-[17px] font-semibold text-ink">
               Macro targets
             </h2>
 
@@ -461,13 +461,13 @@ interface MealPlanEntry {
                 soundFX.playPop();
                 setIsTargetOpen(true);
               }}
-              className="w-full rounded-[24px] bg-white p-5 flex items-center gap-4 text-left transition-transform active:scale-[0.985] cursor-pointer"
+              className="w-full rounded-[24px] bg-surface p-5 flex items-center gap-4 text-left transition-transform active:scale-[0.985] cursor-pointer"
             >
               <span className="size-11 rounded-full bg-[#1B1917] text-[#FAF7F2] flex items-center justify-center shrink-0">
                 <SlidersHorizontal className="size-5 stroke-[2.2]" />
               </span>
               <span className="min-w-0">
-                <span className="block text-[16px] font-semibold text-[#1B1917] leading-snug">
+                <span className="block text-[16px] font-semibold text-ink leading-snug">
                   Adjust daily targets
                 </span>
                 <span className="block text-[13.5px] text-[#57524C]">
@@ -477,26 +477,26 @@ interface MealPlanEntry {
             </button>
 
             <section className="grid grid-cols-2 gap-4">
-              <div className="rounded-[24px] bg-white p-5 sm:p-6 flex flex-col justify-between gap-2 min-h-[124px]">
-                <p className="font-heading text-[44px] sm:text-[48px] text-[#1B1917] tabular-nums leading-none">
+              <div className="rounded-[24px] bg-surface p-5 sm:p-6 flex flex-col justify-between gap-2 min-h-[124px]">
+                <p className="font-heading text-[44px] sm:text-[48px] text-ink tabular-nums leading-none">
                   {targets.protein}g
                 </p>
                 <p className="text-[13px] text-[#57524C]">protein daily goal</p>
               </div>
-              <div className="rounded-[24px] bg-white p-5 sm:p-6 flex flex-col justify-between gap-2 min-h-[124px]">
-                <p className="font-heading text-[44px] sm:text-[48px] text-[#1B1917] tabular-nums leading-none">
+              <div className="rounded-[24px] bg-surface p-5 sm:p-6 flex flex-col justify-between gap-2 min-h-[124px]">
+                <p className="font-heading text-[44px] sm:text-[48px] text-ink tabular-nums leading-none">
                   {targets.carbs}g
                 </p>
                 <p className="text-[13px] text-[#57524C]">carbs daily goal</p>
               </div>
-              <div className="rounded-[24px] bg-white p-5 sm:p-6 flex flex-col justify-between gap-2 min-h-[124px]">
-                <p className="font-heading text-[44px] sm:text-[48px] text-[#1B1917] tabular-nums leading-none">
+              <div className="rounded-[24px] bg-surface p-5 sm:p-6 flex flex-col justify-between gap-2 min-h-[124px]">
+                <p className="font-heading text-[44px] sm:text-[48px] text-ink tabular-nums leading-none">
                   {targets.fat}g
                 </p>
                 <p className="text-[13px] text-[#57524C]">fat daily goal</p>
               </div>
-              <div className="rounded-[24px] bg-white p-5 sm:p-6 flex flex-col justify-between gap-2 min-h-[124px]">
-                <p className="font-heading text-[44px] sm:text-[48px] text-[#1B1917] tabular-nums leading-none">
+              <div className="rounded-[24px] bg-surface p-5 sm:p-6 flex flex-col justify-between gap-2 min-h-[124px]">
+                <p className="font-heading text-[44px] sm:text-[48px] text-ink tabular-nums leading-none">
                   {targets.calories}
                 </p>
                 <p className="text-[13px] text-[#57524C]">daily kcal budget</p>
@@ -519,7 +519,7 @@ interface MealPlanEntry {
             value={mealName}
             onChange={(e) => setMealName(e.target.value)}
             placeholder="Meal name (e.g. Paneer Bhurji)"
-            className="w-full h-12 px-4 rounded-[16px] bg-[#EFECE6] text-[15px] text-[#1B1917] placeholder:text-[#A39D94] focus:outline-none focus:ring-2 focus:ring-[#1B1917]"
+            className="w-full h-12 px-4 rounded-[16px] bg-[#EFECE6] text-[15px] text-ink placeholder:text-[#A39D94] focus:outline-none focus:ring-2 focus:ring-[#1B1917]"
           />
           <div className="grid grid-cols-2 gap-2.5">
             <input
@@ -529,7 +529,7 @@ interface MealPlanEntry {
               value={mealCals}
               onChange={(e) => setMealCals(e.target.value)}
               placeholder="Calories (kcal)"
-              className="w-full h-12 px-4 rounded-[16px] bg-[#EFECE6] text-[15px] text-[#1B1917] placeholder:text-[#A39D94] focus:outline-none focus:ring-2 focus:ring-[#1B1917]"
+              className="w-full h-12 px-4 rounded-[16px] bg-[#EFECE6] text-[15px] text-ink placeholder:text-[#A39D94] focus:outline-none focus:ring-2 focus:ring-[#1B1917]"
             />
             <input
               type="number"
@@ -537,7 +537,7 @@ interface MealPlanEntry {
               value={mealProtein}
               onChange={(e) => setMealProtein(e.target.value)}
               placeholder="Protein (g)"
-              className="w-full h-12 px-4 rounded-[16px] bg-[#EFECE6] text-[15px] text-[#1B1917] placeholder:text-[#A39D94] focus:outline-none focus:ring-2 focus:ring-[#1B1917]"
+              className="w-full h-12 px-4 rounded-[16px] bg-[#EFECE6] text-[15px] text-ink placeholder:text-[#A39D94] focus:outline-none focus:ring-2 focus:ring-[#1B1917]"
             />
             <input
               type="number"
@@ -545,7 +545,7 @@ interface MealPlanEntry {
               value={mealCarbs}
               onChange={(e) => setMealCarbs(e.target.value)}
               placeholder="Carbs (g)"
-              className="w-full h-12 px-4 rounded-[16px] bg-[#EFECE6] text-[15px] text-[#1B1917] placeholder:text-[#A39D94] focus:outline-none focus:ring-2 focus:ring-[#1B1917]"
+              className="w-full h-12 px-4 rounded-[16px] bg-[#EFECE6] text-[15px] text-ink placeholder:text-[#A39D94] focus:outline-none focus:ring-2 focus:ring-[#1B1917]"
             />
             <input
               type="number"
@@ -553,7 +553,7 @@ interface MealPlanEntry {
               value={mealFat}
               onChange={(e) => setMealFat(e.target.value)}
               placeholder="Fat (g)"
-              className="w-full h-12 px-4 rounded-[16px] bg-[#EFECE6] text-[15px] text-[#1B1917] placeholder:text-[#A39D94] focus:outline-none focus:ring-2 focus:ring-[#1B1917]"
+              className="w-full h-12 px-4 rounded-[16px] bg-[#EFECE6] text-[15px] text-ink placeholder:text-[#A39D94] focus:outline-none focus:ring-2 focus:ring-[#1B1917]"
             />
           </div>
           <button
@@ -577,7 +577,7 @@ interface MealPlanEntry {
                 key={p}
                 type="button"
                 onClick={() => handleApplyPreset(p)}
-                className="h-10 rounded-full bg-[#EFECE6] hover:bg-[#E4E0D8] text-[13px] font-semibold capitalize text-[#1B1917] cursor-pointer"
+                className="h-10 rounded-full bg-[#EFECE6] hover:bg-[#E4E0D8] text-[13px] font-semibold capitalize text-ink cursor-pointer"
               >
                 {p}
               </button>
@@ -590,7 +590,7 @@ interface MealPlanEntry {
                 type="number"
                 value={inputCals}
                 onChange={(e) => setInputCals(e.target.value)}
-                className="w-full h-12 px-4 rounded-[16px] bg-[#EFECE6] text-[15px] text-[#1B1917] focus:outline-none focus:ring-2 focus:ring-[#1B1917]"
+                className="w-full h-12 px-4 rounded-[16px] bg-[#EFECE6] text-[15px] text-ink focus:outline-none focus:ring-2 focus:ring-[#1B1917]"
               />
             </label>
             <label className="space-y-1">
@@ -599,7 +599,7 @@ interface MealPlanEntry {
                 type="number"
                 value={inputProtein}
                 onChange={(e) => setInputProtein(e.target.value)}
-                className="w-full h-12 px-4 rounded-[16px] bg-[#EFECE6] text-[15px] text-[#1B1917] focus:outline-none focus:ring-2 focus:ring-[#1B1917]"
+                className="w-full h-12 px-4 rounded-[16px] bg-[#EFECE6] text-[15px] text-ink focus:outline-none focus:ring-2 focus:ring-[#1B1917]"
               />
             </label>
             <label className="space-y-1">
@@ -608,7 +608,7 @@ interface MealPlanEntry {
                 type="number"
                 value={inputCarbs}
                 onChange={(e) => setInputCarbs(e.target.value)}
-                className="w-full h-12 px-4 rounded-[16px] bg-[#EFECE6] text-[15px] text-[#1B1917] focus:outline-none focus:ring-2 focus:ring-[#1B1917]"
+                className="w-full h-12 px-4 rounded-[16px] bg-[#EFECE6] text-[15px] text-ink focus:outline-none focus:ring-2 focus:ring-[#1B1917]"
               />
             </label>
             <label className="space-y-1">
@@ -617,7 +617,7 @@ interface MealPlanEntry {
                 type="number"
                 value={inputFat}
                 onChange={(e) => setInputFat(e.target.value)}
-                className="w-full h-12 px-4 rounded-[16px] bg-[#EFECE6] text-[15px] text-[#1B1917] focus:outline-none focus:ring-2 focus:ring-[#1B1917]"
+                className="w-full h-12 px-4 rounded-[16px] bg-[#EFECE6] text-[15px] text-ink focus:outline-none focus:ring-2 focus:ring-[#1B1917]"
               />
             </label>
           </div>

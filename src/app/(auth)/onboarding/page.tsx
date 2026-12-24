@@ -72,7 +72,7 @@ export default function OnboardingPage() {
       {/* Laptop Left Warm Cream Companion Preview */}
       <aside className="hidden lg:flex w-[380px] shrink-0 rounded-[24px] bg-[#FAF7F2] dark:bg-[#1B1A18] p-8 flex-col justify-between gap-6">
         <div className="flex items-center gap-2.5">
-          <span className="font-heading text-[22px] tracking-tight text-[#1B1917] dark:text-[#F4EFE6]">
+          <span className="font-heading text-[22px] tracking-tight text-ink dark:text-[#F4EFE6]">
             INVICTUS
           </span>
           <span className="font-mono text-[12px] font-medium text-[#57524C] dark:text-[#B3ACA2]">
@@ -81,7 +81,7 @@ export default function OnboardingPage() {
         </div>
 
         <div className="flex flex-col items-center text-center gap-5">
-          <div className="size-32 rounded-[32px] bg-white dark:bg-[#262422] flex items-center justify-center shadow-[0_8px_24px_rgba(27,25,23,0.06)]">
+          <div className="size-32 rounded-[32px] bg-surface dark:bg-[#262422] flex items-center justify-center shadow-[0_8px_24px_rgba(27,25,23,0.06)]">
             <StrobiCompanion
               size={92}
               gear="none"
@@ -92,7 +92,7 @@ export default function OnboardingPage() {
             />
           </div>
           <div className="space-y-2">
-            <h2 className="font-heading text-[34px] leading-[1.04] text-[#1B1917] dark:text-[#F4EFE6] text-balance">
+            <h2 className="font-heading text-[34px] leading-[1.04] text-ink dark:text-[#F4EFE6] text-balance">
               Make it yours.
             </h2>
             <p className="text-[14.5px] text-[#57524C] dark:text-[#B3ACA2] leading-relaxed text-pretty">

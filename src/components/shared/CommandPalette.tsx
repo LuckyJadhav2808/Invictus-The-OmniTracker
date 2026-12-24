@@ -359,7 +359,7 @@ export function CommandPalette({ initialOpen = false }: { initialOpen?: boolean 
                   return (
                     <span
                       key={`intent-${idx}`}
-                      className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-white dark:bg-[#1C1A18] border border-[#161514] text-[11px] font-mono font-bold text-[#161514] dark:text-[#FAF8F5] shadow-xs"
+                      className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-surface dark:bg-[#1C1A18] border border-[#161514] text-[11px] font-mono font-bold text-ink dark:text-[#FAF8F5] shadow-xs"
                     >
                       <span>💸 ₹{intent.expense.amount}</span>
                       <span className="text-[#047857] dark:text-[#03D26F]">{intent.expense.category || "Expense"}</span>
@@ -373,7 +373,7 @@ export function CommandPalette({ initialOpen = false }: { initialOpen?: boolean 
                   return (
                     <span
                       key={`intent-${idx}`}
-                      className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-white dark:bg-[#1C1A18] border border-[#161514] text-[11px] font-mono font-bold text-[#161514] dark:text-[#FAF8F5] shadow-xs"
+                      className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-surface dark:bg-[#1C1A18] border border-[#161514] text-[11px] font-mono font-bold text-ink dark:text-[#FAF8F5] shadow-xs"
                     >
                       <span>🔥 {intent.habit.title}</span>
                       {intent.habit.reminderTime && (
@@ -385,7 +385,7 @@ export function CommandPalette({ initialOpen = false }: { initialOpen?: boolean 
                 return (
                   <span
                     key={`intent-${idx}`}
-                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-white dark:bg-[#1C1A18] border border-[#161514] text-[11px] font-mono font-bold text-[#161514] dark:text-[#FAF8F5] shadow-xs"
+                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-surface dark:bg-[#1C1A18] border border-[#161514] text-[11px] font-mono font-bold text-ink dark:text-[#FAF8F5] shadow-xs"
                   >
                     <span>✅ {intent.task?.title || intent.rawText}</span>
                     {intent.task?.dueTime && (

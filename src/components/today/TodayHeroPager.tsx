@@ -100,7 +100,7 @@ export function TodayHeroPager({
     <section
       aria-label="Today Tactical Cockpit"
       className={cn(
-        "w-full rounded-2xl border border-[#E8E5DF]/90 dark:border-[#2A2724] bg-white/90 dark:bg-[#1C1A18]/90 text-[#161514] dark:text-[#FAF8F5] shadow-xs overflow-hidden select-none",
+        "w-full rounded-2xl border border-[#E8E5DF]/90 dark:border-[#2A2724] bg-white/90 dark:bg-[#1C1A18]/90 text-ink dark:text-[#FAF8F5] shadow-xs overflow-hidden select-none",
         className
       )}
     >
@@ -123,7 +123,7 @@ export function TodayHeroPager({
             className={cn(
               "px-1.5 py-0.5 rounded text-[10px] font-mono font-black uppercase tracking-wider",
               isConquered
-                ? "bg-[#CEF431] text-[#161514]"
+                ? "bg-[#CEF431] text-ink"
                 : "bg-[#FAF8F5] dark:bg-[#252321] text-[#6B6B6B] dark:text-[#A8A29E]"
             )}
           >
@@ -161,8 +161,8 @@ export function TodayHeroPager({
         className={cn(
           "px-4 py-4 transition-colors duration-200",
           isVictoryScreen
-            ? "bg-[#CEF431] text-[#161514]"
-            : "bg-transparent text-[#161514] dark:text-[#FAF8F5]"
+            ? "bg-[#CEF431] text-ink"
+            : "bg-transparent text-ink dark:text-[#FAF8F5]"
         )}
       >
         <div className="flex items-end justify-between gap-3">
@@ -206,7 +206,7 @@ export function TodayHeroPager({
                   soundFX.vibrate(15);
                   onOpenQuickExpense();
                 }}
-                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-[#CEF431] text-[#161514] font-sans font-black text-xs shadow-xs active:scale-95 transition-transform cursor-pointer"
+                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-[#CEF431] text-ink font-sans font-black text-xs shadow-xs active:scale-95 transition-transform cursor-pointer"
               >
                 <Plus className="size-3.5 stroke-[2.5]" />
                 <span>Expense</span>

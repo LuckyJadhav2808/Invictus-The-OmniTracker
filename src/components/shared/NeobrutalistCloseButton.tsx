@@ -28,7 +28,7 @@ export function NeobrutalistCloseButton({
       )}
       {...props}
     >
-      <span className="size-7 rounded-full bg-[#F1EFEA] hover:bg-[#E8E5DF] dark:bg-[#252321] dark:hover:bg-[#2F2C29] text-[#161514] dark:text-[#FAF8F5] border border-[#E8E5DF] dark:border-[#2A2724] flex items-center justify-center transition-colors shadow-xs">
+      <span className="size-7 rounded-full bg-[#F1EFEA] hover:bg-[#E8E5DF] dark:bg-[#252321] dark:hover:bg-[#2F2C29] text-ink dark:text-[#FAF8F5] border border-[#E8E5DF] dark:border-[#2A2724] flex items-center justify-center transition-colors shadow-xs">
         <X className={cn("stroke-[2]", size === "sm" ? "size-3.5" : size === "lg" ? "size-5" : "size-4")} />
       </span>
     </button>

@@ -379,7 +379,7 @@ export function QuickActionModal() {
           className={cn(
             "py-1.5 px-3 rounded-lg text-xs font-medium transition-colors flex items-center justify-center gap-1.5 cursor-pointer",
             activeTab === "expense"
-              ? "bg-white dark:bg-[#1C1A18] text-[#161514] dark:text-[#FAF8F5] border border-[#E8E5DF] dark:border-[#383531] shadow-xs font-semibold"
+              ? "bg-surface dark:bg-[#1C1A18] text-ink dark:text-[#FAF8F5] border border-[#E8E5DF] dark:border-[#383531] shadow-xs font-semibold"
               : "text-[#8C8882] dark:text-[#A8A29E] hover:text-[#161514] dark:hover:text-[#FAF8F5]"
           )}
         >
@@ -392,7 +392,7 @@ export function QuickActionModal() {
           className={cn(
             "py-1.5 px-3 rounded-lg text-xs font-medium transition-colors flex items-center justify-center gap-1.5 cursor-pointer",
             activeTab === "habits"
-              ? "bg-white dark:bg-[#1C1A18] text-[#161514] dark:text-[#FAF8F5] border border-[#E8E5DF] dark:border-[#383531] shadow-xs font-semibold"
+              ? "bg-surface dark:bg-[#1C1A18] text-ink dark:text-[#FAF8F5] border border-[#E8E5DF] dark:border-[#383531] shadow-xs font-semibold"
               : "text-[#8C8882] dark:text-[#A8A29E] hover:text-[#161514] dark:hover:text-[#FAF8F5]"
           )}
         >
@@ -425,7 +425,7 @@ export function QuickActionModal() {
               Amount (₹) *
             </label>
             <div className="relative flex items-center">
-              <span className="absolute left-3.5 text-2xl font-mono font-bold text-[#161514] dark:text-[var(--pastel-mint)] select-none">
+              <span className="absolute left-3.5 text-2xl font-mono font-bold text-ink dark:text-[var(--pastel-mint)] select-none">
                 ₹
               </span>
               <input
@@ -436,7 +436,7 @@ export function QuickActionModal() {
                 value={amount}
                 onChange={(e) => setAmount(e.target.value)}
                 placeholder="0"
-                className="w-full bg-[#FAF8F5] dark:bg-[#121110] rounded-xl border border-[#E8E5DF] dark:border-[#383531] pl-9 pr-4 py-2.5 text-2xl font-mono font-bold text-[#161514] dark:text-[#FAF8F5] outline-none shadow-xs focus:border-[#161514] dark:focus:border-[var(--pastel-mint)] focus:bg-white dark:focus:bg-[#1C1A18] transition-all placeholder:text-[#161514]/25 dark:placeholder:text-[#FAF8F5]/30"
+                className="w-full bg-[#FAF8F5] dark:bg-[#121110] rounded-xl border border-[#E8E5DF] dark:border-[#383531] pl-9 pr-4 py-2.5 text-2xl font-mono font-bold text-ink dark:text-[#FAF8F5] outline-none shadow-xs focus:border-[#161514] dark:focus:border-[var(--pastel-mint)] focus:bg-white dark:focus:bg-[#1C1A18] transition-all placeholder:text-[#161514]/25 dark:placeholder:text-[#FAF8F5]/30"
                 required
               />
             </div>
@@ -452,7 +452,7 @@ export function QuickActionModal() {
                   const current = parseFloat(amount) || 0;
                   setAmount(String(current + val));
                 }}
-                className="px-2.5 py-1 bg-white dark:bg-[#252321] hover:bg-[#F1EFEA] dark:hover:bg-[#2A2724] text-[#161514] dark:text-[#FAF8F5] font-mono font-medium text-xs rounded-md border border-[#E8E5DF] dark:border-[#383531] shadow-xs transition-colors cursor-pointer shrink-0"
+                className="px-2.5 py-1 bg-surface dark:bg-[#252321] hover:bg-[#F1EFEA] dark:hover:bg-[#2A2724] text-ink dark:text-[#FAF8F5] font-mono font-medium text-xs rounded-md border border-[#E8E5DF] dark:border-[#383531] shadow-xs transition-colors cursor-pointer shrink-0"
               >
                 +₹{val}
               </button>
@@ -476,7 +476,7 @@ export function QuickActionModal() {
                       "p-2 rounded-xl border flex flex-col items-center justify-center gap-1 transition-colors cursor-pointer",
                       isSelected
                         ? "bg-[#161514] dark:bg-[var(--pastel-mint)] text-white dark:text-[#161514] border-[#161514] dark:border-[var(--pastel-mint)] shadow-xs"
-                        : "bg-white dark:bg-[#252321] hover:bg-[#FAF8F5] dark:hover:bg-[#2A2724] text-[#161514] dark:text-[#FAF8F5] border-[#E8E5DF] dark:border-[#383531]"
+                        : "bg-surface dark:bg-[#252321] hover:bg-[#FAF8F5] dark:hover:bg-[#2A2724] text-ink dark:text-[#FAF8F5] border-[#E8E5DF] dark:border-[#383531]"
                     )}
                   >
                     <span className="text-sm">{cat.icon}</span>
@@ -499,7 +499,7 @@ export function QuickActionModal() {
               value={note}
               onChange={(e) => handleNoteChange(e.target.value)}
               placeholder="e.g. Swiggy, Metro, Grocery, Coffee"
-              className="w-full bg-[#FAF8F5] dark:bg-[#121110] rounded-xl border border-[#E8E5DF] dark:border-[#383531] px-3.5 py-2 text-xs sm:text-sm font-medium text-[#161514] dark:text-[#FAF8F5] outline-none shadow-xs focus:border-[#161514] dark:focus:border-[var(--pastel-mint)] focus:bg-white dark:focus:bg-[#1C1A18] transition-all placeholder:text-[#8C8882] dark:placeholder:text-[#A8A29E]/60"
+              className="w-full bg-[#FAF8F5] dark:bg-[#121110] rounded-xl border border-[#E8E5DF] dark:border-[#383531] px-3.5 py-2 text-xs sm:text-sm font-medium text-ink dark:text-[#FAF8F5] outline-none shadow-xs focus:border-[#161514] dark:focus:border-[var(--pastel-mint)] focus:bg-white dark:focus:bg-[#1C1A18] transition-all placeholder:text-[#8C8882] dark:placeholder:text-[#A8A29E]/60"
             />
           </div>
 
@@ -518,7 +518,7 @@ export function QuickActionModal() {
                     "py-1.5 rounded-lg border text-xs font-medium transition-colors cursor-pointer shadow-xs",
                     paymentMethod === pm.id
                       ? "bg-[#161514] dark:bg-[var(--pastel-mint)] text-white dark:text-[#161514] border-[#161514] dark:border-[var(--pastel-mint)]"
-                      : "bg-white dark:bg-[#252321] text-[#161514] dark:text-[#FAF8F5] border-[#E8E5DF] dark:border-[#383531] hover:bg-[#FAF8F5] dark:hover:bg-[#2A2724]"
+                      : "bg-surface dark:bg-[#252321] text-ink dark:text-[#FAF8F5] border-[#E8E5DF] dark:border-[#383531] hover:bg-[#FAF8F5] dark:hover:bg-[#2A2724]"
                   )}
                 >
                   {pm.label}
@@ -552,7 +552,7 @@ export function QuickActionModal() {
               <button
                 type="button"
                 onClick={handleClose}
-                className="px-4 bg-white dark:bg-[#252321] hover:bg-[#FAF8F5] dark:hover:bg-[#2A2724] text-[#161514] dark:text-[#FAF8F5] font-medium text-xs rounded-xl py-3 border border-[#E8E5DF] dark:border-[#383531] shadow-xs cursor-pointer transition-colors flex items-center justify-center gap-1.5"
+                className="px-4 bg-surface dark:bg-[#252321] hover:bg-[#FAF8F5] dark:hover:bg-[#2A2724] text-ink dark:text-[#FAF8F5] font-medium text-xs rounded-xl py-3 border border-[#E8E5DF] dark:border-[#383531] shadow-xs cursor-pointer transition-colors flex items-center justify-center gap-1.5"
                 title="Finished logging"
               >
                 <Check className="size-3.5 stroke-[2]" />
@@ -568,14 +568,14 @@ export function QuickActionModal() {
             <span className="text-[11px] font-medium text-[#8C8882] dark:text-[#A8A29E]">
               Today's Active Habits
             </span>
-            <span className="text-[10px] font-mono font-medium bg-[#F1EFEA] dark:bg-[#252321] text-[#161514] dark:text-[#FAF8F5] px-2 py-0.5 rounded border border-[#E8E5DF] dark:border-[#383531]">
+            <span className="text-[10px] font-mono font-medium bg-[#F1EFEA] dark:bg-[#252321] text-ink dark:text-[#FAF8F5] px-2 py-0.5 rounded border border-[#E8E5DF] dark:border-[#383531]">
               {habits.filter((h) => isHabitCompleted(h.id)).length}/{habits.length} Done
             </span>
           </div>
 
           {habits.length === 0 ? (
             <div className="p-6 text-center bg-[#FAF8F5] dark:bg-[#121110] rounded-xl border border-dashed border-[#E8E5DF] dark:border-[#383531] space-y-1">
-              <p className="text-xs font-medium text-[#161514] dark:text-[#FAF8F5]">No habits created yet</p>
+              <p className="text-xs font-medium text-ink dark:text-[#FAF8F5]">No habits created yet</p>
               <p className="text-[11px] text-[#8C8882] dark:text-[#A8A29E]">Head to Goals Space to add your first habit!</p>
             </div>
           ) : (
@@ -592,14 +592,14 @@ export function QuickActionModal() {
                       "p-2.5 rounded-xl border flex items-center justify-between gap-3 cursor-pointer transition-colors shadow-xs",
                       isDone
                         ? "bg-[#FAF8F5] dark:bg-[#161514] text-[#8C8882] dark:text-[#A8A29E] border-[#E8E5DF] dark:border-[#383531]"
-                        : "bg-white dark:bg-[#252321] text-[#161514] dark:text-[#FAF8F5] border-[#E8E5DF] dark:border-[#383531] hover:bg-[#FAF8F5] dark:hover:bg-[#2A2724]"
+                        : "bg-surface dark:bg-[#252321] text-ink dark:text-[#FAF8F5] border-[#E8E5DF] dark:border-[#383531] hover:bg-[#FAF8F5] dark:hover:bg-[#2A2724]"
                     )}
                   >
                     <div className="flex items-center gap-2.5 min-w-0">
                       <div
                         className={cn(
                           "size-6 rounded-md border flex items-center justify-center font-bold text-xs shrink-0 transition-colors",
-                          isDone ? "bg-[#03D26F] text-white border-[#03D26F]" : "bg-white dark:bg-[#1C1A18] border-[#E8E5DF] dark:border-[#383531]"
+                          isDone ? "bg-[#03D26F] text-white border-[#03D26F]" : "bg-surface dark:bg-[#1C1A18] border-[#E8E5DF] dark:border-[#383531]"
                         )}
                       >
                         {isDone ? <Check className="size-3.5 stroke-[2.5]" /> : null}
@@ -656,16 +656,16 @@ export function QuickActionModal() {
         <Dialog open={isOpen} onOpenChange={(open) => { if (!open) handleClose(); else setIsOpen(true); }}>
         <DialogContent
           showCloseButton={false}
-          className="sm:max-w-[480px] bg-white dark:bg-[#1C1A18] rounded-2xl p-0 border border-[#E8E5DF] dark:border-[#383531] shadow-2xl overflow-hidden"
+          className="sm:max-w-[480px] bg-surface dark:bg-[#1C1A18] rounded-2xl p-0 border border-[#E8E5DF] dark:border-[#383531] shadow-2xl overflow-hidden"
         >
           {/* Header */}
-          <div className="px-5 pt-4 pb-3 border-b border-[#E8E5DF] dark:border-[#383531] bg-white dark:bg-[#1C1A18] flex items-center justify-between">
+          <div className="px-5 pt-4 pb-3 border-b border-[#E8E5DF] dark:border-[#383531] bg-surface dark:bg-[#1C1A18] flex items-center justify-between">
             <div className="flex items-center gap-2">
               <span className="p-1 rounded-lg bg-[#F1EFEA] dark:bg-[#252321] border border-[#E8E5DF] dark:border-[#383531] text-xs">
                 ⚡
               </span>
               <div>
-                <DialogTitle className="text-sm font-semibold text-[#161514] dark:text-[#FAF8F5] tracking-tight">
+                <DialogTitle className="text-sm font-semibold text-ink dark:text-[#FAF8F5] tracking-tight">
                   Instant Quick Input
                 </DialogTitle>
                 <p className="text-[10px] text-[#8C8882] dark:text-[#A8A29E]">
@@ -677,7 +677,7 @@ export function QuickActionModal() {
             <button
               type="button"
               onClick={handleClose}
-              className="size-7 rounded-full bg-[#F1EFEA] dark:bg-[#252321] hover:bg-[#E8E5DF] dark:hover:bg-[#383531] text-[#161514] dark:text-[#FAF8F5] border border-[#E8E5DF] dark:border-[#383531] flex items-center justify-center transition-colors cursor-pointer"
+              className="size-7 rounded-full bg-[#F1EFEA] dark:bg-[#252321] hover:bg-[#E8E5DF] dark:hover:bg-[#383531] text-ink dark:text-[#FAF8F5] border border-[#E8E5DF] dark:border-[#383531] flex items-center justify-center transition-colors cursor-pointer"
               title="Close modal"
             >
               <X className="size-3.5 stroke-[2]" />
@@ -698,7 +698,7 @@ export function QuickActionModal() {
       <SheetContent
         side="bottom"
         showCloseButton={false}
-        className="bg-white dark:bg-[#1C1A18] rounded-t-2xl px-5 pb-[calc(2.5rem+env(safe-area-inset-bottom))] pt-3 border-t border-x border-[#E8E5DF] dark:border-[#383531] shadow-2xl outline-none max-h-[90vh] overflow-y-auto z-[150]"
+        className="bg-surface dark:bg-[#1C1A18] rounded-t-2xl px-5 pb-[calc(2.5rem+env(safe-area-inset-bottom))] pt-3 border-t border-x border-[#E8E5DF] dark:border-[#383531] shadow-2xl outline-none max-h-[90vh] overflow-y-auto z-[150]"
       >
         <div className="mx-auto w-10 h-1 rounded-full bg-[#E8E5DF] dark:bg-[#383531] mb-3" />
         
@@ -709,7 +709,7 @@ export function QuickActionModal() {
               ⚡
             </span>
             <div>
-              <SheetTitle className="text-sm font-semibold text-[#161514] dark:text-[#FAF8F5] tracking-tight">
+              <SheetTitle className="text-sm font-semibold text-ink dark:text-[#FAF8F5] tracking-tight">
                 Instant Quick Input
               </SheetTitle>
               <p className="text-[10px] text-[#8C8882] dark:text-[#A8A29E]">
@@ -721,7 +721,7 @@ export function QuickActionModal() {
           <button
             type="button"
             onClick={handleClose}
-            className="size-7 rounded-full bg-[#F1EFEA] dark:bg-[#252321] hover:bg-[#E8E5DF] dark:hover:bg-[#383531] text-[#161514] dark:text-[#FAF8F5] border border-[#E8E5DF] dark:border-[#383531] flex items-center justify-center transition-colors cursor-pointer"
+            className="size-7 rounded-full bg-[#F1EFEA] dark:bg-[#252321] hover:bg-[#E8E5DF] dark:hover:bg-[#383531] text-ink dark:text-[#FAF8F5] border border-[#E8E5DF] dark:border-[#383531] flex items-center justify-center transition-colors cursor-pointer"
             title="Close popup"
           >
             <X className="size-3.5 stroke-[2]" />

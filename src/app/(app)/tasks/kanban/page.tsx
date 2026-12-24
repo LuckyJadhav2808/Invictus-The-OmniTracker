@@ -98,7 +98,7 @@ function KanbanPageContent() {
   };
 
   return (
-    <div className="min-h-[100dvh] w-full bg-[var(--pastel-coral)] text-[#1B1917] pb-28 lg:pb-12">
+    <div className="min-h-[100dvh] w-full bg-[var(--pastel-coral)] text-ink pb-28 lg:pb-12">
       <div className="mx-auto w-full max-w-[960px] px-5 sm:px-8 pt-4 space-y-6">
         {/* Top Bar */}
         <header className="flex items-center justify-between">
@@ -109,16 +109,16 @@ function KanbanPageContent() {
               router.push("/tasks");
             }}
             aria-label="Back to Tasks"
-            className="size-11 rounded-full bg-white flex items-center justify-center shadow-[0_2px_8px_rgba(23,21,19,0.06)] active:scale-95 transition-transform cursor-pointer"
+            className="size-11 rounded-full bg-surface flex items-center justify-center shadow-[0_2px_8px_rgba(23,21,19,0.06)] active:scale-95 transition-transform cursor-pointer"
           >
-            <ChevronLeft className="size-5 text-[#1B1917] stroke-[2.4]" />
+            <ChevronLeft className="size-5 text-ink stroke-[2.4]" />
           </button>
         </header>
 
         {/* Hero Heading + Sticker */}
         <section className="flex items-start justify-between gap-4">
           <div className="space-y-2.5 min-w-0">
-            <h1 className="font-heading text-[52px] sm:text-[60px] leading-[1.05] tracking-[-0.02em] text-[#1B1917]">
+            <h1 className="font-heading text-[52px] sm:text-[60px] leading-[1.05] tracking-[-0.02em] text-ink">
               Kanban
             </h1>
             {editingFocus ? (
@@ -132,7 +132,7 @@ function KanbanPageContent() {
                   if (e.key === "Enter") saveSprintFocus(e.currentTarget.value);
                   if (e.key === "Escape") setEditingFocus(false);
                 }}
-                className="h-9 w-full max-w-[280px] rounded-full bg-white px-4 text-[13.5px] font-medium text-[#1B1917] outline-none"
+                className="h-9 w-full max-w-[280px] rounded-full bg-surface px-4 text-[13.5px] font-medium text-ink outline-none"
               />
             ) : (
               <button
@@ -169,7 +169,7 @@ function KanbanPageContent() {
               className={cn(
                 "pb-3 text-center text-[15.5px] font-semibold border-b-2 transition-colors cursor-pointer",
                 activeTab === tab
-                  ? "text-[#1B1917] border-[#1B1917]"
+                  ? "text-ink border-[#1B1917]"
                   : "text-[#1B1917]/55 border-transparent hover:text-[#1B1917]/80"
               )}
             >
@@ -181,7 +181,7 @@ function KanbanPageContent() {
         {activeTab === "board" ? (
           <div className="space-y-5">
             <div className="flex items-center justify-between">
-              <h2 className="text-[16.5px] font-semibold text-[#1B1917]">Active workflow</h2>
+              <h2 className="text-[16.5px] font-semibold text-ink">Active workflow</h2>
               <span className="text-[13px] text-[#1B1917]/65">To Do · Doing · Review</span>
             </div>
 
@@ -192,13 +192,13 @@ function KanbanPageContent() {
                 soundFX.playPop();
                 router.push("/tasks/new");
               }}
-              className="w-full rounded-[24px] bg-white p-5 flex items-center gap-4 text-left active:scale-[0.985] transition-transform cursor-pointer"
+              className="w-full rounded-[24px] bg-surface p-5 flex items-center gap-4 text-left active:scale-[0.985] transition-transform cursor-pointer"
             >
               <span className="size-11 rounded-full bg-[#1B1917] text-white flex items-center justify-center shrink-0">
                 <Plus className="size-5 stroke-[2.4]" />
               </span>
               <span className="min-w-0">
-                <span className="block text-[16px] font-semibold text-[#1B1917]">Add a card</span>
+                <span className="block text-[16px] font-semibold text-ink">Add a card</span>
                 <span className="block text-[13.5px] text-[#57524C]">
                   Drop a task into To Do, Doing, or Review, or use a quick starter below.
                 </span>
@@ -207,14 +207,14 @@ function KanbanPageContent() {
 
             {/* Stat Pair */}
             <div className="grid grid-cols-2 gap-3.5">
-              <div className="rounded-[24px] bg-white p-5">
-                <div className="font-heading text-[42px] leading-none text-[#1B1917] tabular-nums">
+              <div className="rounded-[24px] bg-surface p-5">
+                <div className="font-heading text-[42px] leading-none text-ink tabular-nums">
                   {inProgressCount}
                 </div>
                 <p className="text-[13px] font-medium text-[#57524C] mt-1.5">in progress</p>
               </div>
-              <div className="rounded-[24px] bg-white p-5">
-                <div className="font-heading text-[42px] leading-none text-[#1B1917] tabular-nums">
+              <div className="rounded-[24px] bg-surface p-5">
+                <div className="font-heading text-[42px] leading-none text-ink tabular-nums">
                   {completedTasks.length}
                 </div>
                 <p className="text-[13px] font-medium text-[#57524C] mt-1.5">completed</p>
@@ -236,7 +236,7 @@ function KanbanPageContent() {
                     }}
                     className={cn(
                       "flex-1 h-10 rounded-full text-[13px] font-semibold transition-colors cursor-pointer",
-                      active ? "bg-[#1B1917] text-white" : "bg-white text-[#1B1917]"
+                      active ? "bg-[#1B1917] text-white" : "bg-surface text-ink"
                     )}
                   >
                     {stage.label} {count}
@@ -265,9 +265,9 @@ function KanbanPageContent() {
               {STAGES.map((stage) => {
                 const stageTasks = tasks.filter((t) => t.status === stage.id);
                 return (
-                  <div key={stage.id} className="rounded-[24px] bg-white p-4 min-h-[220px] flex flex-col gap-3">
+                  <div key={stage.id} className="rounded-[24px] bg-surface p-4 min-h-[220px] flex flex-col gap-3">
                     <div className="flex items-center justify-between">
-                      <span className="inline-flex items-center gap-2 text-[14.5px] font-semibold text-[#1B1917]">
+                      <span className="inline-flex items-center gap-2 text-[14.5px] font-semibold text-ink">
                         <span className={cn("size-2.5 rounded-full", stage.dot)} />
                         <span>{stage.label}</span>
                       </span>
@@ -285,7 +285,7 @@ function KanbanPageContent() {
                             <button
                               type="button"
                               onClick={() => router.push(`/tasks/${t.id}`)}
-                              className="text-left text-[14px] font-semibold text-[#1B1917] block w-full cursor-pointer"
+                              className="text-left text-[14px] font-semibold text-ink block w-full cursor-pointer"
                             >
                               {t.title}
                             </button>
@@ -297,7 +297,7 @@ function KanbanPageContent() {
                                     type="button"
                                     aria-label="Move back"
                                     onClick={() => moveStage(t, -1)}
-                                    className="size-7 rounded-full bg-white flex items-center justify-center cursor-pointer"
+                                    className="size-7 rounded-full bg-surface flex items-center justify-center cursor-pointer"
                                   >
                                     <ArrowLeft className="size-3.5" />
                                   </button>
@@ -326,13 +326,13 @@ function KanbanPageContent() {
               {tasks
                 .filter((t) => t.status === mobileStage)
                 .map((t) => (
-                  <div key={t.id} className="rounded-[22px] bg-white p-4 flex items-center justify-between gap-3">
+                  <div key={t.id} className="rounded-[22px] bg-surface p-4 flex items-center justify-between gap-3">
                     <button
                       type="button"
                       onClick={() => router.push(`/tasks/${t.id}`)}
                       className="min-w-0 flex-1 text-left cursor-pointer"
                     >
-                      <p className="text-[15px] font-semibold text-[#1B1917] truncate">{t.title}</p>
+                      <p className="text-[15px] font-semibold text-ink truncate">{t.title}</p>
                       <p className="font-mono text-[11px] uppercase text-[#57524C] mt-0.5">{t.priority} · #{t.projectTag || "General"}</p>
                     </button>
                     <div className="flex items-center gap-1.5 shrink-0">
@@ -360,7 +360,7 @@ function KanbanPageContent() {
         ) : (
           <div className="space-y-2.5">
             {completedTasks.length === 0 ? (
-              <div className="rounded-[24px] bg-white p-8 text-center text-[14.5px] text-[#57524C]">
+              <div className="rounded-[24px] bg-surface p-8 text-center text-[14.5px] text-[#57524C]">
                 Finished cards will appear here.
               </div>
             ) : (
@@ -370,7 +370,7 @@ function KanbanPageContent() {
                   <button
                     type="button"
                     onClick={() => updateTaskMutation.mutate({ id: t.id, updates: { status: "todo", completedAt: undefined } })}
-                    className="h-8 px-3 rounded-full bg-[#F2EEE8] text-[#1B1917] text-[12px] font-semibold inline-flex items-center gap-1 cursor-pointer shrink-0"
+                    className="h-8 px-3 rounded-full bg-[#F2EEE8] text-ink text-[12px] font-semibold inline-flex items-center gap-1 cursor-pointer shrink-0"
                   >
                     <RotateCcw className="size-3.5" />
                     <span>Restore</span>

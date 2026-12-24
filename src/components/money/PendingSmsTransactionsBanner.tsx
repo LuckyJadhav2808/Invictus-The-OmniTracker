@@ -162,7 +162,7 @@ export function PendingSmsTransactionsBanner({
       <div className="flex items-center justify-between px-1">
         <div className="flex items-center gap-2">
           <span className="size-2 rounded-full bg-[var(--pastel-mint)] animate-pulse" />
-          <h3 className="text-[11.5px] font-mono font-semibold uppercase tracking-wider text-[#1B1917] dark:text-[#F4EFE6]">
+          <h3 className="text-[11.5px] font-mono font-semibold uppercase tracking-wider text-ink dark:text-[#F4EFE6]">
             Detected Bank Payments ({pendingList.length})
           </h3>
         </div>
@@ -185,10 +185,10 @@ export function PendingSmsTransactionsBanner({
           return (
             <div
               key={item.id}
-              className="bg-white dark:bg-[#1B1A18] rounded-[22px] p-4 shadow-[0_2px_10px_rgba(27,25,23,0.06)] space-y-3"
+              className="bg-surface dark:bg-[#1B1A18] rounded-[22px] p-4 shadow-[0_2px_10px_rgba(27,25,23,0.06)] space-y-3"
             >
               <div className="flex items-center justify-between gap-2">
-                <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[var(--pastel-mint)]/30 text-[#1B1917] dark:text-[#F4EFE6]">
+                <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[var(--pastel-mint)]/30 text-ink dark:text-[#F4EFE6]">
                   <Zap className="size-3 text-[#2F855A] dark:text-[#8AD4A0]" />
                   <span className="text-[10.5px] font-mono font-semibold">
                     Bank SMS Alert
@@ -213,7 +213,7 @@ export function PendingSmsTransactionsBanner({
 
               <div className="flex items-baseline justify-between gap-3">
                 <div className="min-w-0 flex-1">
-                  <div className="text-[15.5px] font-semibold text-[#1B1917] dark:text-[#F4EFE6] leading-snug break-words line-clamp-2">
+                  <div className="text-[15.5px] font-semibold text-ink dark:text-[#F4EFE6] leading-snug break-words line-clamp-2">
                     {item.merchant}
                   </div>
                   <div className="text-[12px] text-[#57524C] dark:text-[#B3ACA2] mt-0.5 font-mono">
@@ -222,7 +222,7 @@ export function PendingSmsTransactionsBanner({
                 </div>
 
                 <div className="shrink-0 text-right">
-                  <div className="text-[26px] font-heading text-[#1B1917] dark:text-[#F4EFE6] tabular-nums leading-none">
+                  <div className="text-[26px] font-heading text-ink dark:text-[#F4EFE6] tabular-nums leading-none">
                     ₹
                     {item.amount.toLocaleString(undefined, {
                       minimumFractionDigits: item.amount % 1 === 0 ? 0 : 2,
@@ -250,7 +250,7 @@ export function PendingSmsTransactionsBanner({
                 <button
                   type="button"
                   onClick={() => handleEditAndRegister(item)}
-                  className="h-10 px-4 rounded-full bg-[#FAF7F2] dark:bg-[#262422] text-[#1B1917] dark:text-[#F4EFE6] active:scale-[0.98] transition-transform flex items-center justify-center gap-1.5 cursor-pointer font-semibold text-[13px]"
+                  className="h-10 px-4 rounded-full bg-[#FAF7F2] dark:bg-[#262422] text-ink dark:text-[#F4EFE6] active:scale-[0.98] transition-transform flex items-center justify-center gap-1.5 cursor-pointer font-semibold text-[13px]"
                 >
                   <Edit3 className="size-3.5" />
                   <span>Edit</span>

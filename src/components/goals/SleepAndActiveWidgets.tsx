@@ -85,19 +85,19 @@ export function SleepAndActiveWidgets() {
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 gap-4 my-4">
       {/* Sleep Tracker Card */}
-      <div className="bg-white dark:bg-[#1C1A18] rounded-xl p-5 border border-[#E8E5DF] dark:border-[#383531] space-y-4">
+      <div className="bg-surface dark:bg-[#1C1A18] rounded-xl p-5 border border-[#E8E5DF] dark:border-[#383531] space-y-4">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2.5">
-            <div className="size-8 rounded-lg bg-[#F1EFEA] dark:bg-[#252321] flex items-center justify-center text-[#161514] dark:text-[#FAF8F5] shrink-0">
+            <div className="size-8 rounded-lg bg-[#F1EFEA] dark:bg-[#252321] flex items-center justify-center text-ink dark:text-[#FAF8F5] shrink-0">
               <Moon className="size-4 stroke-[1.5]" />
             </div>
             <div>
-              <h4 className="text-[15px] font-sans font-semibold text-[#161514] dark:text-[#FAF8F5] tracking-tight">Sleep tracker</h4>
+              <h4 className="text-[15px] font-sans font-semibold text-ink dark:text-[#FAF8F5] tracking-tight">Sleep tracker</h4>
             </div>
           </div>
           <button
             onClick={() => setIsEditingSleep(!isEditingSleep)}
-            className="text-xs font-medium text-[#161514] dark:text-[#FAF8F5] bg-white dark:bg-[#252321] hover:bg-[#F5F3EF] dark:hover:bg-[#2e2b28] px-3 py-1.5 rounded-lg cursor-pointer transition-colors border border-[#E8E5DF] dark:border-[#383531] flex items-center gap-1"
+            className="text-xs font-medium text-ink dark:text-[#FAF8F5] bg-surface dark:bg-[#252321] hover:bg-[#F5F3EF] dark:hover:bg-[#2e2b28] px-3 py-1.5 rounded-lg cursor-pointer transition-colors border border-[#E8E5DF] dark:border-[#383531] flex items-center gap-1"
           >
             {isEditingSleep ? "Done" : <><Plus className="size-3.5 stroke-[1.5]" /> Log sleep</>}
           </button>
@@ -113,7 +113,7 @@ export function SleepAndActiveWidgets() {
                   value={sleepHours || ""}
                   placeholder="e.g. 7"
                   onChange={(e) => saveSleepLog(Number(e.target.value), sleepMinutes, sleepScore)}
-                  className="w-full bg-white dark:bg-[#252321] rounded-lg p-2 border border-[#E8E5DF] dark:border-[#383531] font-medium text-xs text-[#161514] dark:text-[#FAF8F5] focus:border-[#161514] dark:focus:border-[#CEF431] outline-none"
+                  className="w-full bg-surface dark:bg-[#252321] rounded-lg p-2 border border-[#E8E5DF] dark:border-[#383531] font-medium text-xs text-ink dark:text-[#FAF8F5] focus:border-[#161514] dark:focus:border-[#CEF431] outline-none"
                 />
               </div>
               <div>
@@ -123,7 +123,7 @@ export function SleepAndActiveWidgets() {
                   value={sleepMinutes || ""}
                   placeholder="e.g. 30"
                   onChange={(e) => saveSleepLog(sleepHours, Number(e.target.value), sleepScore)}
-                  className="w-full bg-white dark:bg-[#252321] rounded-lg p-2 border border-[#E8E5DF] dark:border-[#383531] font-medium text-xs text-[#161514] dark:text-[#FAF8F5] focus:border-[#161514] dark:focus:border-[#CEF431] outline-none"
+                  className="w-full bg-surface dark:bg-[#252321] rounded-lg p-2 border border-[#E8E5DF] dark:border-[#383531] font-medium text-xs text-ink dark:text-[#FAF8F5] focus:border-[#161514] dark:focus:border-[#CEF431] outline-none"
                 />
               </div>
               <div>
@@ -133,7 +133,7 @@ export function SleepAndActiveWidgets() {
                   value={sleepScore || ""}
                   placeholder="e.g. 85"
                   onChange={(e) => saveSleepLog(sleepHours, sleepMinutes, Number(e.target.value))}
-                  className="w-full bg-white dark:bg-[#252321] rounded-lg p-2 border border-[#E8E5DF] dark:border-[#383531] font-medium text-xs text-[#161514] dark:text-[#FAF8F5] focus:border-[#161514] dark:focus:border-[#CEF431] outline-none"
+                  className="w-full bg-surface dark:bg-[#252321] rounded-lg p-2 border border-[#E8E5DF] dark:border-[#383531] font-medium text-xs text-ink dark:text-[#FAF8F5] focus:border-[#161514] dark:focus:border-[#CEF431] outline-none"
                 />
               </div>
             </div>
@@ -149,16 +149,16 @@ export function SleepAndActiveWidgets() {
         ) : !hasLoggedSleep ? (
           /* Empty Encouragement State */
           <div className="bg-[#FAF8F5] dark:bg-[#161514] rounded-lg p-4 border border-dashed border-[#E8E5DF] dark:border-[#383531] text-center space-y-1.5">
-            <div className="size-7 rounded-md bg-white dark:bg-[#252321] border border-[#E8E5DF] dark:border-[#383531] flex items-center justify-center mx-auto text-[#6B6B6B] dark:text-[#A8A29E]">
+            <div className="size-7 rounded-md bg-surface dark:bg-[#252321] border border-[#E8E5DF] dark:border-[#383531] flex items-center justify-center mx-auto text-[#6B6B6B] dark:text-[#A8A29E]">
               <Moon className="size-3.5 stroke-[1.5]" />
             </div>
-            <p className="text-xs font-sans font-medium text-[#161514] dark:text-[#FAF8F5]">No sleep logged for today yet</p>
+            <p className="text-xs font-sans font-medium text-ink dark:text-[#FAF8F5]">No sleep logged for today yet</p>
           </div>
         ) : (
           <div className="space-y-3">
             <div className="flex items-baseline justify-between">
               <div>
-                <span className="font-mono text-2xl font-semibold text-[#161514] dark:text-[#FAF8F5]">
+                <span className="font-mono text-2xl font-semibold text-ink dark:text-[#FAF8F5]">
                   {sleepHours}<span className="text-xs font-normal text-[#6B6B6B] dark:text-[#A8A29E]">h </span>
                   {sleepMinutes}<span className="text-xs font-normal text-[#6B6B6B] dark:text-[#A8A29E]">m</span>
                 </span>
@@ -171,7 +171,7 @@ export function SleepAndActiveWidgets() {
 
             {/* Sleep Stages Multi-Segment Bar */}
             <div className="space-y-1.5">
-              <div className="flex justify-between text-xs font-medium text-[#161514] dark:text-[#FAF8F5]">
+              <div className="flex justify-between text-xs font-medium text-ink dark:text-[#FAF8F5]">
                 <span>Sleep Stage Breakdown</span>
                 <span className="text-[#047857] dark:text-[#03D26F] text-[11px]">Good Recovery</span>
               </div>
@@ -223,19 +223,19 @@ export function SleepAndActiveWidgets() {
       </div>
 
       {/* Active Time & Calories Burnt Card */}
-      <div className="bg-white dark:bg-[#1C1A18] rounded-xl p-5 border border-[#E8E5DF] dark:border-[#383531] space-y-4">
+      <div className="bg-surface dark:bg-[#1C1A18] rounded-xl p-5 border border-[#E8E5DF] dark:border-[#383531] space-y-4">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2.5">
-            <div className="size-8 rounded-lg bg-[#F1EFEA] dark:bg-[#252321] flex items-center justify-center text-[#161514] dark:text-[#FAF8F5] shrink-0">
+            <div className="size-8 rounded-lg bg-[#F1EFEA] dark:bg-[#252321] flex items-center justify-center text-ink dark:text-[#FAF8F5] shrink-0">
               <Activity className="size-4 stroke-[1.5]" />
             </div>
             <div>
-              <h4 className="text-[15px] font-sans font-semibold text-[#161514] dark:text-[#FAF8F5] tracking-tight">Active time & calories</h4>
+              <h4 className="text-[15px] font-sans font-semibold text-ink dark:text-[#FAF8F5] tracking-tight">Active time & calories</h4>
             </div>
           </div>
           <button
             onClick={() => setIsEditingActive(!isEditingActive)}
-            className="text-xs font-medium text-[#161514] dark:text-[#FAF8F5] bg-white dark:bg-[#252321] hover:bg-[#F5F3EF] dark:hover:bg-[#2e2b28] px-3 py-1.5 rounded-lg cursor-pointer transition-colors border border-[#E8E5DF] dark:border-[#383531] flex items-center gap-1"
+            className="text-xs font-medium text-ink dark:text-[#FAF8F5] bg-surface dark:bg-[#252321] hover:bg-[#F5F3EF] dark:hover:bg-[#2e2b28] px-3 py-1.5 rounded-lg cursor-pointer transition-colors border border-[#E8E5DF] dark:border-[#383531] flex items-center gap-1"
           >
             {isEditingActive ? "Done" : <><Plus className="size-3.5 stroke-[1.5]" /> Log active</>}
           </button>
@@ -251,7 +251,7 @@ export function SleepAndActiveWidgets() {
                   value={activeMins || ""}
                   placeholder="e.g. 45"
                   onChange={(e) => saveActiveLog(Number(e.target.value), activeTarget, caloriesBurnt, distanceKm)}
-                  className="w-full bg-white dark:bg-[#252321] rounded-lg p-2 border border-[#E8E5DF] dark:border-[#383531] font-medium text-xs text-[#161514] dark:text-[#FAF8F5] focus:border-[#161514] dark:focus:border-[#CEF431] outline-none"
+                  className="w-full bg-surface dark:bg-[#252321] rounded-lg p-2 border border-[#E8E5DF] dark:border-[#383531] font-medium text-xs text-ink dark:text-[#FAF8F5] focus:border-[#161514] dark:focus:border-[#CEF431] outline-none"
                 />
               </div>
               <div>
@@ -261,7 +261,7 @@ export function SleepAndActiveWidgets() {
                   value={caloriesBurnt || ""}
                   placeholder="e.g. 350"
                   onChange={(e) => saveActiveLog(activeMins, activeTarget, Number(e.target.value), distanceKm)}
-                  className="w-full bg-white dark:bg-[#252321] rounded-lg p-2 border border-[#E8E5DF] dark:border-[#383531] font-medium text-xs text-[#161514] dark:text-[#FAF8F5] focus:border-[#161514] dark:focus:border-[#CEF431] outline-none"
+                  className="w-full bg-surface dark:bg-[#252321] rounded-lg p-2 border border-[#E8E5DF] dark:border-[#383531] font-medium text-xs text-ink dark:text-[#FAF8F5] focus:border-[#161514] dark:focus:border-[#CEF431] outline-none"
                 />
               </div>
               <div>
@@ -271,7 +271,7 @@ export function SleepAndActiveWidgets() {
                   value={distanceKm || ""}
                   placeholder="e.g. 2.5"
                   onChange={(e) => saveActiveLog(activeMins, activeTarget, caloriesBurnt, e.target.value)}
-                  className="w-full bg-white dark:bg-[#252321] rounded-lg p-2 border border-[#E8E5DF] dark:border-[#383531] font-medium text-xs text-[#161514] dark:text-[#FAF8F5] focus:border-[#161514] dark:focus:border-[#CEF431] outline-none"
+                  className="w-full bg-surface dark:bg-[#252321] rounded-lg p-2 border border-[#E8E5DF] dark:border-[#383531] font-medium text-xs text-ink dark:text-[#FAF8F5] focus:border-[#161514] dark:focus:border-[#CEF431] outline-none"
                 />
               </div>
             </div>
@@ -287,16 +287,16 @@ export function SleepAndActiveWidgets() {
         ) : !hasLoggedActive ? (
           /* Empty Encouragement State */
           <div className="bg-[#FAF8F5] dark:bg-[#161514] rounded-lg p-4 border border-dashed border-[#E8E5DF] dark:border-[#383531] text-center space-y-1.5">
-            <div className="size-7 rounded-md bg-white dark:bg-[#252321] border border-[#E8E5DF] dark:border-[#383531] flex items-center justify-center mx-auto text-[#6B6B6B] dark:text-[#A8A29E]">
+            <div className="size-7 rounded-md bg-surface dark:bg-[#252321] border border-[#E8E5DF] dark:border-[#383531] flex items-center justify-center mx-auto text-[#6B6B6B] dark:text-[#A8A29E]">
               <Activity className="size-3.5 stroke-[1.5]" />
             </div>
-            <p className="text-xs font-sans font-medium text-[#161514] dark:text-[#FAF8F5]">No active movement logged today</p>
+            <p className="text-xs font-sans font-medium text-ink dark:text-[#FAF8F5]">No active movement logged today</p>
           </div>
         ) : (
           <div className="space-y-3">
             <div className="space-y-1.5">
               <div className="flex justify-between items-baseline">
-                <span className="font-mono text-2xl font-semibold text-[#161514] dark:text-[#FAF8F5]">
+                <span className="font-mono text-2xl font-semibold text-ink dark:text-[#FAF8F5]">
                   {activeMins} <span className="text-xs text-[#6B6B6B] dark:text-[#A8A29E] font-normal">/ {activeTarget || 60} mins</span>
                 </span>
                 <span className="text-xs font-mono font-medium text-[#04250e] dark:text-[#03D26F] bg-[#DCFAE5] dark:bg-[#03D26F]/20 px-2 py-0.5 rounded border border-[#03D26F]/30">
@@ -316,14 +316,14 @@ export function SleepAndActiveWidgets() {
                 <Flame className="size-4 text-orange-500 fill-orange-500 shrink-0" />
                 <div>
                   <span className="text-[10px] text-[#6B6B6B] dark:text-[#A8A29E] block">Calories</span>
-                  <span className="text-xs font-mono font-semibold text-[#161514] dark:text-[#FAF8F5] block tabular-nums">{caloriesBurnt} kcal</span>
+                  <span className="text-xs font-mono font-semibold text-ink dark:text-[#FAF8F5] block tabular-nums">{caloriesBurnt} kcal</span>
                 </div>
               </div>
               <div className="bg-[#FAF8F5] dark:bg-[#161514] p-3 rounded-lg border border-[#E8E5DF] dark:border-[#383531] flex items-center gap-2.5">
                 <Clock className="size-4 text-sky-600 dark:text-sky-400 stroke-[1.5] shrink-0" />
                 <div>
                   <span className="text-[10px] text-[#6B6B6B] dark:text-[#A8A29E] block">Distance</span>
-                  <span className="text-xs font-mono font-semibold text-[#161514] dark:text-[#FAF8F5] block tabular-nums">{distanceKm} km</span>
+                  <span className="text-xs font-mono font-semibold text-ink dark:text-[#FAF8F5] block tabular-nums">{distanceKm} km</span>
                 </div>
               </div>
             </div>

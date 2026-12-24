@@ -79,17 +79,17 @@ export function NeobrutalistTimeInput({ value, onChange, label }: NeobrutalistTi
   return (
     <div className="space-y-2 select-none">
       {label && (
-        <span className="text-[10px] font-black uppercase text-[#161514] block tracking-wider">
+        <span className="text-[10px] font-black uppercase text-ink block tracking-wider">
           {label}
         </span>
       )}
 
       {/* Main Neobrutalist Time Console */}
-      <div className="flex items-center justify-between gap-1 sm:gap-2 p-1.5 sm:p-2 rounded-2xl bg-white border border-[#ECE7DF] dark:border-white/10 shadow-xs w-full overflow-hidden">
+      <div className="flex items-center justify-between gap-1 sm:gap-2 p-1.5 sm:p-2 rounded-2xl bg-surface border border-[#ECE7DF] dark:border-white/10 shadow-xs w-full overflow-hidden">
         
         {/* Left: Clock Icon + Segmented Display */}
         <div className="flex items-center gap-1 sm:gap-1.5 min-w-0">
-          <div className="hidden sm:flex h-7 w-7 rounded-xl bg-[#FAF8F5] border border-[#ECE7DF] dark:border-white/10 items-center justify-center text-[#161514] shrink-0 shadow-xs">
+          <div className="hidden sm:flex h-7 w-7 rounded-xl bg-[#FAF8F5] border border-[#ECE7DF] dark:border-white/10 items-center justify-center text-ink shrink-0 shadow-xs">
             <Clock className="h-3.5 w-3.5 stroke-[2.5]" />
           </div>
 
@@ -98,7 +98,7 @@ export function NeobrutalistTimeInput({ value, onChange, label }: NeobrutalistTi
             <select
               value={hour12}
               onChange={(e) => updateTime(e.target.value, minute, period)}
-              className="bg-transparent text-sm sm:text-base font-black text-[#161514] focus:outline-none cursor-pointer text-center px-0.5 font-mono appearance-none"
+              className="bg-transparent text-sm sm:text-base font-black text-ink focus:outline-none cursor-pointer text-center px-0.5 font-mono appearance-none"
             >
               {hoursOptions.map((h) => (
                 <option key={h} value={h}>
@@ -111,7 +111,7 @@ export function NeobrutalistTimeInput({ value, onChange, label }: NeobrutalistTi
               <button
                 type="button"
                 onClick={handleIncrementHour}
-                className="h-3 w-4 bg-white hover:bg-[var(--pastel-gold)] border border-[#161514] rounded flex items-center justify-center text-[#161514] cursor-pointer active:scale-95"
+                className="h-3 w-4 bg-surface hover:bg-[var(--pastel-gold)] border border-[#161514] rounded flex items-center justify-center text-ink cursor-pointer active:scale-95"
                 title="Increase hour"
               >
                 <ChevronUp className="h-2.5 w-2.5 stroke-[3]" />
@@ -119,7 +119,7 @@ export function NeobrutalistTimeInput({ value, onChange, label }: NeobrutalistTi
               <button
                 type="button"
                 onClick={handleDecrementHour}
-                className="h-3 w-4 bg-white hover:bg-[var(--pastel-gold)] border border-[#161514] rounded flex items-center justify-center text-[#161514] cursor-pointer active:scale-95"
+                className="h-3 w-4 bg-surface hover:bg-[var(--pastel-gold)] border border-[#161514] rounded flex items-center justify-center text-ink cursor-pointer active:scale-95"
                 title="Decrease hour"
               >
                 <ChevronDown className="h-2.5 w-2.5 stroke-[3]" />
@@ -128,14 +128,14 @@ export function NeobrutalistTimeInput({ value, onChange, label }: NeobrutalistTi
           </div>
 
           {/* Digital Blinking Separator */}
-          <span className="font-black text-sm sm:text-base text-[#161514] px-0.5">:</span>
+          <span className="font-black text-sm sm:text-base text-ink px-0.5">:</span>
 
           {/* Minute Segment Card with Steppers */}
           <div className="flex items-center rounded-xl bg-[#FAF8F5] border border-[#ECE7DF] dark:border-white/10 shadow-xs px-1 py-0.5 shrink-0">
             <select
               value={minute}
               onChange={(e) => updateTime(hour12, e.target.value, period)}
-              className="bg-transparent text-sm sm:text-base font-black text-[#161514] focus:outline-none cursor-pointer text-center px-0.5 font-mono appearance-none"
+              className="bg-transparent text-sm sm:text-base font-black text-ink focus:outline-none cursor-pointer text-center px-0.5 font-mono appearance-none"
             >
               {minutesOptions.map((m) => (
                 <option key={m} value={m}>
@@ -148,7 +148,7 @@ export function NeobrutalistTimeInput({ value, onChange, label }: NeobrutalistTi
               <button
                 type="button"
                 onClick={handleIncrementMin}
-                className="h-3 w-4 bg-white hover:bg-[var(--pastel-gold)] border border-[#161514] rounded flex items-center justify-center text-[#161514] cursor-pointer active:scale-95"
+                className="h-3 w-4 bg-surface hover:bg-[var(--pastel-gold)] border border-[#161514] rounded flex items-center justify-center text-ink cursor-pointer active:scale-95"
                 title="Increase minutes"
               >
                 <ChevronUp className="h-2.5 w-2.5 stroke-[3]" />
@@ -156,7 +156,7 @@ export function NeobrutalistTimeInput({ value, onChange, label }: NeobrutalistTi
               <button
                 type="button"
                 onClick={handleDecrementMin}
-                className="h-3 w-4 bg-white hover:bg-[var(--pastel-gold)] border border-[#161514] rounded flex items-center justify-center text-[#161514] cursor-pointer active:scale-95"
+                className="h-3 w-4 bg-surface hover:bg-[var(--pastel-gold)] border border-[#161514] rounded flex items-center justify-center text-ink cursor-pointer active:scale-95"
                 title="Decrease minutes"
               >
                 <ChevronDown className="h-2.5 w-2.5 stroke-[3]" />
@@ -177,7 +177,7 @@ export function NeobrutalistTimeInput({ value, onChange, label }: NeobrutalistTi
                 className={cn(
                   "px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-lg text-[10px] sm:text-xs font-black transition-all border-2 cursor-pointer uppercase tracking-wider",
                   isActive
-                    ? "bg-[var(--pastel-gold)] text-[#161514] border-[#161514] shadow-xs scale-105"
+                    ? "bg-[var(--pastel-gold)] text-ink border-[#161514] shadow-xs scale-105"
                     : "bg-transparent text-[#161514]/60 border-transparent hover:text-[#161514] hover:bg-white"
                 )}
               >
@@ -203,8 +203,8 @@ export function NeobrutalistTimeInput({ value, onChange, label }: NeobrutalistTi
               className={cn(
                 "px-2 py-0.5 rounded-lg text-[9px] sm:text-[10px] font-black transition-all border border-[#161514] cursor-pointer whitespace-nowrap shrink-0",
                 isPresetActive
-                  ? "bg-[#03D26F] text-[#161514] shadow-xs scale-105"
-                  : "bg-white text-[#161514]/80 hover:bg-[var(--pastel-gold)]/40"
+                  ? "bg-[#03D26F] text-ink shadow-xs scale-105"
+                  : "bg-surface text-[#161514]/80 hover:bg-[var(--pastel-gold)]/40"
               )}
             >
               {pr.label}

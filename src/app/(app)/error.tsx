@@ -17,13 +17,13 @@ export default function AppRouteErrorBoundary({
 
   return (
     <div className="min-h-[75vh] flex flex-col items-center justify-center p-5 text-center">
-      <div className="bg-white rounded-[28px] p-7 sm:p-8 max-w-md w-full flex flex-col items-center text-center space-y-5 shadow-[0_6px_24px_rgba(23,21,19,0.06)]">
-        <div className="size-14 rounded-full bg-[var(--pastel-coral)] flex items-center justify-center text-[#1B1917]">
+      <div className="bg-surface rounded-[28px] p-7 sm:p-8 max-w-md w-full flex flex-col items-center text-center space-y-5 shadow-[0_6px_24px_rgba(23,21,19,0.06)]">
+        <div className="size-14 rounded-full bg-[var(--pastel-coral)] flex items-center justify-center text-ink">
           <AlertTriangle className="size-6 stroke-[2.2]" />
         </div>
 
         <div className="space-y-1.5">
-          <h2 className="font-heading text-[32px] leading-none text-[#1B1917]">
+          <h2 className="font-heading text-[32px] leading-none text-ink">
             Something went off course
           </h2>
           <p className="text-[14px] text-[#57524C] leading-relaxed">
@@ -51,7 +51,7 @@ export default function AppRouteErrorBoundary({
 
           <Link
             href="/today"
-            className="w-full sm:flex-1 h-12 px-5 rounded-full bg-[#F2EEE8] text-[#1B1917] text-[14px] font-semibold inline-flex items-center justify-center gap-2"
+            className="w-full sm:flex-1 h-12 px-5 rounded-full bg-[#F2EEE8] text-ink text-[14px] font-semibold inline-flex items-center justify-center gap-2"
           >
             <Home className="size-4" />
             <span>Back to Today</span>

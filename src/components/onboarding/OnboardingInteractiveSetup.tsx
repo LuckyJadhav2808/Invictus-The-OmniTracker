@@ -184,13 +184,13 @@ export function OnboardingInteractiveSetup({
           <button
             type="button"
             onClick={handlePrevStep}
-            className="size-9 rounded-full bg-white dark:bg-[#262422] text-[#1B1917] dark:text-[#F4EFE6] flex items-center justify-center cursor-pointer transition-transform active:scale-95"
+            className="size-9 rounded-full bg-surface dark:bg-[#262422] text-ink dark:text-[#F4EFE6] flex items-center justify-center cursor-pointer transition-transform active:scale-95"
             aria-label="Previous step"
           >
             <ArrowLeft className="size-4 stroke-[2.2]" />
           </button>
 
-          <span className="px-3 py-1 rounded-full bg-white dark:bg-[#262422] font-mono text-[11.5px] font-medium text-[#57524C] dark:text-[#B3ACA2] tabular-nums">
+          <span className="px-3 py-1 rounded-full bg-surface dark:bg-[#262422] font-mono text-[11.5px] font-medium text-[#57524C] dark:text-[#B3ACA2] tabular-nums">
             0{step + 1} / 0{TOTAL_STEPS}
           </span>
 
@@ -228,7 +228,7 @@ export function OnboardingInteractiveSetup({
         {step === 0 && (
           <div className="space-y-4">
             <div className="space-y-1 text-center">
-              <h2 className="text-[28px] font-heading leading-tight text-[#1B1917] dark:text-[#F4EFE6] tracking-tight">
+              <h2 className="text-[28px] font-heading leading-tight text-ink dark:text-[#F4EFE6] tracking-tight">
                 Pick Your Strobi
               </h2>
               <p className="text-[13.5px] text-[#57524C] dark:text-[#B3ACA2] leading-relaxed">
@@ -236,7 +236,7 @@ export function OnboardingInteractiveSetup({
               </p>
             </div>
 
-            <div className="size-28 sm:size-32 mx-auto flex items-center justify-center rounded-[28px] bg-white dark:bg-[#262422]">
+            <div className="size-28 sm:size-32 mx-auto flex items-center justify-center rounded-[28px] bg-surface dark:bg-[#262422]">
               <StrobiCompanion
                 size={88}
                 gear="none"
@@ -267,7 +267,7 @@ export function OnboardingInteractiveSetup({
                           "p-2 rounded-[16px] flex flex-col items-center gap-1.5 transition-all cursor-pointer active:scale-95",
                           isSelected
                             ? "bg-[#1B1917] text-[#FAF7F2] dark:bg-[#F4EFE6] dark:text-[#141210]"
-                            : "bg-white dark:bg-[#262422] text-[#1B1917] dark:text-[#F4EFE6] hover:bg-[#F3EFE8] dark:hover:bg-[#302D2A]"
+                            : "bg-surface dark:bg-[#262422] text-ink dark:text-[#F4EFE6] hover:bg-[#F3EFE8] dark:hover:bg-[#302D2A]"
                         )}
                       >
                         <span
@@ -300,7 +300,7 @@ export function OnboardingInteractiveSetup({
                         "py-2 px-2.5 rounded-[14px] flex items-center justify-center gap-1.5 transition-all cursor-pointer active:scale-95",
                         isSelected
                           ? "bg-[var(--pastel-gold)] text-[#141210] font-semibold"
-                          : "bg-white dark:bg-[#262422] text-[#1B1917] dark:text-[#F4EFE6] hover:bg-[#F3EFE8] dark:hover:bg-[#302D2A]"
+                          : "bg-surface dark:bg-[#262422] text-ink dark:text-[#F4EFE6] hover:bg-[#F3EFE8] dark:hover:bg-[#302D2A]"
                       )}
                     >
                       <span className="text-[14px]">{expr.emoji}</span>
@@ -319,7 +319,7 @@ export function OnboardingInteractiveSetup({
         {step === 1 && (
           <div className="space-y-4">
             <div className="space-y-1 text-center">
-              <h2 className="text-[28px] font-heading leading-tight text-[#1B1917] dark:text-[#F4EFE6] tracking-tight">
+              <h2 className="text-[28px] font-heading leading-tight text-ink dark:text-[#F4EFE6] tracking-tight">
                 Choose Starter Habits
               </h2>
               <p className="text-[13.5px] text-[#57524C] dark:text-[#B3ACA2]">
@@ -338,7 +338,7 @@ export function OnboardingInteractiveSetup({
                     className={cn(
                       "w-full p-3.5 rounded-[20px] flex items-center justify-between gap-3 transition-all cursor-pointer text-left active:scale-[0.99]",
                       isSelected
-                        ? "bg-white dark:bg-[#262422] ring-2 ring-[#1B1917] dark:ring-[var(--pastel-mint)]"
+                        ? "bg-surface dark:bg-[#262422] ring-2 ring-[#1B1917] dark:ring-[var(--pastel-mint)]"
                         : "bg-white/75 dark:bg-[#262422]/60 hover:bg-white dark:hover:bg-[#262422]"
                     )}
                   >
@@ -347,7 +347,7 @@ export function OnboardingInteractiveSetup({
                         {habit.icon}
                       </span>
                       <div className="min-w-0">
-                        <div className="text-[14px] font-semibold text-[#1B1917] dark:text-[#F4EFE6] truncate">
+                        <div className="text-[14px] font-semibold text-ink dark:text-[#F4EFE6] truncate">
                           {habit.title}
                         </div>
                         <div className="text-[11px] font-mono text-[#57524C] dark:text-[#B3ACA2] uppercase">
@@ -381,7 +381,7 @@ export function OnboardingInteractiveSetup({
         {step === 2 && (
           <div className="space-y-4">
             <div className="space-y-1 text-center">
-              <h2 className="text-[28px] font-heading leading-tight text-[#1B1917] dark:text-[#F4EFE6] tracking-tight">
+              <h2 className="text-[28px] font-heading leading-tight text-ink dark:text-[#F4EFE6] tracking-tight">
                 Set Safe Daily Pace
               </h2>
               <p className="text-[13.5px] text-[#57524C] dark:text-[#B3ACA2]">
@@ -389,13 +389,13 @@ export function OnboardingInteractiveSetup({
               </p>
             </div>
 
-            <div className="p-4 rounded-[22px] bg-white dark:bg-[#262422] space-y-3.5">
+            <div className="p-4 rounded-[22px] bg-surface dark:bg-[#262422] space-y-3.5">
               <div className="flex items-center justify-between gap-2">
                 <span className="text-[11px] font-mono font-medium uppercase text-[#57524C] dark:text-[#B3ACA2] flex items-center gap-1.5">
                   <Wallet className="size-3.5 text-[#2F855A]" />
                   <span>Daily spend limit</span>
                 </span>
-                <span className="text-[22px] font-heading text-[#1B1917] dark:text-[#F4EFE6] tabular-nums">
+                <span className="text-[22px] font-heading text-ink dark:text-[#F4EFE6] tabular-nums">
                   ₹{dailyBudget}{" "}
                   <span className="text-[12px] font-mono font-normal text-[#57524C] dark:text-[#B3ACA2]">
                     / day
@@ -416,7 +416,7 @@ export function OnboardingInteractiveSetup({
                       "py-2.5 px-1 rounded-[14px] text-[12.5px] font-mono font-semibold transition-all cursor-pointer text-center active:scale-95 tabular-nums",
                       dailyBudget === preset
                         ? "bg-[#1B1917] text-[#FAF7F2] dark:bg-[var(--pastel-mint)] dark:text-[#141210]"
-                        : "bg-[#FAF7F2] dark:bg-[#1B1A18] text-[#1B1917] dark:text-[#F4EFE6] hover:bg-[#EFECE6] dark:hover:bg-white/10"
+                        : "bg-[#FAF7F2] dark:bg-[#1B1A18] text-ink dark:text-[#F4EFE6] hover:bg-[#EFECE6] dark:hover:bg-white/10"
                     )}
                   >
                     ₹{preset}
@@ -425,14 +425,14 @@ export function OnboardingInteractiveSetup({
               </div>
             </div>
 
-            <div className="p-4 rounded-[22px] bg-white dark:bg-[#262422] space-y-2.5">
+            <div className="p-4 rounded-[22px] bg-surface dark:bg-[#262422] space-y-2.5">
               <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-3">
                   <div className="size-10 rounded-[14px] bg-[var(--pastel-gold)] text-[#141210] flex items-center justify-center shrink-0">
                     <Coins className="size-4.5" />
                   </div>
                   <div>
-                    <div className="text-[14px] font-semibold text-[#1B1917] dark:text-[#F4EFE6]">
+                    <div className="text-[14px] font-semibold text-ink dark:text-[#F4EFE6]">
                       Cash in Wallet
                     </div>
                     <div className="text-[11px] font-mono text-[#57524C] dark:text-[#B3ACA2]">
@@ -451,13 +451,13 @@ export function OnboardingInteractiveSetup({
                     }
                     onBlur={() => setIsEditingCash(false)}
                     autoFocus
-                    className="w-24 px-3 py-1.5 text-right text-[13px] font-mono font-semibold bg-[#FAF7F2] dark:bg-[#1B1A18] text-[#1B1917] dark:text-[#F4EFE6] rounded-[12px] outline-none ring-2 ring-[#1B1917] dark:ring-[var(--pastel-gold)]"
+                    className="w-24 px-3 py-1.5 text-right text-[13px] font-mono font-semibold bg-[#FAF7F2] dark:bg-[#1B1A18] text-ink dark:text-[#F4EFE6] rounded-[12px] outline-none ring-2 ring-[#1B1917] dark:ring-[var(--pastel-gold)]"
                   />
                 ) : (
                   <button
                     type="button"
                     onClick={() => setIsEditingCash(true)}
-                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FAF7F2] dark:bg-[#1B1A18] text-[13px] font-mono font-semibold text-[#1B1917] dark:text-[#F4EFE6] hover:bg-[#EFECE6] dark:hover:bg-white/10 cursor-pointer tabular-nums"
+                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FAF7F2] dark:bg-[#1B1A18] text-[13px] font-mono font-semibold text-ink dark:text-[#F4EFE6] hover:bg-[#EFECE6] dark:hover:bg-white/10 cursor-pointer tabular-nums"
                   >
                     <span>₹{cashBalance}</span>
                     <Edit2 className="size-3 text-[#57524C] dark:text-[#B3ACA2]" />
@@ -475,11 +475,11 @@ export function OnboardingInteractiveSetup({
         {step === 3 && (
           <div className="space-y-3.5">
             <div className="space-y-1.5 text-center">
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[var(--pastel-mint)]/35 text-[#1B1917] dark:text-[#F4EFE6] font-mono text-[10.5px] font-semibold uppercase tracking-wider">
+              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[var(--pastel-mint)]/35 text-ink dark:text-[#F4EFE6] font-mono text-[10.5px] font-semibold uppercase tracking-wider">
                 <Zap className="size-3" />
                 <span>On-Device Telemetry</span>
               </div>
-              <h2 className="text-[28px] font-heading leading-tight text-[#1B1917] dark:text-[#F4EFE6] tracking-tight">
+              <h2 className="text-[28px] font-heading leading-tight text-ink dark:text-[#F4EFE6] tracking-tight">
                 Bank SMS Auto-Track
               </h2>
               <p className="text-[13px] text-[#57524C] dark:text-[#B3ACA2] max-w-xs mx-auto leading-relaxed">
@@ -487,9 +487,9 @@ export function OnboardingInteractiveSetup({
               </p>
             </div>
 
-            <div className="p-4 rounded-[22px] bg-white dark:bg-[#262422] space-y-2.5">
+            <div className="p-4 rounded-[22px] bg-surface dark:bg-[#262422] space-y-2.5">
               <div className="flex items-center justify-between pb-2 border-b border-[#F0ECE6] dark:border-white/10">
-                <span className="text-[12.5px] font-semibold text-[#1B1917] dark:text-[#F4EFE6]">
+                <span className="text-[12.5px] font-semibold text-ink dark:text-[#F4EFE6]">
                   Sample Bank SMS
                 </span>
                 <span className="text-[10.5px] font-mono font-medium text-[#2F855A] dark:text-[#8AD4A0] bg-[var(--pastel-mint)]/25 px-2.5 py-0.5 rounded-full">
@@ -497,7 +497,7 @@ export function OnboardingInteractiveSetup({
                 </span>
               </div>
 
-              <div className="p-3 rounded-[14px] bg-[#FAF7F2] dark:bg-[#1B1A18] font-mono text-[11.5px] text-[#1B1917] dark:text-[#F4EFE6] leading-relaxed">
+              <div className="p-3 rounded-[14px] bg-[#FAF7F2] dark:bg-[#1B1A18] font-mono text-[11.5px] text-ink dark:text-[#F4EFE6] leading-relaxed">
                 <span className="text-[#57524C] dark:text-[#B3ACA2]">HDFC Bank:</span>{" "}
                 Paid <span className="font-semibold text-[#B45353] dark:text-[#F2A79A]">₹320.00</span>{" "}
                 to <span className="font-semibold">Blue Tokai Coffee</span> thru UPI.
@@ -507,7 +507,7 @@ export function OnboardingInteractiveSetup({
                 <div className="flex items-center gap-2 min-w-0">
                   <Smartphone className="size-4 text-[#B7791F] dark:text-[#E8BE65] shrink-0" />
                   <div className="truncate">
-                    <div className="text-[12px] font-semibold text-[#1B1917] dark:text-[#F4EFE6] truncate">
+                    <div className="text-[12px] font-semibold text-ink dark:text-[#F4EFE6] truncate">
                       Spent ₹320 · Blue Tokai
                     </div>
                     <div className="text-[10px] font-mono text-[#57524C] dark:text-[#B3ACA2]">
@@ -522,11 +522,11 @@ export function OnboardingInteractiveSetup({
             </div>
 
             <div className="grid grid-cols-2 gap-2 text-[11px] font-mono">
-              <div className="p-2.5 rounded-[14px] bg-white dark:bg-[#262422] flex items-center gap-1.5 text-[#57524C] dark:text-[#B3ACA2]">
+              <div className="p-2.5 rounded-[14px] bg-surface dark:bg-[#262422] flex items-center gap-1.5 text-[#57524C] dark:text-[#B3ACA2]">
                 <ShieldCheck className="size-3.5 text-[#2F855A] shrink-0" />
                 <span className="truncate">Drops OTPs</span>
               </div>
-              <div className="p-2.5 rounded-[14px] bg-white dark:bg-[#262422] flex items-center gap-1.5 text-[#57524C] dark:text-[#B3ACA2]">
+              <div className="p-2.5 rounded-[14px] bg-surface dark:bg-[#262422] flex items-center gap-1.5 text-[#57524C] dark:text-[#B3ACA2]">
                 <Lock className="size-3.5 text-[#B7791F] dark:text-[#E8BE65] shrink-0" />
                 <span className="truncate">Zero cloud upload</span>
               </div>
@@ -538,7 +538,7 @@ export function OnboardingInteractiveSetup({
                   type="button"
                   onClick={handleRequestSmsPermission}
                   disabled={isRequestingPermission}
-                  className="w-full h-12 rounded-full bg-white dark:bg-[#262422] text-[#1B1917] dark:text-[#F4EFE6] font-semibold text-[13px] flex items-center justify-center gap-2 cursor-pointer transition-transform active:scale-95 disabled:opacity-60"
+                  className="w-full h-12 rounded-full bg-surface dark:bg-[#262422] text-ink dark:text-[#F4EFE6] font-semibold text-[13px] flex items-center justify-center gap-2 cursor-pointer transition-transform active:scale-95 disabled:opacity-60"
                 >
                   <Smartphone className="size-4" />
                   <span>
@@ -554,10 +554,10 @@ export function OnboardingInteractiveSetup({
                     soundFX.playPop();
                     setSmsAutoFetchEnabled((prev) => !prev);
                   }}
-                  className="w-full flex items-center justify-between p-3.5 rounded-[20px] bg-white dark:bg-[#262422] cursor-pointer transition-colors text-left"
+                  className="w-full flex items-center justify-between p-3.5 rounded-[20px] bg-surface dark:bg-[#262422] cursor-pointer transition-colors text-left"
                 >
                   <div className="space-y-0.5">
-                    <div className="text-[13.5px] font-semibold text-[#1B1917] dark:text-[#F4EFE6]">
+                    <div className="text-[13.5px] font-semibold text-ink dark:text-[#F4EFE6]">
                       Auto-Detect Bank SMS
                     </div>
                     <div className="text-[11px] font-mono text-[#57524C] dark:text-[#B3ACA2]">
@@ -574,7 +574,7 @@ export function OnboardingInteractiveSetup({
                         : "bg-[#E2DCD2] dark:bg-white/15 justify-start"
                     )}
                   >
-                    <div className="size-5 rounded-full bg-white shadow-xs" />
+                    <div className="size-5 rounded-full bg-surface shadow-xs" />
                   </div>
                 </button>
               )}

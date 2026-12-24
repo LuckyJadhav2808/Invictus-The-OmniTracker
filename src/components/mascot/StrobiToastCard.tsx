@@ -154,7 +154,7 @@ export function StrobiToastCard({
         className={cn(
           "relative flex-1 min-w-0 rounded-[22px] rounded-bl-[8px] px-4 py-3",
           "shadow-[0_14px_34px_rgba(27,25,23,0.14)]",
-          "text-[#1B1917] dark:text-[#FAF7F2]",
+          "text-ink dark:text-[#FAF7F2]",
           meta.bubbleBg
         )}
       >
@@ -172,7 +172,7 @@ export function StrobiToastCard({
             {/* Sender Micro-Pill */}
             <span
               className={cn(
-                "inline-flex items-center px-2 py-0.5 rounded-full text-[10.5px] font-semibold tracking-[0.01em] text-[#1B1917] leading-none",
+                "inline-flex items-center px-2 py-0.5 rounded-full text-[10.5px] font-semibold tracking-[0.01em] text-ink leading-none",
                 meta.pillBg
               )}
             >
@@ -180,7 +180,7 @@ export function StrobiToastCard({
             </span>
 
             {/* Main Message */}
-            <p className="text-[13.5px] font-semibold leading-snug text-[#1B1917] dark:text-[#FAF7F2]">
+            <p className="text-[13.5px] font-semibold leading-snug text-ink dark:text-[#FAF7F2]">
               {title}
             </p>
 

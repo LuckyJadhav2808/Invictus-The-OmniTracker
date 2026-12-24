@@ -135,7 +135,7 @@ function BottomNavContent() {
                   className={cn(
                     "flex flex-col items-center justify-center rounded-full cursor-pointer transition-all duration-150 active:scale-95 select-none relative min-w-[46px] min-h-[44px]",
                     isActive
-                      ? "text-[#1B1917] dark:text-[#FAF7F2]"
+                      ? "text-ink dark:text-[#FAF7F2]"
                       : "text-[#A39D94] dark:text-[#787169] hover:text-[#1B1917] dark:hover:text-[#FAF7F2]"
                   )}
                 >
@@ -179,7 +179,7 @@ function BottomNavContent() {
                   className={cn(
                     "flex flex-col items-center justify-center rounded-full cursor-pointer transition-all duration-150 active:scale-95 select-none relative min-w-[46px] min-h-[44px]",
                     isActive
-                      ? "text-[#1B1917] dark:text-[#FAF7F2]"
+                      ? "text-ink dark:text-[#FAF7F2]"
                       : "text-[#A39D94] dark:text-[#787169] hover:text-[#1B1917] dark:hover:text-[#FAF7F2]"
                   )}
                 >

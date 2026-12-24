@@ -60,13 +60,13 @@ function NeoCategoryPicker({
         <button
           type="button"
           className={cn(
-            "w-full bg-[#FAF8F5] dark:bg-[#1C1A18] hover:bg-[#F1EFEA] dark:hover:bg-[#252321] active:translate-y-0.5 rounded-lg border border-[#E8E5DF] dark:border-[#2A2724] text-xs font-bold text-[#161514] dark:text-[#FAF8F5] px-2.5 py-1 outline-none cursor-pointer flex items-center justify-between gap-1 transition-all shadow-xs text-left truncate",
+            "w-full bg-[#FAF8F5] dark:bg-[#1C1A18] hover:bg-[#F1EFEA] dark:hover:bg-[#252321] active:translate-y-0.5 rounded-lg border border-[#E8E5DF] dark:border-[#2A2724] text-xs font-bold text-ink dark:text-[#FAF8F5] px-2.5 py-1 outline-none cursor-pointer flex items-center justify-between gap-1 transition-all shadow-xs text-left truncate",
             className
           )}
         >
           <span className="flex items-center gap-1.5 truncate">
             {currentCat?.icon && (
-              <CategoryIcon name={currentCat.icon} className="size-3.5 shrink-0 text-[#161514] dark:text-[#FAF8F5]" />
+              <CategoryIcon name={currentCat.icon} className="size-3.5 shrink-0 text-ink dark:text-[#FAF8F5]" />
             )}
             <span className="truncate">{currentCat?.name || "Select"}</span>
           </span>
@@ -76,7 +76,7 @@ function NeoCategoryPicker({
 
       <DropdownMenuContent
         align="start"
-        className="z-[999] bg-white dark:bg-[#1C1A18] rounded-xl border border-[#E8E5DF] dark:border-[#2A2724] shadow-xl p-1.5 min-w-[170px] max-h-56 overflow-y-auto space-y-1"
+        className="z-[999] bg-surface dark:bg-[#1C1A18] rounded-xl border border-[#E8E5DF] dark:border-[#2A2724] shadow-xl p-1.5 min-w-[170px] max-h-56 overflow-y-auto space-y-1"
       >
         {categories.map((cat) => {
           const isSelected = cat.id === value;
@@ -88,14 +88,14 @@ function NeoCategoryPicker({
                 "px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center justify-between gap-2 cursor-pointer border outline-none",
                 isSelected
                   ? "bg-[var(--pastel-mint)] text-[#141210] border-[var(--pastel-mint)] shadow-xs"
-                  : "bg-white dark:bg-[#1C1A18] text-[#161514] dark:text-[#FAF8F5] border-transparent hover:bg-[#FAF8F5] dark:hover:bg-[#252321]"
+                  : "bg-surface dark:bg-[#1C1A18] text-ink dark:text-[#FAF8F5] border-transparent hover:bg-[#FAF8F5] dark:hover:bg-[#252321]"
               )}
             >
               <span className="flex items-center gap-1.5 truncate">
-                {cat.icon && <CategoryIcon name={cat.icon} className="size-3.5 shrink-0 text-[#161514] dark:text-[#FAF8F5]" />}
+                {cat.icon && <CategoryIcon name={cat.icon} className="size-3.5 shrink-0 text-ink dark:text-[#FAF8F5]" />}
                 <span className="truncate">{cat.name}</span>
               </span>
-              {isSelected && <Check className="h-3.5 w-3.5 stroke-[2.5] text-[#161514] shrink-0" />}
+              {isSelected && <Check className="h-3.5 w-3.5 stroke-[2.5] text-ink shrink-0" />}
             </DropdownMenuItem>
           );
         })}
@@ -119,7 +119,7 @@ function NeoPaymentMethodPicker({
       <DropdownMenuTrigger asChild>
         <button
           type="button"
-          className="bg-[#FAF8F5] dark:bg-[#1C1A18] hover:bg-[#F1EFEA] dark:hover:bg-[#252321] active:translate-y-0.5 rounded-lg border border-[#E8E5DF] dark:border-[#2A2724] text-[11px] font-bold text-[#161514] dark:text-[#FAF8F5] px-2 py-1 outline-none cursor-pointer flex items-center gap-1 shrink-0 transition-all shadow-xs"
+          className="bg-[#FAF8F5] dark:bg-[#1C1A18] hover:bg-[#F1EFEA] dark:hover:bg-[#252321] active:translate-y-0.5 rounded-lg border border-[#E8E5DF] dark:border-[#2A2724] text-[11px] font-bold text-ink dark:text-[#FAF8F5] px-2 py-1 outline-none cursor-pointer flex items-center gap-1 shrink-0 transition-all shadow-xs"
         >
           <span>{value || "UPI"}</span>
           <ChevronDown className="h-2.5 w-2.5 stroke-[2.5] text-[#161514]/60 dark:text-[#FAF8F5]/60 shrink-0" />
@@ -128,7 +128,7 @@ function NeoPaymentMethodPicker({
 
       <DropdownMenuContent
         align="end"
-        className="z-[999] bg-white dark:bg-[#1C1A18] rounded-xl border border-[#E8E5DF] dark:border-[#2A2724] shadow-xl p-1 min-w-[110px] space-y-0.5"
+        className="z-[999] bg-surface dark:bg-[#1C1A18] rounded-xl border border-[#E8E5DF] dark:border-[#2A2724] shadow-xl p-1 min-w-[110px] space-y-0.5"
       >
         {methods.map((method) => {
           const isSelected = method === value;
@@ -140,11 +140,11 @@ function NeoPaymentMethodPicker({
                 "px-2 py-1 rounded-lg text-[11px] font-bold transition-all flex items-center justify-between cursor-pointer border outline-none",
                 isSelected
                   ? "bg-[var(--pastel-mint)] text-[#141210] border-[var(--pastel-mint)]"
-                  : "bg-white dark:bg-[#1C1A18] text-[#161514] dark:text-[#FAF8F5] border-transparent hover:bg-[#FAF8F5] dark:hover:bg-[#252321]"
+                  : "bg-surface dark:bg-[#1C1A18] text-ink dark:text-[#FAF8F5] border-transparent hover:bg-[#FAF8F5] dark:hover:bg-[#252321]"
               )}
             >
               <span>{method}</span>
-              {isSelected && <Check className="h-3 w-3 stroke-[2.5] text-[#161514]" />}
+              {isSelected && <Check className="h-3 w-3 stroke-[2.5] text-ink" />}
             </DropdownMenuItem>
           );
         })}
@@ -831,7 +831,7 @@ export function BulkExpenseModal({
                         <Loader2 className="h-5 w-5 stroke-[2.5] animate-spin" />
                       </div>
                       <div>
-                        <h5 className="font-black text-xs sm:text-sm text-[#161514] dark:text-[#FAF8F5]">
+                        <h5 className="font-black text-xs sm:text-sm text-ink dark:text-[#FAF8F5]">
                           {ocrStatusText}
                         </h5>
                         <p className="text-[10px] font-bold text-[#161514]/60 dark:text-[#FAF8F5]/60 mt-0.5">
@@ -853,7 +853,7 @@ export function BulkExpenseModal({
                         <Upload className="h-5 w-5 stroke-[2.5]" />
                       </div>
                       <div>
-                        <h4 className="font-black text-sm text-[#161514] dark:text-[#FAF8F5]">
+                        <h4 className="font-black text-sm text-ink dark:text-[#FAF8F5]">
                           Upload receipt or screenshot
                         </h4>
                         <p className="text-[11px] font-bold text-[#161514]/60 dark:text-[#FAF8F5]/60 max-w-xs mx-auto mt-0.5">
@@ -875,7 +875,7 @@ export function BulkExpenseModal({
                         <button
                           type="button"
                           onClick={() => cameraInputRef.current?.click()}
-                          className="px-3.5 py-2 rounded-xl bg-white dark:bg-[#1C1A18] hover:bg-[#FAF8F5] dark:hover:bg-[#252321] text-[#161514] dark:text-[#FAF8F5] font-black text-xs border border-[#E8E5DF] dark:border-[#2A2724] shadow-xs cursor-pointer flex items-center gap-1.5 active:translate-y-0.5 transition-all"
+                          className="px-3.5 py-2 rounded-xl bg-surface dark:bg-[#1C1A18] hover:bg-[#FAF8F5] dark:hover:bg-[#252321] text-ink dark:text-[#FAF8F5] font-black text-xs border border-[#E8E5DF] dark:border-[#2A2724] shadow-xs cursor-pointer flex items-center gap-1.5 active:translate-y-0.5 transition-all"
                         >
                           <Camera className="h-3.5 w-3.5 stroke-[2.5]" />
                           <span>Camera</span>
@@ -889,7 +889,7 @@ export function BulkExpenseModal({
                         </span>
                         <span>•</span>
                         <span>
-                          <kbd className="px-1.5 py-0.5 bg-white dark:bg-[#252321] border border-[#E8E5DF] dark:border-[#2A2724] rounded text-[9px] font-mono font-bold">
+                          <kbd className="px-1.5 py-0.5 bg-surface dark:bg-[#252321] border border-[#E8E5DF] dark:border-[#2A2724] rounded text-[9px] font-mono font-bold">
                             Ctrl+V
                           </kbd>{" "}
                           to paste
@@ -909,7 +909,7 @@ export function BulkExpenseModal({
                   >
                     <div className="flex items-center gap-2">
                       <FileText className="h-4 w-4 text-[#161514]/70 dark:text-[#FAF8F5]/70" />
-                      <span className="text-xs font-black text-[#161514] dark:text-[#FAF8F5]">
+                      <span className="text-xs font-black text-ink dark:text-[#FAF8F5]">
                         Paste bank SMS or raw text
                       </span>
                     </div>
@@ -927,12 +927,12 @@ export function BulkExpenseModal({
                         value={smsInputText}
                         onChange={(e) => setSmsInputText(e.target.value)}
                         placeholder="e.g. Paid Rs 40 for Chai, Zepto Rs 350, Uber Rs 220..."
-                        className="w-full bg-white dark:bg-[#252321] rounded-xl border border-[#E8E5DF] dark:border-[#2A2724] p-2.5 text-xs font-bold text-[#161514] dark:text-[#FAF8F5] outline-none placeholder:text-[#161514]/40 dark:placeholder:text-[#FAF8F5]/30 focus:ring-2 focus:ring-[var(--pastel-mint)]"
+                        className="w-full bg-surface dark:bg-[#252321] rounded-xl border border-[#E8E5DF] dark:border-[#2A2724] p-2.5 text-xs font-bold text-ink dark:text-[#FAF8F5] outline-none placeholder:text-[#161514]/40 dark:placeholder:text-[#FAF8F5]/30 focus:ring-2 focus:ring-[var(--pastel-mint)]"
                       />
                       <button
                         type="button"
                         onClick={handleParseSmsText}
-                        className="w-full py-2 bg-[var(--pastel-mint)] hover:bg-[#b8dd24] text-[#161514] font-black text-xs rounded-xl border border-[var(--pastel-mint)] shadow-xs cursor-pointer transition-all active:translate-y-0.5"
+                        className="w-full py-2 bg-[var(--pastel-mint)] hover:bg-[#b8dd24] text-ink font-black text-xs rounded-xl border border-[var(--pastel-mint)] shadow-xs cursor-pointer transition-all active:translate-y-0.5"
                       >
                         Extract Items →
                       </button>
@@ -948,16 +948,16 @@ export function BulkExpenseModal({
                 <div className="flex items-center justify-between px-0.5 gap-2 flex-wrap">
                   <div className="flex items-center gap-2">
                     <span className="text-[11px] font-bold text-[#161514]/60 dark:text-[#FAF8F5]/60 hidden sm:inline">
-                      Press <kbd className="px-1 py-0.5 bg-white dark:bg-[#252321] border border-[#E8E5DF] dark:border-[#2A2724] rounded text-[9px] font-mono font-bold">Enter</kbd> to add row
+                      Press <kbd className="px-1 py-0.5 bg-surface dark:bg-[#252321] border border-[#E8E5DF] dark:border-[#2A2724] rounded text-[9px] font-mono font-bold">Enter</kbd> to add row
                     </span>
 
                     {/* Batch Date Selector */}
                     <div
-                      className="relative bg-white dark:bg-[#1C1A18] hover:bg-[#FAF8F5] dark:hover:bg-[#252321] active:translate-y-0.5 rounded-lg border border-[#E8E5DF] dark:border-[#2A2724] px-2 py-1 shadow-xs flex items-center gap-1.5 cursor-pointer transition-all"
+                      className="relative bg-surface dark:bg-[#1C1A18] hover:bg-[#FAF8F5] dark:hover:bg-[#252321] active:translate-y-0.5 rounded-lg border border-[#E8E5DF] dark:border-[#2A2724] px-2 py-1 shadow-xs flex items-center gap-1.5 cursor-pointer transition-all"
                       title="Set date for batch entry"
                     >
                       <Calendar className="h-3 w-3 text-[#161514]/70 dark:text-[#FAF8F5]/70 pointer-events-none shrink-0" />
-                      <span className="text-[10px] font-black text-[#161514] dark:text-[#FAF8F5] pointer-events-none whitespace-nowrap">
+                      <span className="text-[10px] font-black text-ink dark:text-[#FAF8F5] pointer-events-none whitespace-nowrap">
                         {formatDateBadge(batchDate)}
                       </span>
                       <input
@@ -972,7 +972,7 @@ export function BulkExpenseModal({
                   <button
                     type="button"
                     onClick={handleAddTurboRow}
-                    className="text-[11px] font-black px-2.5 py-1 rounded-lg bg-[#FAF8F5] dark:bg-[#1C1A18] hover:bg-[var(--pastel-mint)] dark:hover:bg-[var(--pastel-mint)] hover:text-[#161514] text-[#161514] dark:text-[#FAF8F5] border border-[#E8E5DF] dark:border-[#2A2724] shadow-xs flex items-center gap-1 cursor-pointer transition-all active:translate-y-0.5"
+                    className="text-[11px] font-black px-2.5 py-1 rounded-lg bg-[#FAF8F5] dark:bg-[#1C1A18] hover:bg-[var(--pastel-mint)] dark:hover:bg-[var(--pastel-mint)] hover:text-[#161514] text-ink dark:text-[#FAF8F5] border border-[#E8E5DF] dark:border-[#2A2724] shadow-xs flex items-center gap-1 cursor-pointer transition-all active:translate-y-0.5"
                   >
                     <Plus className="h-3.5 w-3.5 stroke-[3]" /> Add Row
                   </button>
@@ -983,7 +983,7 @@ export function BulkExpenseModal({
                   {turboRows.map((row, idx) => (
                     <div
                       key={row.id}
-                      className="p-2.5 rounded-xl bg-white dark:bg-[#1C1A18] border border-[#E8E5DF] dark:border-[#2A2724] shadow-xs space-y-2"
+                      className="p-2.5 rounded-xl bg-surface dark:bg-[#1C1A18] border border-[#E8E5DF] dark:border-[#2A2724] shadow-xs space-y-2"
                     >
                       {/* Line 1: Index + Note + Remove */}
                       <div className="flex items-center gap-2">
@@ -1001,7 +1001,7 @@ export function BulkExpenseModal({
                             }
                           }}
                           placeholder="Description (e.g. Chai, Groceries, Uber)"
-                          className="flex-1 min-w-0 bg-[#FAF8F5] dark:bg-[#252321] focus:bg-white dark:focus:bg-[#1C1A18] rounded-lg border border-[#E8E5DF] dark:border-[#2A2724] px-2.5 py-1 text-xs font-bold text-[#161514] dark:text-[#FAF8F5] placeholder:text-[#161514]/40 dark:placeholder:text-[#FAF8F5]/30 outline-none transition-colors"
+                          className="flex-1 min-w-0 bg-[#FAF8F5] dark:bg-[#252321] focus:bg-white dark:focus:bg-[#1C1A18] rounded-lg border border-[#E8E5DF] dark:border-[#2A2724] px-2.5 py-1 text-xs font-bold text-ink dark:text-[#FAF8F5] placeholder:text-[#161514]/40 dark:placeholder:text-[#FAF8F5]/30 outline-none transition-colors"
                         />
                         <button
                           type="button"
@@ -1030,7 +1030,7 @@ export function BulkExpenseModal({
                               }
                             }}
                             placeholder="0"
-                            className="w-full bg-[#FAF8F5] dark:bg-[#252321] focus:bg-white dark:focus:bg-[#1C1A18] rounded-lg border border-[#E8E5DF] dark:border-[#2A2724] pl-6 pr-2 py-1 text-xs font-black text-[#161514] dark:text-[#FAF8F5] outline-none [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+                            className="w-full bg-[#FAF8F5] dark:bg-[#252321] focus:bg-white dark:focus:bg-[#1C1A18] rounded-lg border border-[#E8E5DF] dark:border-[#2A2724] pl-6 pr-2 py-1 text-xs font-black text-ink dark:text-[#FAF8F5] outline-none [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
                             autoFocus={idx === 0}
                           />
                         </div>
@@ -1064,10 +1064,10 @@ export function BulkExpenseModal({
             {/* Header: Action Bar */}
             <div className="flex items-center justify-between pb-1 flex-wrap gap-2">
               <div className="flex items-center gap-2 flex-wrap">
-                <span className="text-xs font-black text-[#161514] dark:text-[#FAF8F5] uppercase tracking-wide">
+                <span className="text-xs font-black text-ink dark:text-[#FAF8F5] uppercase tracking-wide">
                   Review Items
                 </span>
-                <span className="text-[10px] font-black bg-[var(--pastel-mint)] text-[#161514] px-2 py-0.5 rounded-full border border-[var(--pastel-mint)]">
+                <span className="text-[10px] font-black bg-[var(--pastel-mint)] text-ink px-2 py-0.5 rounded-full border border-[var(--pastel-mint)]">
                   {selectedReviewItems.length} of {reviewItems.length} selected
                 </span>
                 {incompleteCount > 0 && (
@@ -1080,7 +1080,7 @@ export function BulkExpenseModal({
                   <button
                     type="button"
                     onClick={handleFixAllPhantomRupees}
-                    className="text-[10px] font-black bg-[var(--pastel-mint)] hover:bg-[#b8dd24] text-[#161514] px-2 py-0.5 rounded-full border border-[#161514] dark:border-[var(--pastel-mint)] shadow-xs flex items-center gap-1 cursor-pointer transition-all active:translate-y-0.5"
+                    className="text-[10px] font-black bg-[var(--pastel-mint)] hover:bg-[#b8dd24] text-ink px-2 py-0.5 rounded-full border border-[#161514] dark:border-[var(--pastel-mint)] shadow-xs flex items-center gap-1 cursor-pointer transition-all active:translate-y-0.5"
                     title="Remove leading digits fused from ₹ symbol by OCR"
                   >
                     <Zap className="h-2.5 w-2.5 fill-[#161514] stroke-[#161514]" />
@@ -1101,7 +1101,7 @@ export function BulkExpenseModal({
                 <button
                   type="button"
                   onClick={() => setIsReviewMode(false)}
-                  className="text-[11px] font-black text-[#161514] dark:text-[#FAF8F5] bg-white dark:bg-[#1C1A18] hover:bg-[#FAF8F5] dark:hover:bg-[#252321] px-2 py-1 rounded-lg border border-[#E8E5DF] dark:border-[#2A2724] shadow-xs cursor-pointer flex items-center gap-1 active:translate-y-0.5 transition-all"
+                  className="text-[11px] font-black text-ink dark:text-[#FAF8F5] bg-surface dark:bg-[#1C1A18] hover:bg-[#FAF8F5] dark:hover:bg-[#252321] px-2 py-1 rounded-lg border border-[#E8E5DF] dark:border-[#2A2724] shadow-xs cursor-pointer flex items-center gap-1 active:translate-y-0.5 transition-all"
                 >
                   <RefreshCw className="h-3 w-3" /> New scan
                 </button>
@@ -1116,7 +1116,7 @@ export function BulkExpenseModal({
                   <button
                     type="button"
                     onClick={handleAddReviewRow}
-                    className="text-xs font-black text-[#161514] dark:text-[#FAF8F5] underline cursor-pointer"
+                    className="text-xs font-black text-ink dark:text-[#FAF8F5] underline cursor-pointer"
                   >
                     + Add an expense
                   </button>
@@ -1128,7 +1128,7 @@ export function BulkExpenseModal({
                     className={cn(
                       "p-3 rounded-xl border transition-all space-y-2.5 shadow-xs",
                       item.selected
-                        ? "bg-white dark:bg-[#1C1A18] border-[#E8E5DF] dark:border-[#2A2724]"
+                        ? "bg-surface dark:bg-[#1C1A18] border-[#E8E5DF] dark:border-[#2A2724]"
                         : "bg-[#FAF8F5]/60 dark:bg-[#252321]/40 border-dashed border-[#E8E5DF] dark:border-[#2A2724] opacity-65"
                     )}
                   >
@@ -1140,8 +1140,8 @@ export function BulkExpenseModal({
                         className={cn(
                           "h-6 w-6 rounded-lg border flex items-center justify-center text-xs font-black cursor-pointer shrink-0 transition-all",
                           item.selected
-                            ? "bg-[#03D26F] text-[#161514] border-[#03D26F] shadow-xs"
-                            : "bg-white dark:bg-[#1C1A18] border-[#E8E5DF] dark:border-[#2A2724] text-transparent"
+                            ? "bg-[#03D26F] text-ink border-[#03D26F] shadow-xs"
+                            : "bg-surface dark:bg-[#1C1A18] border-[#E8E5DF] dark:border-[#2A2724] text-transparent"
                         )}
                         aria-label="Toggle select"
                       >
@@ -1153,7 +1153,7 @@ export function BulkExpenseModal({
                         value={item.note}
                         onChange={(e) => handleUpdateReviewItem(item.id, "note", e.target.value)}
                         placeholder="Merchant / Note"
-                        className="flex-1 min-w-0 bg-[#FAF8F5] dark:bg-[#252321] focus:bg-white dark:focus:bg-[#1C1A18] rounded-lg border border-[#E8E5DF] dark:border-[#2A2724] px-2.5 py-1 text-xs font-black text-[#161514] dark:text-[#FAF8F5] placeholder:text-[#161514]/40 dark:placeholder:text-[#FAF8F5]/30 outline-none transition-colors"
+                        className="flex-1 min-w-0 bg-[#FAF8F5] dark:bg-[#252321] focus:bg-white dark:focus:bg-[#1C1A18] rounded-lg border border-[#E8E5DF] dark:border-[#2A2724] px-2.5 py-1 text-xs font-black text-ink dark:text-[#FAF8F5] placeholder:text-[#161514]/40 dark:placeholder:text-[#FAF8F5]/30 outline-none transition-colors"
                       />
 
                       {item.isIncomplete && (
@@ -1189,7 +1189,7 @@ export function BulkExpenseModal({
                             }
                             placeholder={item.amount <= 0 ? "Enter ₹" : "0"}
                             className={cn(
-                              "w-full rounded-lg pl-6 pr-2 py-1 text-xs font-black text-[#161514] dark:text-[#FAF8F5] outline-none [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none transition-all",
+                              "w-full rounded-lg pl-6 pr-2 py-1 text-xs font-black text-ink dark:text-[#FAF8F5] outline-none [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none transition-all",
                               item.amount <= 0
                                 ? "bg-amber-50 dark:bg-amber-950/20 border border-dashed border-amber-500 placeholder:text-amber-800/60 focus:border-[#161514] ring-1 ring-amber-300"
                                 : "bg-[#FAF8F5] dark:bg-[#252321] focus:bg-white dark:focus:bg-[#1C1A18] border border-[#E8E5DF] dark:border-[#2A2724]"
@@ -1205,7 +1205,7 @@ export function BulkExpenseModal({
                               "inline-flex items-center gap-1 text-[10px] font-black px-2 py-1 rounded-lg border border-[#E8E5DF] dark:border-[#2A2724] shadow-xs transition-all active:translate-y-0.5 cursor-pointer shrink-0",
                               item.isPhantomFixed
                                 ? "bg-[#FAF8F5] dark:bg-[#252321] text-[#161514]/70 dark:text-[#FAF8F5]/70 hover:bg-[#F1EFEA]"
-                                : "bg-[var(--pastel-mint)] text-[#161514] hover:bg-[#b8dd24]"
+                                : "bg-[var(--pastel-mint)] text-ink hover:bg-[#b8dd24]"
                             )}
                             title={
                               item.isPhantomFixed
@@ -1230,11 +1230,11 @@ export function BulkExpenseModal({
 
                       {/* Date Badge (Interactive) */}
                       <div
-                        className="relative bg-white dark:bg-[#1C1A18] hover:bg-[#FAF8F5] dark:hover:bg-[#252321] active:translate-y-0.5 rounded-lg border border-[#E8E5DF] dark:border-[#2A2724] px-2 py-1 shadow-xs flex items-center gap-1 shrink-0 cursor-pointer transition-all"
+                        className="relative bg-surface dark:bg-[#1C1A18] hover:bg-[#FAF8F5] dark:hover:bg-[#252321] active:translate-y-0.5 rounded-lg border border-[#E8E5DF] dark:border-[#2A2724] px-2 py-1 shadow-xs flex items-center gap-1 shrink-0 cursor-pointer transition-all"
                         title="Change transaction date"
                       >
                         <Calendar className="h-3 w-3 stroke-[2.5] text-[#161514]/70 dark:text-[#FAF8F5]/70 pointer-events-none shrink-0" />
-                        <span className="text-[10px] font-black text-[#161514] dark:text-[#FAF8F5] pointer-events-none whitespace-nowrap">
+                        <span className="text-[10px] font-black text-ink dark:text-[#FAF8F5] pointer-events-none whitespace-nowrap">
                           {formatDateBadge(item.date)}
                         </span>
                         <input
@@ -1271,7 +1271,7 @@ export function BulkExpenseModal({
                 <div className="text-[10px] font-bold uppercase tracking-wider text-[#161514]/60 dark:text-[#FAF8F5]/60">
                   Total Selected
                 </div>
-                <div className="text-base sm:text-lg font-black text-[#161514] dark:text-[#FAF8F5] tracking-tight">
+                <div className="text-base sm:text-lg font-black text-ink dark:text-[#FAF8F5] tracking-tight">
                   {currencySymbol}{totalSelectedAmount.toLocaleString()}
                   <span className="text-[11px] font-bold text-[#161514]/60 dark:text-[#FAF8F5]/60 ml-1.5">
                     ({selectedReviewItems.length} {selectedReviewItems.length === 1 ? "item" : "items"})
@@ -1283,7 +1283,7 @@ export function BulkExpenseModal({
                 type="button"
                 disabled={bulkAddMutation.isPending || selectedReviewItems.length === 0}
                 onClick={handleSaveAll}
-                className="py-2.5 px-4 sm:px-5 bg-[#03D26F] hover:bg-[#02b35d] disabled:opacity-40 text-[#161514] font-black text-xs sm:text-sm rounded-xl border border-[#03D26F] shadow-xs cursor-pointer flex items-center gap-2 active:translate-y-0.5 transition-all shrink-0"
+                className="py-2.5 px-4 sm:px-5 bg-[#03D26F] hover:bg-[#02b35d] disabled:opacity-40 text-ink font-black text-xs sm:text-sm rounded-xl border border-[#03D26F] shadow-xs cursor-pointer flex items-center gap-2 active:translate-y-0.5 transition-all shrink-0"
               >
                 {bulkAddMutation.isPending ? (
                   <>

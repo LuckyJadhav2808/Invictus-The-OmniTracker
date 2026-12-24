@@ -122,7 +122,7 @@ export function SwipeActionRow({
           className={cn(
             "absolute inset-y-0 left-0 w-28 flex items-center justify-start pl-4 font-mono font-black text-xs transition-opacity border-r border-[#161514]/20",
             rightAction.color,
-            rightAction.textColor || "text-[#161514]"
+            rightAction.textColor || "text-ink"
           )}
           style={{ opacity: offset > 10 ? Math.min(offset / threshold, 1) : 0 }}
         >

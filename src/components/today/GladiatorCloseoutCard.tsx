@@ -118,10 +118,10 @@ export function GladiatorCloseoutCard({
       <div className="flex flex-wrap items-center justify-between gap-2 border-b-2 border-dashed border-[#161514]/20 dark:border-[#FAF8F5]/20 pb-3">
         <div className="flex items-center gap-2">
           <div className="size-8 rounded-lg bg-[var(--pastel-gold)] border border-[#ECE7DF] dark:border-white/10 flex items-center justify-center shadow-xs dark:shadow-xs">
-            <Award className="size-4 text-[#161514]" />
+            <Award className="size-4 text-ink" />
           </div>
           <div>
-            <h3 className="font-sans font-black text-xs sm:text-sm text-[#161514] dark:text-[#FAF8F5] uppercase tracking-wider">
+            <h3 className="font-sans font-black text-xs sm:text-sm text-ink dark:text-[#FAF8F5] uppercase tracking-wider">
               Daily Evening Closeout
             </h3>
             <p className="text-[11px] font-mono text-[#161514]/70 dark:text-[#FAF8F5]/70">
@@ -131,8 +131,8 @@ export function GladiatorCloseoutCard({
         </div>
 
         {/* Telemetry Progress Badge */}
-        <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white dark:bg-[#252321] border border-[#ECE7DF] dark:border-white/10 shadow-xs dark:shadow-xs font-mono font-black text-xs text-[#161514] dark:text-[#FAF8F5]">
-          <Zap className="size-3 fill-[#161514] dark:fill-[var(--pastel-gold)] text-[#161514] dark:text-[var(--pastel-gold)]" />
+        <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-surface dark:bg-[#252321] border border-[#ECE7DF] dark:border-white/10 shadow-xs dark:shadow-xs font-mono font-black text-xs text-ink dark:text-[#FAF8F5]">
+          <Zap className="size-3 fill-[#161514] dark:fill-[var(--pastel-gold)] text-ink dark:text-[var(--pastel-gold)]" />
           <span className="tabular-nums">{metrics.overallScore}%</span>
           <span className="text-[10px] uppercase">Completed</span>
         </div>
@@ -141,39 +141,39 @@ export function GladiatorCloseoutCard({
       {/* 2. Dual-Pillar Telemetry Summary */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
         {/* Habits */}
-        <div className="bg-white dark:bg-[#252321] border border-[#ECE7DF] dark:border-white/10 rounded-xl p-3 shadow-xs dark:shadow-xs space-y-1">
-          <div className="flex items-center justify-between text-xs font-mono font-bold text-[#161514] dark:text-[#FAF8F5]">
+        <div className="bg-surface dark:bg-[#252321] border border-[#ECE7DF] dark:border-white/10 rounded-xl p-3 shadow-xs dark:shadow-xs space-y-1">
+          <div className="flex items-center justify-between text-xs font-mono font-bold text-ink dark:text-[#FAF8F5]">
             <span className="flex items-center gap-1">
               <CheckCircle2 className="size-3.5 text-[#03D26F]" />
               <span>Habits</span>
             </span>
             <span className="text-[#03D26F] font-black tabular-nums">{metrics.habitPercent}%</span>
           </div>
-          <p className="text-xs font-sans font-black text-[#161514] dark:text-[#FAF8F5]">
+          <p className="text-xs font-sans font-black text-ink dark:text-[#FAF8F5]">
             <span className="font-mono tabular-nums">{metrics.completedHabitsCount}/{metrics.totalHabitsCount}</span> Completed
           </p>
         </div>
 
         {/* Budget Defense */}
-        <div className="bg-white dark:bg-[#252321] border border-[#ECE7DF] dark:border-white/10 rounded-xl p-3 shadow-xs dark:shadow-xs space-y-1">
-          <div className="flex items-center justify-between text-xs font-mono font-bold text-[#161514] dark:text-[#FAF8F5]">
+        <div className="bg-surface dark:bg-[#252321] border border-[#ECE7DF] dark:border-white/10 rounded-xl p-3 shadow-xs dark:shadow-xs space-y-1">
+          <div className="flex items-center justify-between text-xs font-mono font-bold text-ink dark:text-[#FAF8F5]">
             <span className="flex items-center gap-1">
               <Wallet className="size-3.5 text-amber-600 dark:text-amber-400" />
               <span>Safe Reserve</span>
             </span>
             <span className="text-emerald-600 dark:text-emerald-400 font-black tabular-nums">{metrics.budgetPercent}%</span>
           </div>
-          <p className="text-xs font-sans font-black text-[#161514] dark:text-[#FAF8F5]">
+          <p className="text-xs font-sans font-black text-ink dark:text-[#FAF8F5]">
             <span className="font-mono tabular-nums">{currencySymbol}{metrics.remainingSafeToSpend.toLocaleString()}</span> Safe Left
           </p>
         </div>
       </div>
 
       {/* 3. Integrated Daily Mindset & Evening Pulse (Things 3 Benchmark) */}
-      <div className="bg-white dark:bg-[#252321] border border-[#ECE7DF] dark:border-white/10 rounded-xl p-3.5 shadow-xs dark:shadow-xs space-y-3">
+      <div className="bg-surface dark:bg-[#252321] border border-[#ECE7DF] dark:border-white/10 rounded-xl p-3.5 shadow-xs dark:shadow-xs space-y-3">
         <div className="flex items-center justify-between border-b border-[#161514]/10 dark:border-[#FAF8F5]/10 pb-2">
-          <div className="flex items-center gap-1.5 font-sans font-black text-xs text-[#161514] dark:text-[#FAF8F5] uppercase tracking-wide">
-            <Sparkles className="size-3.5 text-[#161514] dark:text-[var(--pastel-gold)]" />
+          <div className="flex items-center gap-1.5 font-sans font-black text-xs text-ink dark:text-[#FAF8F5] uppercase tracking-wide">
+            <Sparkles className="size-3.5 text-ink dark:text-[var(--pastel-gold)]" />
             <span>Daily Mindset & Evening Pulse</span>
           </div>
         </div>
@@ -193,12 +193,12 @@ export function GladiatorCloseoutCard({
                   "p-2 rounded-lg border border-[#ECE7DF] dark:border-white/10 flex flex-col items-center justify-center gap-1 transition-all cursor-pointer active:scale-95",
                   isSelected
                     ? "bg-[#161514] dark:bg-[#FAF8F5] text-white dark:text-[#161514] shadow-xs dark:shadow-xs scale-[1.02]"
-                    : "bg-[#FAF8F5] dark:bg-[#1C1A18] text-[#161514] dark:text-[#FAF8F5] opacity-75 hover:opacity-100 hover:bg-white dark:hover:bg-[#2A2826] shadow-xs dark:shadow-xs"
+                    : "bg-[#FAF8F5] dark:bg-[#1C1A18] text-ink dark:text-[#FAF8F5] opacity-75 hover:opacity-100 hover:bg-white dark:hover:bg-[#2A2826] shadow-xs dark:shadow-xs"
                 )}
                 title={`Mark mood: ${m.label}`}
               >
-                <Icon className={cn("size-4", isSelected ? "text-[var(--pastel-gold)] dark:text-[#161514]" : "text-[#161514] dark:text-[#FAF8F5]")} />
-                <span className={cn("text-[10px] font-sans font-black", isSelected ? "text-white dark:text-[#161514]" : "text-[#161514] dark:text-[#FAF8F5]")}>
+                <Icon className={cn("size-4", isSelected ? "text-[var(--pastel-gold)] dark:text-[#161514]" : "text-ink dark:text-[#FAF8F5]")} />
+                <span className={cn("text-[10px] font-sans font-black", isSelected ? "text-white dark:text-[#161514]" : "text-ink dark:text-[#FAF8F5]")}>
                   {m.label}
                 </span>
               </button>
@@ -219,7 +219,7 @@ export function GladiatorCloseoutCard({
               }
             }}
             placeholder="Add a closing reflection or note for today..."
-            className="flex-1 bg-[#FAF8F5] dark:bg-[#1C1A18] border border-[#161514]/30 dark:border-[#FAF8F5]/30 rounded-lg px-2.5 py-1.5 text-xs text-[#161514] dark:text-[#FAF8F5] font-medium placeholder:text-[#161514]/40 dark:placeholder:text-[#FAF8F5]/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#161514] dark:focus-visible:ring-[var(--pastel-gold)] focus:border-[#161514] dark:focus:border-[var(--pastel-gold)]"
+            className="flex-1 bg-[#FAF8F5] dark:bg-[#1C1A18] border border-[#161514]/30 dark:border-[#FAF8F5]/30 rounded-lg px-2.5 py-1.5 text-xs text-ink dark:text-[#FAF8F5] font-medium placeholder:text-[#161514]/40 dark:placeholder:text-[#FAF8F5]/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#161514] dark:focus-visible:ring-[var(--pastel-gold)] focus:border-[#161514] dark:focus:border-[var(--pastel-gold)]"
           />
           <button
             type="button"
@@ -238,7 +238,7 @@ export function GladiatorCloseoutCard({
         {sealStatus.isSealed ? (
           <div className="bg-[#161514] dark:bg-[#121110] text-white border border-[#ECE7DF] dark:border-white/10 rounded-xl p-3.5 shadow-xs dark:shadow-xs flex items-center justify-between gap-3">
             <div className="flex items-center gap-2.5">
-              <div className="size-8 rounded-lg bg-[#03D26F] text-[#161514] flex items-center justify-center font-black text-sm shrink-0 border border-white">
+              <div className="size-8 rounded-lg bg-[#03D26F] text-ink flex items-center justify-center font-black text-sm shrink-0 border border-white">
                 <ShieldCheck className="size-5 stroke-[2.5]" />
               </div>
               <div>
@@ -278,8 +278,8 @@ export function GladiatorCloseoutCard({
       {/* 5. Tomorrow Battle Preview (Things 3 Benchmark) */}
       <div className="bg-white/80 dark:bg-[#252321]/80 border border-[#161514]/15 dark:border-[#FAF8F5]/15 rounded-xl p-3 flex flex-wrap items-center justify-between gap-2 text-xs">
         <div className="flex items-center gap-2 font-mono text-[#161514]/80 dark:text-[#FAF8F5]/80">
-          <span className="font-bold text-[#161514] dark:text-[#FAF8F5] flex items-center gap-1.5">
-            <Moon className="size-3.5 text-[#161514] dark:text-[#C084FC]" />
+          <span className="font-bold text-ink dark:text-[#FAF8F5] flex items-center gap-1.5">
+            <Moon className="size-3.5 text-ink dark:text-[#C084FC]" />
             <span>Tomorrow&apos;s Horizon:</span>
           </span>
           <span className="tabular-nums">{tomorrowPendingTasksCount} tasks queued</span>

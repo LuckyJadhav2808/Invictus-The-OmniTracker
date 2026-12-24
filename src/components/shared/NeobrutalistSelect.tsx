@@ -162,7 +162,7 @@ export function NeobrutalistSelect({
           if (!disabled) setIsOpen(!isOpen);
         }}
         className={cn(
-          "w-full bg-[#FAF7F2] dark:bg-[#262422] text-[#1B1917] dark:text-[#F4EFE6] font-semibold transition-all cursor-pointer flex items-center justify-between gap-2 focus:outline-none focus:ring-2 focus:ring-[#1B1917] dark:focus:ring-[var(--pastel-mint)] border border-[#ECE7DF] dark:border-white/10 hover:bg-[#F3EFE8] dark:hover:bg-[#302D2A]",
+          "w-full bg-[#FAF7F2] dark:bg-[#262422] text-ink dark:text-[#F4EFE6] font-semibold transition-all cursor-pointer flex items-center justify-between gap-2 focus:outline-none focus:ring-2 focus:ring-[#1B1917] dark:focus:ring-[var(--pastel-mint)] border border-[#ECE7DF] dark:border-white/10 hover:bg-[#F3EFE8] dark:hover:bg-[#302D2A]",
           isSmall
             ? "h-8 px-3 text-[11.5px] rounded-full"
             : "h-11 px-4 text-[13.5px] rounded-[16px]",
@@ -180,7 +180,7 @@ export function NeobrutalistSelect({
                 {selectedOption.label}
               </span>
               {selectedOption.badge && (
-                <span className="ml-0.5 text-[10px] px-2 py-0.5 bg-white dark:bg-white/10 rounded-full font-mono text-[#57524C] dark:text-[#B3ACA2]">
+                <span className="ml-0.5 text-[10px] px-2 py-0.5 bg-surface dark:bg-white/10 rounded-full font-mono text-[#57524C] dark:text-[#B3ACA2]">
                   {selectedOption.badge}
                 </span>
               )}
@@ -206,7 +206,7 @@ export function NeobrutalistSelect({
           role="listbox"
           ref={listboxRef}
           className={cn(
-            "absolute left-0 top-[calc(100%+6px)] z-50 bg-white dark:bg-[#1B1A18] border border-[#ECE7DF] dark:border-white/10 p-1.5 shadow-[0_12px_32px_rgba(27,25,23,0.14)] max-h-60 overflow-y-auto space-y-0.5 animate-in fade-in-50 zoom-in-95 duration-100 min-w-full sm:min-w-[200px] w-max max-w-[92vw] rounded-[20px]",
+            "absolute left-0 top-[calc(100%+6px)] z-50 bg-surface dark:bg-[#1B1A18] border border-[#ECE7DF] dark:border-white/10 p-1.5 shadow-[0_12px_32px_rgba(27,25,23,0.14)] max-h-60 overflow-y-auto space-y-0.5 animate-in fade-in-50 zoom-in-95 duration-100 min-w-full sm:min-w-[200px] w-max max-w-[92vw] rounded-[20px]",
             isSmall && "rounded-[16px] p-1"
           )}
         >
@@ -219,7 +219,7 @@ export function NeobrutalistSelect({
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder={searchPlaceholder}
-                className="w-full bg-[#FAF7F2] dark:bg-[#262422] pl-8 pr-7 py-1.5 text-[12px] text-[#1B1917] dark:text-[#F4EFE6] placeholder:text-[#8E877E] rounded-full focus:outline-none focus:ring-2 focus:ring-[#1B1917] dark:focus:ring-[var(--pastel-mint)]"
+                className="w-full bg-[#FAF7F2] dark:bg-[#262422] pl-8 pr-7 py-1.5 text-[12px] text-ink dark:text-[#F4EFE6] placeholder:text-[#8E877E] rounded-full focus:outline-none focus:ring-2 focus:ring-[#1B1917] dark:focus:ring-[var(--pastel-mint)]"
                 onClick={(e) => e.stopPropagation()}
               />
               {searchQuery && (
@@ -258,10 +258,10 @@ export function NeobrutalistSelect({
                   className={cn(
                     "w-full text-left px-3 py-2 rounded-[14px] text-[13px] font-medium transition-colors flex items-center justify-between gap-2 cursor-pointer",
                     isSelected
-                      ? "bg-[var(--pastel-mint)]/35 dark:bg-[var(--pastel-mint)]/20 text-[#1B1917] dark:text-[#F4EFE6] font-semibold"
+                      ? "bg-[var(--pastel-mint)]/35 dark:bg-[var(--pastel-mint)]/20 text-ink dark:text-[#F4EFE6] font-semibold"
                       : isHighlighted
-                      ? "bg-[#FAF7F2] dark:bg-[#262422] text-[#1B1917] dark:text-[#F4EFE6]"
-                      : "text-[#1B1917] dark:text-[#F4EFE6] hover:bg-[#FAF7F2] dark:hover:bg-[#262422]",
+                      ? "bg-[#FAF7F2] dark:bg-[#262422] text-ink dark:text-[#F4EFE6]"
+                      : "text-ink dark:text-[#F4EFE6] hover:bg-[#FAF7F2] dark:hover:bg-[#262422]",
                     opt.disabled && "opacity-40 cursor-not-allowed"
                   )}
                 >

@@ -145,7 +145,7 @@ export function InAppDiagnosticsModal({
             </span>
             <div className="flex items-center justify-center gap-1 mt-1">
               <Zap className="size-3.5 text-[#D99B26]" />
-              <span className="text-[16px] font-heading text-[#1B1917] dark:text-[#F4EFE6] tabular-nums">
+              <span className="text-[16px] font-heading text-ink dark:text-[#F4EFE6] tabular-nums">
                 {pingLatency === null
                   ? "..."
                   : pingLatency === -1
@@ -161,7 +161,7 @@ export function InAppDiagnosticsModal({
             </span>
             <div className="flex items-center justify-center gap-1 mt-1">
               <Database className="size-3.5 text-[#2E86AB] dark:text-[#67C7E4]" />
-              <span className="text-[16px] font-heading text-[#1B1917] dark:text-[#F4EFE6] tabular-nums">
+              <span className="text-[16px] font-heading text-ink dark:text-[#F4EFE6] tabular-nums">
                 {pendingCount}
               </span>
             </div>
@@ -173,7 +173,7 @@ export function InAppDiagnosticsModal({
             </span>
             <div className="flex items-center justify-center gap-1 mt-1">
               <ShieldCheck className="size-3.5 text-[#2F855A] dark:text-[#8AD4A0]" />
-              <span className="text-[16px] font-heading text-[#1B1917] dark:text-[#F4EFE6] tabular-nums">
+              <span className="text-[16px] font-heading text-ink dark:text-[#F4EFE6] tabular-nums">
                 v{currentSchema}/{CURRENT_TARGET_SCHEMA_VERSION}
               </span>
             </div>
@@ -184,8 +184,8 @@ export function InAppDiagnosticsModal({
               Watchdog
             </span>
             <div className="flex items-center justify-center gap-1 mt-1">
-              <Activity className="size-3.5 text-[#1B1917] dark:text-[#F4EFE6]" />
-              <span className="text-[13px] font-semibold text-[#1B1917] dark:text-[#F4EFE6]">
+              <Activity className="size-3.5 text-ink dark:text-[#F4EFE6]" />
+              <span className="text-[13px] font-semibold text-ink dark:text-[#F4EFE6]">
                 {safeStatus.isSafeMode ? "Safe" : "Healthy"}
               </span>
             </div>
@@ -198,7 +198,7 @@ export function InAppDiagnosticsModal({
             <span className="text-[11px] font-mono uppercase tracking-wider text-[#57524C] dark:text-[#B3ACA2]">
               Runtime Feature Flags
             </span>
-            <span className="text-[10px] font-mono font-semibold bg-white dark:bg-white/10 text-[#1B1917] dark:text-[#F4EFE6] px-2 py-0.5 rounded-full">
+            <span className="text-[10px] font-mono font-semibold bg-surface dark:bg-white/10 text-ink dark:text-[#F4EFE6] px-2 py-0.5 rounded-full">
               {Object.keys(flags).length} active
             </span>
           </div>
@@ -206,9 +206,9 @@ export function InAppDiagnosticsModal({
             {Object.entries(flags).map(([key, val]) => (
               <div
                 key={key}
-                className="flex items-center justify-between p-2 rounded-[12px] bg-white dark:bg-[#1B1A18]"
+                className="flex items-center justify-between p-2 rounded-[12px] bg-surface dark:bg-[#1B1A18]"
               >
-                <span className="truncate pr-1.5 font-mono text-[#1B1917] dark:text-[#F4EFE6]">
+                <span className="truncate pr-1.5 font-mono text-ink dark:text-[#F4EFE6]">
                   {key}
                 </span>
                 <span
@@ -233,7 +233,7 @@ export function InAppDiagnosticsModal({
           <button
             type="button"
             onClick={handleRunMigrations}
-            className="h-10 rounded-full bg-[#FAF7F2] dark:bg-[#262422] text-[#1B1917] dark:text-[#F4EFE6] font-semibold text-[12px] flex items-center justify-center gap-1.5 cursor-pointer active:scale-95 transition-transform"
+            className="h-10 rounded-full bg-[#FAF7F2] dark:bg-[#262422] text-ink dark:text-[#F4EFE6] font-semibold text-[12px] flex items-center justify-center gap-1.5 cursor-pointer active:scale-95 transition-transform"
           >
             <ShieldCheck className="size-3.5" />
             <span>Check Schema</span>
@@ -284,7 +284,7 @@ export function InAppDiagnosticsModal({
               entries.map((entry) => (
                 <div
                   key={entry.id}
-                  className="p-2.5 rounded-[12px] bg-white dark:bg-[#1B1A18] space-y-0.5 leading-snug"
+                  className="p-2.5 rounded-[12px] bg-surface dark:bg-[#1B1A18] space-y-0.5 leading-snug"
                 >
                   <div className="flex items-center gap-2 flex-wrap">
                     <span
@@ -305,7 +305,7 @@ export function InAppDiagnosticsModal({
                       {new Date(entry.timestamp).toLocaleTimeString()}
                     </span>
                   </div>
-                  <p className="text-[#1B1917] dark:text-[#F4EFE6] break-all">
+                  <p className="text-ink dark:text-[#F4EFE6] break-all">
                     {entry.message}
                   </p>
                 </div>

@@ -115,7 +115,7 @@ export function ReminderManagerModal({
             <button
               type="button"
               onClick={handleTestNotification}
-              className="px-3 py-1 rounded-lg bg-white dark:bg-[#1C1A18] hover:bg-emerald-100 dark:hover:bg-emerald-900/50 text-[#161514] dark:text-[#FAF8F5] font-semibold text-[10px] border border-emerald-300 dark:border-emerald-700 cursor-pointer shrink-0 ml-auto shadow-xs transition-colors"
+              className="px-3 py-1 rounded-lg bg-surface dark:bg-[#1C1A18] hover:bg-emerald-100 dark:hover:bg-emerald-900/50 text-ink dark:text-[#FAF8F5] font-semibold text-[10px] border border-emerald-300 dark:border-emerald-700 cursor-pointer shrink-0 ml-auto shadow-xs transition-colors"
             >
               Test Alarm
             </button>
@@ -135,7 +135,7 @@ export function ReminderManagerModal({
             </p>
           </div>
         ) : (
-          <div className="bg-amber-50 dark:bg-amber-950/30 p-3 rounded-xl border border-amber-200 dark:border-amber-800 text-xs font-bold text-[#161514] dark:text-[#FAF8F5] flex flex-wrap items-center justify-between gap-2 shadow-xs transition-colors">
+          <div className="bg-amber-50 dark:bg-amber-950/30 p-3 rounded-xl border border-amber-200 dark:border-amber-800 text-xs font-bold text-ink dark:text-[#FAF8F5] flex flex-wrap items-center justify-between gap-2 shadow-xs transition-colors">
             <span className="flex items-center gap-1.5 text-[11px] sm:text-xs">
               <Bell className="h-4 w-4 text-amber-700 dark:text-amber-400 stroke-[2.5] shrink-0" />
               {isNative ? "Enable Native Hardware Alarms for lock screen alerts" : "Allow browser notifications for background alerts"}
@@ -158,7 +158,7 @@ export function ReminderManagerModal({
                   }
                 }
               }}
-              className="px-2.5 py-1 rounded-lg bg-[var(--pastel-mint)] text-[#161514] font-black text-[10px] uppercase border border-[var(--pastel-mint)] shadow-xs cursor-pointer shrink-0 hover:-translate-y-0.5 active:translate-y-0 transition-all"
+              className="px-2.5 py-1 rounded-lg bg-[var(--pastel-mint)] text-ink font-black text-[10px] uppercase border border-[var(--pastel-mint)] shadow-xs cursor-pointer shrink-0 hover:-translate-y-0.5 active:translate-y-0 transition-all"
             >
               Enable Now
             </button>
@@ -172,7 +172,7 @@ export function ReminderManagerModal({
               <div className="size-8 rounded-lg bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-600 dark:text-emerald-400 shrink-0">
                 <Wallet className="size-4 stroke-[2.2]" />
               </div>
-              <span className="text-xs font-sans font-bold text-[#161514] dark:text-[#FAF8F5]">
+              <span className="text-xs font-sans font-bold text-ink dark:text-[#FAF8F5]">
                 Money & Expense Log Reminder
               </span>
             </div>
@@ -201,7 +201,7 @@ export function ReminderManagerModal({
               <div className="size-8 rounded-lg bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-600 dark:text-amber-400 shrink-0">
                 <CheckSquare className="size-4 stroke-[2.2]" />
               </div>
-              <span className="text-xs font-sans font-bold text-[#161514] dark:text-[#FAF8F5]">
+              <span className="text-xs font-sans font-bold text-ink dark:text-[#FAF8F5]">
                 Habits & Streaks Check-in
               </span>
             </div>
@@ -231,8 +231,8 @@ export function ReminderManagerModal({
             className={cn(
               "flex-1 min-w-[125px] px-2.5 py-2 rounded-xl text-xs font-black border flex items-center justify-center gap-1.5 shadow-xs hover:-translate-y-0.5 active:translate-y-0 cursor-pointer transition-all",
               config.soundEnabled
-                ? "bg-[var(--pastel-mint)] text-[#161514] border-[var(--pastel-mint)]"
-                : "bg-white dark:bg-[#252321] text-gray-500 dark:text-gray-400 border-[#E8E5DF] dark:border-[#2A2724]"
+                ? "bg-[var(--pastel-mint)] text-ink border-[var(--pastel-mint)]"
+                : "bg-surface dark:bg-[#252321] text-gray-500 dark:text-gray-400 border-[#E8E5DF] dark:border-[#2A2724]"
             )}
           >
             {config.soundEnabled ? <Volume2 className="h-3.5 w-3.5 stroke-[2.5]" /> : <VolumeX className="h-3.5 w-3.5 stroke-[2.5]" />}
@@ -242,7 +242,7 @@ export function ReminderManagerModal({
           <button
             type="button"
             onClick={handleTestNotification}
-            className="flex-1 min-w-[125px] px-2.5 py-2 rounded-xl bg-white dark:bg-[#252321] hover:bg-[#FFF9EA] dark:hover:bg-[#1C1A18] text-[#161514] dark:text-[#FAF8F5] text-xs font-black border border-[#E8E5DF] dark:border-[#2A2724] shadow-xs hover:-translate-y-0.5 active:translate-y-0 cursor-pointer transition-all flex items-center justify-center gap-1.5"
+            className="flex-1 min-w-[125px] px-2.5 py-2 rounded-xl bg-surface dark:bg-[#252321] hover:bg-[#FFF9EA] dark:hover:bg-[#1C1A18] text-ink dark:text-[#FAF8F5] text-xs font-black border border-[#E8E5DF] dark:border-[#2A2724] shadow-xs hover:-translate-y-0.5 active:translate-y-0 cursor-pointer transition-all flex items-center justify-center gap-1.5"
           >
             <Bell className="h-3.5 w-3.5 stroke-[2.5]" />
             <span>Test Alert</span>
@@ -252,7 +252,7 @@ export function ReminderManagerModal({
         {/* Submit Save */}
         <button
           type="submit"
-          className="w-full bg-[#03D26F] hover:bg-[#02b35d] text-[#161514] font-sans font-bold text-xs rounded-xl py-2.5 border border-[#03D26F] shadow-xs hover:-translate-y-0.5 active:translate-y-0 transition-all flex items-center justify-center gap-2 mt-2 cursor-pointer"
+          className="w-full bg-[#03D26F] hover:bg-[#02b35d] text-ink font-sans font-bold text-xs rounded-xl py-2.5 border border-[#03D26F] shadow-xs hover:-translate-y-0.5 active:translate-y-0 transition-all flex items-center justify-center gap-2 mt-2 cursor-pointer"
         >
           <CheckCircle2 className="h-4 w-4 stroke-[2.5]" />
           <span>Save Reminder Settings</span>

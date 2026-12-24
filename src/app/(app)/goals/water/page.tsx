@@ -142,7 +142,7 @@ function WaterPageContent() {
   const liquidTop = 128 - (fillPct / 100) * 94;
 
   return (
-    <div className="min-h-[100dvh] w-full bg-[var(--pastel-sky)] text-[#1B1917] pb-28 lg:pb-12">
+    <div className="min-h-[100dvh] w-full bg-[var(--pastel-sky)] text-ink pb-28 lg:pb-12">
       <div className="mx-auto w-full max-w-[680px] px-5 pt-4 space-y-6">
         {/* Top Bar */}
         <header className="flex items-center justify-between">
@@ -153,9 +153,9 @@ function WaterPageContent() {
               router.back();
             }}
             aria-label="Go back"
-            className="size-11 rounded-full bg-white flex items-center justify-center shadow-[0_2px_8px_rgba(23,21,19,0.06)] active:scale-95 transition-transform cursor-pointer"
+            className="size-11 rounded-full bg-surface flex items-center justify-center shadow-[0_2px_8px_rgba(23,21,19,0.06)] active:scale-95 transition-transform cursor-pointer"
           >
-            <ChevronLeft className="size-5 text-[#1B1917] stroke-[2.4]" />
+            <ChevronLeft className="size-5 text-ink stroke-[2.4]" />
           </button>
 
           <button
@@ -166,16 +166,16 @@ function WaterPageContent() {
               setIsOptionsOpen(true);
             }}
             aria-label="Water options"
-            className="size-11 rounded-full bg-white flex items-center justify-center shadow-[0_2px_8px_rgba(23,21,19,0.06)] active:scale-95 transition-transform cursor-pointer"
+            className="size-11 rounded-full bg-surface flex items-center justify-center shadow-[0_2px_8px_rgba(23,21,19,0.06)] active:scale-95 transition-transform cursor-pointer"
           >
-            <MoreHorizontal className="size-5 text-[#1B1917] stroke-[2.4]" />
+            <MoreHorizontal className="size-5 text-ink stroke-[2.4]" />
           </button>
         </header>
 
         {/* Hero Heading + Die-Cut Droplet Sticker */}
         <section className="flex items-start justify-between gap-4">
           <div className="space-y-2.5 min-w-0">
-            <h1 className="font-heading text-[56px] sm:text-[64px] leading-[1.05] tracking-[-0.02em] text-[#1B1917]">
+            <h1 className="font-heading text-[56px] sm:text-[64px] leading-[1.05] tracking-[-0.02em] text-ink">
               Water
             </h1>
             <button
@@ -250,7 +250,7 @@ function WaterPageContent() {
 
         {/* Hero Hydration Jar + Stat Pair */}
         <section className="grid grid-cols-1 sm:grid-cols-[180px_1fr] gap-3.5 items-stretch">
-          <div className="rounded-[26px] bg-white p-5 flex items-center justify-center relative overflow-hidden min-h-[180px]">
+          <div className="rounded-[26px] bg-surface p-5 flex items-center justify-center relative overflow-hidden min-h-[180px]">
             <svg width="116" height="148" viewBox="0 0 116 148" fill="none" aria-label={`Water jar ${fillPct}% full`}>
               <defs>
                 <clipPath id="jarClip">
@@ -299,8 +299,8 @@ function WaterPageContent() {
           </div>
 
           <div className="grid grid-cols-2 sm:grid-cols-1 gap-3.5">
-            <div className="rounded-[24px] bg-white p-5 flex flex-col justify-center">
-              <div className="font-heading text-[36px] sm:text-[42px] leading-none tabular-nums text-[#1B1917]">
+            <div className="rounded-[24px] bg-surface p-5 flex flex-col justify-center">
+              <div className="font-heading text-[36px] sm:text-[42px] leading-none tabular-nums text-ink">
                 {amount.toLocaleString()}
                 <span className="font-sans text-[15px] font-semibold text-[#57524C] ml-1.5">ml</span>
               </div>
@@ -309,8 +309,8 @@ function WaterPageContent() {
               </p>
             </div>
 
-            <div className="rounded-[24px] bg-white p-5 flex flex-col justify-center">
-              <div className="font-heading text-[36px] sm:text-[42px] leading-none tabular-nums text-[#1B1917]">
+            <div className="rounded-[24px] bg-surface p-5 flex flex-col justify-center">
+              <div className="font-heading text-[36px] sm:text-[42px] leading-none tabular-nums text-ink">
                 {glasses}
                 <span className="font-sans text-[15px] font-semibold text-[#57524C] ml-1.5">glasses</span>
               </div>
@@ -324,7 +324,7 @@ function WaterPageContent() {
         {/* Quick Add Vessels */}
         <section className="space-y-3">
           <div className="flex items-center justify-between">
-            <h2 className="text-[17px] font-semibold text-[#1B1917]">Quick add</h2>
+            <h2 className="text-[17px] font-semibold text-ink">Quick add</h2>
             <span className="text-[13px] font-medium text-[#1B1917]/65">tap to log</span>
           </div>
 
@@ -335,13 +335,13 @@ function WaterPageContent() {
                 type="button"
                 disabled={logWaterMutation.isPending}
                 onClick={() => handleAdd(v.ml)}
-                className="rounded-[24px] bg-white p-4 flex items-center gap-3.5 text-left active:scale-[0.98] transition-transform cursor-pointer shadow-[0_2px_10px_rgba(23,21,19,0.04)]"
+                className="rounded-[24px] bg-surface p-4 flex items-center gap-3.5 text-left active:scale-[0.98] transition-transform cursor-pointer shadow-[0_2px_10px_rgba(23,21,19,0.04)]"
               >
                 <span className="size-12 rounded-[16px] bg-[#EEF8FC] flex items-center justify-center shrink-0">
                   <VesselIcon id={v.id} />
                 </span>
                 <span className="min-w-0">
-                  <span className="block text-[15.5px] font-semibold text-[#1B1917] leading-tight">
+                  <span className="block text-[15.5px] font-semibold text-ink leading-tight">
                     {v.name}
                   </span>
                   <span className="block font-mono text-[12.5px] font-medium text-[#1E7B9C] mt-0.5 tabular-nums">
@@ -354,15 +354,15 @@ function WaterPageContent() {
         </section>
 
         {/* Fine Adjust & Custom Entry */}
-        <section className="rounded-[24px] bg-white p-5 space-y-4">
+        <section className="rounded-[24px] bg-surface p-5 space-y-4">
           <div className="flex items-center justify-between gap-3">
-            <span className="text-[15px] font-semibold text-[#1B1917]">Fine adjust</span>
+            <span className="text-[15px] font-semibold text-ink">Fine adjust</span>
             <div className="flex items-center gap-2">
               <button
                 type="button"
                 disabled={amount <= 0 || logWaterMutation.isPending}
                 onClick={() => handleAdd(-100)}
-                className="h-10 px-3.5 rounded-full bg-[#F2EEE8] text-[#1B1917] text-[13px] font-semibold inline-flex items-center gap-1 disabled:opacity-40 cursor-pointer active:scale-95 transition-transform"
+                className="h-10 px-3.5 rounded-full bg-[#F2EEE8] text-ink text-[13px] font-semibold inline-flex items-center gap-1 disabled:opacity-40 cursor-pointer active:scale-95 transition-transform"
               >
                 <Minus className="size-3.5 stroke-[2.5]" />
                 <span>100</span>
@@ -386,7 +386,7 @@ function WaterPageContent() {
               value={customMl}
               onChange={(e) => setCustomMl(e.target.value)}
               placeholder="Custom amount (ml)"
-              className="flex-1 h-11 rounded-full bg-[#F7F4EF] px-4 text-[14.5px] font-medium text-[#1B1917] placeholder:text-[#8E877E] outline-none focus:ring-2 focus:ring-[#1B1917]/20"
+              className="flex-1 h-11 rounded-full bg-[#F7F4EF] px-4 text-[14.5px] font-medium text-ink placeholder:text-[#8E877E] outline-none focus:ring-2 focus:ring-[#1B1917]/20"
             />
             <button
               type="submit"
@@ -420,7 +420,7 @@ function WaterPageContent() {
                       "px-4 py-2 rounded-full text-[13.5px] font-semibold inline-flex items-center gap-1.5 cursor-pointer transition-colors",
                       active
                         ? "bg-[#1B1917] text-white"
-                        : "bg-[#F2EEE8] text-[#1B1917] hover:bg-[#E7E1D8]"
+                        : "bg-[#F2EEE8] text-ink hover:bg-[#E7E1D8]"
                     )}
                   >
                     {active && <Check className="size-3.5 stroke-[2.5]" />}
@@ -446,7 +446,7 @@ function WaterPageContent() {
               value={goalInput}
               onChange={(e) => setGoalInput(e.target.value)}
               placeholder="Custom goal (ml)"
-              className="flex-1 h-11 rounded-full bg-[#F7F4EF] px-4 text-[14.5px] font-medium text-[#1B1917] outline-none"
+              className="flex-1 h-11 rounded-full bg-[#F7F4EF] px-4 text-[14.5px] font-medium text-ink outline-none"
             />
             <button
               type="submit"

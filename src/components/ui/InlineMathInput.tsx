@@ -121,7 +121,7 @@ export function InlineMathInput({
           required={required}
           disabled={disabled}
           className={cn(
-            "w-full text-center bg-transparent text-4xl sm:text-5xl font-mono font-black text-[#161514] dark:text-[#FAF8F5] placeholder-[#161514]/30 dark:placeholder-white/30 focus:outline-none tracking-tight",
+            "w-full text-center bg-transparent text-4xl sm:text-5xl font-mono font-black text-ink dark:text-[#FAF8F5] placeholder-[#161514]/30 dark:placeholder-white/30 focus:outline-none tracking-tight",
             className
           )}
         />

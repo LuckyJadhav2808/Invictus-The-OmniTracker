@@ -232,10 +232,10 @@ export function UpdateCheckModal({
               </div>
               <div className="min-w-0">
                 <div className="flex items-center gap-2 flex-wrap">
-                  <h3 className="font-semibold text-[15px] text-[#1B1917] dark:text-[#F4EFE6]">
+                  <h3 className="font-semibold text-[15px] text-ink dark:text-[#F4EFE6]">
                     Invictus v{currentVer}
                   </h3>
-                  <span className="text-[10px] font-mono font-semibold uppercase px-2 py-0.5 rounded-full bg-white/80 dark:bg-white/10 text-[#1B1917] dark:text-[#F4EFE6]">
+                  <span className="text-[10px] font-mono font-semibold uppercase px-2 py-0.5 rounded-full bg-white/80 dark:bg-white/10 text-ink dark:text-[#F4EFE6]">
                     {hasUpdate ? `Update v${latestVer}` : "Up to date"}
                   </span>
                 </div>
@@ -250,14 +250,14 @@ export function UpdateCheckModal({
               type="button"
               onClick={() => fetchVersion(true)}
               disabled={loading || downloading}
-              className="h-9 px-3 rounded-full bg-white dark:bg-[#262422] text-[#1B1917] dark:text-[#F4EFE6] text-[12px] font-semibold flex items-center gap-1.5 cursor-pointer active:scale-95 transition-transform disabled:opacity-50 shrink-0"
+              className="h-9 px-3 rounded-full bg-surface dark:bg-[#262422] text-ink dark:text-[#F4EFE6] text-[12px] font-semibold flex items-center gap-1.5 cursor-pointer active:scale-95 transition-transform disabled:opacity-50 shrink-0"
             >
               <RefreshCw className={cn("size-3.5", loading && "animate-spin")} />
               <span>{loading ? "Checking…" : "Check"}</span>
             </button>
           </div>
 
-          <div className="rounded-[14px] bg-white/75 dark:bg-[#1B1A18]/60 p-2.5 flex items-center gap-2 text-[12px] font-medium text-[#1B1917] dark:text-[#F4EFE6]">
+          <div className="rounded-[14px] bg-white/75 dark:bg-[#1B1A18]/60 p-2.5 flex items-center gap-2 text-[12px] font-medium text-ink dark:text-[#F4EFE6]">
             {hasUpdate ? (
               <>
                 <AlertCircle className="size-4 text-[#B7791F] dark:text-[#E8BE65] shrink-0" />
@@ -313,7 +313,7 @@ export function UpdateCheckModal({
 
         {/* Permission Helper */}
         {permissionNeeded && (
-          <div className="bg-[var(--pastel-gold)]/25 dark:bg-[var(--pastel-gold)]/12 rounded-[18px] p-3.5 space-y-2 text-[12.5px] text-[#1B1917] dark:text-[#F4EFE6]">
+          <div className="bg-[var(--pastel-gold)]/25 dark:bg-[var(--pastel-gold)]/12 rounded-[18px] p-3.5 space-y-2 text-[12.5px] text-ink dark:text-[#F4EFE6]">
             <div className="font-semibold flex items-center gap-1.5">
               <AlertCircle className="size-4 text-[#B7791F] dark:text-[#E8BE65]" />
               <span>Install permission needed</span>
@@ -324,7 +324,7 @@ export function UpdateCheckModal({
             <button
               type="button"
               onClick={() => NativeAppUpdater.openInstallPermissionSettings()}
-              className="w-full h-10 rounded-full bg-white dark:bg-[#262422] font-semibold text-[12.5px] cursor-pointer active:scale-95 transition-transform"
+              className="w-full h-10 rounded-full bg-surface dark:bg-[#262422] font-semibold text-[12.5px] cursor-pointer active:scale-95 transition-transform"
             >
               Open Android Settings
             </button>
@@ -349,7 +349,7 @@ export function UpdateCheckModal({
             {releaseNotes.map((note, idx) => (
               <div
                 key={idx}
-                className="flex items-start gap-2 text-[12.5px] text-[#1B1917] dark:text-[#F4EFE6] leading-relaxed"
+                className="flex items-start gap-2 text-[12.5px] text-ink dark:text-[#F4EFE6] leading-relaxed"
               >
                 <span className="size-1.5 rounded-full bg-[var(--pastel-gold)] shrink-0 mt-2" />
                 <span>{note}</span>
@@ -361,7 +361,7 @@ export function UpdateCheckModal({
         {/* SHA-256 Checksum */}
         {data?.apkSha256 && (
           <div className="bg-[#FAF7F2] dark:bg-[#262422] rounded-[14px] px-3 py-2 flex items-center justify-between text-[10.5px] font-mono text-[#57524C] dark:text-[#B3ACA2] gap-2">
-            <span className="font-semibold text-[#1B1917] dark:text-[#F4EFE6]">SHA-256</span>
+            <span className="font-semibold text-ink dark:text-[#F4EFE6]">SHA-256</span>
             <span className="truncate max-w-[190px]">{data.apkSha256}</span>
             <span className="px-2 py-0.5 rounded-full bg-[var(--pastel-mint)]/30 text-[#2F855A] dark:text-[#8AD4A0] font-semibold shrink-0">
               Verified

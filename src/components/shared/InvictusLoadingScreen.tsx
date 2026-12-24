@@ -24,7 +24,7 @@ export function InvictusLoadingScreen({
     <div
       suppressHydrationWarning
       className={cn(
-        "flex flex-col items-center justify-center bg-[#FAF7F2] dark:bg-[#111110] text-[#1B1917] dark:text-[#FAF7F2] transition-colors select-none",
+        "flex flex-col items-center justify-center bg-[#FAF7F2] dark:bg-[#111110] text-ink dark:text-[#FAF7F2] transition-colors select-none",
         fullscreen ? "min-h-screen w-full fixed inset-0 z-50" : "h-full w-full py-16"
       )}
     >
@@ -82,7 +82,7 @@ export function InvictusLoadingScreen({
 
         {/* Wordmark (matches native Android splash PNGs) */}
         <div className="text-center space-y-0.5">
-          <p className="font-sans font-black text-[18px] tracking-[0.14em] text-[#1B1917] dark:text-[#FAF7F2]">
+          <p className="font-sans font-black text-[18px] tracking-[0.14em] text-ink dark:text-[#FAF7F2]">
             INVICTUS
           </p>
           <p className="font-sans font-bold text-[10px] tracking-[0.2em] text-[#1B1917]/50 dark:text-[#FAF7F2]/50">
@@ -93,7 +93,7 @@ export function InvictusLoadingScreen({
         {/* Optional Contextual Message */}
         {message && (
           <div className="text-center space-y-1 pt-2 animate-in fade-in duration-200">
-            <p className="text-xs font-sans font-semibold text-[#1B1917] dark:text-[#FAF7F2]">
+            <p className="text-xs font-sans font-semibold text-ink dark:text-[#FAF7F2]">
               {message}
             </p>
             {submessage && (

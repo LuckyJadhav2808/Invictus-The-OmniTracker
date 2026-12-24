@@ -80,7 +80,7 @@ function AnalyticsHubContent() {
   }, [transactions, categories]);
 
   return (
-    <div className="min-h-[100dvh] w-full bg-[var(--pastel-lavender)] text-[#1B1917] pb-28 lg:pb-12">
+    <div className="min-h-[100dvh] w-full bg-[var(--pastel-lavender)] text-ink pb-28 lg:pb-12">
       <div className="mx-auto w-full max-w-[1040px] px-5 sm:px-8 pt-4 flex flex-col gap-6">
         {/* Top Bar */}
         <header className="flex items-center justify-between">
@@ -90,15 +90,15 @@ function AnalyticsHubContent() {
               soundFX.playPop();
               router.push("/today");
             }}
-            className="h-10 px-4 rounded-full bg-white text-[#1B1917] text-[13.5px] font-semibold inline-flex items-center gap-2 shadow-[0_2px_8px_rgba(23,21,19,0.06)] active:scale-95 transition-transform cursor-pointer"
+            className="h-10 px-4 rounded-full bg-surface text-ink text-[13.5px] font-semibold inline-flex items-center gap-2 shadow-[0_2px_8px_rgba(23,21,19,0.06)] active:scale-95 transition-transform cursor-pointer"
           >
             <ArrowLeft className="size-4 stroke-[2.3]" />
             <span className="hidden sm:inline">Back to Today Overview</span>
             <span className="sm:hidden">Today</span>
           </button>
 
-          <span className="lg:hidden size-10 rounded-full bg-white flex items-center justify-center shadow-[0_2px_8px_rgba(23,21,19,0.06)]">
-            <BarChart2 className="size-4.5 text-[#1B1917]" />
+          <span className="lg:hidden size-10 rounded-full bg-surface flex items-center justify-center shadow-[0_2px_8px_rgba(23,21,19,0.06)]">
+            <BarChart2 className="size-4.5 text-ink" />
           </span>
         </header>
 
@@ -106,7 +106,7 @@ function AnalyticsHubContent() {
         <section className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
           <div className="flex items-start justify-between gap-3">
             <div className="space-y-1.5">
-              <h1 className="font-heading text-[44px] sm:text-[56px] leading-[1.05] tracking-[-0.02em] text-[#1B1917]">
+              <h1 className="font-heading text-[44px] sm:text-[56px] leading-[1.05] tracking-[-0.02em] text-ink">
                 <span className="lg:hidden">Life Momentum</span>
                 <span className="hidden lg:inline">Life Momentum Hub</span>
               </h1>
@@ -128,7 +128,7 @@ function AnalyticsHubContent() {
             </div>
           </div>
 
-          <div className="grid grid-cols-3 rounded-full bg-white p-1 lg:w-[280px]">
+          <div className="grid grid-cols-3 rounded-full bg-surface p-1 lg:w-[280px]">
             {(["goals", "money", "matrix"] as const).map((tab) => (
               <button
                 key={tab}
@@ -151,51 +151,51 @@ function AnalyticsHubContent() {
         {/* Stat Trio */}
         {activeTab === "money" ? (
           <section className="grid grid-cols-3 gap-3">
-            <div className="rounded-[24px] bg-white p-4 sm:p-5">
+            <div className="rounded-[24px] bg-surface p-4 sm:p-5">
               <p className="text-[12.5px] font-medium text-[#57524C]">Income</p>
               <p className="font-heading text-[28px] sm:text-[38px] leading-none text-[#167A45] mt-1 tabular-nums">
                 {currencySymbol}{Math.round(totalIncome).toLocaleString("en-IN")}
               </p>
             </div>
-            <div className="rounded-[24px] bg-white p-4 sm:p-5">
+            <div className="rounded-[24px] bg-surface p-4 sm:p-5">
               <p className="text-[12.5px] font-medium text-[#57524C]">Spent</p>
-              <p className="font-heading text-[28px] sm:text-[38px] leading-none text-[#1B1917] mt-1 tabular-nums">
+              <p className="font-heading text-[28px] sm:text-[38px] leading-none text-ink mt-1 tabular-nums">
                 {currencySymbol}{Math.round(totalSpent).toLocaleString("en-IN")}
               </p>
             </div>
-            <div className="rounded-[24px] bg-white p-4 sm:p-5">
+            <div className="rounded-[24px] bg-surface p-4 sm:p-5">
               <p className="text-[12.5px] font-medium text-[#57524C]">Entries</p>
-              <p className="font-heading text-[28px] sm:text-[38px] leading-none text-[#1B1917] mt-1 tabular-nums">
+              <p className="font-heading text-[28px] sm:text-[38px] leading-none text-ink mt-1 tabular-nums">
                 {transactions.length}
               </p>
             </div>
           </section>
         ) : (
           <section className="grid grid-cols-3 gap-3">
-            <div className="rounded-[24px] bg-white p-4 sm:p-5">
+            <div className="rounded-[24px] bg-surface p-4 sm:p-5">
               <p className="text-[12.5px] font-medium text-[#57524C]">
                 <span className="sm:hidden">Active</span>
                 <span className="hidden sm:inline">Active Streak</span>
               </p>
-              <p className="font-heading text-[32px] sm:text-[42px] leading-none text-[#1B1917] mt-1 tabular-nums">
+              <p className="font-heading text-[32px] sm:text-[42px] leading-none text-ink mt-1 tabular-nums">
                 {activeStreak}d
               </p>
             </div>
-            <div className="rounded-[24px] bg-white p-4 sm:p-5">
+            <div className="rounded-[24px] bg-surface p-4 sm:p-5">
               <p className="text-[12.5px] font-medium text-[#57524C]">
                 <span className="sm:hidden">Record</span>
                 <span className="hidden sm:inline">Record Streak</span>
               </p>
-              <p className="font-heading text-[32px] sm:text-[42px] leading-none text-[#1B1917] mt-1 tabular-nums">
+              <p className="font-heading text-[32px] sm:text-[42px] leading-none text-ink mt-1 tabular-nums">
                 {recordStreak}d
               </p>
             </div>
-            <div className="rounded-[24px] bg-white p-4 sm:p-5">
+            <div className="rounded-[24px] bg-surface p-4 sm:p-5">
               <p className="text-[12.5px] font-medium text-[#57524C]">
                 <span className="sm:hidden">Habits</span>
                 <span className="hidden sm:inline">Active Habits</span>
               </p>
-              <p className="font-heading text-[32px] sm:text-[42px] leading-none text-[#1B1917] mt-1 tabular-nums">
+              <p className="font-heading text-[32px] sm:text-[42px] leading-none text-ink mt-1 tabular-nums">
                 {habits.length}
               </p>
             </div>
@@ -206,10 +206,10 @@ function AnalyticsHubContent() {
         {activeTab === "goals" && (
           habits.length === 0 ? (
             <section className="flex-1 flex flex-col items-center justify-center text-center py-14 gap-3.5">
-              <span className="size-12 rounded-full bg-white flex items-center justify-center shadow-[0_2px_10px_rgba(23,21,19,0.06)]">
-                <Flame className="size-5 text-[#1B1917]" />
+              <span className="size-12 rounded-full bg-surface flex items-center justify-center shadow-[0_2px_10px_rgba(23,21,19,0.06)]">
+                <Flame className="size-5 text-ink" />
               </span>
-              <h2 className="text-[20px] font-semibold text-[#1B1917]">No Habit Streaks Recorded Yet</h2>
+              <h2 className="text-[20px] font-semibold text-ink">No Habit Streaks Recorded Yet</h2>
               <p className="text-[14.5px] text-[#1B1917]/75 max-w-sm">
                 Check off your daily habits in Today Overview or Habits &amp; Health to illuminate your streak consistency matrix.
               </p>
@@ -223,8 +223,8 @@ function AnalyticsHubContent() {
               </button>
             </section>
           ) : (
-            <section className="rounded-[24px] bg-white p-5 space-y-3">
-              <h2 className="text-[16px] font-semibold text-[#1B1917]">Current Streaks</h2>
+            <section className="rounded-[24px] bg-surface p-5 space-y-3">
+              <h2 className="text-[16px] font-semibold text-ink">Current Streaks</h2>
               <div className="h-[220px] w-full">
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={habitChartData}>
@@ -240,10 +240,10 @@ function AnalyticsHubContent() {
         )}
 
         {activeTab === "money" && (
-          <section className="rounded-[24px] bg-white p-5 sm:p-6 space-y-4">
+          <section className="rounded-[24px] bg-surface p-5 sm:p-6 space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <div>
-                <h2 className="text-[18px] font-semibold text-[#1B1917]">Spend Breakdown</h2>
+                <h2 className="text-[18px] font-semibold text-ink">Spend Breakdown</h2>
                 <p className="text-[13.5px] text-[#57524C]">
                   Top expense categories across your ledger.
                 </p>
@@ -289,7 +289,7 @@ function AnalyticsHubContent() {
                 <div className="space-y-2">
                   {categoryChartData.map((entry, idx) => (
                     <div key={entry.name} className="flex items-center justify-between text-[13.5px]">
-                      <span className="inline-flex items-center gap-2 text-[#1B1917]">
+                      <span className="inline-flex items-center gap-2 text-ink">
                         <span
                           className="size-2.5 rounded-full shrink-0"
                           style={{ backgroundColor: PIE_COLORS[idx % PIE_COLORS.length] }}
@@ -308,7 +308,7 @@ function AnalyticsHubContent() {
         )}
 
         {activeTab === "matrix" && (
-          <section className="rounded-[24px] bg-white p-4 sm:p-5 overflow-hidden">
+          <section className="rounded-[24px] bg-surface p-4 sm:p-5 overflow-hidden">
             <YearlyActivityMatrix initialRange="3m" title="Consistency Matrix" />
           </section>
         )}
@@ -322,7 +322,7 @@ export default function AnalyticsPage() {
     <Suspense
       fallback={
         <div className="min-h-[100dvh] w-full bg-[var(--pastel-lavender)] flex items-center justify-center">
-          <Loader2 className="size-7 text-[#1B1917] animate-spin" />
+          <Loader2 className="size-7 text-ink animate-spin" />
         </div>
       }
     >

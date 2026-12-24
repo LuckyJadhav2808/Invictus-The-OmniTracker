@@ -102,7 +102,7 @@ function CategoriesPageContent() {
   };
 
   return (
-    <div className="min-h-[100dvh] w-full bg-[var(--pastel-mint)] text-[#1B1917] pb-28 lg:pb-12">
+    <div className="min-h-[100dvh] w-full bg-[var(--pastel-mint)] text-ink pb-28 lg:pb-12">
       <div className="mx-auto w-full max-w-[960px] px-5 sm:px-8 pt-4 space-y-6">
         <header className="flex items-center justify-between">
           <button
@@ -112,9 +112,9 @@ function CategoriesPageContent() {
               router.push("/money");
             }}
             aria-label="Back to Money"
-            className="size-11 rounded-full bg-white flex items-center justify-center shadow-[0_2px_8px_rgba(23,21,19,0.06)] active:scale-95 transition-transform cursor-pointer"
+            className="size-11 rounded-full bg-surface flex items-center justify-center shadow-[0_2px_8px_rgba(23,21,19,0.06)] active:scale-95 transition-transform cursor-pointer"
           >
-            <ChevronLeft className="size-5 text-[#1B1917] stroke-[2.4]" />
+            <ChevronLeft className="size-5 text-ink stroke-[2.4]" />
           </button>
 
           <button
@@ -125,15 +125,15 @@ function CategoriesPageContent() {
               setEditingCategory(null);
               setIsCatModalOpen(true);
             }}
-            className="size-11 rounded-full bg-white flex items-center justify-center shadow-[0_2px_8px_rgba(23,21,19,0.06)] active:scale-95 transition-transform cursor-pointer"
+            className="size-11 rounded-full bg-surface flex items-center justify-center shadow-[0_2px_8px_rgba(23,21,19,0.06)] active:scale-95 transition-transform cursor-pointer"
           >
-            <MoreHorizontal className="size-5 text-[#1B1917] stroke-[2.4]" />
+            <MoreHorizontal className="size-5 text-ink stroke-[2.4]" />
           </button>
         </header>
 
         <section className="flex items-start justify-between gap-4">
           <div className="space-y-2.5 min-w-0">
-            <h1 className="font-heading text-[52px] sm:text-[60px] leading-[1.05] tracking-[-0.02em] text-[#1B1917]">
+            <h1 className="font-heading text-[52px] sm:text-[60px] leading-[1.05] tracking-[-0.02em] text-ink">
               Envelopes
             </h1>
             <button
@@ -168,7 +168,7 @@ function CategoriesPageContent() {
               className={cn(
                 "pb-3 text-center text-[15.5px] font-semibold border-b-2 transition-colors cursor-pointer",
                 activeTab === tab
-                  ? "text-[#1B1917] border-[#1B1917]"
+                  ? "text-ink border-[#1B1917]"
                   : "text-[#1B1917]/55 border-transparent"
               )}
             >
@@ -186,26 +186,26 @@ function CategoriesPageContent() {
                 setEditingCategory(null);
                 setIsCatModalOpen(true);
               }}
-              className="w-full rounded-[24px] bg-white p-5 flex items-center gap-4 text-left active:scale-[0.985] transition-transform cursor-pointer"
+              className="w-full rounded-[24px] bg-surface p-5 flex items-center gap-4 text-left active:scale-[0.985] transition-transform cursor-pointer"
             >
               <span className="size-11 rounded-full bg-[#1B1917] text-white flex items-center justify-center shrink-0">
                 <Plus className="size-5 stroke-[2.4]" />
               </span>
               <span>
-                <span className="block text-[16px] font-semibold text-[#1B1917]">Add category envelope</span>
+                <span className="block text-[16px] font-semibold text-ink">Add category envelope</span>
                 <span className="block text-[13.5px] text-[#57524C]">Track a new income or expense bucket</span>
               </span>
             </button>
 
             <div className="grid grid-cols-2 gap-3.5">
-              <div className="rounded-[24px] bg-white p-5">
-                <div className="font-heading text-[36px] sm:text-[42px] leading-none text-[#1B1917] tabular-nums">
+              <div className="rounded-[24px] bg-surface p-5">
+                <div className="font-heading text-[36px] sm:text-[42px] leading-none text-ink tabular-nums">
                   ₹{Math.round(remaining).toLocaleString("en-IN")}
                 </div>
                 <p className="text-[13px] font-medium text-[#57524C] mt-1.5">remaining across caps</p>
               </div>
-              <div className="rounded-[24px] bg-white p-5">
-                <div className="font-heading text-[36px] sm:text-[42px] leading-none text-[#1B1917] tabular-nums">
+              <div className="rounded-[24px] bg-surface p-5">
+                <div className="font-heading text-[36px] sm:text-[42px] leading-none text-ink tabular-nums">
                   {usedPct}%
                 </div>
                 <p className="text-[13px] font-medium text-[#57524C] mt-1.5">monthly cap used</p>
@@ -214,12 +214,12 @@ function CategoriesPageContent() {
 
             <div className="space-y-3">
               <div className="flex items-center justify-between">
-                <h2 className="text-[16px] font-semibold text-[#1B1917]">Monthly Envelopes</h2>
+                <h2 className="text-[16px] font-semibold text-ink">Monthly Envelopes</h2>
                 <span className="font-mono text-[12px] text-[#1B1917]/65">{categories.length} active</span>
               </div>
 
               {categories.length === 0 ? (
-                <div className="rounded-[24px] bg-white p-8 text-center text-[14.5px] text-[#57524C]">
+                <div className="rounded-[24px] bg-surface p-8 text-center text-[14.5px] text-[#57524C]">
                   No envelopes yet. Switch to Packs to load starter buckets.
                 </div>
               ) : (
@@ -230,7 +230,7 @@ function CategoriesPageContent() {
                     const pct = cap > 0 ? Math.round((spent / cap) * 100) : 0;
                     const left = Math.max(0, cap - spent);
                     return (
-                      <div key={cat.id} className="rounded-[22px] bg-white p-4 space-y-3">
+                      <div key={cat.id} className="rounded-[22px] bg-surface p-4 space-y-3">
                         <div className="flex items-center justify-between gap-2">
                           <button
                             type="button"
@@ -241,10 +241,10 @@ function CategoriesPageContent() {
                             className="flex items-center gap-3 min-w-0 text-left cursor-pointer flex-1"
                           >
                             <span className="size-10 rounded-full bg-[#F2EEE8] flex items-center justify-center shrink-0">
-                              <Tag className="size-4 text-[#1B1917]" />
+                              <Tag className="size-4 text-ink" />
                             </span>
                             <div className="min-w-0">
-                              <p className="text-[15px] font-semibold text-[#1B1917] truncate">{cat.name}</p>
+                              <p className="text-[15px] font-semibold text-ink truncate">{cat.name}</p>
                               <p className="font-mono text-[12px] text-[#57524C]">
                                 ₹{Math.round(spent).toLocaleString("en-IN")} / ₹{Math.round(cap).toLocaleString("en-IN")}
                               </p>
@@ -253,7 +253,7 @@ function CategoriesPageContent() {
 
                           <div className="flex items-center gap-2 shrink-0">
                             <div className="text-right">
-                              <p className="font-heading text-[20px] leading-none text-[#1B1917]">
+                              <p className="font-heading text-[20px] leading-none text-ink">
                                 ₹{Math.round(left).toLocaleString("en-IN")}
                               </p>
                               <p className="font-mono text-[11px] text-[#57524C]">
@@ -284,13 +284,13 @@ function CategoriesPageContent() {
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
             {BUDGET_CATEGORY_TEMPLATE_PACKS.map((pack) => (
-              <div key={pack.id} className="rounded-[24px] bg-white p-5 flex flex-col justify-between gap-4">
+              <div key={pack.id} className="rounded-[24px] bg-surface p-5 flex flex-col justify-between gap-4">
                 <div className="space-y-2">
-                  <h3 className="text-[17px] font-semibold text-[#1B1917]">{pack.name}</h3>
+                  <h3 className="text-[17px] font-semibold text-ink">{pack.name}</h3>
                   <p className="text-[13px] text-[#57524C]">{pack.tagline}</p>
                   <div className="flex flex-wrap gap-1.5 pt-1">
                     {pack.items.map((item) => (
-                      <span key={item.id} className="px-2.5 py-1 rounded-full bg-[#F2EEE8] text-[11.5px] font-medium text-[#1B1917]">
+                      <span key={item.id} className="px-2.5 py-1 rounded-full bg-[#F2EEE8] text-[11.5px] font-medium text-ink">
                         {item.title}
                       </span>
                     ))}

@@ -550,7 +550,7 @@ export function GymRoutineTracker() {
   };
 
   return (
-    <div className="bg-white dark:bg-[#161514] rounded-2xl sm:rounded-3xl p-4 sm:p-6 border border-[#E8E5DF] dark:border-[#2A2724] shadow-xs space-y-5">
+    <div className="bg-surface dark:bg-[#161514] rounded-2xl sm:rounded-3xl p-4 sm:p-6 border border-[#E8E5DF] dark:border-[#2A2724] shadow-xs space-y-5">
       {/* Tracker Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-[#E8E5DF] dark:border-[#2A2724]">
         <div className="flex items-center gap-3">
@@ -558,12 +558,12 @@ export function GymRoutineTracker() {
             <Dumbbell className="size-5 stroke-[2]" />
           </div>
           <div>
-            <h3 className="text-base sm:text-lg font-heading font-bold text-[#161514] dark:text-white tracking-tight">
+            <h3 className="text-base sm:text-lg font-heading font-bold text-ink dark:text-white tracking-tight">
               Gym Routine & Splits
             </h3>
             <p className="text-xs text-[#6E6B65] dark:text-[#9E9A90] font-normal mt-0.5 flex items-center gap-2 flex-wrap">
               <span>
-                Logged sets: <strong className="text-[#161514] dark:text-white font-semibold font-mono">{totalCompletedSets} / {totalSets} sets</strong>
+                Logged sets: <strong className="text-ink dark:text-white font-semibold font-mono">{totalCompletedSets} / {totalSets} sets</strong>
               </span>
               <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-[#03D26F]/10 text-[#047857] dark:text-[#03D26F] text-[10px] font-mono border border-[#03D26F]/20">
                 <span className="size-1.5 rounded-full bg-[#03D26F] animate-pulse" />
@@ -577,7 +577,7 @@ export function GymRoutineTracker() {
           {totalSets > 0 && (
             <button
               onClick={handleResetWeeklyTicks}
-              className="text-xs font-medium text-[#161514] dark:text-white bg-[#F1EFEA] hover:bg-[#E8E5DF] dark:bg-[#23201D] dark:hover:bg-[#2A2724] px-3 py-1.5 rounded-xl cursor-pointer transition-all border border-[#E8E5DF] dark:border-[#2A2724] shadow-xs active:scale-95"
+              className="text-xs font-medium text-ink dark:text-white bg-[#F1EFEA] hover:bg-[#E8E5DF] dark:bg-[#23201D] dark:hover:bg-[#2A2724] px-3 py-1.5 rounded-xl cursor-pointer transition-all border border-[#E8E5DF] dark:border-[#2A2724] shadow-xs active:scale-95"
               title="Uncheck all sets to re-log without losing weights/reps"
             >
               Reset Sets
@@ -588,7 +588,7 @@ export function GymRoutineTracker() {
               setRoutineTitleInput(currentRoutine?.routineTitle || defaultRoutineTitles[selectedDay]);
               setIsRoutineTitleOpen(true);
             }}
-            className="text-xs font-medium text-[#161514] dark:text-white bg-white hover:bg-[#F1EFEA] dark:bg-[#1C1A18] px-3.5 py-1.5 rounded-xl cursor-pointer transition-all border border-[#E8E5DF] dark:border-[#2A2724] shadow-xs hover:border-[#161514]/30 flex items-center gap-1.5 active:scale-95"
+            className="text-xs font-medium text-ink dark:text-white bg-surface hover:bg-[#F1EFEA] dark:bg-[#1C1A18] px-3.5 py-1.5 rounded-xl cursor-pointer transition-all border border-[#E8E5DF] dark:border-[#2A2724] shadow-xs hover:border-[#161514]/30 flex items-center gap-1.5 active:scale-95"
           >
             <Edit3 className="size-3.5 stroke-[2]" /> Split Title
           </button>
@@ -611,7 +611,7 @@ export function GymRoutineTracker() {
                 "px-3.5 py-2 rounded-xl text-xs font-medium transition-all cursor-pointer flex items-center gap-1.5 shrink-0 border select-none active:scale-95",
                 isSelected
                   ? "border-[#161514] dark:border-white bg-[#161514] text-white dark:bg-white dark:text-[#161514] shadow-xs"
-                  : "border-[#E8E5DF] dark:border-[#2A2724] bg-white dark:bg-[#1C1A18] text-[#6E6B65] dark:text-[#9E9A90] hover:text-[#161514] hover:bg-[#F1EFEA] dark:hover:bg-white/5"
+                  : "border-[#E8E5DF] dark:border-[#2A2724] bg-surface dark:bg-[#1C1A18] text-[#6E6B65] dark:text-[#9E9A90] hover:text-[#161514] hover:bg-[#F1EFEA] dark:hover:bg-white/5"
               )}
             >
               <span>{day.slice(0, 3)}</span>
@@ -629,8 +629,8 @@ export function GymRoutineTracker() {
       {/* Rest Duration Presets Bar */}
       <div className="bg-[#FAF8F5] dark:bg-[#1C1A18] border border-[#E8E5DF] dark:border-[#2A2724] rounded-2xl p-3 shadow-none flex items-center justify-between gap-2 flex-wrap">
         <div className="flex items-center gap-2">
-          <Timer className="size-4 text-[#161514] dark:text-white stroke-[2]" />
-          <span className="text-xs font-medium text-[#161514] dark:text-white">
+          <Timer className="size-4 text-ink dark:text-white stroke-[2]" />
+          <span className="text-xs font-medium text-ink dark:text-white">
             Auto Rest Duration:
           </span>
         </div>
@@ -648,7 +648,7 @@ export function GymRoutineTracker() {
                 "text-xs font-mono font-medium px-2.5 py-1 rounded-lg border transition-all cursor-pointer active:scale-95",
                 restDuration === sec
                   ? "border-[#161514] dark:border-white bg-[#161514] text-white dark:bg-white dark:text-[#161514] shadow-xs"
-                  : "border-[#E8E5DF] dark:border-[#2A2724] bg-white dark:bg-[#23201D] text-[#6E6B65] dark:text-[#9E9A90] hover:text-[#161514]"
+                  : "border-[#E8E5DF] dark:border-[#2A2724] bg-surface dark:bg-[#23201D] text-[#6E6B65] dark:text-[#9E9A90] hover:text-[#161514]"
               )}
             >
               {sec}s
@@ -664,14 +664,14 @@ export function GymRoutineTracker() {
             <span className="text-[10px] font-mono text-[#6E6B65] dark:text-[#9E9A90] block">
               {selectedDay} Workout Split
             </span>
-            <h4 className="text-base sm:text-lg font-heading font-bold text-[#161514] dark:text-white mt-0.5 leading-snug break-words">
+            <h4 className="text-base sm:text-lg font-heading font-bold text-ink dark:text-white mt-0.5 leading-snug break-words">
               {currentRoutine?.routineTitle || defaultRoutineTitles[selectedDay]}
             </h4>
           </div>
 
           {/* Quick Telemetry Chips */}
           <div className="flex items-center gap-2 flex-wrap">
-            <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-white dark:bg-[#23201D] border border-[#E8E5DF] dark:border-[#2A2724] shadow-xs text-xs font-mono font-medium text-[#161514] dark:text-white">
+            <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-surface dark:bg-[#23201D] border border-[#E8E5DF] dark:border-[#2A2724] shadow-xs text-xs font-mono font-medium text-ink dark:text-white">
               <Flame className="size-3.5 fill-rose-500 text-rose-600" />
               <span>{splitAnatomy.primary.length + splitAnatomy.secondary.length} Focus Areas</span>
             </div>
@@ -688,7 +688,7 @@ export function GymRoutineTracker() {
         <div className="space-y-1.5 pt-1">
           <div className="flex items-center justify-between text-xs font-mono text-[#6E6B65] dark:text-[#9E9A90]">
             <span>Workout Completion</span>
-            <span className="text-[#161514] dark:text-white font-medium">
+            <span className="text-ink dark:text-white font-medium">
               {totalSets > 0 ? Math.round((totalCompletedSets / totalSets) * 100) : 0}% Complete ({totalCompletedSets}/{totalSets} sets)
             </span>
           </div>
@@ -702,14 +702,14 @@ export function GymRoutineTracker() {
       </div>
 
       {/* ─── STAGE 2: TARGET MUSCLE BODY SVG STAGE (EMBEDDED IN PAGE) ─── */}
-      <div className="bg-white dark:bg-[#161514] border border-[#E8E5DF] dark:border-[#2A2724] rounded-2xl p-4 sm:p-5 shadow-xs space-y-3.5">
+      <div className="bg-surface dark:bg-[#161514] border border-[#E8E5DF] dark:border-[#2A2724] rounded-2xl p-4 sm:p-5 shadow-xs space-y-3.5">
         <div className="flex items-center justify-between gap-3 pb-2 border-b border-[#E8E5DF] dark:border-[#2A2724] flex-wrap">
           <div className="flex items-center gap-2.5">
             <div className="size-9 rounded-xl bg-[#03D26F]/10 border border-[#03D26F]/20 text-[#047857] dark:text-[#03D26F] flex items-center justify-center text-sm font-semibold shrink-0">
               🧬
             </div>
             <div>
-              <h4 className="font-sans font-bold text-sm text-[#161514] dark:text-white leading-tight flex items-center gap-2">
+              <h4 className="font-sans font-bold text-sm text-ink dark:text-white leading-tight flex items-center gap-2">
                 <span>Target Muscle Anatomy & Activation</span>
                 <span className="text-[10px] font-mono font-semibold bg-[#03D26F]/15 text-[#047857] dark:text-[#03D26F] px-2 py-0.5 rounded-full border border-[#03D26F]/30">
                   Real-time
@@ -726,7 +726,7 @@ export function GymRoutineTracker() {
           <button
             type="button"
             onClick={() => setIsAnatomyExpanded(!isAnatomyExpanded)}
-            className="text-xs font-medium px-3 py-1.5 rounded-xl border border-[#E8E5DF] dark:border-[#2A2724] bg-[#FAF8F5] dark:bg-[#1C1A18] hover:bg-[#F1EFEA] text-[#161514] dark:text-white shadow-xs cursor-pointer transition-all flex items-center gap-1.5 active:scale-95"
+            className="text-xs font-medium px-3 py-1.5 rounded-xl border border-[#E8E5DF] dark:border-[#2A2724] bg-[#FAF8F5] dark:bg-[#1C1A18] hover:bg-[#F1EFEA] text-ink dark:text-white shadow-xs cursor-pointer transition-all flex items-center gap-1.5 active:scale-95"
           >
             {isAnatomyExpanded ? (
               <>
@@ -757,7 +757,7 @@ export function GymRoutineTracker() {
 
             {/* Focus Area Badges Strip */}
             <div className="bg-[#FAF8F5] dark:bg-[#1C1A18] p-3 rounded-xl border border-[#E8E5DF] dark:border-[#2A2724] space-y-2">
-              <div className="flex items-center justify-between text-xs font-medium text-[#161514] dark:text-white">
+              <div className="flex items-center justify-between text-xs font-medium text-ink dark:text-white">
                 <span>Active Split Focus Areas:</span>
                 <span className="text-[#047857] dark:text-[#03D26F] font-mono text-[11px]">
                   {splitAnatomy.primary.length} Primary &bull; {splitAnatomy.secondary.length} Secondary
@@ -797,7 +797,7 @@ export function GymRoutineTracker() {
       <div className="bg-[#FAF8F5] dark:bg-[#1C1A18] rounded-2xl p-3.5 sm:p-4 border border-[#E8E5DF] dark:border-[#2A2724] shadow-none flex flex-col sm:flex-row sm:items-center justify-between gap-3 w-full min-w-0">
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-2">
-            <span className="text-sm font-sans font-bold text-[#161514] dark:text-white">
+            <span className="text-sm font-sans font-bold text-ink dark:text-white">
               {selectedDay} Movements
             </span>
             <span className="bg-[#161514] dark:bg-white text-white dark:text-[#161514] text-[10px] font-mono font-medium px-2 py-0.5 rounded-full">
@@ -815,7 +815,7 @@ export function GymRoutineTracker() {
             <button
               type="button"
               onClick={toggleAllCollapse}
-              className="bg-white dark:bg-[#23201D] hover:bg-[#F1EFEA] text-[#161514] dark:text-white font-medium rounded-xl py-2 px-3 text-xs border border-[#E8E5DF] dark:border-[#2A2724] shadow-xs cursor-pointer transition-all flex items-center gap-1 active:scale-95 whitespace-nowrap"
+              className="bg-surface dark:bg-[#23201D] hover:bg-[#F1EFEA] text-ink dark:text-white font-medium rounded-xl py-2 px-3 text-xs border border-[#E8E5DF] dark:border-[#2A2724] shadow-xs cursor-pointer transition-all flex items-center gap-1 active:scale-95 whitespace-nowrap"
               title={isAllCollapsed ? "Expand all exercises" : "Collapse all exercises"}
             >
               {isAllCollapsed ? (
@@ -854,7 +854,7 @@ export function GymRoutineTracker() {
             <Dumbbell className="size-6 stroke-[1.8]" />
           </div>
           <div className="space-y-1">
-            <h4 className="font-heading font-bold text-base text-[#161514] dark:text-white">
+            <h4 className="font-heading font-bold text-base text-ink dark:text-white">
               No workout scheduled for {selectedDay} yet
             </h4>
             <p className="text-xs text-[#6E6B65] dark:text-[#9E9A90] max-w-md mx-auto">
@@ -872,10 +872,10 @@ export function GymRoutineTracker() {
                   handleApplyGymPack(pack);
                   soundFX.playPop();
                 }}
-                className="p-3 rounded-xl bg-white dark:bg-[#23201D] border border-[#E8E5DF] dark:border-[#2A2724] hover:border-[#161514] dark:hover:border-white/30 transition-all text-left shadow-xs cursor-pointer group"
+                className="p-3 rounded-xl bg-surface dark:bg-[#23201D] border border-[#E8E5DF] dark:border-[#2A2724] hover:border-[#161514] dark:hover:border-white/30 transition-all text-left shadow-xs cursor-pointer group"
               >
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-semibold text-[#161514] dark:text-white group-hover:text-[#047857] dark:group-hover:text-[#03D26F] transition-colors">
+                  <span className="text-xs font-semibold text-ink dark:text-white group-hover:text-[#047857] dark:group-hover:text-[#03D26F] transition-colors">
                     {pack.name}
                   </span>
                   <span className="text-[10px] font-mono text-[#6E6B65] dark:text-[#9E9A90]">
@@ -919,7 +919,7 @@ export function GymRoutineTracker() {
                   tabIndex={0}
                   aria-expanded={false}
                   className={cn(
-                    "bg-white dark:bg-[#1C1A18] hover:bg-[#FAF8F5] dark:hover:bg-[#23201D] rounded-2xl p-3.5 border border-[#E8E5DF] dark:border-[#2A2724] transition-colors shadow-none cursor-pointer select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#161514] dark:focus-visible:ring-[var(--pastel-gold)]",
+                    "bg-surface dark:bg-[#1C1A18] hover:bg-[#FAF8F5] dark:hover:bg-[#23201D] rounded-2xl p-3.5 border border-[#E8E5DF] dark:border-[#2A2724] transition-colors shadow-none cursor-pointer select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#161514] dark:focus-visible:ring-[var(--pastel-gold)]",
                     isCompleted && "bg-emerald-50/50 dark:bg-emerald-950/20 border-[#03D26F]/30"
                   )}
                   onClick={() => toggleCollapse(ex.id)}
@@ -939,13 +939,13 @@ export function GymRoutineTracker() {
                             "size-8 rounded-xl border flex items-center justify-center text-sm shrink-0 font-medium mt-0.5",
                             isCompleted
                               ? "bg-[#03D26F]/15 border-[#03D26F]/30 text-[#047857] dark:text-[#03D26F]"
-                              : "bg-[#F1EFEA] dark:bg-[#23201D] border-[#E8E5DF] dark:border-[#2A2724] text-[#161514] dark:text-white"
+                              : "bg-[#F1EFEA] dark:bg-[#23201D] border-[#E8E5DF] dark:border-[#2A2724] text-ink dark:text-white"
                           )}
                         >
                           {isCompleted ? "✓" : "🏋️"}
                         </div>
                         <div className="min-w-0 flex-1">
-                          <h5 className="font-semibold text-xs sm:text-sm text-[#161514] dark:text-white leading-snug break-words">
+                          <h5 className="font-semibold text-xs sm:text-sm text-ink dark:text-white leading-snug break-words">
                             {ex.name}
                           </h5>
                         </div>
@@ -953,7 +953,7 @@ export function GymRoutineTracker() {
 
                       <div className="flex items-center gap-1.5 shrink-0 pt-0.5">
                         <div
-                          className="size-6 rounded-lg border border-[#E8E5DF] dark:border-[#2A2724] flex items-center justify-center text-[#6E6B65] dark:text-[#9E9A90] bg-white dark:bg-[#23201D]"
+                          className="size-6 rounded-lg border border-[#E8E5DF] dark:border-[#2A2724] flex items-center justify-center text-[#6E6B65] dark:text-[#9E9A90] bg-surface dark:bg-[#23201D]"
                           title="Expand exercise"
                         >
                           <ChevronDown className="size-3.5 stroke-[2]" />
@@ -983,7 +983,7 @@ export function GymRoutineTracker() {
                             "text-[10px] font-mono font-medium px-2 py-0.5 rounded-md border",
                             isCompleted
                               ? "bg-[#03D26F]/15 text-[#047857] dark:text-[#03D26F] border-[#03D26F]/30"
-                              : "bg-[#FAF8F5] dark:bg-[#23201D] text-[#161514] dark:text-white border-[#E8E5DF] dark:border-[#2A2724]"
+                              : "bg-[#FAF8F5] dark:bg-[#23201D] text-ink dark:text-white border-[#E8E5DF] dark:border-[#2A2724]"
                           )}
                         >
                           {completedCount} / {totalCount} Done
@@ -995,7 +995,7 @@ export function GymRoutineTracker() {
                             e.stopPropagation();
                             setSelectedGuideExercise(ex);
                           }}
-                          className="px-2 py-0.5 rounded-md bg-[#FAF8F5] dark:bg-[#23201D] hover:bg-[#F1EFEA] text-[#161514] dark:text-white text-[10px] font-medium border border-[#E8E5DF] dark:border-[#2A2724] flex items-center gap-1 cursor-pointer transition-all active:scale-95 shrink-0"
+                          className="px-2 py-0.5 rounded-md bg-[#FAF8F5] dark:bg-[#23201D] hover:bg-[#F1EFEA] text-ink dark:text-white text-[10px] font-medium border border-[#E8E5DF] dark:border-[#2A2724] flex items-center gap-1 cursor-pointer transition-all active:scale-95 shrink-0"
                           title="Form Guide"
                         >
                           <Eye className="size-3 stroke-[2]" />
@@ -1012,7 +1012,7 @@ export function GymRoutineTracker() {
               <div
                 key={ex.id}
                 className={cn(
-                  "bg-white dark:bg-[#1C1A18] rounded-2xl p-4 border border-[#E8E5DF] dark:border-[#2A2724] shadow-none space-y-3.5 transition-all",
+                  "bg-surface dark:bg-[#1C1A18] rounded-2xl p-4 border border-[#E8E5DF] dark:border-[#2A2724] shadow-none space-y-3.5 transition-all",
                   isCompleted && "bg-emerald-50/40 dark:bg-emerald-950/20 border-[#03D26F]/30"
                 )}
               >
@@ -1027,7 +1027,7 @@ export function GymRoutineTracker() {
                       className="text-left cursor-pointer select-none min-w-0 flex-1 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#161514] dark:focus-visible:ring-[var(--pastel-gold)]"
                       title="Click to collapse"
                     >
-                      <h5 className="font-semibold text-sm sm:text-base text-[#161514] dark:text-white leading-snug break-words">
+                      <h5 className="font-semibold text-sm sm:text-base text-ink dark:text-white leading-snug break-words">
                         {ex.name}
                       </h5>
                     </button>
@@ -1041,14 +1041,14 @@ export function GymRoutineTracker() {
                           setEditExTarget(ex.targetMuscle || "Chest");
                           setEditExNotes(ex.notes || "");
                         }}
-                        className="size-7 rounded-lg bg-white dark:bg-[#23201D] hover:bg-[#F1EFEA] border border-[#E8E5DF] dark:border-[#2A2724] text-[#6E6B65] hover:text-[#161514] shadow-xs cursor-pointer transition-all flex items-center justify-center active:scale-95"
+                        className="size-7 rounded-lg bg-surface dark:bg-[#23201D] hover:bg-[#F1EFEA] border border-[#E8E5DF] dark:border-[#2A2724] text-[#6E6B65] hover:text-[#161514] shadow-xs cursor-pointer transition-all flex items-center justify-center active:scale-95"
                         title="Edit exercise"
                       >
                         <Edit3 className="size-3.5" />
                       </button>
                       <button
                         onClick={() => setDeleteExId(ex.id)}
-                        className="size-7 rounded-lg bg-white dark:bg-[#23201D] hover:bg-rose-50 border border-[#E8E5DF] dark:border-[#2A2724] text-[#6E6B65] hover:text-rose-600 shadow-xs cursor-pointer transition-all flex items-center justify-center active:scale-95"
+                        className="size-7 rounded-lg bg-surface dark:bg-[#23201D] hover:bg-rose-50 border border-[#E8E5DF] dark:border-[#2A2724] text-[#6E6B65] hover:text-rose-600 shadow-xs cursor-pointer transition-all flex items-center justify-center active:scale-95"
                         title="Delete exercise"
                       >
                         <Trash2 className="size-3.5" />
@@ -1056,7 +1056,7 @@ export function GymRoutineTracker() {
                       <button
                         type="button"
                         onClick={() => toggleCollapse(ex.id)}
-                        className="size-7 rounded-lg bg-white dark:bg-[#23201D] hover:bg-[#F1EFEA] border border-[#E8E5DF] dark:border-[#2A2724] text-[#6E6B65] hover:text-[#161514] shadow-xs cursor-pointer transition-all flex items-center justify-center active:scale-95"
+                        className="size-7 rounded-lg bg-surface dark:bg-[#23201D] hover:bg-[#F1EFEA] border border-[#E8E5DF] dark:border-[#2A2724] text-[#6E6B65] hover:text-[#161514] shadow-xs cursor-pointer transition-all flex items-center justify-center active:scale-95"
                         title="Collapse exercise"
                       >
                         <ChevronUp className="size-3.5 stroke-[2]" />
@@ -1092,7 +1092,7 @@ export function GymRoutineTracker() {
                     <button
                       type="button"
                       onClick={() => setSelectedGuideExercise(ex)}
-                      className="px-2.5 py-1 rounded-lg bg-[#FAF8F5] dark:bg-[#23201D] hover:bg-[#F1EFEA] text-[#161514] dark:text-white font-medium text-xs border border-[#E8E5DF] dark:border-[#2A2724] shadow-xs flex items-center gap-1.5 cursor-pointer transition-all active:scale-95 shrink-0"
+                      className="px-2.5 py-1 rounded-lg bg-[#FAF8F5] dark:bg-[#23201D] hover:bg-[#F1EFEA] text-ink dark:text-white font-medium text-xs border border-[#E8E5DF] dark:border-[#2A2724] shadow-xs flex items-center gap-1.5 cursor-pointer transition-all active:scale-95 shrink-0"
                       title="View execution form guide, muscle activation & posture"
                     >
                       <Eye className="size-3 stroke-[2]" />
@@ -1102,7 +1102,7 @@ export function GymRoutineTracker() {
                 </div>
 
                 {/* Sets Table */}
-                <div className="bg-white dark:bg-[#161514] rounded-xl border border-[#E8E5DF] dark:border-[#2A2724] overflow-hidden text-xs shadow-none">
+                <div className="bg-surface dark:bg-[#161514] rounded-xl border border-[#E8E5DF] dark:border-[#2A2724] overflow-hidden text-xs shadow-none">
                   <div className="grid grid-cols-4 gap-2 px-3 py-2 bg-[#FAF8F5] dark:bg-[#1C1A18] font-mono text-[10px] text-[#6E6B65] dark:text-[#9E9A90] uppercase tracking-wider text-center border-b border-[#E8E5DF] dark:border-[#2A2724]">
                     <span>Set</span>
                     <span>Weight (kg)</span>
@@ -1115,14 +1115,14 @@ export function GymRoutineTracker() {
                       const ghost = getPreviousSetGhost(ex, idx);
                       return (
                         <div key={st.id || idx} className="grid grid-cols-4 gap-2 px-3 py-2.5 items-center text-center">
-                          <span className="font-mono font-medium text-[#161514] dark:text-white text-xs">Set {st.setNumber}</span>
+                          <span className="font-mono font-medium text-ink dark:text-white text-xs">Set {st.setNumber}</span>
                           <div className="flex justify-center">
                             <input
                               type="number"
                               value={st.weight === 0 ? "" : st.weight}
                               placeholder={String(ghost.weight)}
                               onChange={(e) => handleSetChange(ex.id, idx, "weight", e.target.value === "" ? 0 : Number(e.target.value))}
-                              className="w-full max-w-[64px] bg-[#FAF8F5] dark:bg-[#23201D] border border-[#E8E5DF] dark:border-[#2A2724] rounded-xl py-1.5 px-1 text-center font-mono font-medium text-[#161514] dark:text-white placeholder:text-[#6E6B65]/40 text-base sm:text-xs outline-none focus:border-[#161514] dark:focus:border-white shadow-none [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none transition-all"
+                              className="w-full max-w-[64px] bg-[#FAF8F5] dark:bg-[#23201D] border border-[#E8E5DF] dark:border-[#2A2724] rounded-xl py-1.5 px-1 text-center font-mono font-medium text-ink dark:text-white placeholder:text-[#6E6B65]/40 text-base sm:text-xs outline-none focus:border-[#161514] dark:focus:border-white shadow-none [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none transition-all"
                               min={0}
                             />
                           </div>
@@ -1132,7 +1132,7 @@ export function GymRoutineTracker() {
                               value={st.reps === 0 ? "" : st.reps}
                               placeholder={String(ghost.reps)}
                               onChange={(e) => handleSetChange(ex.id, idx, "reps", e.target.value === "" ? 0 : Number(e.target.value))}
-                              className="w-full max-w-[64px] bg-[#FAF8F5] dark:bg-[#23201D] border border-[#E8E5DF] dark:border-[#2A2724] rounded-xl py-1.5 px-1 text-center font-mono font-medium text-[#161514] dark:text-white placeholder:text-[#6E6B65]/40 text-base sm:text-xs outline-none focus:border-[#161514] dark:focus:border-white shadow-none [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none transition-all"
+                              className="w-full max-w-[64px] bg-[#FAF8F5] dark:bg-[#23201D] border border-[#E8E5DF] dark:border-[#2A2724] rounded-xl py-1.5 px-1 text-center font-mono font-medium text-ink dark:text-white placeholder:text-[#6E6B65]/40 text-base sm:text-xs outline-none focus:border-[#161514] dark:focus:border-white shadow-none [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none transition-all"
                               min={1}
                             />
                           </div>
@@ -1144,7 +1144,7 @@ export function GymRoutineTracker() {
                               "size-9 rounded-xl border flex items-center justify-center cursor-pointer transition-all shadow-xs active:scale-95",
                               st.completed
                                 ? "bg-[#03D26F] border-[#03D26F] text-white shadow-xs"
-                                : "bg-white dark:bg-[#23201D] border-[#E8E5DF] dark:border-[#2A2724] text-[#6E6B65] hover:text-[#161514] hover:bg-[#FAF8F5]"
+                                : "bg-surface dark:bg-[#23201D] border-[#E8E5DF] dark:border-[#2A2724] text-[#6E6B65] hover:text-[#161514] hover:bg-[#FAF8F5]"
                             )}
                             title={st.completed ? "Mark incomplete" : "Mark completed (Starts Rest Timer)"}
                           >
@@ -1225,13 +1225,13 @@ export function GymRoutineTracker() {
       >
         <form onSubmit={handleSaveRoutineTitle} className="space-y-4 pt-2">
           <div className="space-y-1.5">
-            <label className="text-[13px] font-semibold text-[#1B1917] dark:text-[#FAF7F2]">Name</label>
+            <label className="text-[13px] font-semibold text-ink dark:text-[#FAF7F2]">Name</label>
             <input
               type="text"
               placeholder="e.g. Push day, Legs"
               value={routineTitleInput}
               onChange={(e) => setRoutineTitleInput(e.target.value)}
-              className="w-full h-12 rounded-[16px] bg-[#F7F4EF] dark:bg-[#262421] px-4 text-[15px] font-medium text-[#1B1917] dark:text-[#FAF7F2] outline-none"
+              className="w-full h-12 rounded-[16px] bg-[#F7F4EF] dark:bg-[#262421] px-4 text-[15px] font-medium text-ink dark:text-[#FAF7F2] outline-none"
               required
             />
           </div>
@@ -1255,19 +1255,19 @@ export function GymRoutineTracker() {
       >
         <form onSubmit={handleUpdateExercise} className="space-y-4 pt-1">
           <div className="space-y-1.5">
-            <label className="text-[13px] font-semibold text-[#1B1917] dark:text-[#FAF7F2]">
+            <label className="text-[13px] font-semibold text-ink dark:text-[#FAF7F2]">
               Name
             </label>
             <input
               type="text"
               value={editExName}
               onChange={(e) => setEditExName(e.target.value)}
-              className="w-full h-12 rounded-[16px] bg-[#F7F4EF] dark:bg-[#262421] px-4 text-[15px] font-medium text-[#1B1917] dark:text-[#FAF7F2] outline-none"
+              className="w-full h-12 rounded-[16px] bg-[#F7F4EF] dark:bg-[#262421] px-4 text-[15px] font-medium text-ink dark:text-[#FAF7F2] outline-none"
               required
             />
           </div>
           <div className="space-y-2">
-            <label className="text-[13px] font-semibold text-[#1B1917] dark:text-[#FAF7F2]">
+            <label className="text-[13px] font-semibold text-ink dark:text-[#FAF7F2]">
               Muscle group
             </label>
             <div className="flex flex-wrap gap-2">
@@ -1336,7 +1336,7 @@ export function GymRoutineTracker() {
           </div>
 
           <div className="bg-[#FAF8F5] dark:bg-[#1C1A18] p-3 rounded-2xl border border-[#E8E5DF] dark:border-[#2A2724] shadow-xs text-left text-xs space-y-1.5">
-            <span className="font-heading font-black uppercase text-[#161514] dark:text-[#FAF8F5] block">
+            <span className="font-heading font-black uppercase text-ink dark:text-[#FAF8F5] block">
               Active Focus Areas ({splitAnatomy.primary.length} Muscle Groups)
             </span>
             <div className="flex flex-wrap gap-1.5 pt-1">
@@ -1374,14 +1374,14 @@ export function GymRoutineTracker() {
               <div
                 className={cn(
                   "size-9 rounded-xl border border-[#ECE7DF] dark:border-white/10 flex items-center justify-center shadow-xs shrink-0 transition-colors",
-                  restSecondsLeft <= 5 ? "bg-rose-400 text-white animate-bounce" : "bg-[var(--pastel-gold)] text-[#161514]"
+                  restSecondsLeft <= 5 ? "bg-rose-400 text-white animate-bounce" : "bg-[var(--pastel-gold)] text-ink"
                 )}
               >
                 <Timer className="size-5 stroke-[2.5]" />
               </div>
               <div className="min-w-0">
                 <div className="flex items-center gap-1.5">
-                  <span className="text-[10px] font-sans font-black uppercase tracking-wider text-[#161514]">
+                  <span className="text-[10px] font-sans font-black uppercase tracking-wider text-ink">
                     Rest Clock
                   </span>
                   {isTimerPaused && (
@@ -1394,7 +1394,7 @@ export function GymRoutineTracker() {
                   <span
                     className={cn(
                       "text-xl sm:text-2xl font-mono font-black tracking-tight",
-                      restSecondsLeft <= 5 ? "text-rose-600 animate-pulse" : "text-[#161514]"
+                      restSecondsLeft <= 5 ? "text-rose-600 animate-pulse" : "text-ink"
                     )}
                   >
                     {Math.floor(restSecondsLeft / 60)}:{(restSecondsLeft % 60).toString().padStart(2, "0")}
@@ -1412,7 +1412,7 @@ export function GymRoutineTracker() {
                   soundFX.playPop();
                   addGymRestSeconds(-15);
                 }}
-                className="px-2 py-1.5 rounded-lg border border-[#ECE7DF] dark:border-white/10 bg-white hover:bg-[#FFF9EA] text-[#161514] font-sans font-black text-[10px] shadow-xs active:translate-y-0.5 cursor-pointer"
+                className="px-2 py-1.5 rounded-lg border border-[#ECE7DF] dark:border-white/10 bg-surface hover:bg-[#FFF9EA] text-ink font-sans font-black text-[10px] shadow-xs active:translate-y-0.5 cursor-pointer"
                 title="Subtract 15s"
               >
                 -15s
@@ -1423,7 +1423,7 @@ export function GymRoutineTracker() {
                   soundFX.playPop();
                   addGymRestSeconds(30);
                 }}
-                className="px-2 py-1.5 rounded-lg border border-[#ECE7DF] dark:border-white/10 bg-[var(--pastel-gold)] hover:bg-[#D8F74E] text-[#161514] font-sans font-black text-[10px] shadow-xs active:translate-y-0.5 cursor-pointer"
+                className="px-2 py-1.5 rounded-lg border border-[#ECE7DF] dark:border-white/10 bg-[var(--pastel-gold)] hover:bg-[#D8F74E] text-ink font-sans font-black text-[10px] shadow-xs active:translate-y-0.5 cursor-pointer"
                 title="Add 30s"
               >
                 +30s
@@ -1431,7 +1431,7 @@ export function GymRoutineTracker() {
               <button
                 type="button"
                 onClick={togglePauseTimer}
-                className="size-8 rounded-lg border border-[#ECE7DF] dark:border-white/10 bg-white hover:bg-[#FFF9EA] text-[#161514] flex items-center justify-center shadow-xs active:translate-y-0.5 cursor-pointer"
+                className="size-8 rounded-lg border border-[#ECE7DF] dark:border-white/10 bg-surface hover:bg-[#FFF9EA] text-ink flex items-center justify-center shadow-xs active:translate-y-0.5 cursor-pointer"
                 title={isTimerPaused ? "Resume" : "Pause"}
               >
                 {isTimerPaused ? <Play className="size-3.5 fill-current" /> : <Pause className="size-3.5 fill-current" />}
@@ -1442,7 +1442,7 @@ export function GymRoutineTracker() {
                   soundFX.playPop();
                   stopGymRest();
                 }}
-                className="size-8 rounded-lg border border-[#ECE7DF] dark:border-white/10 bg-rose-100 hover:bg-rose-200 text-[#161514] flex items-center justify-center shadow-xs active:translate-y-0.5 cursor-pointer"
+                className="size-8 rounded-lg border border-[#ECE7DF] dark:border-white/10 bg-rose-100 hover:bg-rose-200 text-ink flex items-center justify-center shadow-xs active:translate-y-0.5 cursor-pointer"
                 title="Dismiss rest timer"
               >
                 <X className="size-4 stroke-[2.5]" />

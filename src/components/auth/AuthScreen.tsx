@@ -161,7 +161,7 @@ export function AuthScreen({
   const renderBrandPill = (compact = false) => (
     <Link
       href="/"
-      className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-white text-[#141210] transition-transform active:scale-95"
+      className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-surface text-[#141210] transition-transform active:scale-95"
     >
       <StrobiCompanion
         size={compact ? 22 : 24}
@@ -204,7 +204,7 @@ export function AuthScreen({
           className={cn(
             "py-2.5 rounded-full text-[13px] font-semibold transition-colors cursor-pointer",
             !isSignup
-              ? "bg-white dark:bg-[#1B1A18] text-[#1B1917] dark:text-[#F4EFE6]"
+              ? "bg-surface dark:bg-[#1B1A18] text-ink dark:text-[#F4EFE6]"
               : "text-[#57524C] dark:text-[#B3ACA2] hover:text-[#1B1917] dark:hover:text-[#F4EFE6]"
           )}
         >
@@ -218,7 +218,7 @@ export function AuthScreen({
           className={cn(
             "py-2.5 rounded-full text-[13px] font-semibold transition-colors cursor-pointer",
             isSignup
-              ? "bg-white dark:bg-[#1B1A18] text-[#1B1917] dark:text-[#F4EFE6]"
+              ? "bg-surface dark:bg-[#1B1A18] text-ink dark:text-[#F4EFE6]"
               : "text-[#57524C] dark:text-[#B3ACA2] hover:text-[#1B1917] dark:hover:text-[#F4EFE6]"
           )}
         >
@@ -240,7 +240,7 @@ export function AuthScreen({
               onChange={(e) => setName(e.target.value)}
               placeholder="Alex Morgan"
               required
-              className="w-full h-12 px-4 rounded-[16px] bg-white dark:bg-[#262422] border-0 text-[15px] text-[#1B1917] dark:text-[#F4EFE6] placeholder:text-[#A39D94] dark:placeholder:text-[#7A746C] focus:outline-none focus:ring-2 focus:ring-[#1B1917] dark:focus:ring-[var(--pastel-mint)]"
+              className="w-full h-12 px-4 rounded-[16px] bg-surface dark:bg-[#262422] border-0 text-[15px] text-ink dark:text-[#F4EFE6] placeholder:text-[#A39D94] dark:placeholder:text-[#7A746C] focus:outline-none focus:ring-2 focus:ring-[#1B1917] dark:focus:ring-[var(--pastel-mint)]"
             />
           </label>
         )}
@@ -258,7 +258,7 @@ export function AuthScreen({
             onChange={(e) => setEmail(e.target.value)}
             placeholder="alex@invictus.local"
             required
-            className="w-full h-12 px-4 rounded-[16px] bg-white dark:bg-[#262422] border-0 text-[15px] text-[#1B1917] dark:text-[#F4EFE6] placeholder:text-[#A39D94] dark:placeholder:text-[#7A746C] focus:outline-none focus:ring-2 focus:ring-[#1B1917] dark:focus:ring-[var(--pastel-mint)]"
+            className="w-full h-12 px-4 rounded-[16px] bg-surface dark:bg-[#262422] border-0 text-[15px] text-ink dark:text-[#F4EFE6] placeholder:text-[#A39D94] dark:placeholder:text-[#7A746C] focus:outline-none focus:ring-2 focus:ring-[#1B1917] dark:focus:ring-[var(--pastel-mint)]"
           />
         </label>
 
@@ -287,7 +287,7 @@ export function AuthScreen({
               placeholder={isSignup ? "Min 4 characters" : "••••••••••••"}
               minLength={isSignup ? 4 : undefined}
               required
-              className="w-full h-12 pl-4 pr-11 rounded-[16px] bg-white dark:bg-[#262422] border-0 text-[15px] text-[#1B1917] dark:text-[#F4EFE6] placeholder:text-[#A39D94] dark:placeholder:text-[#7A746C] focus:outline-none focus:ring-2 focus:ring-[#1B1917] dark:focus:ring-[var(--pastel-mint)]"
+              className="w-full h-12 pl-4 pr-11 rounded-[16px] bg-surface dark:bg-[#262422] border-0 text-[15px] text-ink dark:text-[#F4EFE6] placeholder:text-[#A39D94] dark:placeholder:text-[#7A746C] focus:outline-none focus:ring-2 focus:ring-[#1B1917] dark:focus:ring-[var(--pastel-mint)]"
             />
             <button
               type="button"
@@ -336,7 +336,7 @@ export function AuthScreen({
       <button
         type="button"
         onClick={handleGuestLogin}
-        className="h-12 w-full rounded-full bg-white dark:bg-[#262422] text-[#1B1917] dark:text-[#F4EFE6] text-[14px] font-semibold inline-flex items-center justify-center gap-2 transition-transform active:scale-[0.98] cursor-pointer"
+        className="h-12 w-full rounded-full bg-surface dark:bg-[#262422] text-ink dark:text-[#F4EFE6] text-[14px] font-semibold inline-flex items-center justify-center gap-2 transition-transform active:scale-[0.98] cursor-pointer"
       >
         <Compass className="size-4.5 stroke-[2]" />
         <span>Explore offline (no account)</span>
@@ -350,7 +350,7 @@ export function AuthScreen({
           <button
             type="button"
             onClick={handleFillDemo}
-            className="font-mono text-[12px] font-medium text-[#1B1917] dark:text-[#F4EFE6] hover:underline cursor-pointer"
+            className="font-mono text-[12px] font-medium text-ink dark:text-[#F4EFE6] hover:underline cursor-pointer"
           >
             Fill Demo Credentials
           </button>
@@ -370,7 +370,7 @@ export function AuthScreen({
       <div className="flex lg:hidden flex-col justify-between min-h-[calc(100dvh-2.5rem)] w-full max-w-[390px] mx-auto gap-5">
         <header className="flex items-center justify-between gap-3">
           {renderBrandPill(true)}
-          <span className="px-3.5 py-1.5 rounded-full bg-white font-mono text-[12px] font-medium text-[#141210]">
+          <span className="px-3.5 py-1.5 rounded-full bg-surface font-mono text-[12px] font-medium text-[#141210]">
             v{APP_VERSION_CONFIG.version}
           </span>
         </header>
@@ -448,15 +448,15 @@ export function AuthScreen({
             <div className="flex items-center flex-wrap gap-2.5 pt-1">
               {tone === "rose" ? (
                 <>
-                  <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white text-[12.5px] font-medium text-[#141210]">
+                  <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-surface text-[12.5px] font-medium text-[#141210]">
                     <Lock className="size-3.5" />
                     <span>Encrypted Backup</span>
                   </span>
-                  <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white text-[12.5px] font-medium text-[#141210]">
+                  <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-surface text-[12.5px] font-medium text-[#141210]">
                     <Zap className="size-3.5" />
                     <span>Local-First</span>
                   </span>
-                  <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white text-[12.5px] font-medium text-[#141210]">
+                  <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-surface text-[12.5px] font-medium text-[#141210]">
                     <Shield className="size-3.5" />
                     <span>Zero Telemetry</span>
                   </span>
@@ -465,7 +465,7 @@ export function AuthScreen({
                 DOMAIN_PILLS.map((pill) => (
                   <span
                     key={pill.label}
-                    className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white text-[12.5px] font-medium text-[#141210]"
+                    className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-surface text-[12.5px] font-medium text-[#141210]"
                   >
                     <span
                       className={cn("size-2 rounded-full shrink-0", pill.dot)}
@@ -494,7 +494,7 @@ export function AuthScreen({
         <aside className="w-[460px] shrink-0 rounded-[24px] bg-[#FAF7F2] dark:bg-[#1B1A18] p-9 flex flex-col justify-between gap-6">
           <div className="flex flex-col gap-5">
             <div className="flex flex-col gap-1">
-              <h2 className="font-heading text-[36px] leading-[1.08] tracking-[-0.01em] text-[#1B1917] dark:text-[#F4EFE6]">
+              <h2 className="font-heading text-[36px] leading-[1.08] tracking-[-0.01em] text-ink dark:text-[#F4EFE6]">
                 {isSignup ? "Create your vault" : "Welcome back"}
               </h2>
               <p className="text-[13.5px] text-[#57524C] dark:text-[#B3ACA2]">

@@ -40,7 +40,7 @@ export function StickerBadge({
         transform: tilt ? `rotate(${tilt}deg)` : undefined,
       }}
       className={cn(
-        "inline-flex items-center justify-center bg-white dark:bg-[#FAF7F2] ring-white dark:ring-[#FAF7F2] sticker-cut select-none shrink-0",
+        "inline-flex items-center justify-center bg-surface dark:bg-[#FAF7F2] ring-white dark:ring-[#FAF7F2] sticker-cut select-none shrink-0",
         SIZE_CLASSES[size],
         interactive &&
           "transition-transform duration-200 ease-out hover:scale-105 active:scale-95",

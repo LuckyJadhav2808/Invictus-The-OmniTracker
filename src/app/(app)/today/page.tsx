@@ -279,16 +279,16 @@ export default function TodayPage() {
 
       toast.custom(
         () => (
-          <div className="bg-white dark:bg-[#24211E] p-4 rounded-[20px] shadow-[0_8px_24px_rgba(27,25,23,0.1)] flex items-center gap-3 w-full max-w-sm">
+          <div className="bg-surface dark:bg-[#24211E] p-4 rounded-[20px] shadow-[0_8px_24px_rgba(27,25,23,0.1)] flex items-center gap-3 w-full max-w-sm">
             <div className="size-9 rounded-full bg-[var(--pastel-mint)] flex items-center justify-center shrink-0">
-              <Shield className="size-4 text-[#1B1917] stroke-[2]" />
+              <Shield className="size-4 text-ink stroke-[2]" />
             </div>
             <div className="min-w-0 flex-1">
               <div className="flex items-center gap-1.5">
-                <span className="font-semibold text-[13px] text-[#1B1917] dark:text-[#FAF7F2]">
+                <span className="font-semibold text-[13px] text-ink dark:text-[#FAF7F2]">
                   Streak Protected
                 </span>
-                <span className="bg-[var(--pastel-mint)] text-[#1B1917] font-medium text-[11px] px-2 py-0.5 rounded-full">
+                <span className="bg-[var(--pastel-mint)] text-ink font-medium text-[11px] px-2 py-0.5 rounded-full">
                   Saved
                 </span>
               </div>
@@ -565,7 +565,7 @@ export default function TodayPage() {
       : "idle";
 
   return (
-    <div className="min-h-[100dvh] w-full bg-[var(--pastel-gold)] text-[#1B1917] select-none pb-28 lg:pb-12 transition-colors">
+    <div className="min-h-[100dvh] w-full bg-[var(--pastel-gold)] text-ink select-none pb-28 lg:pb-12 transition-colors">
       {/* Milestone Confetti Celebration */}
       <ConfettiCelebration
         active={showConfetti}
@@ -587,7 +587,7 @@ export default function TodayPage() {
               );
             }
           }}
-          className="hidden lg:inline-flex items-center gap-2 h-10 px-4 rounded-full bg-white text-[#1B1917] font-mono text-[12px] font-medium hover:opacity-90 active:scale-95 transition-all cursor-pointer"
+          className="hidden lg:inline-flex items-center gap-2 h-10 px-4 rounded-full bg-surface text-ink font-mono text-[12px] font-medium hover:opacity-90 active:scale-95 transition-all cursor-pointer"
         >
           <Search className="size-3.5 text-[#57524C]" />
           <span>⌘K Search</span>
@@ -601,7 +601,7 @@ export default function TodayPage() {
             soundFX.playPop();
             setIsMenuOpen(true);
           }}
-          className="size-10 rounded-full bg-white text-[#1B1917] flex items-center justify-center shrink-0 active:scale-95 transition-transform cursor-pointer"
+          className="size-10 rounded-full bg-surface text-ink flex items-center justify-center shrink-0 active:scale-95 transition-transform cursor-pointer"
         >
           <MoreHorizontal className="size-5 stroke-[2.2]" />
         </button>
@@ -612,7 +612,7 @@ export default function TodayPage() {
         {/* Hero Header */}
         <section className="flex items-center justify-between gap-4">
           <div className="flex flex-col gap-1.5">
-            <h1 className="font-heading text-[48px] sm:text-[54px] leading-[1.05] tracking-[-0.02em] text-[#1B1917]">
+            <h1 className="font-heading text-[48px] sm:text-[54px] leading-[1.05] tracking-[-0.02em] text-ink">
               Today
             </h1>
             <button
@@ -674,7 +674,7 @@ export default function TodayPage() {
               </svg>
             </span>
             <div className="pr-7">
-              <p className="text-[16px] font-semibold text-[#1B1917] leading-tight">
+              <p className="text-[16px] font-semibold text-ink leading-tight">
                 Safe today
               </p>
               <p className="text-[12.5px] text-[#1B1917]/70 mt-0.5">
@@ -683,7 +683,7 @@ export default function TodayPage() {
               </p>
             </div>
             <div className="flex flex-col gap-0.5">
-              <p className="font-heading text-[34px] sm:text-[38px] text-[#1B1917] tabular-nums leading-none">
+              <p className="font-heading text-[34px] sm:text-[38px] text-ink tabular-nums leading-none">
                 {currencySymbol}
                 {remainingSafeToSpend}
               </p>
@@ -694,7 +694,7 @@ export default function TodayPage() {
           </button>
 
           {/* Card 2: Daily Progress (Desktop Only — Mobile shows Streak in slot 2) */}
-          <div className="hidden lg:flex relative rounded-[24px] bg-white p-5 flex-col justify-between gap-4">
+          <div className="hidden lg:flex relative rounded-[24px] bg-surface p-5 flex-col justify-between gap-4">
             <span
               className="absolute -top-3.5 -right-1.5 rotate-6 pointer-events-none"
               aria-hidden="true"
@@ -718,7 +718,7 @@ export default function TodayPage() {
               </svg>
             </span>
             <div className="pr-7">
-              <p className="text-[16px] font-semibold text-[#1B1917] leading-tight">
+              <p className="text-[16px] font-semibold text-ink leading-tight">
                 Daily progress
               </p>
               <p className="text-[12.5px] text-[#1B1917]/70 mt-0.5">
@@ -726,7 +726,7 @@ export default function TodayPage() {
               </p>
             </div>
             <div className="flex flex-col gap-0.5">
-              <p className="font-heading text-[38px] text-[#1B1917] tabular-nums leading-none">
+              <p className="font-heading text-[38px] text-ink tabular-nums leading-none">
                 {totalItemsCount === 0 ? "100%" : `${completionPercent}%`}
               </p>
               <span className="text-[12.5px] text-[#1B1917]/70">
@@ -746,7 +746,7 @@ export default function TodayPage() {
               soundFX.playPop();
               setIsCloseoutDrawerOpen(true);
             }}
-            className="relative rounded-[24px] bg-white lg:bg-[var(--pastel-sky)] p-4 sm:p-5 text-left flex flex-col justify-between gap-4 transition-transform duration-150 hover:-translate-y-0.5 active:scale-[0.98] cursor-pointer"
+            className="relative rounded-[24px] bg-surface lg:bg-[var(--pastel-sky)] p-4 sm:p-5 text-left flex flex-col justify-between gap-4 transition-transform duration-150 hover:-translate-y-0.5 active:scale-[0.98] cursor-pointer"
           >
             <span
               className="absolute -top-3.5 -right-1.5 rotate-6 pointer-events-none"
@@ -765,7 +765,7 @@ export default function TodayPage() {
               </svg>
             </span>
             <div className="pr-7">
-              <p className="text-[16px] font-semibold text-[#1B1917] leading-tight">
+              <p className="text-[16px] font-semibold text-ink leading-tight">
                 Streak
               </p>
               <p className="text-[12.5px] text-[#1B1917]/70 mt-0.5">
@@ -778,7 +778,7 @@ export default function TodayPage() {
               </p>
             </div>
             <div className="flex flex-col gap-0.5">
-              <p className="font-heading text-[34px] sm:text-[38px] text-[#1B1917] tabular-nums leading-none">
+              <p className="font-heading text-[34px] sm:text-[38px] text-ink tabular-nums leading-none">
                 {streakDays}d
               </p>
               <span className="text-[12.5px] text-[#1B1917]/70">
@@ -796,19 +796,19 @@ export default function TodayPage() {
           <section className="flex-1 flex flex-col items-center justify-center text-center py-10 sm:py-16 gap-5">
             {/* Overlapping 3-Sticker Trio */}
             <div className="flex items-center justify-center gap-1.5">
-              <span className="size-14 rounded-[18px] bg-white ring-[4px] ring-white sticker-cut flex items-center justify-center -rotate-6 translate-y-1">
-                <Sun className="size-6 text-[#1B1917] stroke-[2]" />
+              <span className="size-14 rounded-[18px] bg-surface ring-[4px] ring-white sticker-cut flex items-center justify-center -rotate-6 translate-y-1">
+                <Sun className="size-6 text-ink stroke-[2]" />
               </span>
               <span className="relative z-10 size-16 rounded-[20px] bg-[var(--pastel-coral)] ring-[4px] ring-white sticker-cut flex items-center justify-center -translate-y-1">
-                <ListChecks className="size-7 text-[#1B1917] stroke-[2]" />
+                <ListChecks className="size-7 text-ink stroke-[2]" />
               </span>
               <span className="size-14 rounded-[18px] bg-[var(--pastel-sky)] ring-[4px] ring-white sticker-cut flex items-center justify-center rotate-6 translate-y-1">
-                <Dumbbell className="size-6 text-[#1B1917] stroke-[2]" />
+                <Dumbbell className="size-6 text-ink stroke-[2]" />
               </span>
             </div>
 
             <div className="space-y-1.5 max-w-sm">
-              <h2 className="font-heading text-[40px] sm:text-[46px] leading-[1.05] tracking-[-0.02em] text-[#1B1917]">
+              <h2 className="font-heading text-[40px] sm:text-[46px] leading-[1.05] tracking-[-0.02em] text-ink">
                 Nothing here yet.
               </h2>
               <p className="text-[15px] text-[#1B1917]/75">
@@ -834,7 +834,7 @@ export default function TodayPage() {
                   soundFX.playPop();
                   router.push("/goals/new");
                 }}
-                className="h-13 sm:h-12 px-7 rounded-full bg-white text-[#1B1917] text-[14.5px] font-semibold inline-flex items-center justify-center gap-2 transition-transform active:scale-95 cursor-pointer"
+                className="h-13 sm:h-12 px-7 rounded-full bg-surface text-ink text-[14.5px] font-semibold inline-flex items-center justify-center gap-2 transition-transform active:scale-95 cursor-pointer"
               >
                 <Repeat className="size-4 stroke-[2.2]" />
                 <span>New habit</span>
@@ -849,7 +849,7 @@ export default function TodayPage() {
               className="w-full lg:col-span-7 flex flex-col gap-3"
             >
               <div className="flex items-center justify-between gap-2">
-                <h2 className="font-heading text-[22px] sm:text-[24px] leading-tight text-[#1B1917]">
+                <h2 className="font-heading text-[22px] sm:text-[24px] leading-tight text-ink">
                   Today&apos;s routines &amp; tasks
                 </h2>
                 <button
@@ -898,7 +898,7 @@ export default function TodayPage() {
                         }}
                         className={cn(
                           "w-full rounded-[20px] px-4 py-3.5 flex items-center justify-between gap-3 text-left transition-all active:scale-[0.99] cursor-pointer",
-                          isDone ? "bg-white/75" : "bg-white hover:bg-white/95"
+                          isDone ? "bg-white/75" : "bg-surface hover:bg-white/95"
                         )}
                       >
                         <span className="flex items-center gap-3 min-w-0">
@@ -918,7 +918,7 @@ export default function TodayPage() {
                                 "block text-[15.5px] font-semibold leading-tight truncate",
                                 isDone
                                   ? "text-[#57524C] line-through"
-                                  : "text-[#1B1917]"
+                                  : "text-ink"
                               )}
                             >
                               {task.title}
@@ -935,8 +935,8 @@ export default function TodayPage() {
                             isDone
                               ? "bg-[#EFECE6] text-[#57524C]"
                               : pLabel === "P1"
-                              ? "bg-[var(--pastel-coral)] text-[#1B1917]"
-                              : "bg-[var(--pastel-butter)] text-[#1B1917]"
+                              ? "bg-[var(--pastel-coral)] text-ink"
+                              : "bg-[var(--pastel-butter)] text-ink"
                           )}
                         >
                           {isDone ? "Done" : pLabel}
@@ -968,7 +968,7 @@ export default function TodayPage() {
                       }}
                       className={cn(
                         "w-full rounded-[20px] px-4 py-3.5 flex items-center justify-between gap-3 text-left transition-all active:scale-[0.99] cursor-pointer",
-                        isDone ? "bg-white/75" : "bg-white hover:bg-white/95"
+                        isDone ? "bg-white/75" : "bg-surface hover:bg-white/95"
                       )}
                     >
                       <span className="flex items-center gap-3 min-w-0">
@@ -988,7 +988,7 @@ export default function TodayPage() {
                               "block text-[15.5px] font-semibold leading-tight truncate",
                               isDone
                                 ? "text-[#57524C] line-through"
-                                : "text-[#1B1917]"
+                                : "text-ink"
                             )}
                           >
                             {habit.title}
@@ -1004,7 +1004,7 @@ export default function TodayPage() {
                           "px-2.5 py-0.5 rounded-full font-mono text-[12px] font-medium tabular-nums shrink-0",
                           isDone
                             ? "bg-[#EFECE6] text-[#57524C]"
-                            : `${badgeTone} text-[#1B1917]`
+                            : `${badgeTone} text-ink`
                         )}
                       >
                         {streakCount > 0 ? `${streakCount}d` : "Today"}
@@ -1020,7 +1020,7 @@ export default function TodayPage() {
               aria-label="Today activity"
               className="w-full lg:col-span-5 flex flex-col gap-3"
             >
-              <h2 className="font-heading text-[22px] sm:text-[24px] leading-tight text-[#1B1917]">
+              <h2 className="font-heading text-[22px] sm:text-[24px] leading-tight text-ink">
                 Today&apos;s activity
               </h2>
 
@@ -1031,14 +1031,14 @@ export default function TodayPage() {
                     soundFX.playPop();
                     router.push("/goals/gym");
                   }}
-                  className="w-full rounded-[20px] bg-white p-3.5 flex items-center justify-between gap-3 text-left transition-transform active:scale-[0.99] cursor-pointer"
+                  className="w-full rounded-[20px] bg-surface p-3.5 flex items-center justify-between gap-3 text-left transition-transform active:scale-[0.99] cursor-pointer"
                 >
                   <span className="flex items-center gap-3 min-w-0">
                     <span className="size-9 rounded-full bg-[var(--pastel-gold)] flex items-center justify-center shrink-0">
-                      <Dumbbell className="size-4.5 text-[#1B1917] stroke-[2.1]" />
+                      <Dumbbell className="size-4.5 text-ink stroke-[2.1]" />
                     </span>
                     <span className="min-w-0">
-                      <span className="block text-[15px] font-semibold text-[#1B1917] leading-tight truncate">
+                      <span className="block text-[15px] font-semibold text-ink leading-tight truncate">
                         Gym &amp; training
                       </span>
                       <span className="block text-[12.5px] text-[#57524C] leading-tight mt-0.5">
@@ -1055,14 +1055,14 @@ export default function TodayPage() {
                     soundFX.playPop();
                     router.push("/goals/water");
                   }}
-                  className="w-full rounded-[20px] bg-white p-3.5 flex items-center justify-between gap-3 text-left transition-transform active:scale-[0.99] cursor-pointer"
+                  className="w-full rounded-[20px] bg-surface p-3.5 flex items-center justify-between gap-3 text-left transition-transform active:scale-[0.99] cursor-pointer"
                 >
                   <span className="flex items-center gap-3 min-w-0">
                     <span className="size-9 rounded-full bg-[var(--pastel-sky)] flex items-center justify-center shrink-0">
-                      <Utensils className="size-4.5 text-[#1B1917] stroke-[2.1]" />
+                      <Utensils className="size-4.5 text-ink stroke-[2.1]" />
                     </span>
                     <span className="min-w-0">
-                      <span className="block text-[15px] font-semibold text-[#1B1917] leading-tight truncate">
+                      <span className="block text-[15px] font-semibold text-ink leading-tight truncate">
                         Water &amp; meals
                       </span>
                       <span className="block text-[12.5px] text-[#57524C] leading-tight mt-0.5">
@@ -1079,14 +1079,14 @@ export default function TodayPage() {
                     soundFX.playPop();
                     router.push("/money");
                   }}
-                  className="w-full rounded-[20px] bg-white p-3.5 flex items-center justify-between gap-3 text-left transition-transform active:scale-[0.99] cursor-pointer"
+                  className="w-full rounded-[20px] bg-surface p-3.5 flex items-center justify-between gap-3 text-left transition-transform active:scale-[0.99] cursor-pointer"
                 >
                   <span className="flex items-center gap-3 min-w-0">
                     <span className="size-9 rounded-full bg-[var(--pastel-mint)] flex items-center justify-center shrink-0">
-                      <Wallet className="size-4.5 text-[#1B1917] stroke-[2.1]" />
+                      <Wallet className="size-4.5 text-ink stroke-[2.1]" />
                     </span>
                     <span className="min-w-0">
-                      <span className="block text-[15px] font-semibold text-[#1B1917] leading-tight truncate">
+                      <span className="block text-[15px] font-semibold text-ink leading-tight truncate">
                         Spent today
                       </span>
                       <span className="block text-[12.5px] text-[#57524C] leading-tight mt-0.5">
@@ -1094,7 +1094,7 @@ export default function TodayPage() {
                       </span>
                     </span>
                   </span>
-                  <span className="font-mono text-[13px] font-medium text-[#1B1917] tabular-nums shrink-0">
+                  <span className="font-mono text-[13px] font-medium text-ink tabular-nums shrink-0">
                     {spentToday > 0
                       ? `-${currencySymbol}${Math.round(spentToday)}`
                       : `${currencySymbol}0`}
@@ -1121,14 +1121,14 @@ export default function TodayPage() {
               soundFX.playPop();
               setActiveModal("scratchpad");
             }}
-            className="w-full rounded-[20px] bg-white dark:bg-[#24211E] px-4 py-3.5 flex items-center justify-between gap-3 text-left hover:bg-[#F5F2EC] dark:hover:bg-[#2E2A26] active:scale-[0.99] transition-all cursor-pointer"
+            className="w-full rounded-[20px] bg-surface dark:bg-[#24211E] px-4 py-3.5 flex items-center justify-between gap-3 text-left hover:bg-[#F5F2EC] dark:hover:bg-[#2E2A26] active:scale-[0.99] transition-all cursor-pointer"
           >
             <span className="flex items-center gap-3 min-w-0">
-              <span className="size-10 rounded-[14px] bg-[var(--pastel-butter)] flex items-center justify-center text-[#1B1917] shrink-0">
+              <span className="size-10 rounded-[14px] bg-[var(--pastel-butter)] flex items-center justify-center text-ink shrink-0">
                 <FileText className="size-4.5 stroke-[2]" />
               </span>
               <span className="min-w-0">
-                <span className="block text-[15px] font-semibold text-[#1B1917] dark:text-[#FAF7F2] leading-tight">
+                <span className="block text-[15px] font-semibold text-ink dark:text-[#FAF7F2] leading-tight">
                   Desk Notes
                 </span>
                 <span className="block text-[12.5px] text-[#6F6A62] dark:text-[#A39D94] leading-tight mt-0.5">
@@ -1145,14 +1145,14 @@ export default function TodayPage() {
               soundFX.playPop();
               setActiveModal("closeout");
             }}
-            className="w-full rounded-[20px] bg-white dark:bg-[#24211E] px-4 py-3.5 flex items-center justify-between gap-3 text-left hover:bg-[#F5F2EC] dark:hover:bg-[#2E2A26] active:scale-[0.99] transition-all cursor-pointer"
+            className="w-full rounded-[20px] bg-surface dark:bg-[#24211E] px-4 py-3.5 flex items-center justify-between gap-3 text-left hover:bg-[#F5F2EC] dark:hover:bg-[#2E2A26] active:scale-[0.99] transition-all cursor-pointer"
           >
             <span className="flex items-center gap-3 min-w-0">
-              <span className="size-10 rounded-[14px] bg-[var(--pastel-lavender)] flex items-center justify-center text-[#1B1917] shrink-0">
+              <span className="size-10 rounded-[14px] bg-[var(--pastel-lavender)] flex items-center justify-center text-ink shrink-0">
                 <Moon className="size-4.5 stroke-[2]" />
               </span>
               <span className="min-w-0">
-                <span className="block text-[15px] font-semibold text-[#1B1917] dark:text-[#FAF7F2] leading-tight">
+                <span className="block text-[15px] font-semibold text-ink dark:text-[#FAF7F2] leading-tight">
                   Night Closeout
                 </span>
                 <span className="block text-[12.5px] text-[#6F6A62] dark:text-[#A39D94] leading-tight mt-0.5">
@@ -1170,14 +1170,14 @@ export default function TodayPage() {
               setActiveModal(null);
               router.push("/money/allowance");
             }}
-            className="w-full rounded-[20px] bg-white dark:bg-[#24211E] px-4 py-3.5 flex items-center justify-between gap-3 text-left hover:bg-[#F5F2EC] dark:hover:bg-[#2E2A26] active:scale-[0.99] transition-all cursor-pointer"
+            className="w-full rounded-[20px] bg-surface dark:bg-[#24211E] px-4 py-3.5 flex items-center justify-between gap-3 text-left hover:bg-[#F5F2EC] dark:hover:bg-[#2E2A26] active:scale-[0.99] transition-all cursor-pointer"
           >
             <span className="flex items-center gap-3 min-w-0">
-              <span className="size-10 rounded-[14px] bg-[var(--pastel-mint)] flex items-center justify-center text-[#1B1917] shrink-0">
+              <span className="size-10 rounded-[14px] bg-[var(--pastel-mint)] flex items-center justify-center text-ink shrink-0">
                 <SlidersHorizontal className="size-4.5 stroke-[2]" />
               </span>
               <span className="min-w-0">
-                <span className="block text-[15px] font-semibold text-[#1B1917] dark:text-[#FAF7F2] leading-tight">
+                <span className="block text-[15px] font-semibold text-ink dark:text-[#FAF7F2] leading-tight">
                   Daily Limit
                 </span>
                 <span className="block text-[12.5px] text-[#6F6A62] dark:text-[#A39D94] leading-tight mt-0.5">
@@ -1195,14 +1195,14 @@ export default function TodayPage() {
               setActiveModal(null);
               router.push("/goals/water");
             }}
-            className="w-full rounded-[20px] bg-white dark:bg-[#24211E] px-4 py-3.5 flex items-center justify-between gap-3 text-left hover:bg-[#F5F2EC] dark:hover:bg-[#2E2A26] active:scale-[0.99] transition-all cursor-pointer"
+            className="w-full rounded-[20px] bg-surface dark:bg-[#24211E] px-4 py-3.5 flex items-center justify-between gap-3 text-left hover:bg-[#F5F2EC] dark:hover:bg-[#2E2A26] active:scale-[0.99] transition-all cursor-pointer"
           >
             <span className="flex items-center gap-3 min-w-0">
-              <span className="size-10 rounded-[14px] bg-[var(--pastel-sky)] flex items-center justify-center text-[#1B1917] shrink-0">
+              <span className="size-10 rounded-[14px] bg-[var(--pastel-sky)] flex items-center justify-center text-ink shrink-0">
                 <Droplet className="size-4.5 stroke-[2]" />
               </span>
               <span className="min-w-0">
-                <span className="block text-[15px] font-semibold text-[#1B1917] dark:text-[#FAF7F2] leading-tight">
+                <span className="block text-[15px] font-semibold text-ink dark:text-[#FAF7F2] leading-tight">
                   Water Tracker
                 </span>
                 <span className="block text-[12.5px] text-[#6F6A62] dark:text-[#A39D94] leading-tight mt-0.5">
@@ -1219,14 +1219,14 @@ export default function TodayPage() {
               soundFX.playPop();
               setActiveModal("week-picker");
             }}
-            className="w-full rounded-[20px] bg-white dark:bg-[#24211E] px-4 py-3.5 flex items-center justify-between gap-3 text-left hover:bg-[#F5F2EC] dark:hover:bg-[#2E2A26] active:scale-[0.99] transition-all cursor-pointer"
+            className="w-full rounded-[20px] bg-surface dark:bg-[#24211E] px-4 py-3.5 flex items-center justify-between gap-3 text-left hover:bg-[#F5F2EC] dark:hover:bg-[#2E2A26] active:scale-[0.99] transition-all cursor-pointer"
           >
             <span className="flex items-center gap-3 min-w-0">
-              <span className="size-10 rounded-[14px] bg-[var(--pastel-coral)] flex items-center justify-center text-[#1B1917] shrink-0">
+              <span className="size-10 rounded-[14px] bg-[var(--pastel-coral)] flex items-center justify-center text-ink shrink-0">
                 <Calendar className="size-4.5 stroke-[2]" />
               </span>
               <span className="min-w-0">
-                <span className="block text-[15px] font-semibold text-[#1B1917] dark:text-[#FAF7F2] leading-tight">
+                <span className="block text-[15px] font-semibold text-ink dark:text-[#FAF7F2] leading-tight">
                   Pick a day
                 </span>
                 <span className="block text-[12.5px] text-[#6F6A62] dark:text-[#A39D94] leading-tight mt-0.5">

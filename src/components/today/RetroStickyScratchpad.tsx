@@ -426,7 +426,7 @@ export function RetroStickyScratchpad({
         placeholder={"Coffee 120\nDrank 500ml water\nFinish report tomorrow p1"}
         className={cn(
           "flex-1 w-full min-h-[210px] bg-transparent resize-none outline-none focus-visible:ring-0",
-          "font-hand text-[24px] text-[#1B1917] dark:text-[#FAF7F2]",
+          "font-hand text-[24px] text-ink dark:text-[#FAF7F2]",
           "placeholder:text-[#1B1917]/28 dark:placeholder:text-[#FAF7F2]/28"
         )}
         style={{
@@ -443,7 +443,7 @@ export function RetroStickyScratchpad({
         {hasDetectedTokens && (
           <div className="flex items-center gap-1.5 flex-wrap">
             {(targetParsed.type === "habit" || targetParsed.habitName) && (
-              <span className="px-2.5 py-0.5 rounded-full bg-[var(--pastel-mint)] text-[#1B1917] text-[11.5px] font-semibold">
+              <span className="px-2.5 py-0.5 rounded-full bg-[var(--pastel-mint)] text-ink text-[11.5px] font-semibold">
                 {targetParsed.habitName || targetParsed.cleanTitle}
                 {targetParsed.habitValue
                   ? ` +${targetParsed.habitValue}${targetParsed.habitUnit || ""}`
@@ -451,24 +451,24 @@ export function RetroStickyScratchpad({
               </span>
             )}
             {targetParsed.amount !== undefined && (
-              <span className="px-2.5 py-0.5 rounded-full bg-[var(--pastel-gold)] text-[#1B1917] text-[11.5px] font-mono font-semibold tabular-nums">
+              <span className="px-2.5 py-0.5 rounded-full bg-[var(--pastel-gold)] text-ink text-[11.5px] font-mono font-semibold tabular-nums">
                 ₹{targetParsed.amount}
               </span>
             )}
             {targetParsed.categoryName && (
-              <span className="px-2.5 py-0.5 rounded-full bg-white/80 text-[#1B1917] text-[11.5px] font-medium">
+              <span className="px-2.5 py-0.5 rounded-full bg-white/80 text-ink text-[11.5px] font-medium">
                 {targetParsed.categoryName}
               </span>
             )}
             {targetParsed.dueDateLabel && (
-              <span className="px-2.5 py-0.5 rounded-full bg-white/80 text-[#1B1917] text-[11.5px] font-medium">
+              <span className="px-2.5 py-0.5 rounded-full bg-white/80 text-ink text-[11.5px] font-medium">
                 {targetParsed.dueDateLabel}
               </span>
             )}
             {targetParsed.priority && (
               <span
                 className={cn(
-                  "px-2.5 py-0.5 rounded-full text-[#1B1917] text-[11.5px] font-mono font-semibold",
+                  "px-2.5 py-0.5 rounded-full text-ink text-[11.5px] font-mono font-semibold",
                   targetParsed.priority === "p1"
                     ? "bg-[var(--pastel-coral)]"
                     : targetParsed.priority === "p2"
@@ -489,7 +489,7 @@ export function RetroStickyScratchpad({
               <button
                 type="button"
                 onClick={handleCreateHabitFromNote}
-                className="h-9 px-4 rounded-full bg-[var(--pastel-mint)] hover:opacity-90 text-[#1B1917] text-[12.5px] font-semibold active:scale-95 transition-all inline-flex items-center gap-1.5 cursor-pointer"
+                className="h-9 px-4 rounded-full bg-[var(--pastel-mint)] hover:opacity-90 text-ink text-[12.5px] font-semibold active:scale-95 transition-all inline-flex items-center gap-1.5 cursor-pointer"
               >
                 <Target className="size-3.5" />
                 <span>Log habit</span>
@@ -498,7 +498,7 @@ export function RetroStickyScratchpad({
               <button
                 type="button"
                 onClick={handleCreateExpenseFromNote}
-                className="h-9 px-4 rounded-full bg-[var(--pastel-gold)] hover:opacity-90 text-[#1B1917] text-[12.5px] font-semibold active:scale-95 transition-all inline-flex items-center gap-1.5 cursor-pointer"
+                className="h-9 px-4 rounded-full bg-[var(--pastel-gold)] hover:opacity-90 text-ink text-[12.5px] font-semibold active:scale-95 transition-all inline-flex items-center gap-1.5 cursor-pointer"
               >
                 <Wallet className="size-3.5" />
                 <span>To expense</span>
@@ -518,7 +518,7 @@ export function RetroStickyScratchpad({
               <button
                 type="button"
                 onClick={handleBatchConvertAll}
-                className="h-9 px-3.5 rounded-full bg-[var(--pastel-lavender)] hover:opacity-90 text-[#1B1917] text-[12.5px] font-semibold active:scale-95 transition-all inline-flex items-center gap-1.5 cursor-pointer"
+                className="h-9 px-3.5 rounded-full bg-[var(--pastel-lavender)] hover:opacity-90 text-ink text-[12.5px] font-semibold active:scale-95 transition-all inline-flex items-center gap-1.5 cursor-pointer"
               >
                 <Zap className="size-3.5" />
                 <span>
@@ -585,7 +585,7 @@ export function RetroStickyScratchpad({
                 key={ex}
                 type="button"
                 onClick={() => handleInsertExample(ex)}
-                className="px-3 py-1 rounded-full bg-white/85 dark:bg-white/10 hover:bg-white text-[#1B1917] dark:text-[#FAF7F2] text-[11.5px] font-medium active:scale-95 transition-all cursor-pointer"
+                className="px-3 py-1 rounded-full bg-white/85 dark:bg-white/10 hover:bg-white text-ink dark:text-[#FAF7F2] text-[11.5px] font-medium active:scale-95 transition-all cursor-pointer"
               >
                 + {ex}
               </button>

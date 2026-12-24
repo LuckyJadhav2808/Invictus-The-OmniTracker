@@ -89,7 +89,7 @@ function ProfilePageContent() {
   };
 
   return (
-    <div className="min-h-[100dvh] w-full bg-[var(--pastel-butter)] text-[#1B1917] pb-28 lg:pb-12">
+    <div className="min-h-[100dvh] w-full bg-[var(--pastel-butter)] text-ink pb-28 lg:pb-12">
       <div className="mx-auto w-full max-w-[1040px] px-5 sm:px-8 pt-4 flex flex-col gap-6">
         {/* Top Bar */}
         <header className="flex items-center justify-between gap-2">
@@ -99,7 +99,7 @@ function ProfilePageContent() {
               soundFX.playPop();
               router.push("/today");
             }}
-            className="h-10 px-4 rounded-full bg-white text-[#1B1917] text-[13.5px] font-semibold inline-flex items-center gap-2 shadow-[0_2px_8px_rgba(23,21,19,0.06)] cursor-pointer"
+            className="h-10 px-4 rounded-full bg-surface text-ink text-[13.5px] font-semibold inline-flex items-center gap-2 shadow-[0_2px_8px_rgba(23,21,19,0.06)] cursor-pointer"
           >
             <ArrowLeft className="size-4 stroke-[2.3]" />
             <span className="hidden sm:inline">Back to Today Overview</span>
@@ -110,7 +110,7 @@ function ProfilePageContent() {
             <button
               type="button"
               onClick={() => router.push("/settings")}
-              className="h-10 px-4 rounded-full bg-white text-[#1B1917] text-[13px] font-semibold inline-flex items-center gap-1.5 cursor-pointer"
+              className="h-10 px-4 rounded-full bg-surface text-ink text-[13px] font-semibold inline-flex items-center gap-1.5 cursor-pointer"
             >
               <Settings className="size-4" />
               <span className="hidden sm:inline">Settings</span>
@@ -121,7 +121,7 @@ function ProfilePageContent() {
                 soundFX.playPop();
                 setIsUpdateOpen(true);
               }}
-              className="hidden sm:inline-flex h-10 px-4 rounded-full bg-white text-[#1B1917] text-[13px] font-semibold items-center gap-1.5 cursor-pointer"
+              className="hidden sm:inline-flex h-10 px-4 rounded-full bg-surface text-ink text-[13px] font-semibold items-center gap-1.5 cursor-pointer"
             >
               <RefreshCw className="size-3.5" />
               <span>Updates</span>
@@ -129,7 +129,7 @@ function ProfilePageContent() {
             <button
               type="button"
               onClick={handleSignOut}
-              className="h-10 px-4 rounded-full bg-white text-[#B42318] text-[13px] font-semibold inline-flex items-center gap-1.5 cursor-pointer"
+              className="h-10 px-4 rounded-full bg-surface text-[#B42318] text-[13px] font-semibold inline-flex items-center gap-1.5 cursor-pointer"
             >
               <LogOut className="size-3.5" />
               <span className="hidden sm:inline">Sign Out</span>
@@ -144,7 +144,7 @@ function ProfilePageContent() {
               {initial}
             </span>
             <div className="min-w-0">
-              <h1 className="font-heading text-[40px] sm:text-[48px] leading-[1.05] tracking-[-0.02em] text-[#1B1917] truncate">
+              <h1 className="font-heading text-[40px] sm:text-[48px] leading-[1.05] tracking-[-0.02em] text-ink truncate">
                 {displayName}
               </h1>
               <p className="font-mono text-[12.5px] text-[#1B1917]/75 mt-1 truncate flex items-center gap-1.5">
@@ -179,9 +179,9 @@ function ProfilePageContent() {
             { label: "Active Rate (30d)", val: `${activeRate}%` },
             { label: "Peak Day", val: peakDay },
           ].map((stat) => (
-            <div key={stat.label} className="rounded-[24px] bg-white p-5">
+            <div key={stat.label} className="rounded-[24px] bg-surface p-5">
               <p className="text-[12.5px] font-medium text-[#57524C]">{stat.label}</p>
-              <p className="font-heading text-[36px] sm:text-[42px] leading-none text-[#1B1917] mt-1 tabular-nums">
+              <p className="font-heading text-[36px] sm:text-[42px] leading-none text-ink mt-1 tabular-nums">
                 {stat.val}
               </p>
             </div>
@@ -189,7 +189,7 @@ function ProfilePageContent() {
         </section>
 
         {/* Live 365-Day Momentum Matrix */}
-        <section className="rounded-[26px] bg-white p-4 sm:p-5 overflow-hidden">
+        <section className="rounded-[26px] bg-surface p-4 sm:p-5 overflow-hidden">
           <YearlyActivityMatrix title="365-Day Life Momentum Matrix" />
         </section>
       </div>

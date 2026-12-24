@@ -38,7 +38,7 @@ function ArchivePageContent() {
   };
 
   return (
-    <div className="min-h-[100dvh] w-full bg-[var(--pastel-coral)] text-[#1B1917] pb-28 lg:pb-12">
+    <div className="min-h-[100dvh] w-full bg-[var(--pastel-coral)] text-ink pb-28 lg:pb-12">
       <div className="mx-auto w-full max-w-[760px] px-5 sm:px-8 pt-4 space-y-6">
         <header className="flex items-center justify-between">
           <button
@@ -48,15 +48,15 @@ function ArchivePageContent() {
               router.push("/tasks");
             }}
             aria-label="Back to Tasks"
-            className="size-11 rounded-full bg-white flex items-center justify-center shadow-[0_2px_8px_rgba(23,21,19,0.06)] active:scale-95 transition-transform cursor-pointer"
+            className="size-11 rounded-full bg-surface flex items-center justify-center shadow-[0_2px_8px_rgba(23,21,19,0.06)] active:scale-95 transition-transform cursor-pointer"
           >
-            <ChevronLeft className="size-5 text-[#1B1917] stroke-[2.4]" />
+            <ChevronLeft className="size-5 text-ink stroke-[2.4]" />
           </button>
         </header>
 
         <section className="flex items-start justify-between gap-4">
           <div className="space-y-2 min-w-0">
-            <h1 className="font-heading text-[52px] sm:text-[60px] leading-[1.05] tracking-[-0.02em] text-[#1B1917]">
+            <h1 className="font-heading text-[52px] sm:text-[60px] leading-[1.05] tracking-[-0.02em] text-ink">
               Archive
             </h1>
             <p className="text-[14px] font-medium text-[#1B1917]/75">
@@ -75,8 +75,8 @@ function ArchivePageContent() {
         </section>
 
         {completedTasks.length === 0 ? (
-          <div className="rounded-[26px] bg-white p-8 text-center space-y-3">
-            <p className="font-heading text-[32px] leading-none text-[#1B1917]">Nothing archived yet</p>
+          <div className="rounded-[26px] bg-surface p-8 text-center space-y-3">
+            <p className="font-heading text-[32px] leading-none text-ink">Nothing archived yet</p>
             <p className="text-[14.5px] text-[#57524C]">
               Completed tasks from your queue will automatically land here.
             </p>
@@ -93,7 +93,7 @@ function ArchivePageContent() {
             {completedTasks.map((t) => (
               <div
                 key={t.id}
-                className="rounded-[22px] bg-white px-4 py-3.5 flex items-center justify-between gap-3"
+                className="rounded-[22px] bg-surface px-4 py-3.5 flex items-center justify-between gap-3"
               >
                 <div className="flex items-center gap-3 min-w-0">
                   <span className="size-8 rounded-full bg-[#E5F7EB] text-[#167A45] flex items-center justify-center shrink-0">
@@ -115,7 +115,7 @@ function ArchivePageContent() {
                     onClick={() => handleRestore(t.id, t.title)}
                     className="size-9 rounded-full bg-[#F2EEE8] hover:bg-[#E7E1D8] flex items-center justify-center cursor-pointer"
                   >
-                    <RotateCcw className="size-4 text-[#1B1917]" />
+                    <RotateCcw className="size-4 text-ink" />
                   </button>
                   <button
                     type="button"

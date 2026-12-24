@@ -94,7 +94,7 @@ function HabitDetailContent({ habitId }: { habitId: string }) {
 
   if (!isLoading && !habit) {
     return (
-      <div className="min-h-[100dvh] w-full bg-[var(--pastel-sky)] text-[#1B1917] flex flex-col items-center justify-center px-5 text-center gap-4">
+      <div className="min-h-[100dvh] w-full bg-[var(--pastel-sky)] text-ink flex flex-col items-center justify-center px-5 text-center gap-4">
         <h1 className="font-heading text-[40px] leading-none">Habit not found</h1>
         <button
           type="button"
@@ -122,7 +122,7 @@ function HabitDetailContent({ habitId }: { habitId: string }) {
   };
 
   return (
-    <div className={cn("min-h-[100dvh] w-full text-[#1B1917] pb-28 lg:pb-12", shellBg)}>
+    <div className={cn("min-h-[100dvh] w-full text-ink pb-28 lg:pb-12", shellBg)}>
       <div className="mx-auto w-full max-w-[720px] px-5 pt-4 space-y-6">
         {/* Top Bar */}
         <header className="flex items-center justify-between">
@@ -133,9 +133,9 @@ function HabitDetailContent({ habitId }: { habitId: string }) {
               router.push("/goals");
             }}
             aria-label="Back to Habits"
-            className="size-11 rounded-full bg-white flex items-center justify-center shadow-[0_2px_8px_rgba(23,21,19,0.06)] active:scale-95 transition-transform cursor-pointer"
+            className="size-11 rounded-full bg-surface flex items-center justify-center shadow-[0_2px_8px_rgba(23,21,19,0.06)] active:scale-95 transition-transform cursor-pointer"
           >
-            <ChevronLeft className="size-5 text-[#1B1917] stroke-[2.4]" />
+            <ChevronLeft className="size-5 text-ink stroke-[2.4]" />
           </button>
 
           <button
@@ -145,15 +145,15 @@ function HabitDetailContent({ habitId }: { habitId: string }) {
               soundFX.playPop();
               setIsOptionsOpen(true);
             }}
-            className="size-11 rounded-full bg-white flex items-center justify-center shadow-[0_2px_8px_rgba(23,21,19,0.06)] active:scale-95 transition-transform cursor-pointer"
+            className="size-11 rounded-full bg-surface flex items-center justify-center shadow-[0_2px_8px_rgba(23,21,19,0.06)] active:scale-95 transition-transform cursor-pointer"
           >
-            <MoreHorizontal className="size-5 text-[#1B1917] stroke-[2.4]" />
+            <MoreHorizontal className="size-5 text-ink stroke-[2.4]" />
           </button>
         </header>
 
         {/* Hero Heading + Why Pill */}
         <section className="space-y-2.5">
-          <h1 className="font-heading text-[48px] sm:text-[60px] leading-[1.05] tracking-[-0.02em] text-[#1B1917]">
+          <h1 className="font-heading text-[48px] sm:text-[60px] leading-[1.05] tracking-[-0.02em] text-ink">
             {habit?.title || "Habit"}
           </h1>
 
@@ -174,7 +174,7 @@ function HabitDetailContent({ habitId }: { habitId: string }) {
                 }
                 if (e.key === "Escape") setEditingWhy(false);
               }}
-              className="h-9 w-full max-w-[300px] rounded-full bg-white px-4 text-[13.5px] font-medium text-[#1B1917] outline-none"
+              className="h-9 w-full max-w-[300px] rounded-full bg-surface px-4 text-[13.5px] font-medium text-ink outline-none"
             />
           ) : (
             <button
@@ -206,7 +206,7 @@ function HabitDetailContent({ habitId }: { habitId: string }) {
               className={cn(
                 "pb-3 text-center text-[15.5px] font-semibold border-b-2 transition-colors cursor-pointer capitalize",
                 activeTab === tab
-                  ? "text-[#1B1917] border-[#1B1917]"
+                  ? "text-ink border-[#1B1917]"
                   : "text-[#1B1917]/55 border-transparent"
               )}
             >
@@ -220,7 +220,7 @@ function HabitDetailContent({ habitId }: { habitId: string }) {
             <button
               type="button"
               onClick={() => handleToggleDate(todayStr, isTodayDone)}
-              className="w-full rounded-[24px] bg-white p-5 flex items-center justify-between gap-4 text-left active:scale-[0.985] transition-transform cursor-pointer"
+              className="w-full rounded-[24px] bg-surface p-5 flex items-center justify-between gap-4 text-left active:scale-[0.985] transition-transform cursor-pointer"
             >
               <span className="flex items-center gap-3.5">
                 <span
@@ -234,7 +234,7 @@ function HabitDetailContent({ habitId }: { habitId: string }) {
                   {isTodayDone && <Check className="size-5 stroke-[2.8]" />}
                 </span>
                 <span>
-                  <span className="block text-[16px] font-semibold text-[#1B1917]">
+                  <span className="block text-[16px] font-semibold text-ink">
                     {isTodayDone ? "Done for today" : "Mark today done"}
                   </span>
                   <span className="block text-[13px] text-[#57524C]">
@@ -247,7 +247,7 @@ function HabitDetailContent({ habitId }: { habitId: string }) {
         ) : (
           <div className="space-y-5">
             <div className="flex items-center justify-between">
-              <h2 className="text-[16.5px] font-semibold text-[#1B1917]">Recent days</h2>
+              <h2 className="text-[16.5px] font-semibold text-ink">Recent days</h2>
               <span className="text-[13px] text-[#1B1917]/65">last 30 days</span>
             </div>
 
@@ -257,26 +257,26 @@ function HabitDetailContent({ habitId }: { habitId: string }) {
                 soundFX.playPop();
                 setIsBackfillOpen(true);
               }}
-              className="w-full rounded-[24px] bg-white p-5 flex items-center gap-4 text-left active:scale-[0.985] transition-transform cursor-pointer"
+              className="w-full rounded-[24px] bg-surface p-5 flex items-center gap-4 text-left active:scale-[0.985] transition-transform cursor-pointer"
             >
               <span className="size-11 rounded-full bg-[#1B1917] text-white flex items-center justify-center shrink-0">
                 <Plus className="size-5 stroke-[2.4]" />
               </span>
               <span>
-                <span className="block text-[16px] font-semibold text-[#1B1917]">Add a day you did it</span>
+                <span className="block text-[16px] font-semibold text-ink">Add a day you did it</span>
                 <span className="block text-[13px] text-[#57524C]">Done without the app? It still counts.</span>
               </span>
             </button>
 
             <div className="grid grid-cols-2 gap-3.5">
-              <div className="rounded-[24px] bg-white p-5">
-                <div className="font-heading text-[44px] leading-none text-[#1B1917] tabular-nums">
+              <div className="rounded-[24px] bg-surface p-5">
+                <div className="font-heading text-[44px] leading-none text-ink tabular-nums">
                   {timesDone}
                 </div>
                 <p className="text-[13px] font-medium text-[#57524C] mt-1.5">times done</p>
               </div>
-              <div className="rounded-[24px] bg-white p-5">
-                <div className="font-heading text-[44px] leading-none text-[#1B1917] tabular-nums">
+              <div className="rounded-[24px] bg-surface p-5">
+                <div className="font-heading text-[44px] leading-none text-ink tabular-nums">
                   {streak?.currentStreak || 0}d
                 </div>
                 <p className="text-[13px] font-medium text-[#57524C] mt-1.5">current streak</p>
@@ -284,7 +284,7 @@ function HabitDetailContent({ habitId }: { habitId: string }) {
             </div>
 
             {/* 30-Day Dots */}
-            <div className="rounded-[24px] bg-white p-5 space-y-3">
+            <div className="rounded-[24px] bg-surface p-5 space-y-3">
               <div className="grid grid-cols-10 gap-2">
                 {days30.map((d) => {
                   const dStr = format(d, "yyyy-MM-dd");
@@ -308,10 +308,10 @@ function HabitDetailContent({ habitId }: { habitId: string }) {
             </div>
 
             {/* Jars */}
-            <div className="rounded-[24px] bg-white p-5 flex items-center gap-5">
+            <div className="rounded-[24px] bg-surface p-5 flex items-center gap-5">
               <ProgressJar filled={timesDone} goal={30} label={`${timesDone} logged`} size="md" />
               <div>
-                <p className="font-heading text-[32px] leading-none text-[#1B1917] tabular-nums">
+                <p className="font-heading text-[32px] leading-none text-ink tabular-nums">
                   {completionPct}%
                 </p>
                 <p className="text-[13px] font-medium text-[#57524C] mt-1">
@@ -331,7 +331,7 @@ function HabitDetailContent({ habitId }: { habitId: string }) {
             max={todayStr}
             value={backfillDate}
             onChange={(e) => setBackfillDate(e.target.value)}
-            className="w-full h-12 rounded-[16px] bg-[#F7F4EF] px-4 text-[15px] font-medium text-[#1B1917] outline-none"
+            className="w-full h-12 rounded-[16px] bg-[#F7F4EF] px-4 text-[15px] font-medium text-ink outline-none"
           />
           <button
             type="button"

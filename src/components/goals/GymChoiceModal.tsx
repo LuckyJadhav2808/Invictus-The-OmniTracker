@@ -219,20 +219,20 @@ export function GymChoiceModal({
                 setView("vault");
                 soundFX.playPop();
               }}
-              className="p-4 rounded-2xl bg-white dark:bg-[#1C1A18] hover:bg-[#FAF8F5] dark:hover:bg-[#23201D] border border-[#E8E5DF] dark:border-[#2A2724] hover:border-[#161514] dark:hover:border-white/20 shadow-xs text-left cursor-pointer transition-all flex flex-col justify-between min-h-[160px] group active:scale-98"
+              className="p-4 rounded-2xl bg-surface dark:bg-[#1C1A18] hover:bg-[#FAF8F5] dark:hover:bg-[#23201D] border border-[#E8E5DF] dark:border-[#2A2724] hover:border-[#161514] dark:hover:border-white/20 shadow-xs text-left cursor-pointer transition-all flex flex-col justify-between min-h-[160px] group active:scale-98"
             >
               <div>
                 <div className="size-10 rounded-xl bg-[#03D26F]/10 text-[#047857] dark:text-[#03D26F] border border-[#03D26F]/20 flex items-center justify-center font-medium mb-3">
                   <Search className="size-5 stroke-[2]" />
                 </div>
-                <h4 className="font-sans font-bold text-sm text-[#161514] dark:text-white leading-tight">
+                <h4 className="font-sans font-bold text-sm text-ink dark:text-white leading-tight">
                   Exercise Vault
                 </h4>
                 <p className="text-xs text-[#6E6B65] dark:text-[#9E9A90] mt-1 leading-snug">
                   4,300+ movements with animated GIFs, equipment tags & anatomy guides.
                 </p>
               </div>
-              <div className="pt-3 flex items-center justify-between text-xs font-medium text-[#161514] dark:text-white">
+              <div className="pt-3 flex items-center justify-between text-xs font-medium text-ink dark:text-white">
                 <span className="bg-[#FAF8F5] dark:bg-[#23201D] text-[#6E6B65] dark:text-[#9E9A90] px-2 py-0.5 rounded-md text-[10px] font-mono border border-[#E8E5DF] dark:border-[#2A2724]">4,300+ DB</span>
                 <span className="group-hover:translate-x-1 transition-transform text-[#047857] dark:text-[#03D26F]">Explore ➔</span>
               </div>
@@ -245,20 +245,20 @@ export function GymChoiceModal({
                 setView("custom");
                 soundFX.playPop();
               }}
-              className="p-4 rounded-2xl bg-white dark:bg-[#1C1A18] hover:bg-[#FAF8F5] dark:hover:bg-[#23201D] border border-[#E8E5DF] dark:border-[#2A2724] hover:border-[#161514] dark:hover:border-white/20 shadow-xs text-left cursor-pointer transition-all flex flex-col justify-between min-h-[160px] group active:scale-98"
+              className="p-4 rounded-2xl bg-surface dark:bg-[#1C1A18] hover:bg-[#FAF8F5] dark:hover:bg-[#23201D] border border-[#E8E5DF] dark:border-[#2A2724] hover:border-[#161514] dark:hover:border-white/20 shadow-xs text-left cursor-pointer transition-all flex flex-col justify-between min-h-[160px] group active:scale-98"
             >
               <div>
                 <div className="size-10 rounded-xl bg-amber-500/10 text-amber-700 dark:text-amber-400 border border-amber-500/20 flex items-center justify-center font-medium mb-3">
                   <Plus className="size-5 stroke-[2]" />
                 </div>
-                <h4 className="font-sans font-bold text-sm text-[#161514] dark:text-white leading-tight">
+                <h4 className="font-sans font-bold text-sm text-ink dark:text-white leading-tight">
                   Custom Movement
                 </h4>
                 <p className="text-xs text-[#6E6B65] dark:text-[#9E9A90] mt-1 leading-snug">
                   Quickly log your own machines, specialty cables, or bodyweight supersets.
                 </p>
               </div>
-              <div className="pt-3 flex items-center justify-between text-xs font-medium text-[#161514] dark:text-white">
+              <div className="pt-3 flex items-center justify-between text-xs font-medium text-ink dark:text-white">
                 <span className="bg-[#FAF8F5] dark:bg-[#23201D] text-[#6E6B65] dark:text-[#9E9A90] px-2 py-0.5 rounded-md text-[10px] font-mono border border-[#E8E5DF] dark:border-[#2A2724]">FREEFORM</span>
                 <span className="group-hover:translate-x-1 transition-transform text-amber-600 dark:text-amber-400">Create ➔</span>
               </div>
@@ -271,20 +271,20 @@ export function GymChoiceModal({
                 setView("presets");
                 soundFX.playPop();
               }}
-              className="p-4 rounded-2xl bg-white dark:bg-[#1C1A18] hover:bg-[#FAF8F5] dark:hover:bg-[#23201D] border border-[#E8E5DF] dark:border-[#2A2724] hover:border-[#161514] dark:hover:border-white/20 shadow-xs text-left cursor-pointer transition-all flex flex-col justify-between min-h-[160px] group active:scale-98"
+              className="p-4 rounded-2xl bg-surface dark:bg-[#1C1A18] hover:bg-[#FAF8F5] dark:hover:bg-[#23201D] border border-[#E8E5DF] dark:border-[#2A2724] hover:border-[#161514] dark:hover:border-white/20 shadow-xs text-left cursor-pointer transition-all flex flex-col justify-between min-h-[160px] group active:scale-98"
             >
               <div>
                 <div className="size-10 rounded-xl bg-[#C084FC]/10 text-[#7E22CE] dark:text-[#C084FC] border border-[#C084FC]/20 flex items-center justify-center font-medium mb-3">
                   <Layers className="size-5 stroke-[2]" />
                 </div>
-                <h4 className="font-sans font-bold text-sm text-[#161514] dark:text-white leading-tight">
+                <h4 className="font-sans font-bold text-sm text-ink dark:text-white leading-tight">
                   Pro Split Presets
                 </h4>
                 <p className="text-xs text-[#6E6B65] dark:text-[#9E9A90] mt-1 leading-snug">
                   1-tap apply curated Push/Pull/Legs, Arnold Split, or Upper/Lower templates.
                 </p>
               </div>
-              <div className="pt-3 flex items-center justify-between text-xs font-medium text-[#161514] dark:text-white">
+              <div className="pt-3 flex items-center justify-between text-xs font-medium text-ink dark:text-white">
                 <span className="bg-[#FAF8F5] dark:bg-[#23201D] text-[#6E6B65] dark:text-[#9E9A90] px-2 py-0.5 rounded-md text-[10px] font-mono border border-[#E8E5DF] dark:border-[#2A2724]">PRESETS</span>
                 <span className="group-hover:translate-x-1 transition-transform text-purple-600 dark:text-purple-400">Browse ➔</span>
               </div>
@@ -302,7 +302,7 @@ export function GymChoiceModal({
                 placeholder="Search exercise or muscle (e.g. Incline Bench Press, Lat Pulldown)..."
                 value={libQuery}
                 onChange={(e) => setLibQuery(e.target.value)}
-                className="w-full bg-white dark:bg-[#1C1A18] rounded-xl border border-[#E8E5DF] dark:border-[#2A2724] pl-3.5 pr-9 py-2.5 text-xs text-[#161514] dark:text-white outline-none placeholder:text-[#6E6B65]/40 shadow-xs focus:border-[#161514] dark:focus:border-white"
+                className="w-full bg-surface dark:bg-[#1C1A18] rounded-xl border border-[#E8E5DF] dark:border-[#2A2724] pl-3.5 pr-9 py-2.5 text-xs text-ink dark:text-white outline-none placeholder:text-[#6E6B65]/40 shadow-xs focus:border-[#161514] dark:focus:border-white"
                 autoFocus
               />
               {libQuery && (
@@ -324,7 +324,7 @@ export function GymChoiceModal({
                   key={`recent-${name}`}
                   type="button"
                   onClick={() => setLibQuery(name)}
-                  className="h-7 px-2.5 rounded-full text-[11.5px] font-semibold bg-[var(--pastel-gold)] text-[#1B1917] cursor-pointer transition-opacity hover:opacity-90"
+                  className="h-7 px-2.5 rounded-full text-[11.5px] font-semibold bg-[var(--pastel-gold)] text-ink cursor-pointer transition-opacity hover:opacity-90"
                   title="Recently used"
                 >
                   {name}
@@ -362,7 +362,7 @@ export function GymChoiceModal({
                   "text-xs font-medium px-2.5 py-1 rounded-xl border transition-all cursor-pointer flex items-center gap-1 active:scale-95",
                   showBodyMapFilter
                     ? "bg-[#161514] text-white dark:bg-white dark:text-[#161514] border-[#161514] dark:border-white shadow-xs"
-                    : "bg-white dark:bg-[#1C1A18] hover:bg-[#F1EFEA] text-[#161514] dark:text-white border-[#E8E5DF] dark:border-[#2A2724] shadow-xs"
+                    : "bg-surface dark:bg-[#1C1A18] hover:bg-[#F1EFEA] text-ink dark:text-white border-[#E8E5DF] dark:border-[#2A2724] shadow-xs"
                 )}
               >
                 <span>{showBodyMapFilter ? "Hide Visual Map" : "Visual Muscle Map 🗺️"}</span>
@@ -415,7 +415,7 @@ export function GymChoiceModal({
                     "text-[9px] font-black px-2 py-0.5 rounded-lg border transition-all cursor-pointer",
                     libBodyPart === m
                       ? "bg-[#161514] dark:bg-[#FAF8F5] text-white dark:text-[#161514] border-[#161514] dark:border-[#FAF8F5] shadow-xs"
-                      : "bg-white dark:bg-[#1C1A18] text-[#161514] dark:text-[#FAF8F5] hover:bg-[#FAF8F5] dark:hover:bg-[#252321] border-[#E8E5DF] dark:border-[#2A2724]"
+                      : "bg-surface dark:bg-[#1C1A18] text-ink dark:text-[#FAF8F5] hover:bg-[#FAF8F5] dark:hover:bg-[#252321] border-[#E8E5DF] dark:border-[#2A2724]"
                   )}
                 >
                   {m === "all" ? "ALL MUSCLES" : m.toUpperCase()}
@@ -426,7 +426,7 @@ export function GymChoiceModal({
             {/* Counter & Status */}
             <div className="flex items-center justify-between text-[11px] font-bold text-[#161514]/70 dark:text-[#A8A29E] px-0.5">
               <span>
-                Showing <strong className="text-[#161514] dark:text-[#FAF8F5] font-black">{libData?.exercises ? Math.min(libData.exercises.length, libData.totalCount) : 0}</strong> of <strong className="text-[#161514] dark:text-[#FAF8F5] font-black">{libData?.totalCount || 4334}</strong> exercises
+                Showing <strong className="text-ink dark:text-[#FAF8F5] font-black">{libData?.exercises ? Math.min(libData.exercises.length, libData.totalCount) : 0}</strong> of <strong className="text-ink dark:text-[#FAF8F5] font-black">{libData?.totalCount || 4334}</strong> exercises
               </span>
               {isLibFetching && (
                 <span className="text-rose-600 dark:text-rose-400 font-black text-[10px] uppercase tracking-wider animate-pulse flex items-center gap-1">
@@ -450,7 +450,7 @@ export function GymChoiceModal({
                         <div
                           onMouseEnter={() => setFocusedExercise(item)}
                           onTouchStart={() => setFocusedExercise(item)}
-                          className="p-2.5 rounded-xl bg-white dark:bg-[#1C1A18] hover:bg-[#FAF8F5] dark:hover:bg-[#252321] border border-[#E8E5DF] dark:border-[#2A2724] transition-colors flex items-center justify-between gap-2.5 shadow-xs group"
+                          className="p-2.5 rounded-xl bg-surface dark:bg-[#1C1A18] hover:bg-[#FAF8F5] dark:hover:bg-[#252321] border border-[#E8E5DF] dark:border-[#2A2724] transition-colors flex items-center justify-between gap-2.5 shadow-xs group"
                         >
                           <button
                             type="button"
@@ -474,12 +474,12 @@ export function GymChoiceModal({
                                 />
                               </div>
                             ) : (
-                              <div className="h-11 w-11 rounded-lg bg-amber-100 dark:bg-amber-950/30 border border-[#E8E5DF] dark:border-[#2A2724] flex items-center justify-center text-[#161514] dark:text-[#FAF8F5] font-black text-xs shrink-0">
+                              <div className="h-11 w-11 rounded-lg bg-amber-100 dark:bg-amber-950/30 border border-[#E8E5DF] dark:border-[#2A2724] flex items-center justify-center text-ink dark:text-[#FAF8F5] font-black text-xs shrink-0">
                                 🏋️
                               </div>
                             )}
                             <div className="min-w-0 flex-1">
-                              <h5 className="font-black text-xs text-[#161514] dark:text-[#FAF8F5] leading-snug break-words group-hover:text-rose-600 dark:group-hover:text-rose-400 transition-colors">
+                              <h5 className="font-black text-xs text-ink dark:text-[#FAF8F5] leading-snug break-words group-hover:text-rose-600 dark:group-hover:text-rose-400 transition-colors">
                                 {item.title}
                               </h5>
                               <div className="flex items-center gap-1.5 mt-1 flex-wrap">
@@ -501,7 +501,7 @@ export function GymChoiceModal({
                                   e.stopPropagation();
                                   onViewGuide(item);
                                 }}
-                                className="px-2 py-1 rounded-lg bg-[#FAF8F5] dark:bg-[#252321] hover:bg-[#F1EFEA] dark:hover:bg-[#2F2C29] text-[#161514] dark:text-[#FAF8F5] text-[9px] font-black border border-[#E8E5DF] dark:border-[#2A2724] shadow-xs flex items-center gap-1 cursor-pointer transition-all active:translate-y-0.5"
+                                className="px-2 py-1 rounded-lg bg-[#FAF8F5] dark:bg-[#252321] hover:bg-[#F1EFEA] dark:hover:bg-[#2F2C29] text-ink dark:text-[#FAF8F5] text-[9px] font-black border border-[#E8E5DF] dark:border-[#2A2724] shadow-xs flex items-center gap-1 cursor-pointer transition-all active:translate-y-0.5"
                                 title="View Exercise Form Guide"
                               >
                                 <Eye className="size-2.5 stroke-[2.5]" />
@@ -516,7 +516,7 @@ export function GymChoiceModal({
                                 setRecentExercises(recordRecentPick(RECENT_EXERCISES_KEY, item.title));
                                 onSelectExerciseFromLibrary(item);
                               }}
-                              className="text-[9px] font-black bg-[#03D26F] hover:bg-[#02b861] active:translate-y-0.5 text-[#161514] px-2.5 py-1 rounded-lg border border-[#03D26F] shadow-xs flex items-center gap-1 cursor-pointer transition-all"
+                              className="text-[9px] font-black bg-[#03D26F] hover:bg-[#02b861] active:translate-y-0.5 text-ink px-2.5 py-1 rounded-lg border border-[#03D26F] shadow-xs flex items-center gap-1 cursor-pointer transition-all"
                             >
                               <span>USE</span>
                               <span className="font-black">➔</span>
@@ -535,7 +535,7 @@ export function GymChoiceModal({
                       type="button"
                       onClick={() => setDisplayLimit((prev) => prev + 50)}
                       disabled={isLibFetching}
-                      className="w-full py-2.5 px-4 rounded-xl bg-[#FAF8F5] dark:bg-[#1C1A18] hover:bg-[#F1EFEA] dark:hover:bg-[#252321] text-[#161514] dark:text-[#FAF8F5] font-sans font-black text-xs border border-[#E8E5DF] dark:border-[#2A2724] shadow-xs active:translate-y-0.5 cursor-pointer flex items-center justify-center gap-2 transition-all disabled:opacity-60"
+                      className="w-full py-2.5 px-4 rounded-xl bg-[#FAF8F5] dark:bg-[#1C1A18] hover:bg-[#F1EFEA] dark:hover:bg-[#252321] text-ink dark:text-[#FAF8F5] font-sans font-black text-xs border border-[#E8E5DF] dark:border-[#2A2724] shadow-xs active:translate-y-0.5 cursor-pointer flex items-center justify-center gap-2 transition-all disabled:opacity-60"
                     >
                       <span>
                         {isLibFetching
@@ -548,8 +548,8 @@ export function GymChoiceModal({
                 )}
               </div>
             ) : (
-              <div className="p-5 text-center bg-white dark:bg-[#1C1A18] rounded-2xl border border-dashed border-[#E8E5DF] dark:border-[#2A2724] space-y-2.5">
-                <p className="text-xs font-black text-[#161514] dark:text-[#FAF8F5]">
+              <div className="p-5 text-center bg-surface dark:bg-[#1C1A18] rounded-2xl border border-dashed border-[#E8E5DF] dark:border-[#2A2724] space-y-2.5">
+                <p className="text-xs font-black text-ink dark:text-[#FAF8F5]">
                   No exercise found matching &ldquo;{libQuery}&rdquo;
                 </p>
                 <p className="text-[11px] font-bold text-[#161514]/70 dark:text-[#A8A29E]">
@@ -575,7 +575,7 @@ export function GymChoiceModal({
         {view === "custom" && (
           <form onSubmit={handleCustomSubmit} className="space-y-4 pt-1">
             <div className="space-y-1.5">
-              <label className="text-[13px] font-semibold text-[#1B1917] dark:text-[#FAF7F2]">
+              <label className="text-[13px] font-semibold text-ink dark:text-[#FAF7F2]">
                 Exercise name
               </label>
               <input
@@ -583,14 +583,14 @@ export function GymChoiceModal({
                 placeholder="e.g. Incline dumbbell press"
                 value={customName}
                 onChange={(e) => setCustomName(e.target.value)}
-                className="w-full h-12 rounded-[16px] bg-[#F7F4EF] dark:bg-[#262421] px-4 text-[15px] font-medium text-[#1B1917] dark:text-[#FAF7F2] outline-none"
+                className="w-full h-12 rounded-[16px] bg-[#F7F4EF] dark:bg-[#262421] px-4 text-[15px] font-medium text-ink dark:text-[#FAF7F2] outline-none"
                 required
                 autoFocus
               />
             </div>
 
             <div className="space-y-2">
-              <label className="text-[13px] font-semibold text-[#1B1917] dark:text-[#FAF7F2]">
+              <label className="text-[13px] font-semibold text-ink dark:text-[#FAF7F2]">
                 Muscle group
               </label>
               <div className="flex flex-wrap gap-2">
@@ -631,19 +631,19 @@ export function GymChoiceModal({
               {GYM_TEMPLATE_PACKS.map((pack) => (
                 <div
                   key={pack.id}
-                  className="p-3.5 rounded-xl bg-white dark:bg-[#1C1A18] border border-[#E8E5DF] dark:border-[#2A2724] shadow-xs flex items-center justify-between gap-3 hover:bg-[#FAF8F5] dark:hover:bg-[#252321] transition-colors"
+                  className="p-3.5 rounded-xl bg-surface dark:bg-[#1C1A18] border border-[#E8E5DF] dark:border-[#2A2724] shadow-xs flex items-center justify-between gap-3 hover:bg-[#FAF8F5] dark:hover:bg-[#252321] transition-colors"
                 >
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-2">
                       <span className="text-base">{pack.icon || "🏋️"}</span>
-                      <h5 className="font-sans font-black text-xs text-[#161514] dark:text-[#FAF8F5] leading-snug break-words">
+                      <h5 className="font-sans font-black text-xs text-ink dark:text-[#FAF8F5] leading-snug break-words">
                         {pack.name}
                       </h5>
                     </div>
                     <p className="text-[11px] font-bold text-[#161514]/65 dark:text-[#A8A29E] mt-0.5 line-clamp-2 break-words">
                       {pack.tagline}
                     </p>
-                    <span className="inline-block mt-1 text-[9px] font-mono font-black text-[#161514] dark:text-[#FAF8F5] bg-[#FAF8F5] dark:bg-[#252321] px-2 py-0.5 rounded border border-[#E8E5DF] dark:border-[#2A2724]">
+                    <span className="inline-block mt-1 text-[9px] font-mono font-black text-ink dark:text-[#FAF8F5] bg-[#FAF8F5] dark:bg-[#252321] px-2 py-0.5 rounded border border-[#E8E5DF] dark:border-[#2A2724]">
                       {pack.items.length} Movements included
                     </span>
                   </div>
@@ -654,7 +654,7 @@ export function GymChoiceModal({
                       onApplyPresetPack(pack);
                       soundFX.playPop();
                     }}
-                    className="px-3 py-1.5 rounded-xl bg-[#03D26F] hover:bg-[#02b861] text-[#161514] font-sans font-black text-xs border border-[#03D26F] shadow-xs cursor-pointer transition-all active:translate-y-0.5 whitespace-nowrap"
+                    className="px-3 py-1.5 rounded-xl bg-[#03D26F] hover:bg-[#02b861] text-ink font-sans font-black text-xs border border-[#03D26F] shadow-xs cursor-pointer transition-all active:translate-y-0.5 whitespace-nowrap"
                   >
                     Apply Split ➔
                   </button>

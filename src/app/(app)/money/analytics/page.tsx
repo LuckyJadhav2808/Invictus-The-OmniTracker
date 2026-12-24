@@ -57,7 +57,7 @@ function MoneyAnalyticsContent() {
   }, [monthTx, categories]);
 
   return (
-    <div className="min-h-[100dvh] w-full bg-[var(--pastel-mint)] text-[#1B1917] pb-28 lg:pb-12">
+    <div className="min-h-[100dvh] w-full bg-[var(--pastel-mint)] text-ink pb-28 lg:pb-12">
       <div className="mx-auto w-full max-w-[960px] px-5 sm:px-8 pt-4 space-y-6">
         <header className="flex items-center justify-between">
           <button
@@ -67,9 +67,9 @@ function MoneyAnalyticsContent() {
               router.push("/money");
             }}
             aria-label="Back to Money"
-            className="size-11 rounded-full bg-white flex items-center justify-center shadow-[0_2px_8px_rgba(23,21,19,0.06)] active:scale-95 transition-transform cursor-pointer"
+            className="size-11 rounded-full bg-surface flex items-center justify-center shadow-[0_2px_8px_rgba(23,21,19,0.06)] active:scale-95 transition-transform cursor-pointer"
           >
-            <ChevronLeft className="size-5 text-[#1B1917] stroke-[2.4]" />
+            <ChevronLeft className="size-5 text-ink stroke-[2.4]" />
           </button>
 
           <button
@@ -87,7 +87,7 @@ function MoneyAnalyticsContent() {
 
         <section className="flex items-start justify-between gap-4">
           <div className="space-y-1.5">
-            <h1 className="font-heading text-[52px] sm:text-[60px] leading-[1.05] tracking-[-0.02em] text-[#1B1917]">
+            <h1 className="font-heading text-[52px] sm:text-[60px] leading-[1.05] tracking-[-0.02em] text-ink">
               Analytics
             </h1>
             <p className="text-[14px] font-medium text-[#1B1917]/75">
@@ -97,28 +97,28 @@ function MoneyAnalyticsContent() {
         </section>
 
         <section className="grid grid-cols-2 sm:grid-cols-3 gap-3.5">
-          <div className="rounded-[24px] bg-white p-5">
-            <div className="font-heading text-[34px] sm:text-[40px] leading-none text-[#1B1917] tabular-nums">
+          <div className="rounded-[24px] bg-surface p-5">
+            <div className="font-heading text-[34px] sm:text-[40px] leading-none text-ink tabular-nums">
               ₹{Math.round(totalSpent).toLocaleString("en-IN")}
             </div>
             <p className="text-[13px] font-medium text-[#57524C] mt-1.5">spent this month</p>
           </div>
-          <div className="rounded-[24px] bg-white p-5">
+          <div className="rounded-[24px] bg-surface p-5">
             <div className="font-heading text-[34px] sm:text-[40px] leading-none text-[#167A45] tabular-nums">
               ₹{Math.round(totalIncome).toLocaleString("en-IN")}
             </div>
             <p className="text-[13px] font-medium text-[#57524C] mt-1.5">income logged</p>
           </div>
-          <div className="rounded-[24px] bg-white p-5 col-span-2 sm:col-span-1">
-            <div className="font-heading text-[34px] sm:text-[40px] leading-none text-[#1B1917] tabular-nums">
+          <div className="rounded-[24px] bg-surface p-5 col-span-2 sm:col-span-1">
+            <div className="font-heading text-[34px] sm:text-[40px] leading-none text-ink tabular-nums">
               ₹{Math.round(totalIncome - totalSpent).toLocaleString("en-IN")}
             </div>
             <p className="text-[13px] font-medium text-[#57524C] mt-1.5">net flow</p>
           </div>
         </section>
 
-        <section className="rounded-[24px] bg-white p-5 space-y-4">
-          <h2 className="text-[16px] font-semibold text-[#1B1917]">Top spending categories</h2>
+        <section className="rounded-[24px] bg-surface p-5 space-y-4">
+          <h2 className="text-[16px] font-semibold text-ink">Top spending categories</h2>
           {chartData.length === 0 ? (
             <p className="text-[14px] text-[#57524C] py-8 text-center">
               Log expenses this month to see your spending breakdown.

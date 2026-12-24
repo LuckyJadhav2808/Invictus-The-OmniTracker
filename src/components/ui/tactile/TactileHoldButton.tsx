@@ -111,14 +111,14 @@ export function TactileHoldButton({
     default: {
       border: "border-[#161514] dark:border-[#2A2724]",
       fill: "bg-[#CEF431]",
-      activeText: "text-[#161514]",
+      activeText: "text-ink",
       hover: "hover:border-[#CEF431]",
-      idleText: "text-[#161514] dark:text-[#FAF8F5]",
+      idleText: "text-ink dark:text-[#FAF8F5]",
     },
     success: {
       border: "border-[#161514] dark:border-[#2A2724]",
       fill: "bg-[#03D26F]",
-      activeText: "text-[#161514]",
+      activeText: "text-ink",
       hover: "hover:border-[#03D26F]",
       idleText: "text-[#03D26F]",
     },
@@ -135,7 +135,7 @@ export function TactileHoldButton({
       className={cn(
         "relative overflow-hidden group select-none touch-none",
         "px-4 py-2.5 rounded-xl border-2 font-sans font-black text-xs",
-        "bg-white dark:bg-[#1C1A18] transition-all duration-150 cursor-pointer",
+        "bg-surface dark:bg-[#1C1A18] transition-all duration-150 cursor-pointer",
         "shadow-[2px_2px_0px_0px_#161514] dark:shadow-[2px_2px_0px_0px_#000000]",
         "active:translate-x-[1px] active:translate-y-[1px] active:shadow-none",
         colorMap.border,

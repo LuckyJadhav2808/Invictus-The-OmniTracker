@@ -177,7 +177,7 @@ export default function AdminDashboardPage() {
   if (loading) {
     return (
       <div className="min-h-[100dvh] w-full bg-[var(--pastel-lavender)] flex items-center justify-center p-6">
-        <div className="rounded-full bg-white px-6 py-3.5 shadow-[0_8px_24px_rgba(27,25,23,0.08)] flex items-center gap-3 text-[14px] font-semibold text-[#1B1917]">
+        <div className="rounded-full bg-surface px-6 py-3.5 shadow-[0_8px_24px_rgba(27,25,23,0.08)] flex items-center gap-3 text-[14px] font-semibold text-ink">
           <ShieldCheck className="size-4.5 animate-pulse" />
           <span>Verifying admin access…</span>
         </div>
@@ -188,11 +188,11 @@ export default function AdminDashboardPage() {
   if (!isAuthorized) {
     return (
       <div className="min-h-[100dvh] w-full bg-[var(--pastel-lavender)] p-6 flex items-center justify-center">
-        <div className="max-w-md w-full rounded-[28px] bg-white p-8 shadow-[0_14px_34px_rgba(27,25,23,0.1)] text-center space-y-4">
-          <div className="size-16 rounded-full bg-[var(--pastel-coral)] flex items-center justify-center mx-auto text-[#1B1917]">
+        <div className="max-w-md w-full rounded-[28px] bg-surface p-8 shadow-[0_14px_34px_rgba(27,25,23,0.1)] text-center space-y-4">
+          <div className="size-16 rounded-full bg-[var(--pastel-coral)] flex items-center justify-center mx-auto text-ink">
             <ShieldAlert className="size-7" />
           </div>
-          <h2 className="font-heading text-[32px] leading-none text-[#1B1917]">
+          <h2 className="font-heading text-[32px] leading-none text-ink">
             Access Restricted
           </h2>
           <p className="text-[14px] text-[#57524C] leading-relaxed">
@@ -407,7 +407,7 @@ export default function AdminDashboardPage() {
   const openIssuesCount = issuesList.filter((i) => i.status === "open").length;
 
   return (
-    <div className="min-h-[100dvh] w-full bg-[var(--pastel-lavender)] text-[#1B1917] pb-28 lg:pb-12">
+    <div className="min-h-[100dvh] w-full bg-[var(--pastel-lavender)] text-ink pb-28 lg:pb-12">
       <div className="mx-auto w-full max-w-[1040px] px-5 sm:px-8 pt-4 flex flex-col gap-6">
         {/* Top Bar */}
         <header className="flex items-center justify-between gap-3">
@@ -417,7 +417,7 @@ export default function AdminDashboardPage() {
               soundFX.playPop();
               router.push("/today");
             }}
-            className="h-10 px-4 rounded-full bg-white text-[#1B1917] text-[13.5px] font-semibold inline-flex items-center gap-2 shadow-[0_2px_8px_rgba(23,21,19,0.06)] cursor-pointer"
+            className="h-10 px-4 rounded-full bg-surface text-ink text-[13.5px] font-semibold inline-flex items-center gap-2 shadow-[0_2px_8px_rgba(23,21,19,0.06)] cursor-pointer"
           >
             <ArrowLeft className="size-4" />
             <span>Today</span>
@@ -426,7 +426,7 @@ export default function AdminDashboardPage() {
           <button
             type="button"
             onClick={() => router.push("/profile")}
-            className="h-10 px-4 rounded-full bg-white text-[#1B1917] text-[13px] font-semibold inline-flex items-center gap-1.5 cursor-pointer"
+            className="h-10 px-4 rounded-full bg-surface text-ink text-[13px] font-semibold inline-flex items-center gap-1.5 cursor-pointer"
           >
             <UserCheck className="size-4" />
             <span>My Profile</span>
@@ -436,11 +436,11 @@ export default function AdminDashboardPage() {
         {/* Hero Heading */}
         <section className="flex items-center justify-between gap-4">
           <div className="space-y-1.5 min-w-0">
-            <span className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-white text-[#1B1917] font-mono text-[11px] font-semibold">
+            <span className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-surface text-ink font-mono text-[11px] font-semibold">
               <ShieldCheck className="size-3.5" />
               System Admin
             </span>
-            <h1 className="font-heading text-[44px] sm:text-[52px] leading-[1.05] tracking-[-0.02em] text-[#1B1917]">
+            <h1 className="font-heading text-[44px] sm:text-[52px] leading-[1.05] tracking-[-0.02em] text-ink">
               Control Panel
             </h1>
             <p className="font-mono text-[12.5px] text-[#1B1917]/75 truncate">
@@ -462,12 +462,12 @@ export default function AdminDashboardPage() {
           ].map((stat) => {
             const Icon = stat.icon;
             return (
-              <div key={stat.label} className="rounded-[24px] bg-white p-5 space-y-1.5">
+              <div key={stat.label} className="rounded-[24px] bg-surface p-5 space-y-1.5">
                 <div className="flex items-center justify-between text-[#57524C]">
                   <span className="text-[12.5px] font-medium">{stat.label}</span>
                   <Icon className="size-4" />
                 </div>
-                <p className="font-heading text-[34px] leading-none text-[#1B1917] tabular-nums">
+                <p className="font-heading text-[34px] leading-none text-ink tabular-nums">
                   {stat.val}
                 </p>
                 <p className="text-[12px] text-[#57524C]">{stat.sub}</p>
@@ -478,7 +478,7 @@ export default function AdminDashboardPage() {
 
         {/* Pill Tabs + Primary Action */}
         <div className="flex items-center justify-between gap-3 flex-wrap">
-          <nav className="flex items-center gap-1 rounded-full bg-white p-1 overflow-x-auto no-scrollbar">
+          <nav className="flex items-center gap-1 rounded-full bg-surface p-1 overflow-x-auto no-scrollbar">
             {([
               { id: "users", label: `Users (${usersList.length})`, icon: Users },
               { id: "issues", label: `Issues (${issuesList.length})`, icon: AlertTriangle },
@@ -530,7 +530,7 @@ export default function AdminDashboardPage() {
 
         {/* Tab 1: Users */}
         {activeTab === "users" && (
-          <section className="rounded-[26px] bg-white p-5 sm:p-6 space-y-4">
+          <section className="rounded-[26px] bg-surface p-5 sm:p-6 space-y-4">
             <div className="relative max-w-sm">
               <Search className="absolute left-4 top-1/2 -translate-y-1/2 size-4 text-[#8E877E]" />
               <input
@@ -538,7 +538,7 @@ export default function AdminDashboardPage() {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search users by name or email…"
-                className="w-full h-10 rounded-full bg-[#F7F4EF] pl-10 pr-4 text-[13.5px] text-[#1B1917] outline-none"
+                className="w-full h-10 rounded-full bg-[#F7F4EF] pl-10 pr-4 text-[13.5px] text-ink outline-none"
               />
             </div>
 
@@ -568,11 +568,11 @@ export default function AdminDashboardPage() {
                         <tr key={u.uid} className="hover:bg-[#FAF7F2]/60 transition-colors">
                           <td className="py-3 px-2">
                             <div className="flex items-center gap-3">
-                              <span className="size-9 rounded-full bg-[var(--pastel-gold)] text-[#1B1917] font-heading text-[16px] flex items-center justify-center shrink-0">
+                              <span className="size-9 rounded-full bg-[var(--pastel-gold)] text-ink font-heading text-[16px] flex items-center justify-center shrink-0">
                                 {u.displayName ? u.displayName.charAt(0).toUpperCase() : "U"}
                               </span>
                               <div className="min-w-0">
-                                <p className="font-semibold text-[#1B1917] leading-tight truncate">{u.displayName}</p>
+                                <p className="font-semibold text-ink leading-tight truncate">{u.displayName}</p>
                                 <p className="text-[12px] text-[#57524C] font-mono truncate">{u.email}</p>
                               </div>
                             </div>
@@ -584,7 +584,7 @@ export default function AdminDashboardPage() {
                               disabled={isSelf}
                               className={cn(
                                 "px-2.5 py-1 rounded-full text-[11.5px] font-semibold inline-flex items-center gap-1 cursor-pointer disabled:opacity-60",
-                                u.role === "admin" ? "bg-[var(--pastel-gold)] text-[#1B1917]" : "bg-[#EFECE6] text-[#1B1917]"
+                                u.role === "admin" ? "bg-[var(--pastel-gold)] text-ink" : "bg-[#EFECE6] text-ink"
                               )}
                             >
                               <Shield className="size-3" />
@@ -600,7 +600,7 @@ export default function AdminDashboardPage() {
                                 "px-2.5 py-1 rounded-full text-[11.5px] font-semibold cursor-pointer disabled:opacity-60",
                                 statusVal === "suspended"
                                   ? "bg-[#FDECEC] text-[#B42318]"
-                                  : "bg-[var(--pastel-mint)] text-[#1B1917]"
+                                  : "bg-[var(--pastel-mint)] text-ink"
                               )}
                             >
                               {statusVal === "suspended" ? "Suspended" : "Active"}
@@ -620,7 +620,7 @@ export default function AdminDashboardPage() {
                                   setEditPassword("");
                                 }}
                                 aria-label={`Edit ${u.displayName}`}
-                                className="size-8 rounded-full bg-[#EFECE6] hover:bg-[#E5E0D7] text-[#1B1917] flex items-center justify-center cursor-pointer"
+                                className="size-8 rounded-full bg-[#EFECE6] hover:bg-[#E5E0D7] text-ink flex items-center justify-center cursor-pointer"
                               >
                                 <Edit3 className="size-3.5" />
                               </button>
@@ -650,7 +650,7 @@ export default function AdminDashboardPage() {
         {activeTab === "issues" && (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {issuesList.map((issue) => (
-              <div key={issue.id} className="rounded-[24px] bg-white p-5 space-y-3">
+              <div key={issue.id} className="rounded-[24px] bg-surface p-5 space-y-3">
                 <div className="flex items-start justify-between gap-3">
                   <div className="space-y-1.5">
                     <div className="flex items-center gap-1.5 flex-wrap">
@@ -658,19 +658,19 @@ export default function AdminDashboardPage() {
                         className={cn(
                           "px-2.5 py-0.5 rounded-full text-[11px] font-semibold capitalize",
                           issue.severity === "high"
-                            ? "bg-[var(--pastel-coral)] text-[#1B1917]"
+                            ? "bg-[var(--pastel-coral)] text-ink"
                             : issue.severity === "medium"
-                            ? "bg-[var(--pastel-butter)] text-[#1B1917]"
-                            : "bg-[var(--pastel-sky)] text-[#1B1917]"
+                            ? "bg-[var(--pastel-butter)] text-ink"
+                            : "bg-[var(--pastel-sky)] text-ink"
                         )}
                       >
                         {issue.severity}
                       </span>
-                      <span className="px-2.5 py-0.5 rounded-full bg-[#EFECE6] text-[#1B1917] text-[11px] font-medium capitalize">
+                      <span className="px-2.5 py-0.5 rounded-full bg-[#EFECE6] text-ink text-[11px] font-medium capitalize">
                         {issue.category}
                       </span>
                     </div>
-                    <h4 className="text-[16px] font-semibold text-[#1B1917] leading-snug">{issue.title}</h4>
+                    <h4 className="text-[16px] font-semibold text-ink leading-snug">{issue.title}</h4>
                   </div>
 
                   <button
@@ -725,10 +725,10 @@ export default function AdminDashboardPage() {
                     className={cn(
                       "h-8 px-3 rounded-full text-[12px] font-semibold cursor-pointer outline-none",
                       issue.status === "resolved"
-                        ? "bg-[var(--pastel-mint)] text-[#1B1917]"
+                        ? "bg-[var(--pastel-mint)] text-ink"
                         : issue.status === "in_progress"
-                        ? "bg-[var(--pastel-butter)] text-[#1B1917]"
-                        : "bg-[var(--pastel-coral)] text-[#1B1917]"
+                        ? "bg-[var(--pastel-butter)] text-ink"
+                        : "bg-[var(--pastel-coral)] text-ink"
                     )}
                   >
                     <option value="open">Open</option>
@@ -744,14 +744,14 @@ export default function AdminDashboardPage() {
         {/* Tab 3: Announcements & Audit Logs */}
         {activeTab === "audit_announcements" && (
           <div className="space-y-4">
-            <section className="rounded-[26px] bg-white p-5 sm:p-6 space-y-4">
+            <section className="rounded-[26px] bg-surface p-5 sm:p-6 space-y-4">
               <div className="flex items-center justify-between gap-2">
-                <h3 className="text-[16px] font-semibold text-[#1B1917] inline-flex items-center gap-2">
+                <h3 className="text-[16px] font-semibold text-ink inline-flex items-center gap-2">
                   <Megaphone className="size-4.5" />
                   Global Announcement
                 </h3>
                 {announcement && (
-                  <span className="px-2.5 py-0.5 rounded-full bg-[var(--pastel-mint)] text-[#1B1917] text-[11.5px] font-semibold">
+                  <span className="px-2.5 py-0.5 rounded-full bg-[var(--pastel-mint)] text-ink text-[11.5px] font-semibold">
                     Active
                   </span>
                 )}
@@ -763,7 +763,7 @@ export default function AdminDashboardPage() {
                   value={announcementMsg}
                   onChange={(e) => setAnnouncementMsg(e.target.value)}
                   placeholder="e.g. Scheduled maintenance tonight at 11:00 PM IST."
-                  className="w-full h-11 rounded-[14px] bg-[#F7F4EF] px-4 text-[14px] text-[#1B1917] outline-none"
+                  className="w-full h-11 rounded-[14px] bg-[#F7F4EF] px-4 text-[14px] text-ink outline-none"
                 />
 
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -814,8 +814,8 @@ export default function AdminDashboardPage() {
               </form>
             </section>
 
-            <section className="rounded-[26px] bg-white p-5 sm:p-6 space-y-3">
-              <h3 className="text-[16px] font-semibold text-[#1B1917] inline-flex items-center gap-2">
+            <section className="rounded-[26px] bg-surface p-5 sm:p-6 space-y-3">
+              <h3 className="text-[16px] font-semibold text-ink inline-flex items-center gap-2">
                 <History className="size-4.5" />
                 Audit Trail ({auditLogs.length})
               </h3>
@@ -827,12 +827,12 @@ export default function AdminDashboardPage() {
                   >
                     <div className="space-y-1 min-w-0">
                       <div className="flex items-center gap-2 flex-wrap">
-                        <span className="px-2 py-0.5 rounded-full bg-[var(--pastel-gold)] text-[#1B1917] font-mono text-[10.5px] font-semibold">
+                        <span className="px-2 py-0.5 rounded-full bg-[var(--pastel-gold)] text-ink font-mono text-[10.5px] font-semibold">
                           {log.action}
                         </span>
                         <span className="text-[11.5px] text-[#57524C] font-mono">{log.performedBy}</span>
                       </div>
-                      <p className="text-[#1B1917]">{log.details}</p>
+                      <p className="text-ink">{log.details}</p>
                     </div>
                     <span className="text-[11px] font-mono text-[#57524C] whitespace-nowrap">
                       {format(new Date(log.timestamp), "MMM d, h:mm a")}
@@ -860,7 +860,7 @@ export default function AdminDashboardPage() {
             type="text"
             value={newName}
             onChange={(e) => setNewName(e.target.value)}
-            className="w-full h-11 rounded-[14px] bg-[#FAF7F2] px-4 text-[14px] text-[#1B1917] outline-none"
+            className="w-full h-11 rounded-[14px] bg-[#FAF7F2] px-4 text-[14px] text-ink outline-none"
             placeholder="Full name"
             required
           />
@@ -868,7 +868,7 @@ export default function AdminDashboardPage() {
             type="email"
             value={newEmail}
             onChange={(e) => setNewEmail(e.target.value)}
-            className="w-full h-11 rounded-[14px] bg-[#FAF7F2] px-4 text-[14px] text-[#1B1917] outline-none"
+            className="w-full h-11 rounded-[14px] bg-[#FAF7F2] px-4 text-[14px] text-ink outline-none"
             placeholder="Email address"
             required
           />
@@ -876,7 +876,7 @@ export default function AdminDashboardPage() {
             type="password"
             value={newPassword}
             onChange={(e) => setNewPassword(e.target.value)}
-            className="w-full h-11 rounded-[14px] bg-[#FAF7F2] px-4 text-[14px] text-[#1B1917] outline-none"
+            className="w-full h-11 rounded-[14px] bg-[#FAF7F2] px-4 text-[14px] text-ink outline-none"
             placeholder="Password (min 6 chars)"
             required
           />
@@ -901,21 +901,21 @@ export default function AdminDashboardPage() {
             type="text"
             value={editName}
             onChange={(e) => setEditName(e.target.value)}
-            className="w-full h-11 rounded-[14px] bg-[#FAF7F2] px-4 text-[14px] text-[#1B1917] outline-none"
+            className="w-full h-11 rounded-[14px] bg-[#FAF7F2] px-4 text-[14px] text-ink outline-none"
             required
           />
           <input
             type="email"
             value={editEmail}
             onChange={(e) => setEditEmail(e.target.value)}
-            className="w-full h-11 rounded-[14px] bg-[#FAF7F2] px-4 text-[14px] text-[#1B1917] outline-none"
+            className="w-full h-11 rounded-[14px] bg-[#FAF7F2] px-4 text-[14px] text-ink outline-none"
             required
           />
           <input
             type="password"
             value={editPassword}
             onChange={(e) => setEditPassword(e.target.value)}
-            className="w-full h-11 rounded-[14px] bg-[#FAF7F2] px-4 text-[14px] text-[#1B1917] outline-none"
+            className="w-full h-11 rounded-[14px] bg-[#FAF7F2] px-4 text-[14px] text-ink outline-none"
             placeholder="New password (leave blank to keep)"
           />
           <button
@@ -939,7 +939,7 @@ export default function AdminDashboardPage() {
             type="text"
             value={issueTitle}
             onChange={(e) => setIssueTitle(e.target.value)}
-            className="w-full h-11 rounded-[14px] bg-[#FAF7F2] px-4 text-[14px] text-[#1B1917] outline-none"
+            className="w-full h-11 rounded-[14px] bg-[#FAF7F2] px-4 text-[14px] text-ink outline-none"
             placeholder="Issue title"
             required
           />
@@ -947,7 +947,7 @@ export default function AdminDashboardPage() {
             value={issueDesc}
             onChange={(e) => setIssueDesc(e.target.value)}
             rows={3}
-            className="w-full rounded-[14px] bg-[#FAF7F2] p-4 text-[14px] text-[#1B1917] outline-none resize-none"
+            className="w-full rounded-[14px] bg-[#FAF7F2] p-4 text-[14px] text-ink outline-none resize-none"
             placeholder="Details…"
           />
           <div className="grid grid-cols-2 gap-3">

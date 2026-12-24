@@ -183,20 +183,20 @@ export function NutritionChoiceModal({
                 setView("vault");
                 soundFX.playPop();
               }}
-              className="p-4 rounded-2xl bg-white dark:bg-[#1C1A18] hover:bg-[#FAF8F5] dark:hover:bg-[#252321] border border-[#E8E5DF] dark:border-[#2A2724] shadow-xs text-left cursor-pointer transition-all hover:-translate-y-0.5 flex flex-col justify-between min-h-[160px] group"
+              className="p-4 rounded-2xl bg-surface dark:bg-[#1C1A18] hover:bg-[#FAF8F5] dark:hover:bg-[#252321] border border-[#E8E5DF] dark:border-[#2A2724] shadow-xs text-left cursor-pointer transition-all hover:-translate-y-0.5 flex flex-col justify-between min-h-[160px] group"
             >
               <div>
                 <div className="size-10 rounded-xl bg-[#03D26F]/10 text-[#047857] dark:text-[#03D26F] border border-[#03D26F]/20 flex items-center justify-center font-black mb-3 shadow-none">
                   <Search className="size-5 stroke-[2.2]" />
                 </div>
-                <h4 className="font-sans font-black text-sm text-[#161514] dark:text-stone-100 leading-tight">
+                <h4 className="font-sans font-black text-sm text-ink dark:text-stone-100 leading-tight">
                   Dishes &amp; Macros Vault
                 </h4>
                 <p className="text-[11px] text-[#6B6B6B] dark:text-[#A8A29E] mt-1 leading-snug">
                   1,000+ curated Indian &amp; global dishes with verified calories and P/C/F macros.
                 </p>
               </div>
-              <div className="pt-3 flex items-center justify-between text-[11px] font-bold text-[#161514] dark:text-stone-200">
+              <div className="pt-3 flex items-center justify-between text-[11px] font-bold text-ink dark:text-stone-200">
                 <span className="bg-[#03D26F]/15 text-[#047857] dark:text-[#03D26F] px-2 py-0.5 rounded-full text-[9.5px] font-mono font-bold">1,000+ DISHES</span>
                 <span className="group-hover:translate-x-0.5 transition-transform font-heading font-black">Search ➔</span>
               </div>
@@ -209,20 +209,20 @@ export function NutritionChoiceModal({
                 setView("custom");
                 soundFX.playPop();
               }}
-              className="p-4 rounded-2xl bg-white dark:bg-[#1C1A18] hover:bg-[#FAF8F5] dark:hover:bg-[#252321] border border-[#E8E5DF] dark:border-[#2A2724] shadow-xs text-left cursor-pointer transition-all hover:-translate-y-0.5 flex flex-col justify-between min-h-[160px] group"
+              className="p-4 rounded-2xl bg-surface dark:bg-[#1C1A18] hover:bg-[#FAF8F5] dark:hover:bg-[#252321] border border-[#E8E5DF] dark:border-[#2A2724] shadow-xs text-left cursor-pointer transition-all hover:-translate-y-0.5 flex flex-col justify-between min-h-[160px] group"
             >
               <div>
                 <div className="size-10 rounded-xl bg-amber-400/10 text-amber-700 dark:text-amber-400 border border-amber-400/20 flex items-center justify-center font-black mb-3 shadow-none">
                   <Plus className="size-5 stroke-[2.2]" />
                 </div>
-                <h4 className="font-sans font-black text-sm text-[#161514] dark:text-stone-100 leading-tight">
+                <h4 className="font-sans font-black text-sm text-ink dark:text-stone-100 leading-tight">
                   Custom Meal / Recipe
                 </h4>
                 <p className="text-[11px] text-[#6B6B6B] dark:text-[#A8A29E] mt-1 leading-snug">
                   Quickly log your own homemade recipes, shake formulas, or restaurant meals.
                 </p>
               </div>
-              <div className="pt-3 flex items-center justify-between text-[11px] font-bold text-[#161514] dark:text-stone-200">
+              <div className="pt-3 flex items-center justify-between text-[11px] font-bold text-ink dark:text-stone-200">
                 <span className="bg-amber-400/15 text-amber-800 dark:text-amber-300 px-2 py-0.5 rounded-full text-[9.5px] font-mono font-bold">FREEFORM</span>
                 <span className="group-hover:translate-x-0.5 transition-transform font-heading font-black">Create ➔</span>
               </div>
@@ -235,20 +235,20 @@ export function NutritionChoiceModal({
                 setView("presets");
                 soundFX.playPop();
               }}
-              className="p-4 rounded-2xl bg-white dark:bg-[#1C1A18] hover:bg-[#FAF8F5] dark:hover:bg-[#252321] border border-[#E8E5DF] dark:border-[#2A2724] shadow-xs text-left cursor-pointer transition-all hover:-translate-y-0.5 flex flex-col justify-between min-h-[160px] group"
+              className="p-4 rounded-2xl bg-surface dark:bg-[#1C1A18] hover:bg-[#FAF8F5] dark:hover:bg-[#252321] border border-[#E8E5DF] dark:border-[#2A2724] shadow-xs text-left cursor-pointer transition-all hover:-translate-y-0.5 flex flex-col justify-between min-h-[160px] group"
             >
               <div>
                 <div className="size-10 rounded-xl bg-purple-500/10 text-purple-700 dark:text-purple-400 border border-purple-500/20 flex items-center justify-center font-black mb-3 shadow-none">
                   <Layers className="size-5 stroke-[2.2]" />
                 </div>
-                <h4 className="font-sans font-black text-sm text-[#161514] dark:text-stone-100 leading-tight">
+                <h4 className="font-sans font-black text-sm text-ink dark:text-stone-100 leading-tight">
                   Diet Split Packs
                 </h4>
                 <p className="text-[11px] text-[#6B6B6B] dark:text-[#A8A29E] mt-1 leading-snug">
                   1-tap apply High-Protein Bulk, Lean Cutting, or Student Budget diet splits.
                 </p>
               </div>
-              <div className="pt-3 flex items-center justify-between text-[11px] font-bold text-[#161514] dark:text-stone-200">
+              <div className="pt-3 flex items-center justify-between text-[11px] font-bold text-ink dark:text-stone-200">
                 <span className="bg-purple-500/15 text-purple-800 dark:text-purple-300 px-2 py-0.5 rounded-full text-[9.5px] font-mono font-bold">PRESETS</span>
                 <span className="group-hover:translate-x-0.5 transition-transform font-heading font-black">Apply ➔</span>
               </div>
@@ -266,7 +266,7 @@ export function NutritionChoiceModal({
                 placeholder="Search dish (e.g. Garam Chai, Paneer Bhurji, Dal Tadka, Oats, Egg White)..."
                 value={dishQuery}
                 onChange={(e) => setDishQuery(e.target.value)}
-                className="w-full bg-[#FAF8F5] dark:bg-[#1C1A18] rounded-xl border border-[#E8E5DF] dark:border-[#2A2724] pl-3.5 pr-9 py-2.5 text-xs font-bold text-[#161514] dark:text-stone-100 outline-none placeholder:text-[#161514]/40 dark:placeholder:text-stone-500 shadow-none focus:border-[#161514] dark:focus:border-white"
+                className="w-full bg-[#FAF8F5] dark:bg-[#1C1A18] rounded-xl border border-[#E8E5DF] dark:border-[#2A2724] pl-3.5 pr-9 py-2.5 text-xs font-bold text-ink dark:text-stone-100 outline-none placeholder:text-[#161514]/40 dark:placeholder:text-stone-500 shadow-none focus:border-[#161514] dark:focus:border-white"
                 autoFocus
               />
               {dishQuery && (
@@ -288,7 +288,7 @@ export function NutritionChoiceModal({
                   key={`recent-${name}`}
                   type="button"
                   onClick={() => setDishQuery(name)}
-                  className="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-[var(--pastel-mint)] text-[#1B1917] cursor-pointer transition-opacity hover:opacity-90"
+                  className="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-[var(--pastel-mint)] text-ink cursor-pointer transition-opacity hover:opacity-90"
                   title="Recently logged"
                 >
                   {name}
@@ -303,7 +303,7 @@ export function NutritionChoiceModal({
                     "text-[9px] font-mono font-bold px-2.5 py-1 rounded-lg border transition-all cursor-pointer",
                     (tag === "All" && !dishQuery) || dishQuery.toLowerCase() === tag.toLowerCase()
                       ? "bg-[#161514] dark:bg-white text-white dark:text-[#161514] border-[#161514] dark:border-white shadow-xs"
-                      : "bg-white dark:bg-[#1C1A18] text-[#161514] dark:text-stone-300 border-[#E8E5DF] dark:border-[#2A2724] hover:bg-[#FAF8F5] dark:hover:bg-[#252321]"
+                      : "bg-surface dark:bg-[#1C1A18] text-ink dark:text-stone-300 border-[#E8E5DF] dark:border-[#2A2724] hover:bg-[#FAF8F5] dark:hover:bg-[#252321]"
                   )}
                 >
                   {tag.toUpperCase()}
@@ -314,7 +314,7 @@ export function NutritionChoiceModal({
             {/* Counter & Status */}
             <div className="flex items-center justify-between text-[11px] font-medium text-[#6B6B6B] dark:text-[#A8A29E] px-0.5">
               <span>
-                Showing <strong className="text-[#161514] dark:text-stone-200 font-bold">{nutritionData?.dishes ? Math.min(nutritionData.dishes.length, nutritionData.totalCount) : 0}</strong> of <strong className="text-[#161514] dark:text-stone-200 font-bold">{nutritionData?.totalCount || 1015}</strong> dishes
+                Showing <strong className="text-ink dark:text-stone-200 font-bold">{nutritionData?.dishes ? Math.min(nutritionData.dishes.length, nutritionData.totalCount) : 0}</strong> of <strong className="text-ink dark:text-stone-200 font-bold">{nutritionData?.totalCount || 1015}</strong> dishes
               </span>
               {isNutritionFetching && (
                 <span className="text-emerald-700 dark:text-emerald-400 font-mono font-bold text-[10px] uppercase tracking-wider animate-pulse flex items-center gap-1">
@@ -331,14 +331,14 @@ export function NutritionChoiceModal({
                   <div
                     key={dish.id}
                     onClick={() => handleSelectVaultDish(dish)}
-                    className="p-2.5 rounded-xl bg-white dark:bg-[#1C1A18] hover:bg-[#FAF8F5] dark:hover:bg-[#252321] border border-[#E8E5DF] dark:border-[#2A2724] cursor-pointer transition-all flex items-center justify-between gap-2.5 shadow-none group"
+                    className="p-2.5 rounded-xl bg-surface dark:bg-[#1C1A18] hover:bg-[#FAF8F5] dark:hover:bg-[#252321] border border-[#E8E5DF] dark:border-[#2A2724] cursor-pointer transition-all flex items-center justify-between gap-2.5 shadow-none group"
                   >
                     <div className="flex items-center gap-2.5 min-w-0">
-                      <div className="size-9 rounded-lg bg-[#FAF8F5] dark:bg-[#252321] border border-[#E8E5DF] dark:border-[#2A2724] flex items-center justify-center text-sm font-bold text-[#161514] dark:text-stone-200 shrink-0">
+                      <div className="size-9 rounded-lg bg-[#FAF8F5] dark:bg-[#252321] border border-[#E8E5DF] dark:border-[#2A2724] flex items-center justify-center text-sm font-bold text-ink dark:text-stone-200 shrink-0">
                         🥗
                       </div>
                       <div className="min-w-0 flex-1">
-                        <h5 className="font-sans font-black text-xs text-[#161514] dark:text-stone-100 leading-snug break-words group-hover:text-emerald-700 dark:group-hover:text-emerald-400 transition-colors">
+                        <h5 className="font-sans font-black text-xs text-ink dark:text-stone-100 leading-snug break-words group-hover:text-emerald-700 dark:group-hover:text-emerald-400 transition-colors">
                           {dish.dishName}
                         </h5>
                         <div className="flex items-center gap-1.5 mt-1 flex-wrap">
@@ -376,7 +376,7 @@ export function NutritionChoiceModal({
                       type="button"
                       onClick={() => setDishLimit((prev) => prev + 30)}
                       disabled={isNutritionFetching}
-                      className="w-full py-2 px-4 rounded-xl bg-white dark:bg-[#1C1A18] hover:bg-[#FAF8F5] dark:hover:bg-[#252321] text-[#161514] dark:text-stone-200 font-sans font-black text-xs border border-[#E8E5DF] dark:border-[#2A2724] shadow-xs cursor-pointer flex items-center justify-center gap-2 transition-all disabled:opacity-60"
+                      className="w-full py-2 px-4 rounded-xl bg-surface dark:bg-[#1C1A18] hover:bg-[#FAF8F5] dark:hover:bg-[#252321] text-ink dark:text-stone-200 font-sans font-black text-xs border border-[#E8E5DF] dark:border-[#2A2724] shadow-xs cursor-pointer flex items-center justify-center gap-2 transition-all disabled:opacity-60"
                     >
                       <span>
                         {isNutritionFetching
@@ -390,7 +390,7 @@ export function NutritionChoiceModal({
               </div>
             ) : (
               <div className="p-5 text-center bg-[#FAF8F5] dark:bg-[#1C1A18] rounded-2xl border border-dashed border-[#E8E5DF] dark:border-[#2A2724] space-y-2.5">
-                <p className="text-xs font-bold text-[#161514] dark:text-stone-200">
+                <p className="text-xs font-bold text-ink dark:text-stone-200">
                   No dish found matching &ldquo;{dishQuery}&rdquo;
                 </p>
                 <p className="text-[11px] text-[#6B6B6B] dark:text-[#A8A29E]">
@@ -416,7 +416,7 @@ export function NutritionChoiceModal({
         {view === "custom" && (
           <form onSubmit={handleCustomSubmit} className="space-y-4 pt-1">
             <div className="space-y-1.5">
-              <label className="text-[13px] font-semibold text-[#1B1917] dark:text-[#FAF7F2]">
+              <label className="text-[13px] font-semibold text-ink dark:text-[#FAF7F2]">
                 Meal name
               </label>
               <input
@@ -424,14 +424,14 @@ export function NutritionChoiceModal({
                 placeholder="e.g. Paneer rice bowl"
                 value={customName}
                 onChange={(e) => setCustomName(e.target.value)}
-                className="w-full h-12 rounded-[16px] bg-[#F7F4EF] dark:bg-[#262421] px-4 text-[15px] font-medium text-[#1B1917] dark:text-[#FAF7F2] outline-none"
+                className="w-full h-12 rounded-[16px] bg-[#F7F4EF] dark:bg-[#262421] px-4 text-[15px] font-medium text-ink dark:text-[#FAF7F2] outline-none"
                 required
                 autoFocus
               />
             </div>
 
             <div className="space-y-2">
-              <label className="text-[13px] font-semibold text-[#1B1917] dark:text-[#FAF7F2]">
+              <label className="text-[13px] font-semibold text-ink dark:text-[#FAF7F2]">
                 Type
               </label>
               <div className="flex flex-wrap gap-2">
@@ -454,7 +454,7 @@ export function NutritionChoiceModal({
 
             <div className="grid grid-cols-2 gap-3">
               <div className="space-y-1.5">
-                <label className="text-[13px] font-semibold text-[#1B1917] dark:text-[#FAF7F2]">
+                <label className="text-[13px] font-semibold text-ink dark:text-[#FAF7F2]">
                   Calories (kcal)
                 </label>
                 <input
@@ -463,12 +463,12 @@ export function NutritionChoiceModal({
                   inputMode="numeric"
                   value={customCalories}
                   onChange={(e) => setCustomCalories(e.target.value)}
-                  className="w-full h-11 rounded-[14px] bg-[#F7F4EF] dark:bg-[#262421] px-3.5 font-sans text-[15px] font-semibold text-[#1B1917] dark:text-[#FAF7F2] tabular-nums outline-none"
+                  className="w-full h-11 rounded-[14px] bg-[#F7F4EF] dark:bg-[#262421] px-3.5 font-sans text-[15px] font-semibold text-ink dark:text-[#FAF7F2] tabular-nums outline-none"
                 />
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-[13px] font-semibold text-[#1B1917] dark:text-[#FAF7F2]">
+                <label className="text-[13px] font-semibold text-ink dark:text-[#FAF7F2]">
                   Protein (g)
                 </label>
                 <input
@@ -477,7 +477,7 @@ export function NutritionChoiceModal({
                   inputMode="numeric"
                   value={customProtein}
                   onChange={(e) => setCustomProtein(e.target.value)}
-                  className="w-full h-11 rounded-[14px] bg-[#F7F4EF] dark:bg-[#262421] px-3.5 font-sans text-[15px] font-semibold text-[#1B1917] dark:text-[#FAF7F2] tabular-nums outline-none"
+                  className="w-full h-11 rounded-[14px] bg-[#F7F4EF] dark:bg-[#262421] px-3.5 font-sans text-[15px] font-semibold text-ink dark:text-[#FAF7F2] tabular-nums outline-none"
                 />
               </div>
             </div>
@@ -502,19 +502,19 @@ export function NutritionChoiceModal({
               {MEAL_TEMPLATE_PACKS.map((pack) => (
                 <div
                   key={pack.id}
-                  className="p-3.5 rounded-xl bg-white dark:bg-[#1C1A18] border border-[#E8E5DF] dark:border-[#2A2724] shadow-none flex items-center justify-between gap-3 hover:bg-[#FAF8F5] dark:hover:bg-[#252321] transition-colors"
+                  className="p-3.5 rounded-xl bg-surface dark:bg-[#1C1A18] border border-[#E8E5DF] dark:border-[#2A2724] shadow-none flex items-center justify-between gap-3 hover:bg-[#FAF8F5] dark:hover:bg-[#252321] transition-colors"
                 >
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-2">
                       <span className="text-base">{pack.icon === "Target" ? "🎯" : pack.icon === "Sparkles" ? "⚡" : "🥗"}</span>
-                      <h5 className="font-sans font-black text-xs text-[#161514] dark:text-stone-100 leading-snug break-words">
+                      <h5 className="font-sans font-black text-xs text-ink dark:text-stone-100 leading-snug break-words">
                         {pack.name}
                       </h5>
                     </div>
                     <p className="text-[11px] text-[#6B6B6B] dark:text-[#A8A29E] mt-0.5 line-clamp-2 break-words">
                       {pack.tagline}
                     </p>
-                    <span className="inline-block mt-1 text-[9px] font-mono font-bold text-[#161514] dark:text-stone-300 bg-[#FAF8F5] dark:bg-[#252321] px-2 py-0.5 rounded border border-[#E8E5DF] dark:border-[#2A2724]">
+                    <span className="inline-block mt-1 text-[9px] font-mono font-bold text-ink dark:text-stone-300 bg-[#FAF8F5] dark:bg-[#252321] px-2 py-0.5 rounded border border-[#E8E5DF] dark:border-[#2A2724]">
                       {pack.items.length} Meals included
                     </span>
                   </div>

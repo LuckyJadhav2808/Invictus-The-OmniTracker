@@ -75,7 +75,7 @@ function SubscriptionsPageContent() {
   };
 
   return (
-    <div className="min-h-[100dvh] w-full bg-[var(--pastel-mint)] text-[#1B1917] pb-28 lg:pb-12">
+    <div className="min-h-[100dvh] w-full bg-[var(--pastel-mint)] text-ink pb-28 lg:pb-12">
       <div className="mx-auto w-full max-w-[960px] px-5 sm:px-8 pt-4 space-y-6">
         <header className="flex items-center justify-between">
           <button
@@ -85,9 +85,9 @@ function SubscriptionsPageContent() {
               router.push("/money");
             }}
             aria-label="Back to Money"
-            className="size-11 rounded-full bg-white flex items-center justify-center shadow-[0_2px_8px_rgba(23,21,19,0.06)] active:scale-95 transition-transform cursor-pointer"
+            className="size-11 rounded-full bg-surface flex items-center justify-center shadow-[0_2px_8px_rgba(23,21,19,0.06)] active:scale-95 transition-transform cursor-pointer"
           >
-            <ChevronLeft className="size-5 text-[#1B1917] stroke-[2.4]" />
+            <ChevronLeft className="size-5 text-ink stroke-[2.4]" />
           </button>
 
           <button
@@ -97,15 +97,15 @@ function SubscriptionsPageContent() {
               soundFX.playPop();
               setIsAddOpen(true);
             }}
-            className="size-11 rounded-full bg-white flex items-center justify-center shadow-[0_2px_8px_rgba(23,21,19,0.06)] active:scale-95 transition-transform cursor-pointer"
+            className="size-11 rounded-full bg-surface flex items-center justify-center shadow-[0_2px_8px_rgba(23,21,19,0.06)] active:scale-95 transition-transform cursor-pointer"
           >
-            <MoreHorizontal className="size-5 text-[#1B1917] stroke-[2.4]" />
+            <MoreHorizontal className="size-5 text-ink stroke-[2.4]" />
           </button>
         </header>
 
         <section className="flex items-start justify-between gap-4">
           <div className="space-y-2.5 min-w-0">
-            <h1 className="font-heading text-[48px] sm:text-[60px] leading-[1.05] tracking-[-0.02em] text-[#1B1917]">
+            <h1 className="font-heading text-[48px] sm:text-[60px] leading-[1.05] tracking-[-0.02em] text-ink">
               Subscriptions
             </h1>
             <button
@@ -140,7 +140,7 @@ function SubscriptionsPageContent() {
               className={cn(
                 "pb-3 text-center text-[15.5px] font-semibold border-b-2 transition-colors cursor-pointer",
                 activeTab === tab
-                  ? "text-[#1B1917] border-[#1B1917]"
+                  ? "text-ink border-[#1B1917]"
                   : "text-[#1B1917]/55 border-transparent"
               )}
             >
@@ -157,26 +157,26 @@ function SubscriptionsPageContent() {
                 soundFX.playPop();
                 setIsAddOpen(true);
               }}
-              className="w-full rounded-[24px] bg-white p-5 flex items-center gap-4 text-left active:scale-[0.985] transition-transform cursor-pointer"
+              className="w-full rounded-[24px] bg-surface p-5 flex items-center gap-4 text-left active:scale-[0.985] transition-transform cursor-pointer"
             >
               <span className="size-11 rounded-full bg-[#1B1917] text-white flex items-center justify-center shrink-0">
                 <Plus className="size-5 stroke-[2.4]" />
               </span>
               <span>
-                <span className="block text-[16px] font-semibold text-[#1B1917]">Add recurring service</span>
+                <span className="block text-[16px] font-semibold text-ink">Add recurring service</span>
                 <span className="block text-[13.5px] text-[#57524C]">Track renewals and monthly burn</span>
               </span>
             </button>
 
             <div className="grid grid-cols-2 gap-3.5">
-              <div className="rounded-[24px] bg-white p-5">
-                <div className="font-heading text-[36px] sm:text-[42px] leading-none text-[#1B1917] tabular-nums">
+              <div className="rounded-[24px] bg-surface p-5">
+                <div className="font-heading text-[36px] sm:text-[42px] leading-none text-ink tabular-nums">
                   ₹{Math.round(monthlyBurn).toLocaleString("en-IN")}
                 </div>
                 <p className="text-[13px] font-medium text-[#57524C] mt-1.5">monthly burn</p>
               </div>
-              <div className="rounded-[24px] bg-white p-5">
-                <div className="font-heading text-[36px] sm:text-[42px] leading-none text-[#1B1917] tabular-nums">
+              <div className="rounded-[24px] bg-surface p-5">
+                <div className="font-heading text-[36px] sm:text-[42px] leading-none text-ink tabular-nums">
                   ₹{Math.round(annualTotal).toLocaleString("en-IN")}
                 </div>
                 <p className="text-[13px] font-medium text-[#57524C] mt-1.5">annualized total</p>
@@ -185,20 +185,20 @@ function SubscriptionsPageContent() {
 
             <div className="space-y-3">
               <div className="flex items-center justify-between">
-                <h2 className="text-[16px] font-semibold text-[#1B1917]">Active Services</h2>
+                <h2 className="text-[16px] font-semibold text-ink">Active Services</h2>
                 <span className="font-mono text-[12px] text-[#1B1917]/65">{subscriptions.length} active</span>
               </div>
 
               {subscriptions.length > 0 && (
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   {typedSubscriptions.map((sub) => (
-                    <div key={sub.id} className="rounded-[22px] bg-white p-4 flex items-center justify-between gap-3">
+                    <div key={sub.id} className="rounded-[22px] bg-surface p-4 flex items-center justify-between gap-3">
                       <div className="flex items-center gap-3 min-w-0">
                         <span className="size-10 rounded-full bg-[#F2EEE8] flex items-center justify-center shrink-0">
-                          <Repeat className="size-4 text-[#1B1917]" />
+                          <Repeat className="size-4 text-ink" />
                         </span>
                         <div className="min-w-0">
-                          <p className="text-[15px] font-semibold text-[#1B1917] truncate">{sub.name}</p>
+                          <p className="text-[15px] font-semibold text-ink truncate">{sub.name}</p>
                           <p className="font-mono text-[12px] text-[#57524C]">
                             {sub.billingCycle || "monthly"}
                           </p>
@@ -207,7 +207,7 @@ function SubscriptionsPageContent() {
 
                       <div className="flex items-center gap-2 shrink-0">
                         <div className="text-right">
-                          <p className="font-heading text-[22px] leading-none text-[#1B1917]">
+                          <p className="font-heading text-[22px] leading-none text-ink">
                             ₹{Math.round(Number(sub.amount || 0)).toLocaleString("en-IN")}
                           </p>
                           <p className="font-mono text-[11px] text-[#57524C]">/ month</p>
@@ -231,14 +231,14 @@ function SubscriptionsPageContent() {
             </div>
 
             <div className="space-y-2.5">
-              <h2 className="text-[16px] font-semibold text-[#1B1917]">Popular Services</h2>
+              <h2 className="text-[16px] font-semibold text-ink">Popular Services</h2>
               <div className="flex flex-wrap gap-2">
                 {POPULAR_SERVICES.map((svc) => (
                   <button
                     key={svc.name}
                     type="button"
                     onClick={() => handleAdd(svc.name, svc.amount, svc.day)}
-                    className="h-10 px-4 rounded-full bg-white text-[13px] font-semibold text-[#1B1917] hover:bg-[#FAF7F2] active:scale-95 transition-all cursor-pointer"
+                    className="h-10 px-4 rounded-full bg-surface text-[13px] font-semibold text-ink hover:bg-[#FAF7F2] active:scale-95 transition-all cursor-pointer"
                   >
                     + {svc.name} <span className="font-mono font-medium text-[#57524C]">₹{svc.amount.toLocaleString("en-IN")}</span>
                   </button>
@@ -247,7 +247,7 @@ function SubscriptionsPageContent() {
             </div>
           </div>
         ) : (
-          <div className="rounded-[24px] bg-white p-4">
+          <div className="rounded-[24px] bg-surface p-4">
             <SavingsGoals />
           </div>
         )}
@@ -267,7 +267,7 @@ function SubscriptionsPageContent() {
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder="Service name (e.g. Spotify)"
-            className="w-full h-12 rounded-[16px] bg-[#F7F4EF] px-4 text-[15px] font-medium text-[#1B1917] outline-none"
+            className="w-full h-12 rounded-[16px] bg-[#F7F4EF] px-4 text-[15px] font-medium text-ink outline-none"
             required
           />
           <div className="grid grid-cols-2 gap-2.5">
@@ -277,7 +277,7 @@ function SubscriptionsPageContent() {
               value={amount}
               onChange={(e) => setAmount(e.target.value)}
               placeholder="Amount (₹)"
-              className="w-full h-12 rounded-[16px] bg-[#F7F4EF] px-4 text-[15px] font-medium text-[#1B1917] outline-none"
+              className="w-full h-12 rounded-[16px] bg-[#F7F4EF] px-4 text-[15px] font-medium text-ink outline-none"
               required
             />
             <input
@@ -287,7 +287,7 @@ function SubscriptionsPageContent() {
               value={billingDay}
               onChange={(e) => setBillingDay(e.target.value)}
               placeholder="Billing day"
-              className="w-full h-12 rounded-[16px] bg-[#F7F4EF] px-4 text-[15px] font-medium text-[#1B1917] outline-none"
+              className="w-full h-12 rounded-[16px] bg-[#F7F4EF] px-4 text-[15px] font-medium text-ink outline-none"
             />
           </div>
           <button

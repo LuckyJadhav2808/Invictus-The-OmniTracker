@@ -103,7 +103,7 @@ export function YearlyActivityMatrix({
       {/* Header + Controls */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h2 className="text-[16px] font-semibold text-[#1B1917]">{title}</h2>
+          <h2 className="text-[16px] font-semibold text-ink">{title}</h2>
           <p className="font-mono text-[12px] text-[#57524C] mt-0.5">
             {stats.totalActions} Total Actions · {stats.activeDaysCount} Active Days ({stats.activePercentage}%)
           </p>
@@ -239,9 +239,9 @@ export function YearlyActivityMatrix({
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2">
               <span className="size-2.5 rounded-full bg-[#1B1917]" aria-hidden="true" />
-              <span className="text-[14px] font-semibold text-[#1B1917]">{selectedDay.shortDate}</span>
+              <span className="text-[14px] font-semibold text-ink">{selectedDay.shortDate}</span>
               {selectedDay.isToday && (
-                <span className="px-2 py-0.5 rounded-full bg-white font-mono text-[10px] font-semibold text-[#1B1917]">
+                <span className="px-2 py-0.5 rounded-full bg-surface font-mono text-[10px] font-semibold text-ink">
                   Today
                 </span>
               )}
@@ -257,13 +257,13 @@ export function YearlyActivityMatrix({
             </p>
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              <div className="rounded-[14px] bg-white px-3.5 py-2.5 space-y-1">
+              <div className="rounded-[14px] bg-surface px-3.5 py-2.5 space-y-1">
                 <p className="font-mono text-[10.5px] font-semibold uppercase text-[#1E7B9C]">
                   Habits ({selectedDay.habitCount})
                 </p>
                 {selectedDay.habitTitles.length > 0 ? (
                   selectedDay.habitTitles.map((t, i) => (
-                    <p key={i} className="text-[13px] font-medium text-[#1B1917] truncate">
+                    <p key={i} className="text-[13px] font-medium text-ink truncate">
                       ✓ {t}
                     </p>
                   ))
@@ -272,13 +272,13 @@ export function YearlyActivityMatrix({
                 )}
               </div>
 
-              <div className="rounded-[14px] bg-white px-3.5 py-2.5 space-y-1">
+              <div className="rounded-[14px] bg-surface px-3.5 py-2.5 space-y-1">
                 <p className="font-mono text-[10.5px] font-semibold uppercase text-[#B87600]">
                   Ledger ({selectedDay.transactionCount})
                 </p>
                 {selectedDay.transactionSummaries.length > 0 ? (
                   selectedDay.transactionSummaries.map((s, i) => (
-                    <p key={i} className="text-[13px] font-medium text-[#1B1917] truncate">
+                    <p key={i} className="text-[13px] font-medium text-ink truncate">
                       · {s}
                     </p>
                   ))

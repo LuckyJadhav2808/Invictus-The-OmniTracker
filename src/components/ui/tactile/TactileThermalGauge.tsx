@@ -42,7 +42,7 @@ export function TactileThermalGauge({
     if (percentage > 40) {
       return {
         zone: "safe",
-        color: "text-[#161514] dark:text-[#CEF431]",
+        color: "text-ink dark:text-[#CEF431]",
         barBg: "bg-[#CEF431]",
         pillBg: "bg-[#CEF431]/20 border-[#CEF431]",
         statusLabel: "Optimal",
@@ -81,7 +81,7 @@ export function TactileThermalGauge({
         }
       }}
       className={cn(
-        "relative rounded-2xl border-2 border-[#161514] dark:border-[#2A2724] bg-white dark:bg-[#1C1A18] p-4",
+        "relative rounded-2xl border-2 border-[#161514] dark:border-[#2A2724] bg-surface dark:bg-[#1C1A18] p-4",
         "shadow-[3px_3px_0px_0px_#161514] dark:shadow-[3px_3px_0px_0px_#000000]",
         "transition-all duration-150",
         onClick && "cursor-pointer active:translate-x-[1px] active:translate-y-[1px] active:shadow-none hover:border-[#161514]",

@@ -89,7 +89,7 @@ export function SpaceHeader() {
         shortTitle: "Habits",
         subtitle: "Routines, Streaks & Wellness",
         icon: CheckSquare,
-        accentColor: "bg-[#03D26F] text-[#161514]",
+        accentColor: "bg-[#03D26F] text-ink",
       };
     }
     if (pathname.startsWith("/tasks")) {
@@ -98,7 +98,7 @@ export function SpaceHeader() {
         shortTitle: "Tasks",
         subtitle: "Kanban, Priorities & Subtasks",
         icon: Kanban,
-        accentColor: "bg-[#F59E0B] text-[#161514]",
+        accentColor: "bg-[#F59E0B] text-ink",
       };
     }
     if (pathname.startsWith("/money")) {
@@ -107,7 +107,7 @@ export function SpaceHeader() {
         shortTitle: "Money",
         subtitle: "Cash Flow, Budgets & Vault",
         icon: Wallet,
-        accentColor: "bg-[#03D26F] text-[#161514]",
+        accentColor: "bg-[#03D26F] text-ink",
       };
     }
     if (pathname.startsWith("/analytics")) {
@@ -116,7 +116,7 @@ export function SpaceHeader() {
         shortTitle: "Analytics",
         subtitle: "Cross-Module Insights & Performance",
         icon: BarChart2,
-        accentColor: "bg-white text-[#161514]",
+        accentColor: "bg-surface text-ink",
       };
     }
     if (pathname.startsWith("/settings")) {
@@ -125,7 +125,7 @@ export function SpaceHeader() {
         shortTitle: "Settings",
         subtitle: "Preferences, Backup & Configuration",
         icon: Settings,
-        accentColor: "bg-white text-[#161514]",
+        accentColor: "bg-surface text-ink",
       };
     }
     if (pathname.startsWith("/profile")) {
@@ -134,7 +134,7 @@ export function SpaceHeader() {
         shortTitle: "Profile",
         subtitle: "Account Details & Activity Matrix",
         icon: User,
-        accentColor: "bg-white text-[#161514]",
+        accentColor: "bg-surface text-ink",
       };
     }
     if (pathname.startsWith("/admin")) {
@@ -143,7 +143,7 @@ export function SpaceHeader() {
         shortTitle: "Admin",
         subtitle: "System Management & Health",
         icon: ShieldCheck,
-        accentColor: "bg-amber-300 text-[#161514]",
+        accentColor: "bg-amber-300 text-ink",
       };
     }
     return {
@@ -178,14 +178,14 @@ export function SpaceHeader() {
     <header className={cn("sticky top-0 w-full bg-white/95 dark:bg-[#161514]/95 backdrop-blur-md border-b border-[#E8E5DF] dark:border-[#2A2724] select-none transition-colors shadow-xs safe-top-pad z-40", isMobileAppBarRoute && "hidden lg:block")}>
       {/* Optional Announcement Banner */}
       {announcement && announcement.message && !dismissedAnn && (
-        <div className="bg-[#FAF8F5] dark:bg-[#1C1A18] text-[#161514] dark:text-[#FAF8F5] px-4 py-2 text-xs font-medium border-b border-[#E8E5DF] dark:border-[#2A2724] flex items-center justify-between transition-colors">
+        <div className="bg-[#FAF8F5] dark:bg-[#1C1A18] text-ink dark:text-[#FAF8F5] px-4 py-2 text-xs font-medium border-b border-[#E8E5DF] dark:border-[#2A2724] flex items-center justify-between transition-colors">
           <div className="flex items-center gap-2 max-w-4xl mx-auto flex-1 min-w-0">
             <Megaphone className="size-4 shrink-0 stroke-[1.75] text-[#8C8882] dark:text-[#A8A29E]" />
             <span className="truncate">{announcement.message}</span>
           </div>
           <button
             onClick={() => setDismissedAnn(true)}
-            className="p-1 hover:bg-[#E8E5DF] dark:hover:bg-[#252321] rounded-md transition-colors text-[#161514] dark:text-[#FAF8F5]"
+            className="p-1 hover:bg-[#E8E5DF] dark:hover:bg-[#252321] rounded-md transition-colors text-ink dark:text-[#FAF8F5]"
             aria-label="Dismiss announcement"
           >
             <X className="size-3.5 stroke-[1.75]" />
@@ -208,7 +208,7 @@ export function SpaceHeader() {
                   router.push(subrouteInfo.parentHref);
                 }
               }}
-              className="h-8 px-2 sm:px-2.5 rounded-lg border border-[#E8E5DF] dark:border-[#2A2724] bg-white dark:bg-[#1C1A18] hover:bg-[#F1EFEA] dark:hover:bg-[#252321] flex items-center gap-1.5 text-xs font-medium text-[#161514] dark:text-[#FAF8F5] cursor-pointer transition-colors shrink-0 shadow-xs"
+              className="h-8 px-2 sm:px-2.5 rounded-lg border border-[#E8E5DF] dark:border-[#2A2724] bg-surface dark:bg-[#1C1A18] hover:bg-[#F1EFEA] dark:hover:bg-[#252321] flex items-center gap-1.5 text-xs font-medium text-ink dark:text-[#FAF8F5] cursor-pointer transition-colors shrink-0 shadow-xs"
               aria-label={`Back to ${subrouteInfo.parentLabel}`}
               title={`Back to ${subrouteInfo.parentLabel}`}
             >
@@ -244,7 +244,7 @@ export function SpaceHeader() {
               <button
                 type="button"
                 onClick={() => soundFX.playPop()}
-                className="size-9 rounded-xl border border-[#E8E5DF] dark:border-[#2A2724] bg-white dark:bg-[#1C1A18] hover:bg-[#F1EFEA] dark:hover:bg-[#252321] text-[#161514] dark:text-[#FAF8F5] flex items-center justify-center transition-all cursor-pointer active:scale-95 shadow-xs"
+                className="size-9 rounded-xl border border-[#E8E5DF] dark:border-[#2A2724] bg-surface dark:bg-[#1C1A18] hover:bg-[#F1EFEA] dark:hover:bg-[#252321] text-ink dark:text-[#FAF8F5] flex items-center justify-center transition-all cursor-pointer active:scale-95 shadow-xs"
                 title="More options & account"
                 aria-label="More options"
               >
@@ -258,7 +258,7 @@ export function SpaceHeader() {
             >
               {/* User Account Info */}
               <div className="px-2.5 py-2 border-b border-[#E8E5DF] dark:border-[#2A2724]">
-                <p className="text-xs font-sans font-black text-[#161514] dark:text-[#FAF8F5] truncate">
+                <p className="text-xs font-sans font-black text-ink dark:text-[#FAF8F5] truncate">
                   {user?.displayName || "Invictus User"}
                 </p>
                 <p className="text-[10px] text-[#8C8882] dark:text-[#A8A29E] truncate font-mono">

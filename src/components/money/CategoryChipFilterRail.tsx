@@ -53,12 +53,12 @@ export function CategoryChipFilterRail({
 }: CategoryChipFilterRailProps) {
 
   return (
-    <div className={cn("space-y-1.5", !hideHeader && "bg-white dark:bg-[#1C1A18] p-3 sm:p-3.5 rounded-2xl border border-[#E8E5DF] dark:border-[#383531] shadow-xs")}>
+    <div className={cn("space-y-1.5", !hideHeader && "bg-surface dark:bg-[#1C1A18] p-3 sm:p-3.5 rounded-2xl border border-[#E8E5DF] dark:border-[#383531] shadow-xs")}>
       {/* ─── TOP UTILITY DOCK (Optional when parent already has action bar) ─── */}
       {!hideHeader && (
         <div className="flex items-center justify-between gap-2 flex-wrap">
           <div className="flex items-center gap-2">
-            <span className="text-xs font-sans font-black text-[#161514] dark:text-[#FAF8F5] tracking-tight flex items-center gap-1.5">
+            <span className="text-xs font-sans font-black text-ink dark:text-[#FAF8F5] tracking-tight flex items-center gap-1.5">
               <Layers className="size-3.5 stroke-[2] text-[#6B6B6B] dark:text-[#A8A29E]" />
               <span>Category Envelopes</span>
             </span>
@@ -76,7 +76,7 @@ export function CategoryChipFilterRail({
                   soundFX.playPop();
                   onMoveMoney();
                 }}
-                className="flex items-center gap-1 px-2.5 py-1 rounded-xl bg-[#FAF8F5] dark:bg-[#252321] hover:bg-[#F1EFEA] dark:hover:bg-[#2E2B28] text-[#161514] dark:text-[#FAF8F5] text-[11px] font-sans font-bold border border-[#E8E5DF] dark:border-[#383531] shadow-xs active:scale-95 transition-all cursor-pointer shrink-0"
+                className="flex items-center gap-1 px-2.5 py-1 rounded-xl bg-[#FAF8F5] dark:bg-[#252321] hover:bg-[#F1EFEA] dark:hover:bg-[#2E2B28] text-ink dark:text-[#FAF8F5] text-[11px] font-sans font-bold border border-[#E8E5DF] dark:border-[#383531] shadow-xs active:scale-95 transition-all cursor-pointer shrink-0"
                 title="Move Money between category envelopes"
               >
                 <ArrowRightLeft className="size-3 stroke-[2]" />
@@ -91,7 +91,7 @@ export function CategoryChipFilterRail({
                   soundFX.playPop();
                   onSendMoney();
                 }}
-                className="flex items-center gap-1 px-2.5 py-1 rounded-xl bg-[#FAF8F5] dark:bg-[#252321] hover:bg-[#F1EFEA] dark:hover:bg-[#2E2B28] text-[#161514] dark:text-[#FAF8F5] text-[11px] font-sans font-bold border border-[#E8E5DF] dark:border-[#383531] shadow-xs active:scale-95 transition-all cursor-pointer shrink-0"
+                className="flex items-center gap-1 px-2.5 py-1 rounded-xl bg-[#FAF8F5] dark:bg-[#252321] hover:bg-[#F1EFEA] dark:hover:bg-[#2E2B28] text-ink dark:text-[#FAF8F5] text-[11px] font-sans font-bold border border-[#E8E5DF] dark:border-[#383531] shadow-xs active:scale-95 transition-all cursor-pointer shrink-0"
                 title="Send Money payout"
               >
                 <Send className="size-3 stroke-[2]" />
@@ -132,7 +132,7 @@ export function CategoryChipFilterRail({
             "px-3 py-1.5 rounded-xl text-xs font-sans font-black shrink-0 transition-all cursor-pointer border flex items-center gap-1.5 min-h-[32px] shadow-xs active:scale-95",
             !selectedCategoryId || selectedCategoryId === "all"
               ? "bg-[#161514] text-white dark:bg-[#CEF431] dark:text-[#161514] border-[#161514] dark:border-[#CEF431]"
-              : "bg-[#FAF8F5] dark:bg-[#252321] text-[#161514] dark:text-[#FAF8F5] border-[#E8E5DF] dark:border-[#383531] hover:bg-[#F1EFEA] dark:hover:bg-[#2e2b28]"
+              : "bg-[#FAF8F5] dark:bg-[#252321] text-ink dark:text-[#FAF8F5] border-[#E8E5DF] dark:border-[#383531] hover:bg-[#F1EFEA] dark:hover:bg-[#2e2b28]"
           )}
         >
           <span>All Envelopes</span>
@@ -158,7 +158,7 @@ export function CategoryChipFilterRail({
                   "px-2.5 py-1.5 rounded-xl text-xs font-medium shrink-0 transition-all cursor-pointer border flex items-center gap-1.5 min-h-[32px] shadow-xs active:scale-95",
                   isSelected
                     ? "bg-[#161514] text-white dark:bg-[#CEF431] dark:text-[#161514] border-[#161514] dark:border-[#CEF431] font-heading font-black"
-                    : "bg-[#FAF8F5] dark:bg-[#252321] text-[#161514] dark:text-[#FAF8F5] border-[#E8E5DF] dark:border-[#383531] hover:bg-[#F1EFEA] dark:hover:bg-[#2e2b28]"
+                    : "bg-[#FAF8F5] dark:bg-[#252321] text-ink dark:text-[#FAF8F5] border-[#E8E5DF] dark:border-[#383531] hover:bg-[#F1EFEA] dark:hover:bg-[#2e2b28]"
                 )}
               >
                 <span
@@ -188,7 +188,7 @@ export function CategoryChipFilterRail({
                         soundFX.playPop();
                         onEditCategory(cat);
                       }}
-                      className="size-6 rounded-lg bg-white dark:bg-[#252321] hover:bg-stone-100 dark:hover:bg-[#2e2b28] border border-[#E8E5DF] dark:border-[#383531] text-[#161514] dark:text-[#FAF8F5] flex items-center justify-center cursor-pointer transition-colors"
+                      className="size-6 rounded-lg bg-surface dark:bg-[#252321] hover:bg-stone-100 dark:hover:bg-[#2e2b28] border border-[#E8E5DF] dark:border-[#383531] text-ink dark:text-[#FAF8F5] flex items-center justify-center cursor-pointer transition-colors"
                       title={`Edit ${cat.name}`}
                     >
                       <Edit2 className="size-2.5 stroke-[2]" />
@@ -202,7 +202,7 @@ export function CategoryChipFilterRail({
                         soundFX.playPop();
                         onDeleteCategory(cat.id);
                       }}
-                      className="size-6 rounded-lg bg-white dark:bg-[#252321] hover:bg-rose-50 dark:hover:bg-rose-950/40 border border-[#E8E5DF] dark:border-[#383531] text-rose-600 dark:text-rose-400 flex items-center justify-center cursor-pointer transition-colors"
+                      className="size-6 rounded-lg bg-surface dark:bg-[#252321] hover:bg-rose-50 dark:hover:bg-rose-950/40 border border-[#E8E5DF] dark:border-[#383531] text-rose-600 dark:text-rose-400 flex items-center justify-center cursor-pointer transition-colors"
                       title={`Delete ${cat.name}`}
                     >
                       <Trash2 className="size-2.5 stroke-[2]" />

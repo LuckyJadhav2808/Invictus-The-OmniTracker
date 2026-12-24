@@ -57,7 +57,7 @@ function RemindersPageContent() {
   const totalActive = habitCount + taskCount;
 
   return (
-    <div className="min-h-[100dvh] w-full bg-[var(--pastel-butter)] text-[#1B1917] pb-28 lg:pb-12">
+    <div className="min-h-[100dvh] w-full bg-[var(--pastel-butter)] text-ink pb-28 lg:pb-12">
       <div className="mx-auto w-full max-w-[680px] px-5 pt-4 space-y-6">
         <header className="flex items-center justify-between">
           <button
@@ -67,14 +67,14 @@ function RemindersPageContent() {
               router.back();
             }}
             aria-label="Go back"
-            className="size-11 rounded-full bg-white flex items-center justify-center shadow-[0_2px_8px_rgba(23,21,19,0.06)] active:scale-95 transition-transform cursor-pointer"
+            className="size-11 rounded-full bg-surface flex items-center justify-center shadow-[0_2px_8px_rgba(23,21,19,0.06)] active:scale-95 transition-transform cursor-pointer"
           >
-            <ChevronLeft className="size-5 text-[#1B1917] stroke-[2.4]" />
+            <ChevronLeft className="size-5 text-ink stroke-[2.4]" />
           </button>
         </header>
 
         <section className="space-y-1.5">
-          <h1 className="font-sans font-extrabold text-[36px] sm:text-[42px] leading-[1.08] tracking-[-0.03em] text-[#1B1917]">
+          <h1 className="font-sans font-extrabold text-[36px] sm:text-[42px] leading-[1.08] tracking-[-0.03em] text-ink">
             Reminders
           </h1>
           <p className="text-[14px] font-medium text-[#1B1917]/75">
@@ -83,9 +83,9 @@ function RemindersPageContent() {
         </section>
 
         {/* Daily schedule shortcut -> Single source of truth in Settings */}
-        <section className="rounded-[24px] bg-white p-5 flex items-center justify-between gap-4">
+        <section className="rounded-[24px] bg-surface p-5 flex items-center justify-between gap-4">
           <div className="min-w-0">
-            <p className="text-[15px] font-semibold text-[#1B1917]">Daily schedule</p>
+            <p className="text-[15px] font-semibold text-ink">Daily schedule</p>
             <p className="text-[12.5px] text-[#57524C] mt-0.5">
               Habit, money, and summary times live in Settings
             </p>
@@ -102,8 +102,8 @@ function RemindersPageContent() {
 
         {/* Habits List */}
         <section className="space-y-2.5">
-          <h2 className="text-[15px] font-semibold text-[#1B1917] px-1">Habits</h2>
-          <div className="rounded-[24px] bg-white divide-y divide-[#F0ECE6] overflow-hidden">
+          <h2 className="text-[15px] font-semibold text-ink px-1">Habits</h2>
+          <div className="rounded-[24px] bg-surface divide-y divide-[#F0ECE6] overflow-hidden">
             {habits.length === 0 ? (
               <div className="p-5 flex items-center justify-between gap-3">
                 <p className="text-[14px] text-[#57524C]">No habits yet</p>
@@ -126,7 +126,7 @@ function RemindersPageContent() {
                   }}
                   className="w-full px-5 py-3.5 flex items-center justify-between gap-3 text-left hover:bg-[#FAF7F2]/60 cursor-pointer"
                 >
-                  <span className="text-[15px] font-medium text-[#1B1917] truncate min-w-0">
+                  <span className="text-[15px] font-medium text-ink truncate min-w-0">
                     {h.title}
                   </span>
                   <span
@@ -146,8 +146,8 @@ function RemindersPageContent() {
 
         {/* Tasks List */}
         <section className="space-y-2.5">
-          <h2 className="text-[15px] font-semibold text-[#1B1917] px-1">Tasks</h2>
-          <div className="rounded-[24px] bg-white divide-y divide-[#F0ECE6] overflow-hidden">
+          <h2 className="text-[15px] font-semibold text-ink px-1">Tasks</h2>
+          <div className="rounded-[24px] bg-surface divide-y divide-[#F0ECE6] overflow-hidden">
             {activeTasks.length === 0 ? (
               <div className="p-5 flex items-center justify-between gap-3">
                 <p className="text-[14px] text-[#57524C]">No open tasks</p>
@@ -172,7 +172,7 @@ function RemindersPageContent() {
                     }}
                     className="w-full px-5 py-3.5 flex items-center justify-between gap-3 text-left hover:bg-[#FAF7F2]/60 cursor-pointer"
                   >
-                    <span className="text-[15px] font-medium text-[#1B1917] truncate min-w-0">
+                    <span className="text-[15px] font-medium text-ink truncate min-w-0">
                       {t.title}
                     </span>
                     <span
@@ -206,8 +206,8 @@ function RemindersPageContent() {
               onClick={() => handleSetTime(slot.value)}
               className="w-full py-3.5 flex items-center justify-between text-left cursor-pointer"
             >
-              <span className="text-[15px] font-medium text-[#1B1917]">{slot.label}</span>
-              {editing?.time === slot.value && <Check className="size-4 text-[#1B1917] stroke-[2.5]" />}
+              <span className="text-[15px] font-medium text-ink">{slot.label}</span>
+              {editing?.time === slot.value && <Check className="size-4 text-ink stroke-[2.5]" />}
             </button>
           ))}
         </div>

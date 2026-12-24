@@ -101,14 +101,14 @@ export function CloudSyncDrawer({ open, onOpenChange }: CloudSyncDrawerProps) {
             </div>
             <div className="min-w-0">
               <div className="flex items-center gap-2 flex-wrap">
-                <h3 className="font-semibold text-[15px] text-[#1B1917] dark:text-[#F4EFE6]">
+                <h3 className="font-semibold text-[15px] text-ink dark:text-[#F4EFE6]">
                   {isHealthy
                     ? "Cloud Connected"
                     : isOnline
                     ? "Server Degraded"
                     : "Offline Local Mode"}
                 </h3>
-                <span className="text-[10px] font-mono font-semibold uppercase px-2 py-0.5 rounded-full bg-white/80 dark:bg-white/10 text-[#1B1917] dark:text-[#F4EFE6]">
+                <span className="text-[10px] font-mono font-semibold uppercase px-2 py-0.5 rounded-full bg-white/80 dark:bg-white/10 text-ink dark:text-[#F4EFE6]">
                   {isHealthy ? "Live" : isOnline ? "Degraded" : "Offline"}
                 </span>
               </div>
@@ -130,7 +130,7 @@ export function CloudSyncDrawer({ open, onOpenChange }: CloudSyncDrawerProps) {
             onClick={handlePingHealth}
             disabled={pinging || !isOnline}
             title="Measure ping latency to MongoDB Atlas"
-            className="h-9 px-3 rounded-full bg-white dark:bg-[#262422] text-[#1B1917] dark:text-[#F4EFE6] text-[12px] font-semibold flex items-center gap-1.5 cursor-pointer active:scale-95 transition-transform disabled:opacity-50 shrink-0"
+            className="h-9 px-3 rounded-full bg-surface dark:bg-[#262422] text-ink dark:text-[#F4EFE6] text-[12px] font-semibold flex items-center gap-1.5 cursor-pointer active:scale-95 transition-transform disabled:opacity-50 shrink-0"
           >
             <Zap className={cn("size-3.5", pinging && "animate-spin text-[#B7791F]")} />
             <span>{pinging ? "Pinging…" : "Ping"}</span>
@@ -141,7 +141,7 @@ export function CloudSyncDrawer({ open, onOpenChange }: CloudSyncDrawerProps) {
         <div className="bg-[#FAF7F2] dark:bg-[#262422] rounded-[18px] p-3.5 flex items-start gap-2.5">
           <ShieldCheck className="size-4 text-[#2F855A] dark:text-[#8AD4A0] shrink-0 mt-0.5" />
           <p className="text-[12px] text-[#57524C] dark:text-[#B3ACA2] leading-relaxed">
-            <strong className="font-semibold text-[#1B1917] dark:text-[#F4EFE6]">
+            <strong className="font-semibold text-ink dark:text-[#F4EFE6]">
               Offline-first guarantee:
             </strong>{" "}
             Every edit saves locally first and mirrors silently when you&apos;re online.
@@ -155,7 +155,7 @@ export function CloudSyncDrawer({ open, onOpenChange }: CloudSyncDrawerProps) {
               <Layers className="size-3.5" />
               <span>Pending</span>
             </div>
-            <div className="text-[22px] font-heading text-[#1B1917] dark:text-[#F4EFE6] mt-1 tabular-nums leading-none">
+            <div className="text-[22px] font-heading text-ink dark:text-[#F4EFE6] mt-1 tabular-nums leading-none">
               {pendingCount}{" "}
               <span className="text-[12px] font-sans font-medium text-[#57524C] dark:text-[#B3ACA2]">
                 {pendingCount === 1 ? "action" : "actions"}
@@ -168,7 +168,7 @@ export function CloudSyncDrawer({ open, onOpenChange }: CloudSyncDrawerProps) {
               <Clock className="size-3.5" />
               <span>Last Sync</span>
             </div>
-            <div className="text-[13px] font-semibold text-[#1B1917] dark:text-[#F4EFE6] mt-1.5 truncate">
+            <div className="text-[13px] font-semibold text-ink dark:text-[#F4EFE6] mt-1.5 truncate">
               {formattedLastSync}
             </div>
           </div>
@@ -178,7 +178,7 @@ export function CloudSyncDrawer({ open, onOpenChange }: CloudSyncDrawerProps) {
               <Database className="size-3.5" />
               <span>Cloud Engine</span>
             </div>
-            <div className="text-[13px] font-semibold text-[#1B1917] dark:text-[#F4EFE6] mt-1">
+            <div className="text-[13px] font-semibold text-ink dark:text-[#F4EFE6] mt-1">
               MongoDB Atlas
             </div>
           </div>
@@ -188,7 +188,7 @@ export function CloudSyncDrawer({ open, onOpenChange }: CloudSyncDrawerProps) {
               <HardDrive className="size-3.5" />
               <span>Local Vault</span>
             </div>
-            <div className="text-[13px] font-semibold text-[#1B1917] dark:text-[#F4EFE6] mt-1">
+            <div className="text-[13px] font-semibold text-ink dark:text-[#F4EFE6] mt-1">
               IndexedDB Secure
             </div>
           </div>
@@ -210,17 +210,17 @@ export function CloudSyncDrawer({ open, onOpenChange }: CloudSyncDrawerProps) {
               {queueJobs.map((job) => (
                 <div
                   key={job.id}
-                  className="flex items-center justify-between text-xs p-2.5 rounded-[14px] bg-white dark:bg-[#1B1A18]"
+                  className="flex items-center justify-between text-xs p-2.5 rounded-[14px] bg-surface dark:bg-[#1B1A18]"
                 >
                   <div className="min-w-0 pr-2">
-                    <p className="font-semibold text-[#1B1917] dark:text-[#F4EFE6] truncate">
+                    <p className="font-semibold text-ink dark:text-[#F4EFE6] truncate">
                       {job.label || job.endpoint}
                     </p>
                     <p className="text-[10.5px] text-[#57524C] dark:text-[#B3ACA2] font-mono uppercase">
                       {job.method} · {job.type || "record"}
                     </p>
                   </div>
-                  <span className="text-[10px] font-mono font-semibold px-2 py-0.5 rounded-full bg-[var(--pastel-gold)]/35 text-[#1B1917] dark:text-[#F4EFE6] shrink-0">
+                  <span className="text-[10px] font-mono font-semibold px-2 py-0.5 rounded-full bg-[var(--pastel-gold)]/35 text-ink dark:text-[#F4EFE6] shrink-0">
                     Queued
                   </span>
                 </div>
@@ -232,7 +232,7 @@ export function CloudSyncDrawer({ open, onOpenChange }: CloudSyncDrawerProps) {
                 <CheckCircle2 className="size-4.5 stroke-[2.4]" />
               </div>
               <div className="text-[13px]">
-                <p className="font-semibold text-[#1B1917] dark:text-[#F4EFE6]">
+                <p className="font-semibold text-ink dark:text-[#F4EFE6]">
                   Everything is in sync
                 </p>
                 <p className="text-[12px] text-[#57524C] dark:text-[#B3ACA2]">

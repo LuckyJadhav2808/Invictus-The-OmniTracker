@@ -40,7 +40,7 @@ function StreaksPageContent() {
   ];
 
   return (
-    <div className="min-h-[100dvh] w-full bg-[var(--pastel-mint)] text-[#1B1917] pb-28 lg:pb-12">
+    <div className="min-h-[100dvh] w-full bg-[var(--pastel-mint)] text-ink pb-28 lg:pb-12">
       <div className="mx-auto w-full max-w-[680px] px-5 pt-4 space-y-6">
         {/* Top Bar */}
         <header className="flex items-center justify-between">
@@ -51,16 +51,16 @@ function StreaksPageContent() {
               router.back();
             }}
             aria-label="Go back"
-            className="size-11 rounded-full bg-white flex items-center justify-center shadow-[0_2px_8px_rgba(23,21,19,0.06)] active:scale-95 transition-transform cursor-pointer"
+            className="size-11 rounded-full bg-surface flex items-center justify-center shadow-[0_2px_8px_rgba(23,21,19,0.06)] active:scale-95 transition-transform cursor-pointer"
           >
-            <ChevronLeft className="size-5 text-[#1B1917] stroke-[2.4]" />
+            <ChevronLeft className="size-5 text-ink stroke-[2.4]" />
           </button>
         </header>
 
         {/* Hero Heading + Die-Cut Shield Sticker */}
         <section className="flex items-start justify-between gap-4">
           <div className="space-y-2 min-w-0">
-            <h1 className="font-heading text-[56px] sm:text-[64px] leading-[1.05] tracking-[-0.02em] text-[#1B1917]">
+            <h1 className="font-heading text-[56px] sm:text-[64px] leading-[1.05] tracking-[-0.02em] text-ink">
               Shields
             </h1>
             <p className="text-[14px] font-medium text-[#1B1917]/75">
@@ -89,15 +89,15 @@ function StreaksPageContent() {
 
         {/* Stat Pair */}
         <section className="grid grid-cols-2 gap-3.5">
-          <div className="rounded-[24px] bg-white p-5">
-            <div className="font-heading text-[44px] leading-none text-[#1B1917] tabular-nums">
+          <div className="rounded-[24px] bg-surface p-5">
+            <div className="font-heading text-[44px] leading-none text-ink tabular-nums">
               {bestStreak}d
             </div>
             <p className="text-[13px] font-medium text-[#57524C] mt-1.5">longest active streak</p>
           </div>
 
-          <div className="rounded-[24px] bg-white p-5">
-            <div className="font-heading text-[44px] leading-none text-[#1B1917] tabular-nums">
+          <div className="rounded-[24px] bg-surface p-5">
+            <div className="font-heading text-[44px] leading-none text-ink tabular-nums">
               {streakFreeze.tokensAvailable}/2
             </div>
             <p className="text-[13px] font-medium text-[#57524C] mt-1.5">
@@ -108,8 +108,8 @@ function StreaksPageContent() {
 
         {/* How shields work */}
         <section className="space-y-3">
-          <h2 className="text-[16px] font-semibold text-[#1B1917]">How shields work</h2>
-          <div className="rounded-[24px] bg-white divide-y divide-[#F0ECE6] overflow-hidden">
+          <h2 className="text-[16px] font-semibold text-ink">How shields work</h2>
+          <div className="rounded-[24px] bg-surface divide-y divide-[#F0ECE6] overflow-hidden">
             {rules.map((rule) => {
               const Icon = rule.icon;
               return (
@@ -118,7 +118,7 @@ function StreaksPageContent() {
                     <Icon className="size-4.5 text-[#167A45] stroke-[2.2]" />
                   </span>
                   <div className="min-w-0">
-                    <p className="text-[15px] font-semibold text-[#1B1917]">{rule.title}</p>
+                    <p className="text-[15px] font-semibold text-ink">{rule.title}</p>
                     <p className="text-[13px] text-[#57524C] mt-0.5 leading-relaxed">{rule.sub}</p>
                   </div>
                 </div>
@@ -129,8 +129,8 @@ function StreaksPageContent() {
 
         {/* Protected Dates */}
         {streakFreeze.frozenDates && streakFreeze.frozenDates.length > 0 && (
-          <section className="rounded-[24px] bg-white p-5 space-y-3">
-            <h2 className="text-[15px] font-semibold text-[#1B1917]">
+          <section className="rounded-[24px] bg-surface p-5 space-y-3">
+            <h2 className="text-[15px] font-semibold text-ink">
               Protected dates ({streakFreeze.frozenDates.length})
             </h2>
             <div className="flex flex-wrap gap-2">

@@ -79,7 +79,7 @@ export const DeveloperInfoCard: React.FC<DeveloperInfoCardProps> = ({
   return (
     <div
       data-testid="developer-info-card"
-      className={`w-full bg-white dark:bg-[#1B1A18] rounded-[24px] p-5 sm:p-6 space-y-4 ${className}`}
+      className={`w-full bg-surface dark:bg-[#1B1A18] rounded-[24px] p-5 sm:p-6 space-y-4 ${className}`}
     >
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -90,7 +90,7 @@ export const DeveloperInfoCard: React.FC<DeveloperInfoCardProps> = ({
 
           <div>
             <div className="flex items-center gap-2 flex-wrap">
-              <h4 className="font-semibold text-[16px] text-[#1B1917] dark:text-[#F4EFE6]">
+              <h4 className="font-semibold text-[16px] text-ink dark:text-[#F4EFE6]">
                 {developer.name}
               </h4>
               <span className="bg-[#FAF7F2] dark:bg-[#262422] text-[#57524C] dark:text-[#B3ACA2] text-[10.5px] font-mono font-medium px-2.5 py-0.5 rounded-full">
@@ -104,14 +104,14 @@ export const DeveloperInfoCard: React.FC<DeveloperInfoCardProps> = ({
         </div>
 
         <div className="flex items-center gap-2 self-start sm:self-auto flex-wrap">
-          <span className="bg-[#FAF7F2] dark:bg-[#262422] text-[#1B1917] dark:text-[#F4EFE6] font-mono text-[11px] font-medium px-3 py-1 rounded-full inline-flex items-center gap-1.5">
+          <span className="bg-[#FAF7F2] dark:bg-[#262422] text-ink dark:text-[#F4EFE6] font-mono text-[11px] font-medium px-3 py-1 rounded-full inline-flex items-center gap-1.5">
             <ShieldCheck className="size-3.5 text-[#2F855A] dark:text-[#8AD4A0]" />
             v{developer.version} ({developer.buildNumber})
           </span>
           <button
             type="button"
             onClick={handleCopyVersionDump}
-            className="bg-[#FAF7F2] dark:bg-[#262422] hover:bg-[#EFECE6] dark:hover:bg-white/10 text-[#1B1917] dark:text-[#F4EFE6] font-mono text-[11px] font-medium px-3 py-1 rounded-full cursor-pointer transition-colors inline-flex items-center gap-1.5"
+            className="bg-[#FAF7F2] dark:bg-[#262422] hover:bg-[#EFECE6] dark:hover:bg-white/10 text-ink dark:text-[#F4EFE6] font-mono text-[11px] font-medium px-3 py-1 rounded-full cursor-pointer transition-colors inline-flex items-center gap-1.5"
             title="Copy version telemetry JSON"
           >
             <Terminal className="size-3" />
@@ -134,7 +134,7 @@ export const DeveloperInfoCard: React.FC<DeveloperInfoCardProps> = ({
           <GraduationCap className="size-5" />
         </div>
         <div className="min-w-0">
-          <h5 className="font-semibold text-[13.5px] text-[#1B1917] dark:text-[#F4EFE6]">
+          <h5 className="font-semibold text-[13.5px] text-ink dark:text-[#F4EFE6]">
             3rd Year · Computer Engineering
           </h5>
           <p className="text-[12px] text-[#57524C] dark:text-[#B3ACA2] truncate mt-0.5">
@@ -160,7 +160,7 @@ export const DeveloperInfoCard: React.FC<DeveloperInfoCardProps> = ({
         <a
           href={`mailto:${developer.email}`}
           data-testid="developer-email-link"
-          className="h-11 rounded-full bg-[#FAF7F2] dark:bg-[#262422] text-[#1B1917] dark:text-[#F4EFE6] font-semibold text-[13px] active:scale-95 transition-transform flex items-center justify-center gap-2"
+          className="h-11 rounded-full bg-[#FAF7F2] dark:bg-[#262422] text-ink dark:text-[#F4EFE6] font-semibold text-[13px] active:scale-95 transition-transform flex items-center justify-center gap-2"
         >
           <Mail className="size-4" />
           <span>Email</span>
@@ -171,7 +171,7 @@ export const DeveloperInfoCard: React.FC<DeveloperInfoCardProps> = ({
           type="button"
           onClick={handleCopyEmail}
           data-testid="developer-copy-email-btn"
-          className="h-11 rounded-full bg-[var(--pastel-mint)]/35 dark:bg-[var(--pastel-mint)]/20 text-[#1B1917] dark:text-[#F4EFE6] font-semibold text-[13px] active:scale-95 transition-transform flex items-center justify-center gap-2 cursor-pointer"
+          className="h-11 rounded-full bg-[var(--pastel-mint)]/35 dark:bg-[var(--pastel-mint)]/20 text-ink dark:text-[#F4EFE6] font-semibold text-[13px] active:scale-95 transition-transform flex items-center justify-center gap-2 cursor-pointer"
         >
           {copied ? (
             <>

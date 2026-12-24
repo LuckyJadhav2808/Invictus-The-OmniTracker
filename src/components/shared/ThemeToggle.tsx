@@ -53,7 +53,7 @@ export function ThemeToggle({
     return (
       <div
         className={cn(
-          "rounded-lg bg-white dark:bg-[#1C1A18] border border-[#E8E5DF] dark:border-[#2A2724] shrink-0",
+          "rounded-lg bg-surface dark:bg-[#1C1A18] border border-[#E8E5DF] dark:border-[#2A2724] shrink-0",
           size === "sm" ? "size-7" : "size-8",
           className
         )}
@@ -91,7 +91,7 @@ export function ThemeToggle({
               className={cn(
                 "relative flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[12.5px] font-sans font-semibold transition-all cursor-pointer whitespace-nowrap",
                 isSelected
-                  ? "bg-white dark:bg-[#1C1A18] text-[#1B1917] dark:text-[#FAF7F2] shadow-xs border border-[#E8E5DF] dark:border-[#383531]"
+                  ? "bg-surface dark:bg-[#1C1A18] text-ink dark:text-[#FAF7F2] shadow-xs border border-[#E8E5DF] dark:border-[#383531]"
                   : "text-[#57524C] dark:text-[#A8A29E] hover:text-[#1B1917] dark:hover:text-[#FAF7F2] border border-transparent"
               )}
             >
@@ -112,7 +112,7 @@ export function ThemeToggle({
       aria-label={isDark ? "Switch to Day Mode (⌘D)" : "Switch to Night Mode (⌘D)"}
       title={isDark ? "Switch to Day Mode (⌘D)" : "Switch to Night Mode (⌘D)"}
       className={cn(
-        "relative rounded-lg bg-white dark:bg-[#1C1A18] border border-[#E8E5DF] dark:border-[#2A2724] hover:bg-[#F1EFEA] dark:hover:bg-[#252321] text-[#161514] dark:text-[#FAF8F5] flex items-center justify-center transition-colors shadow-xs cursor-pointer select-none shrink-0 group overflow-hidden active:scale-95",
+        "relative rounded-lg bg-surface dark:bg-[#1C1A18] border border-[#E8E5DF] dark:border-[#2A2724] hover:bg-[#F1EFEA] dark:hover:bg-[#252321] text-ink dark:text-[#FAF8F5] flex items-center justify-center transition-colors shadow-xs cursor-pointer select-none shrink-0 group overflow-hidden active:scale-95",
         size === "sm" ? "size-7" : "size-8",
         className
       )}
@@ -128,7 +128,7 @@ export function ThemeToggle({
         ) : (
           <Sun
             className={cn(
-              "stroke-[1.75] text-[#161514] transition-transform duration-500 ease-out transform scale-100 rotate-0 group-hover:rotate-45",
+              "stroke-[1.75] text-ink transition-transform duration-500 ease-out transform scale-100 rotate-0 group-hover:rotate-45",
               size === "sm" ? "size-3.5" : "size-4"
             )}
           />

@@ -125,18 +125,18 @@ export function InAppCicdPanel() {
   return (
     <div className="space-y-6">
       {/* Top Banner Overview */}
-      <div className="bg-white rounded-3xl p-6 border border-[#ECE7DF] dark:border-white/10 shadow-xs space-y-4">
+      <div className="bg-surface rounded-3xl p-6 border border-[#ECE7DF] dark:border-white/10 shadow-xs space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <div className="size-12 rounded-2xl bg-[var(--pastel-lavender)] border border-[#ECE7DF] dark:border-white/10 flex items-center justify-center text-[#161514] shadow-xs">
+            <div className="size-12 rounded-2xl bg-[var(--pastel-lavender)] border border-[#ECE7DF] dark:border-white/10 flex items-center justify-center text-ink shadow-xs">
               <Rocket className="size-6 stroke-[2.5]" />
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h3 className="font-heading font-black text-base text-[#161514] uppercase">
+                <h3 className="font-heading font-black text-base text-ink uppercase">
                   In-App CI/CD & Delivery Engine
                 </h3>
-                <span className="bg-emerald-300 text-[#161514] text-[9px] font-black px-2 py-0.5 rounded-full border border-[#161514]">
+                <span className="bg-emerald-300 text-ink text-[9px] font-black px-2 py-0.5 rounded-full border border-[#161514]">
                   Zero-GitHub Dependency
                 </span>
               </div>
@@ -160,14 +160,14 @@ export function InAppCicdPanel() {
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
           <div className="p-3 bg-[#FAF8F5] rounded-2xl border border-[#ECE7DF] dark:border-white/10 shadow-xs">
             <span className="text-[9px] font-black uppercase text-[#161514]/60 block">Active Manifest</span>
-            <span className="text-lg font-black text-[#161514] font-heading">
+            <span className="text-lg font-black text-ink font-heading">
               v{manifestData?.latestVersion || APP_VERSION_CONFIG.version}
             </span>
           </div>
 
           <div className="p-3 bg-[#FAF8F5] rounded-2xl border border-[#ECE7DF] dark:border-white/10 shadow-xs">
             <span className="text-[9px] font-black uppercase text-[#161514]/60 block">Build Code</span>
-            <span className="text-lg font-black text-[#161514] font-heading">
+            <span className="text-lg font-black text-ink font-heading">
               Build #{manifestData?.buildNumber || APP_VERSION_CONFIG.buildNumber}
             </span>
           </div>
@@ -181,7 +181,7 @@ export function InAppCicdPanel() {
 
           <div className="p-3 bg-[#FAF8F5] rounded-2xl border border-[#ECE7DF] dark:border-white/10 shadow-xs">
             <span className="text-[9px] font-black uppercase text-[#161514]/60 block">Active Flags</span>
-            <span className="text-lg font-black text-[#161514] font-heading">
+            <span className="text-lg font-black text-ink font-heading">
               {Object.keys(flagsList).length} Configured
             </span>
           </div>
@@ -190,15 +190,15 @@ export function InAppCicdPanel() {
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Left Column: Publish Release Manifest */}
-        <div className="bg-white rounded-3xl p-6 border border-[#ECE7DF] dark:border-white/10 shadow-xs space-y-4">
+        <div className="bg-surface rounded-3xl p-6 border border-[#ECE7DF] dark:border-white/10 shadow-xs space-y-4">
           <div className="flex items-center gap-2">
-            <Rocket className="size-4 text-[#161514]" />
-            <h4 className="font-sans font-black text-sm uppercase text-[#161514]">
+            <Rocket className="size-4 text-ink" />
+            <h4 className="font-sans font-black text-sm uppercase text-ink">
               Publish In-App Release Manifest
             </h4>
           </div>
 
-          <form onSubmit={handlePublishRelease} className="space-y-3 text-xs font-bold text-[#161514]">
+          <form onSubmit={handlePublishRelease} className="space-y-3 text-xs font-bold text-ink">
             <div className="grid grid-cols-2 gap-3">
               <div>
                 <label className="block text-[10px] uppercase font-black mb-1">Release Version *</label>
@@ -274,7 +274,7 @@ export function InAppCicdPanel() {
             <button
               type="submit"
               disabled={isPublishing}
-              className="w-full py-3 bg-[var(--pastel-lavender)] hover:opacity-90 text-[#161514] rounded-2xl border border-[#ECE7DF] dark:border-white/10 font-black text-xs uppercase shadow-xs cursor-pointer active:translate-x-[1px] active:translate-y-[1px] active:shadow-none transition-all disabled:opacity-50"
+              className="w-full py-3 bg-[var(--pastel-lavender)] hover:opacity-90 text-ink rounded-2xl border border-[#ECE7DF] dark:border-white/10 font-black text-xs uppercase shadow-xs cursor-pointer active:translate-x-[1px] active:translate-y-[1px] active:shadow-none transition-all disabled:opacity-50"
             >
               {isPublishing ? "Publishing Manifest..." : "Publish In-App Manifest"}
             </button>
@@ -282,11 +282,11 @@ export function InAppCicdPanel() {
         </div>
 
         {/* Right Column: Live Edge Feature Flags */}
-        <div className="bg-white rounded-3xl p-6 border border-[#ECE7DF] dark:border-white/10 shadow-xs space-y-4">
+        <div className="bg-surface rounded-3xl p-6 border border-[#ECE7DF] dark:border-white/10 shadow-xs space-y-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <Flag className="size-4 text-[#161514]" />
-              <h4 className="font-sans font-black text-sm uppercase text-[#161514]">
+              <Flag className="size-4 text-ink" />
+              <h4 className="font-sans font-black text-sm uppercase text-ink">
                 Runtime Feature Flags & Kill-Switches
               </h4>
             </div>
@@ -310,7 +310,7 @@ export function InAppCicdPanel() {
                 className="flex items-center justify-between p-3 rounded-2xl bg-[#FAF8F5] border border-[#ECE7DF] dark:border-white/10 shadow-xs"
               >
                 <div className="min-w-0 pr-2">
-                  <span className="font-mono text-xs font-black text-[#161514] block truncate">
+                  <span className="font-mono text-xs font-black text-ink block truncate">
                     {key}
                   </span>
                   <span className="text-[10px] text-[#161514]/60 font-bold block">
@@ -329,7 +329,7 @@ export function InAppCicdPanel() {
                     className={cn(
                       "px-3 py-1 rounded-xl font-black text-[10px] uppercase border border-[#ECE7DF] dark:border-white/10 transition-all cursor-pointer shadow-xs",
                       val
-                        ? "bg-[#03D26F] text-[#161514]"
+                        ? "bg-[#03D26F] text-ink"
                         : "bg-rose-100 text-rose-800"
                     )}
                   >

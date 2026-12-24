@@ -475,7 +475,7 @@ function MoneyPageContent() {
   };
 
   return (
-    <div className="min-h-[100dvh] w-full bg-[var(--pastel-mint)] text-[#1B1917] pb-28 lg:pb-12">
+    <div className="min-h-[100dvh] w-full bg-[var(--pastel-mint)] text-ink pb-28 lg:pb-12">
       <div className="mx-auto w-full max-w-[1040px] px-5 sm:px-8 pt-4 flex flex-col gap-6">
         {/* Top Bar */}
         <header className="flex items-center justify-between gap-3">
@@ -489,7 +489,7 @@ function MoneyPageContent() {
                 soundFX.playPop();
                 window.dispatchEvent(new CustomEvent("invictus:open-command-palette"));
               }}
-              className="hidden lg:inline-flex items-center gap-2 h-10 px-4 rounded-full bg-white text-[#1B1917] font-mono text-[12px] font-medium hover:opacity-90 active:scale-95 transition-all cursor-pointer"
+              className="hidden lg:inline-flex items-center gap-2 h-10 px-4 rounded-full bg-surface text-ink font-mono text-[12px] font-medium hover:opacity-90 active:scale-95 transition-all cursor-pointer"
             >
               <Search className="size-3.5 text-[#57524C]" />
               <span>⌘K Search</span>
@@ -502,9 +502,9 @@ function MoneyPageContent() {
                 soundFX.playPop();
                 setIsToolsOpen(true);
               }}
-              className="size-10 rounded-full bg-white flex items-center justify-center shadow-[0_2px_8px_rgba(23,21,19,0.06)] active:scale-95 transition-transform cursor-pointer"
+              className="size-10 rounded-full bg-surface flex items-center justify-center shadow-[0_2px_8px_rgba(23,21,19,0.06)] active:scale-95 transition-transform cursor-pointer"
             >
-              <MoreHorizontal className="size-5 text-[#1B1917] stroke-[2.2]" />
+              <MoreHorizontal className="size-5 text-ink stroke-[2.2]" />
             </button>
           </div>
         </header>
@@ -512,7 +512,7 @@ function MoneyPageContent() {
         {/* Hero Heading + Live Strobi Sticker */}
         <section className="flex items-start justify-between gap-4">
           <div className="space-y-2 min-w-0">
-            <h1 className="font-heading text-[48px] sm:text-[56px] leading-[1.05] tracking-[-0.02em] text-[#1B1917]">
+            <h1 className="font-heading text-[48px] sm:text-[56px] leading-[1.05] tracking-[-0.02em] text-ink">
               <span className="lg:hidden">Money</span>
               <span className="hidden lg:inline">Money &amp; Ledger</span>
             </h1>
@@ -528,7 +528,7 @@ function MoneyPageContent() {
                 <span className="size-2 rounded-full bg-[#1B1917]" aria-hidden="true" />
                 <span>{monthLabel}</span>
               </button>
-              <span className="px-2.5 py-0.5 rounded-full bg-white font-mono text-[11.5px] font-semibold text-[#1B1917]">
+              <span className="px-2.5 py-0.5 rounded-full bg-surface font-mono text-[11.5px] font-semibold text-ink">
                 Allowance {mask(`${currencySymbol}${baseAllowance.toLocaleString("en-IN")}`)}
               </span>
             </div>
@@ -555,13 +555,13 @@ function MoneyPageContent() {
             }}
             className="relative rounded-[24px] bg-[var(--pastel-gold)] p-4 sm:p-5 text-left flex flex-col justify-between gap-4 transition-transform duration-150 hover:-translate-y-0.5 active:scale-[0.98] cursor-pointer"
           >
-            <span className="absolute -top-3 right-2.5 size-10 rounded-full bg-white flex items-center justify-center shadow-[0_2px_8px_rgba(23,21,19,0.1)]">
+            <span className="absolute -top-3 right-2.5 size-10 rounded-full bg-surface flex items-center justify-center shadow-[0_2px_8px_rgba(23,21,19,0.1)]">
               <span className="size-8 rounded-full bg-[var(--pastel-mint)] flex items-center justify-center">
-                <Wallet className="size-4 text-[#1B1917] stroke-[2.2]" />
+                <Wallet className="size-4 text-ink stroke-[2.2]" />
               </span>
             </span>
             <div className="pr-8">
-              <p className="text-[16px] font-semibold text-[#1B1917] leading-tight">
+              <p className="text-[16px] font-semibold text-ink leading-tight">
                 <span className="lg:hidden">Main UPI</span>
                 <span className="hidden lg:inline">Main Account · UPI</span>
               </p>
@@ -573,7 +573,7 @@ function MoneyPageContent() {
             </div>
             <div>
               <div className="flex items-center justify-between gap-2">
-                <p className="font-heading text-[34px] sm:text-[40px] leading-none text-[#1B1917] tabular-nums">
+                <p className="font-heading text-[34px] sm:text-[40px] leading-none text-ink tabular-nums">
                   {mask(`${currencySymbol}${Math.round(available).toLocaleString("en-IN")}`)}
                 </p>
                 <span
@@ -595,9 +595,9 @@ function MoneyPageContent() {
                   className="size-8 rounded-full bg-white/55 hover:bg-white/80 flex items-center justify-center shrink-0 cursor-pointer"
                 >
                   {hideBalances ? (
-                    <EyeOff className="size-4 text-[#1B1917]" />
+                    <EyeOff className="size-4 text-ink" />
                   ) : (
-                    <Eye className="size-4 text-[#1B1917]" />
+                    <Eye className="size-4 text-ink" />
                   )}
                 </span>
               </div>
@@ -612,15 +612,15 @@ function MoneyPageContent() {
               soundFX.playPop();
               setIsToolsOpen(true);
             }}
-            className="hidden lg:flex relative rounded-[24px] bg-white p-5 text-left flex-col justify-between gap-4 transition-transform duration-150 hover:-translate-y-0.5 active:scale-[0.98] cursor-pointer"
+            className="hidden lg:flex relative rounded-[24px] bg-surface p-5 text-left flex-col justify-between gap-4 transition-transform duration-150 hover:-translate-y-0.5 active:scale-[0.98] cursor-pointer"
           >
-            <span className="absolute -top-3 right-2.5 size-10 rounded-full bg-white flex items-center justify-center shadow-[0_2px_8px_rgba(23,21,19,0.1)]">
+            <span className="absolute -top-3 right-2.5 size-10 rounded-full bg-surface flex items-center justify-center shadow-[0_2px_8px_rgba(23,21,19,0.1)]">
               <span className="size-8 rounded-full bg-[var(--pastel-sky)] flex items-center justify-center">
-                <Mail className="size-4 text-[#1B1917] stroke-[2.2]" />
+                <Mail className="size-4 text-ink stroke-[2.2]" />
               </span>
             </span>
             <div className="pr-8">
-              <p className="text-[16px] font-semibold text-[#1B1917] leading-tight">
+              <p className="text-[16px] font-semibold text-ink leading-tight">
                 Envelopes &amp; tools
               </p>
               <p className="text-[12.5px] text-[#57524C] mt-0.5">
@@ -628,7 +628,7 @@ function MoneyPageContent() {
               </p>
             </div>
             <div>
-              <p className="font-heading text-[40px] leading-none text-[#1B1917] tabular-nums">10</p>
+              <p className="font-heading text-[40px] leading-none text-ink tabular-nums">10</p>
               <span className="text-[12.5px] text-[#57524C]">money tools ready</span>
             </div>
           </button>
@@ -640,15 +640,15 @@ function MoneyPageContent() {
               soundFX.playPop();
               router.push("/money/budgets");
             }}
-            className="relative rounded-[24px] bg-white lg:bg-[var(--pastel-sky)] p-4 sm:p-5 text-left flex flex-col justify-between gap-4 transition-transform duration-150 hover:-translate-y-0.5 active:scale-[0.98] cursor-pointer"
+            className="relative rounded-[24px] bg-surface lg:bg-[var(--pastel-sky)] p-4 sm:p-5 text-left flex flex-col justify-between gap-4 transition-transform duration-150 hover:-translate-y-0.5 active:scale-[0.98] cursor-pointer"
           >
-            <span className="absolute -top-3 right-2.5 size-10 rounded-full bg-white flex items-center justify-center shadow-[0_2px_8px_rgba(23,21,19,0.1)]">
-              <span className="size-8 rounded-full bg-[var(--pastel-gold)] flex items-center justify-center font-heading text-[16px] text-[#1B1917]">
+            <span className="absolute -top-3 right-2.5 size-10 rounded-full bg-surface flex items-center justify-center shadow-[0_2px_8px_rgba(23,21,19,0.1)]">
+              <span className="size-8 rounded-full bg-[var(--pastel-gold)] flex items-center justify-center font-heading text-[16px] text-ink">
                 {currencySymbol}
               </span>
             </span>
             <div className="pr-8">
-              <p className="text-[16px] font-semibold text-[#1B1917] leading-tight">
+              <p className="text-[16px] font-semibold text-ink leading-tight">
                 <span className="lg:hidden">Safe pace</span>
                 <span className="hidden lg:inline">Daily safe pace</span>
               </p>
@@ -657,7 +657,7 @@ function MoneyPageContent() {
               </p>
             </div>
             <div>
-              <p className="font-heading text-[34px] sm:text-[40px] leading-none text-[#1B1917] tabular-nums">
+              <p className="font-heading text-[34px] sm:text-[40px] leading-none text-ink tabular-nums">
                 {mask(`${currencySymbol}${safeToday.toLocaleString("en-IN")}`)}
               </p>
               <span className="text-[12.5px] text-[#1B1917]/70">
@@ -696,19 +696,19 @@ function MoneyPageContent() {
         ) : monthTransactions.length === 0 ? (
           <section className="flex-1 flex flex-col items-center justify-center text-center py-10 sm:py-16 gap-5">
             <div className="flex items-center justify-center gap-1.5">
-              <span className="size-14 rounded-[18px] bg-white ring-[4px] ring-white sticker-cut flex items-center justify-center -rotate-6 translate-y-1">
-                <Receipt className="size-6 text-[#1B1917] stroke-[2.1]" />
+              <span className="size-14 rounded-[18px] bg-surface ring-[4px] ring-white sticker-cut flex items-center justify-center -rotate-6 translate-y-1">
+                <Receipt className="size-6 text-ink stroke-[2.1]" />
               </span>
               <span className="relative z-10 size-16 rounded-[20px] bg-[var(--pastel-gold)] ring-[4px] ring-white sticker-cut flex items-center justify-center -translate-y-1">
-                <Wallet className="size-7 text-[#1B1917] stroke-[2.1]" />
+                <Wallet className="size-7 text-ink stroke-[2.1]" />
               </span>
               <span className="size-14 rounded-[18px] bg-[var(--pastel-sky)] ring-[4px] ring-white sticker-cut flex items-center justify-center rotate-6 translate-y-1">
-                <PiggyBank className="size-6 text-[#1B1917] stroke-[2.1]" />
+                <PiggyBank className="size-6 text-ink stroke-[2.1]" />
               </span>
             </div>
 
             <div className="space-y-1.5 max-w-sm">
-              <h2 className="font-heading text-[40px] sm:text-[48px] leading-[1.05] tracking-[-0.02em] text-[#1B1917]">
+              <h2 className="font-heading text-[40px] sm:text-[48px] leading-[1.05] tracking-[-0.02em] text-ink">
                 No transactions yet.
               </h2>
               <p className="text-[15px] text-[#1B1917]/75">
@@ -734,7 +734,7 @@ function MoneyPageContent() {
                   soundFX.playPop();
                   router.push("/money/categories");
                 }}
-                className="h-13 sm:h-12 px-7 rounded-full bg-white text-[#1B1917] text-[14.5px] font-semibold inline-flex items-center justify-center gap-2 transition-transform active:scale-95 cursor-pointer"
+                className="h-13 sm:h-12 px-7 rounded-full bg-surface text-ink text-[14.5px] font-semibold inline-flex items-center justify-center gap-2 transition-transform active:scale-95 cursor-pointer"
               >
                 <Tag className="size-4.5 stroke-[2.2]" />
                 <span>Envelopes &amp; Ledger</span>
@@ -751,7 +751,7 @@ function MoneyPageContent() {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search merchant, note, or category…"
-                className="w-full h-11 rounded-full bg-white pl-11 pr-4 text-[14px] font-medium text-[#1B1917] placeholder:text-[#8E877E] outline-none shadow-[0_2px_8px_rgba(23,21,19,0.04)]"
+                className="w-full h-11 rounded-full bg-surface pl-11 pr-4 text-[14px] font-medium text-ink placeholder:text-[#8E877E] outline-none shadow-[0_2px_8px_rgba(23,21,19,0.04)]"
               />
             </div>
 
@@ -767,7 +767,7 @@ function MoneyPageContent() {
                     }}
                     className={cn(
                       "h-9 px-3.5 rounded-full text-[12.5px] font-semibold capitalize cursor-pointer transition-colors shrink-0",
-                      filterType === t ? "bg-[#1B1917] text-white" : "bg-white text-[#1B1917]"
+                      filterType === t ? "bg-[#1B1917] text-white" : "bg-surface text-ink"
                     )}
                   >
                     {t}
@@ -785,7 +785,7 @@ function MoneyPageContent() {
                       "h-9 px-3 rounded-full text-[12px] font-medium cursor-pointer transition-colors shrink-0",
                       selectedCatId === cat.id
                         ? "bg-[#1B1917] text-white"
-                        : "bg-white/75 text-[#1B1917]"
+                        : "bg-white/75 text-ink"
                     )}
                   >
                     {cat.name}
@@ -818,7 +818,7 @@ function MoneyPageContent() {
                       soundFX.playPop();
                       setDetailTx(tx);
                     }}
-                    className="w-full rounded-[22px] bg-white px-4 py-3.5 flex items-center justify-between gap-3 text-left shadow-[0_2px_8px_rgba(23,21,19,0.04)] hover:bg-white/95 active:scale-[0.99] transition-all cursor-pointer group"
+                    className="w-full rounded-[22px] bg-surface px-4 py-3.5 flex items-center justify-between gap-3 text-left shadow-[0_2px_8px_rgba(23,21,19,0.04)] hover:bg-white/95 active:scale-[0.99] transition-all cursor-pointer group"
                   >
                     <span className="flex items-center gap-3 min-w-0 flex-1">
                       <span
@@ -834,7 +834,7 @@ function MoneyPageContent() {
                         )}
                       </span>
                       <span className="min-w-0">
-                        <span className="block text-[15px] font-semibold text-[#1B1917] truncate">
+                        <span className="block text-[15px] font-semibold text-ink truncate">
                           {tx.note || categoryName(tx.categoryId)}
                         </span>
                         <span className="block text-[12.5px] text-[#57524C] mt-0.5 truncate">
@@ -847,7 +847,7 @@ function MoneyPageContent() {
                       <span
                         className={cn(
                           "font-mono text-[14.5px] font-semibold tabular-nums",
-                          isIncome ? "text-[#167A45]" : "text-[#1B1917]"
+                          isIncome ? "text-[#167A45]" : "text-ink"
                         )}
                       >
                         {mask(
@@ -878,7 +878,7 @@ function MoneyPageContent() {
             >
               <ChevronLeft className="size-5" />
             </button>
-            <span className="font-heading text-[24px] text-[#1B1917]">
+            <span className="font-heading text-[24px] text-ink">
               {selectedMonth === "all" ? "All time" : format(activeMonthDate, "MMMM yyyy")}
             </span>
             <button
@@ -903,7 +903,7 @@ function MoneyPageContent() {
                 "h-10 rounded-full text-[13px] font-semibold cursor-pointer",
                 selectedMonth === currentCalMonthKey
                   ? "bg-[#1B1917] text-[#FAF7F2]"
-                  : "bg-[#EFECE6] text-[#1B1917]"
+                  : "bg-[#EFECE6] text-ink"
               )}
             >
               This month
@@ -919,7 +919,7 @@ function MoneyPageContent() {
                 "h-10 rounded-full text-[13px] font-semibold cursor-pointer",
                 selectedMonth === "all"
                   ? "bg-[#1B1917] text-[#FAF7F2]"
-                  : "bg-[#EFECE6] text-[#1B1917]"
+                  : "bg-[#EFECE6] text-ink"
               )}
             >
               All time
@@ -958,10 +958,10 @@ function MoneyPageContent() {
               >
                 <span className="flex items-center gap-3">
                   <span className={cn("size-10 rounded-full flex items-center justify-center shrink-0", tool.bg)}>
-                    <Icon className="size-4.5 text-[#1B1917] stroke-[2.2]" />
+                    <Icon className="size-4.5 text-ink stroke-[2.2]" />
                   </span>
                   <span>
-                    <span className="block text-[15px] font-semibold text-[#1B1917]">{tool.label}</span>
+                    <span className="block text-[15px] font-semibold text-ink">{tool.label}</span>
                     <span className="block text-[12.5px] text-[#57524C] mt-0.5">{tool.sub}</span>
                   </span>
                 </span>

@@ -121,7 +121,7 @@ function NewHabitPageContent() {
       : `${daysOfWeek.length} days / wk`;
 
   return (
-    <div className="min-h-[100dvh] w-full bg-[var(--pastel-sky)] text-[#1B1917] pb-28 lg:pb-12">
+    <div className="min-h-[100dvh] w-full bg-[var(--pastel-sky)] text-ink pb-28 lg:pb-12">
       <div className="mx-auto w-full max-w-[600px] px-5 pt-4 space-y-6">
         {/* Top Bar (Stitch New Routine exact) */}
         <header className="flex items-center justify-between gap-3">
@@ -132,9 +132,9 @@ function NewHabitPageContent() {
               router.back();
             }}
             aria-label="Close"
-            className="size-11 rounded-full bg-white flex items-center justify-center shadow-[0_2px_8px_rgba(23,21,19,0.06)] active:scale-95 transition-transform cursor-pointer"
+            className="size-11 rounded-full bg-surface flex items-center justify-center shadow-[0_2px_8px_rgba(23,21,19,0.06)] active:scale-95 transition-transform cursor-pointer"
           >
-            <X className="size-5 text-[#1B1917] stroke-[2.4]" />
+            <X className="size-5 text-ink stroke-[2.4]" />
           </button>
 
           <span className="text-[15.5px] font-medium text-[#1B1917]/75">
@@ -178,13 +178,13 @@ function NewHabitPageContent() {
             onChange={(e) => setTitle(e.target.value)}
             placeholder="Name it"
             autoFocus
-            className="flex-1 min-w-0 bg-transparent font-heading text-[44px] sm:text-[50px] leading-none tracking-[-0.02em] text-[#1B1917] placeholder:text-[#1B1917]/35 outline-none"
+            className="flex-1 min-w-0 bg-transparent font-heading text-[44px] sm:text-[50px] leading-none tracking-[-0.02em] text-ink placeholder:text-[#1B1917]/35 outline-none"
           />
         </section>
 
         {/* Why this habit? */}
         <section className="space-y-2">
-          <label htmlFor="habit-why" className="block text-[15px] font-semibold text-[#1B1917]">
+          <label htmlFor="habit-why" className="block text-[15px] font-semibold text-ink">
             Why this habit?
           </label>
           <input
@@ -193,7 +193,7 @@ function NewHabitPageContent() {
             value={why}
             onChange={(e) => setWhy(e.target.value)}
             placeholder="Feel sharper every morning"
-            className="w-full h-13 rounded-[18px] bg-white px-4 text-[15px] font-medium text-[#1B1917] placeholder:text-[#8E877E] outline-none shadow-[0_2px_8px_rgba(23,21,19,0.04)] focus:ring-2 focus:ring-[#1B1917]/15"
+            className="w-full h-13 rounded-[18px] bg-surface px-4 text-[15px] font-medium text-ink placeholder:text-[#8E877E] outline-none shadow-[0_2px_8px_rgba(23,21,19,0.04)] focus:ring-2 focus:ring-[#1B1917]/15"
           />
           <p className="text-[12.5px] font-medium text-[#1B1917]/65">
             On days it&apos;s hard to start, we&apos;ll remind you of this.
@@ -201,7 +201,7 @@ function NewHabitPageContent() {
         </section>
 
         {/* Grouped Settings Card */}
-        <section className="rounded-[24px] bg-white divide-y divide-[#F0ECE6] shadow-[0_2px_10px_rgba(23,21,19,0.04)] overflow-hidden">
+        <section className="rounded-[24px] bg-surface divide-y divide-[#F0ECE6] shadow-[0_2px_10px_rgba(23,21,19,0.04)] overflow-hidden">
           <button
             type="button"
             onClick={() => {
@@ -210,8 +210,8 @@ function NewHabitPageContent() {
             }}
             className="w-full px-5 py-4 flex items-center justify-between cursor-pointer hover:bg-[#FAF7F2]/60 transition-colors"
           >
-            <span className="text-[15.5px] font-medium text-[#1B1917]">Repeat</span>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F2EEE8] px-3.5 py-1.5 text-[13.5px] font-semibold text-[#1B1917]">
+            <span className="text-[15.5px] font-medium text-ink">Repeat</span>
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F2EEE8] px-3.5 py-1.5 text-[13.5px] font-semibold text-ink">
               <span>{repeatSummary}</span>
               <ChevronDown className="size-3.5 stroke-[2.4]" />
             </span>
@@ -225,15 +225,15 @@ function NewHabitPageContent() {
             }}
             className="w-full px-5 py-4 flex items-center justify-between cursor-pointer hover:bg-[#FAF7F2]/60 transition-colors"
           >
-            <span className="text-[15.5px] font-medium text-[#1B1917]">Reminder</span>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F2EEE8] px-3.5 py-1.5 text-[13.5px] font-semibold text-[#1B1917]">
+            <span className="text-[15.5px] font-medium text-ink">Reminder</span>
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F2EEE8] px-3.5 py-1.5 text-[13.5px] font-semibold text-ink">
               <span>{reminderTime || "Off"}</span>
               <ChevronDown className="size-3.5 stroke-[2.4]" />
             </span>
           </button>
 
           <div className="px-5 py-4 flex items-center justify-between">
-            <span className="text-[15.5px] font-medium text-[#1B1917]">Accent</span>
+            <span className="text-[15.5px] font-medium text-ink">Accent</span>
             <div className="flex items-center gap-2">
               {COLOR_OPTIONS.map((c) => (
                 <button
@@ -250,7 +250,7 @@ function NewHabitPageContent() {
                     color === c.name ? "ring-2 ring-offset-2 ring-[#1B1917] scale-110" : "opacity-80 hover:opacity-100"
                   )}
                 >
-                  {color === c.name && <Check className="size-3.5 text-[#1B1917] stroke-[3]" />}
+                  {color === c.name && <Check className="size-3.5 text-ink stroke-[3]" />}
                 </button>
               ))}
             </div>
@@ -260,7 +260,7 @@ function NewHabitPageContent() {
         {/* Optional Target */}
         <section className="space-y-2.5">
           <div className="flex items-center justify-between">
-            <span className="text-[15px] font-semibold text-[#1B1917]">Daily target</span>
+            <span className="text-[15px] font-semibold text-ink">Daily target</span>
             <button
               type="button"
               onClick={() => {
@@ -274,21 +274,21 @@ function NewHabitPageContent() {
           </div>
 
           {trackTarget && (
-            <div className="rounded-[24px] bg-white p-4 flex gap-2.5 shadow-[0_2px_8px_rgba(23,21,19,0.04)]">
+            <div className="rounded-[24px] bg-surface p-4 flex gap-2.5 shadow-[0_2px_8px_rgba(23,21,19,0.04)]">
               <input
                 type="number"
                 inputMode="numeric"
                 value={goalTarget}
                 onChange={(e) => setGoalTarget(e.target.value)}
                 placeholder="15"
-                className="w-28 h-11 rounded-[14px] bg-[#F7F4EF] px-3.5 text-[15px] font-semibold text-[#1B1917] outline-none"
+                className="w-28 h-11 rounded-[14px] bg-[#F7F4EF] px-3.5 text-[15px] font-semibold text-ink outline-none"
               />
               <input
                 type="text"
                 value={goalUnit}
                 onChange={(e) => setGoalUnit(e.target.value)}
                 placeholder="pages, min, ml…"
-                className="flex-1 h-11 rounded-[14px] bg-[#F7F4EF] px-3.5 text-[15px] font-medium text-[#1B1917] outline-none"
+                className="flex-1 h-11 rounded-[14px] bg-[#F7F4EF] px-3.5 text-[15px] font-medium text-ink outline-none"
               />
             </div>
           )}
@@ -355,7 +355,7 @@ function NewHabitPageContent() {
                 }}
                 className={cn(
                   "h-12 rounded-full text-[14px] font-semibold cursor-pointer",
-                  repeatType === type ? "bg-[#1B1917] text-white" : "bg-[#F2EEE8] text-[#1B1917]"
+                  repeatType === type ? "bg-[#1B1917] text-white" : "bg-[#F2EEE8] text-ink"
                 )}
               >
                 {type === "daily" ? "Every day" : "Custom days"}
@@ -408,8 +408,8 @@ function NewHabitPageContent() {
               }}
               className="w-full py-3.5 flex items-center justify-between text-left cursor-pointer"
             >
-              <span className="text-[15px] font-medium text-[#1B1917]">{opt.label}</span>
-              {reminderTime === opt.value && <Check className="size-4 text-[#1B1917] stroke-[2.6]" />}
+              <span className="text-[15px] font-medium text-ink">{opt.label}</span>
+              {reminderTime === opt.value && <Check className="size-4 text-ink stroke-[2.6]" />}
             </button>
           ))}
         </div>

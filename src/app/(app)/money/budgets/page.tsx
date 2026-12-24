@@ -93,7 +93,7 @@ function BudgetsPageContent() {
   const expenseCats = categories.filter((c) => c.type !== "income");
 
   return (
-    <div className="min-h-[100dvh] w-full bg-[var(--pastel-mint)] text-[#1B1917] pb-28 lg:pb-12">
+    <div className="min-h-[100dvh] w-full bg-[var(--pastel-mint)] text-ink pb-28 lg:pb-12">
       <div className="mx-auto w-full max-w-[960px] px-5 sm:px-8 pt-4 space-y-6">
         <header className="flex items-center justify-between">
           <button
@@ -103,9 +103,9 @@ function BudgetsPageContent() {
               router.push("/money");
             }}
             aria-label="Back to Money"
-            className="size-11 rounded-full bg-white flex items-center justify-center shadow-[0_2px_8px_rgba(23,21,19,0.06)] active:scale-95 transition-transform cursor-pointer"
+            className="size-11 rounded-full bg-surface flex items-center justify-center shadow-[0_2px_8px_rgba(23,21,19,0.06)] active:scale-95 transition-transform cursor-pointer"
           >
-            <ChevronLeft className="size-5 text-[#1B1917] stroke-[2.4]" />
+            <ChevronLeft className="size-5 text-ink stroke-[2.4]" />
           </button>
 
           <button
@@ -115,15 +115,15 @@ function BudgetsPageContent() {
               soundFX.playPop();
               router.push("/money/allowance");
             }}
-            className="size-11 rounded-full bg-white flex items-center justify-center shadow-[0_2px_8px_rgba(23,21,19,0.06)] active:scale-95 transition-transform cursor-pointer"
+            className="size-11 rounded-full bg-surface flex items-center justify-center shadow-[0_2px_8px_rgba(23,21,19,0.06)] active:scale-95 transition-transform cursor-pointer"
           >
-            <MoreHorizontal className="size-5 text-[#1B1917] stroke-[2.4]" />
+            <MoreHorizontal className="size-5 text-ink stroke-[2.4]" />
           </button>
         </header>
 
         <section className="flex items-start justify-between gap-4">
           <div className="space-y-2.5 min-w-0">
-            <h1 className="font-heading text-[52px] sm:text-[60px] leading-[1.05] tracking-[-0.02em] text-[#1B1917]">
+            <h1 className="font-heading text-[52px] sm:text-[60px] leading-[1.05] tracking-[-0.02em] text-ink">
               Budgets
             </h1>
             <button
@@ -158,7 +158,7 @@ function BudgetsPageContent() {
               className={cn(
                 "pb-3 text-center text-[15.5px] font-semibold border-b-2 transition-colors cursor-pointer",
                 activeTab === tab
-                  ? "text-[#1B1917] border-[#1B1917]"
+                  ? "text-ink border-[#1B1917]"
                   : "text-[#1B1917]/55 border-transparent"
               )}
             >
@@ -175,26 +175,26 @@ function BudgetsPageContent() {
               setEditingCategory(null);
               setIsCatOpen(true);
             }}
-            className="w-full rounded-[24px] bg-white p-5 flex items-center gap-4 text-left active:scale-[0.985] transition-transform cursor-pointer"
+            className="w-full rounded-[24px] bg-surface p-5 flex items-center gap-4 text-left active:scale-[0.985] transition-transform cursor-pointer"
           >
             <span className="size-11 rounded-full bg-[#1B1917] text-white flex items-center justify-center shrink-0">
               <Plus className="size-5 stroke-[2.4]" />
             </span>
             <span>
-              <span className="block text-[16px] font-semibold text-[#1B1917]">Add category cap</span>
+              <span className="block text-[16px] font-semibold text-ink">Add category cap</span>
               <span className="block text-[13.5px] text-[#57524C]">Set a monthly limit for any spending group</span>
             </span>
           </button>
 
           <div className="grid grid-cols-2 gap-3.5">
-            <div className="rounded-[24px] bg-white p-5">
-              <div className="font-heading text-[36px] sm:text-[42px] leading-none text-[#1B1917] tabular-nums">
+            <div className="rounded-[24px] bg-surface p-5">
+              <div className="font-heading text-[36px] sm:text-[42px] leading-none text-ink tabular-nums">
                 ₹{totalAllowance.toLocaleString("en-IN")}
               </div>
               <p className="text-[13px] font-medium text-[#57524C] mt-1.5">spendable allowance</p>
             </div>
-            <div className="rounded-[24px] bg-white p-5">
-              <div className="font-heading text-[36px] sm:text-[42px] leading-none text-[#1B1917] tabular-nums">
+            <div className="rounded-[24px] bg-surface p-5">
+              <div className="font-heading text-[36px] sm:text-[42px] leading-none text-ink tabular-nums">
                 ₹{safeDaily.toLocaleString("en-IN")}<span className="font-sans text-[16px] font-semibold">/day</span>
               </div>
               <p className="text-[13px] font-medium text-[#57524C] mt-1.5">safe daily pace</p>
@@ -204,12 +204,12 @@ function BudgetsPageContent() {
           {activeTab === "limits" ? (
             <div className="space-y-3">
               <div className="flex items-center justify-between">
-                <h2 className="text-[16px] font-semibold text-[#1B1917]">Category Caps</h2>
+                <h2 className="text-[16px] font-semibold text-ink">Category Caps</h2>
                 <span className="font-mono text-[12px] text-[#1B1917]/65">{expenseCats.length} active</span>
               </div>
 
               {expenseCats.length === 0 ? (
-                <div className="rounded-[24px] bg-white p-8 text-center text-[14.5px] text-[#57524C]">
+                <div className="rounded-[24px] bg-surface p-8 text-center text-[14.5px] text-[#57524C]">
                   No category caps yet. Tap above to add one.
                 </div>
               ) : (
@@ -227,7 +227,7 @@ function BudgetsPageContent() {
                           setEditingCategory(cat);
                           setIsCatOpen(true);
                         }}
-                        className="rounded-[22px] bg-white p-4 text-left space-y-3 active:scale-[0.99] transition-transform cursor-pointer"
+                        className="rounded-[22px] bg-surface p-4 text-left space-y-3 active:scale-[0.99] transition-transform cursor-pointer"
                       >
                         <div className="flex items-center justify-between gap-2">
                           <div className="flex items-center gap-3 min-w-0">
@@ -251,17 +251,17 @@ function BudgetsPageContent() {
                                   : "bg-[#F2EEE8]"
                               )}
                             >
-                              <CategoryIcon name={cat.icon || "Wallet"} className="size-4 text-[#1B1917]" />
+                              <CategoryIcon name={cat.icon || "Wallet"} className="size-4 text-ink" />
                             </span>
                             <div className="min-w-0">
-                              <p className="text-[15px] font-semibold text-[#1B1917] truncate">{cat.name}</p>
+                              <p className="text-[15px] font-semibold text-ink truncate">{cat.name}</p>
                               <p className="font-mono text-[12px] text-[#57524C]">
                                 ₹{Math.round(spent).toLocaleString("en-IN")} / ₹{Math.round(cap).toLocaleString("en-IN")}
                               </p>
                             </div>
                           </div>
                           <div className="text-right shrink-0">
-                            <p className="font-heading text-[22px] leading-none text-[#1B1917]">
+                            <p className="font-heading text-[22px] leading-none text-ink">
                               ₹{Math.round(left).toLocaleString("en-IN")}
                             </p>
                             <p className="font-mono text-[11px] text-[#57524C]">left · {pct}%</p>
@@ -275,8 +275,8 @@ function BudgetsPageContent() {
               )}
             </div>
           ) : (
-            <div className="rounded-[24px] bg-white p-5 space-y-3">
-              <h2 className="text-[16px] font-semibold text-[#1B1917]">Monthly Burn Pace</h2>
+            <div className="rounded-[24px] bg-surface p-5 space-y-3">
+              <h2 className="text-[16px] font-semibold text-ink">Monthly Burn Pace</h2>
               <SegmentedBar pct={totalAllowance > 0 ? Math.round((totalSpent / totalAllowance) * 100) : 0} />
               <div className="flex items-center justify-between text-[13.5px] text-[#57524C]">
                 <span>Spent: ₹{Math.round(totalSpent).toLocaleString("en-IN")}</span>

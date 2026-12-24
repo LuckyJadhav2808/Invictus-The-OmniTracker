@@ -427,7 +427,7 @@ function SettingsPageContent() {
   };
 
   return (
-    <div className="min-h-[100dvh] w-full bg-[var(--pastel-butter)] text-[#1B1917] pb-28 lg:pb-12">
+    <div className="min-h-[100dvh] w-full bg-[var(--pastel-butter)] text-ink pb-28 lg:pb-12">
       <div className="mx-auto w-full max-w-[960px] px-5 sm:px-8 pt-4 flex flex-col gap-6">
         {/* Top Bar */}
         <header className="flex items-center justify-between">
@@ -439,13 +439,13 @@ function SettingsPageContent() {
                 router.push("/today");
               }}
               aria-label="Back to Today"
-              className="size-10 rounded-full bg-white flex items-center justify-center shadow-[0_2px_8px_rgba(23,21,19,0.06)] active:scale-95 transition-transform cursor-pointer"
+              className="size-10 rounded-full bg-surface flex items-center justify-center shadow-[0_2px_8px_rgba(23,21,19,0.06)] active:scale-95 transition-transform cursor-pointer"
             >
               <ArrowLeft className="size-4.5 stroke-[2.3]" />
             </button>
 
             <div className="hidden sm:block">
-              <h1 className="font-sans font-extrabold text-[36px] leading-[1.1] tracking-[-0.03em] text-[#1B1917]">
+              <h1 className="font-sans font-extrabold text-[36px] leading-[1.1] tracking-[-0.03em] text-ink">
                 Settings
               </h1>
               <p className="font-sans text-[12.5px] font-medium text-[#57524C] mt-0.5">
@@ -458,7 +458,7 @@ function SettingsPageContent() {
             type="button"
             onClick={() => router.push("/profile")}
             aria-label="Open profile"
-            className="sm:hidden size-10 rounded-full bg-white flex items-center justify-center shadow-[0_2px_8px_rgba(23,21,19,0.06)] cursor-pointer"
+            className="sm:hidden size-10 rounded-full bg-surface flex items-center justify-center shadow-[0_2px_8px_rgba(23,21,19,0.06)] cursor-pointer"
           >
             <User className="size-4.5" />
           </button>
@@ -471,7 +471,7 @@ function SettingsPageContent() {
         {/* Mobile Title */}
         <div className="sm:hidden flex items-center justify-between gap-3">
           <div className="min-w-0">
-            <h1 className="font-sans font-extrabold text-[36px] leading-[1.1] tracking-[-0.03em] text-[#1B1917]">
+            <h1 className="font-sans font-extrabold text-[36px] leading-[1.1] tracking-[-0.03em] text-ink">
               Settings
             </h1>
             <p className="font-sans text-[12.5px] font-medium text-[#57524C] mt-0.5">
@@ -486,7 +486,7 @@ function SettingsPageContent() {
         {/* 4-Pill Tabs */}
         <nav
           aria-label="Settings sections"
-          className="grid grid-cols-4 sm:flex sm:items-center gap-1 rounded-full bg-white p-1 sm:w-fit"
+          className="grid grid-cols-4 sm:flex sm:items-center gap-1 rounded-full bg-surface p-1 sm:w-fit"
         >
           {(["general", "alerts", "security", "data"] as const).map((t) => (
             <button
@@ -509,10 +509,10 @@ function SettingsPageContent() {
         {/* ================= GENERAL TAB ================= */}
         {tab === "general" && (
           <div className="space-y-4">
-            <section className="rounded-[26px] bg-white p-5 sm:p-6 space-y-5">
+            <section className="rounded-[26px] bg-surface p-5 sm:p-6 space-y-5">
               {/* Appearance: Light / Dark / System */}
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#F0ECE6]">
-                <p className="text-[15px] font-semibold text-[#1B1917]">Appearance</p>
+                <p className="text-[15px] font-semibold text-ink">Appearance</p>
                 <ThemeToggle variant="segmented" />
               </div>
 
@@ -526,7 +526,7 @@ function SettingsPageContent() {
                     type="text"
                     value={displayName}
                     onChange={(e) => setDisplayName(e.target.value)}
-                    className="w-full min-w-0 h-11 rounded-[14px] bg-[#F7F4EF] px-3.5 font-sans text-[14px] font-medium text-[#1B1917] outline-none"
+                    className="w-full min-w-0 h-11 rounded-[14px] bg-[#F7F4EF] px-3.5 font-sans text-[14px] font-medium text-ink outline-none"
                   />
                 </div>
 
@@ -538,7 +538,7 @@ function SettingsPageContent() {
                     id="pref-tz"
                     value={timezone}
                     onChange={(e) => setTimezone(e.target.value)}
-                    className="w-full min-w-0 h-11 rounded-[14px] bg-[#F7F4EF] px-3.5 font-sans text-[14px] font-medium text-[#1B1917] outline-none cursor-pointer"
+                    className="w-full min-w-0 h-11 rounded-[14px] bg-[#F7F4EF] px-3.5 font-sans text-[14px] font-medium text-ink outline-none cursor-pointer"
                   >
                     {TIMEZONES.map((tz) => (
                       <option key={tz} value={tz}>{tz}</option>
@@ -554,7 +554,7 @@ function SettingsPageContent() {
                     id="pref-curr"
                     value={currency}
                     onChange={(e) => setCurrency(e.target.value)}
-                    className="w-full min-w-0 h-11 rounded-[14px] bg-[#F7F4EF] px-3.5 font-sans text-[14px] font-medium text-[#1B1917] outline-none cursor-pointer"
+                    className="w-full min-w-0 h-11 rounded-[14px] bg-[#F7F4EF] px-3.5 font-sans text-[14px] font-medium text-ink outline-none cursor-pointer"
                   >
                     {CURRENCIES.map((c) => (
                       <option key={c} value={c}>{c}</option>
@@ -616,7 +616,7 @@ function SettingsPageContent() {
               </div>
 
               <div className="pt-3 border-t border-[#F0ECE6] flex items-center justify-between gap-4">
-                <p className="text-[15px] font-semibold text-[#1B1917]">Toasts</p>
+                <p className="text-[15px] font-semibold text-ink">Toasts</p>
                 <button
                   type="button"
                   aria-label="Toggle playful toasts"
@@ -629,7 +629,7 @@ function SettingsPageContent() {
                     playfulToastsEnabled ? "bg-[#1B1917] justify-end" : "bg-[#E7E1D8] justify-start"
                   )}
                 >
-                  <span className="size-6 rounded-full bg-white shadow-xs" />
+                  <span className="size-6 rounded-full bg-surface shadow-xs" />
                 </button>
               </div>
 
@@ -652,13 +652,13 @@ function SettingsPageContent() {
         {tab === "alerts" && (
           <div className="space-y-4">
             {/* Permission Row */}
-            <section className="rounded-[26px] bg-white p-5 flex items-center justify-between gap-4">
+            <section className="rounded-[26px] bg-surface p-5 flex items-center justify-between gap-4">
               <div className="flex items-center gap-3.5 min-w-0">
                 <span className="size-10 rounded-full bg-[#F2EEE8] flex items-center justify-center shrink-0">
-                  <Bell className="size-4.5 text-[#1B1917]" />
+                  <Bell className="size-4.5 text-ink" />
                 </span>
                 <div className="min-w-0">
-                  <p className="text-[15px] font-semibold text-[#1B1917]">Notifications</p>
+                  <p className="text-[15px] font-semibold text-ink">Notifications</p>
                   <p className="text-[12.5px] text-[#57524C]">
                     {notifPerm === "granted"
                       ? "On"
@@ -680,7 +680,7 @@ function SettingsPageContent() {
             </section>
 
             {/* Daily Schedule Controls (User-Controlled Times) */}
-            <section className="rounded-[26px] bg-white divide-y divide-[#F0ECE6] overflow-hidden">
+            <section className="rounded-[26px] bg-surface divide-y divide-[#F0ECE6] overflow-hidden">
               {(
                 [
                   {
@@ -720,7 +720,7 @@ function SettingsPageContent() {
                 <div key={item.id} className="px-5 py-4 space-y-3">
                   <div className="flex items-center justify-between gap-4">
                     <div className="min-w-0">
-                      <p className="text-[15px] font-semibold text-[#1B1917]">{item.title}</p>
+                      <p className="text-[15px] font-semibold text-ink">{item.title}</p>
                       <p className="text-[12.5px] text-[#57524C]">{item.sub}</p>
                     </div>
                     <button
@@ -735,7 +735,7 @@ function SettingsPageContent() {
                         item.enabled ? "bg-[#1B1917] justify-end" : "bg-[#E7E1D8] justify-start"
                       )}
                     >
-                      <span className="size-6 rounded-full bg-white shadow-xs" />
+                      <span className="size-6 rounded-full bg-surface shadow-xs" />
                     </button>
                   </div>
 
@@ -752,7 +752,7 @@ function SettingsPageContent() {
                         type="time"
                         value={item.time}
                         onChange={(e) => item.onTime(e.target.value)}
-                        className="h-10 rounded-[12px] bg-[#F7F4EF] px-3 font-sans text-[14px] font-semibold text-[#1B1917] outline-none"
+                        className="h-10 rounded-[12px] bg-[#F7F4EF] px-3 font-sans text-[14px] font-semibold text-ink outline-none"
                       />
                     </div>
                   )}
@@ -761,7 +761,7 @@ function SettingsPageContent() {
 
               {/* Sound toggle */}
               <div className="px-5 py-4 flex items-center justify-between gap-4">
-                <p className="text-[15px] font-semibold text-[#1B1917]">Notification sound</p>
+                <p className="text-[15px] font-semibold text-ink">Notification sound</p>
                 <button
                   type="button"
                   aria-label="Toggle notification sound"
@@ -776,28 +776,28 @@ function SettingsPageContent() {
                       : "bg-[#E7E1D8] justify-start"
                   )}
                 >
-                  <span className="size-6 rounded-full bg-white shadow-xs" />
+                  <span className="size-6 rounded-full bg-surface shadow-xs" />
                 </button>
               </div>
             </section>
 
             {/* Per-Habit & Per-Task Reminder Times */}
-            <section className="rounded-[26px] bg-white p-5 flex items-center justify-between gap-4">
+            <section className="rounded-[26px] bg-surface p-5 flex items-center justify-between gap-4">
               <div className="min-w-0">
-                <p className="text-[15px] font-semibold text-[#1B1917]">Per-habit &amp; task times</p>
+                <p className="text-[15px] font-semibold text-ink">Per-habit &amp; task times</p>
                 <p className="text-[12.5px] text-[#57524C]">Set custom times for individual items</p>
               </div>
               <button
                 type="button"
                 onClick={() => router.push("/goals/reminders")}
-                className="h-9 px-4 rounded-full bg-[#F2EEE8] text-[#1B1917] text-[13px] font-semibold inline-flex items-center gap-1 cursor-pointer shrink-0"
+                className="h-9 px-4 rounded-full bg-[#F2EEE8] text-ink text-[13px] font-semibold inline-flex items-center gap-1 cursor-pointer shrink-0"
               >
                 <span>Open</span>
                 <ChevronRight className="size-3.5" />
               </button>
             </section>
 
-            <section className="rounded-[26px] bg-white p-4 sm:p-5 overflow-hidden">
+            <section className="rounded-[26px] bg-surface p-4 sm:p-5 overflow-hidden">
               <BankSmsSettingsSection />
             </section>
           </div>
@@ -806,13 +806,13 @@ function SettingsPageContent() {
         {/* ================= SECURITY TAB ================= */}
         {tab === "security" && (
           <div className="space-y-4">
-            <section className="rounded-[26px] bg-white p-5 sm:p-6 space-y-4">
+            <section className="rounded-[26px] bg-surface p-5 sm:p-6 space-y-4">
               <div className="flex items-center gap-3">
                 <span className="size-10 rounded-full bg-[#F2EEE8] flex items-center justify-center shrink-0">
-                  <KeyRound className="size-4.5 text-[#1B1917]" />
+                  <KeyRound className="size-4.5 text-ink" />
                 </span>
                 <div className="min-w-0">
-                  <p className="text-[15px] font-semibold text-[#1B1917]">Password</p>
+                  <p className="text-[15px] font-semibold text-ink">Password</p>
                   <p className="text-[12.5px] text-[#57524C] truncate">
                     {isGuestAccount
                       ? "Guest mode"
@@ -829,14 +829,14 @@ function SettingsPageContent() {
                       value={newPassword}
                       onChange={(e) => setNewPassword(e.target.value)}
                       placeholder="New password"
-                      className="w-full min-w-0 h-11 rounded-[14px] bg-[#F7F4EF] px-3.5 text-[14px] text-[#1B1917] outline-none"
+                      className="w-full min-w-0 h-11 rounded-[14px] bg-[#F7F4EF] px-3.5 text-[14px] text-ink outline-none"
                     />
                     <input
                       type="password"
                       value={confirmPassword}
                       onChange={(e) => setConfirmPassword(e.target.value)}
                       placeholder="Confirm password"
-                      className="w-full min-w-0 h-11 rounded-[14px] bg-[#F7F4EF] px-3.5 text-[14px] text-[#1B1917] outline-none"
+                      className="w-full min-w-0 h-11 rounded-[14px] bg-[#F7F4EF] px-3.5 text-[14px] text-ink outline-none"
                     />
                   </div>
                   <button
@@ -850,8 +850,8 @@ function SettingsPageContent() {
               )}
             </section>
 
-            <section className="rounded-[26px] bg-white p-5 flex items-center justify-between gap-4">
-              <p className="text-[15px] font-semibold text-[#1B1917]">Sign Out</p>
+            <section className="rounded-[26px] bg-surface p-5 flex items-center justify-between gap-4">
+              <p className="text-[15px] font-semibold text-ink">Sign Out</p>
               <button
                 type="button"
                 onClick={async () => {
@@ -859,7 +859,7 @@ function SettingsPageContent() {
                   await signOut();
                   router.push("/login");
                 }}
-                className="h-10 px-5 rounded-full bg-[#F2EEE8] text-[#1B1917] text-[13.5px] font-semibold inline-flex items-center gap-2 cursor-pointer shrink-0"
+                className="h-10 px-5 rounded-full bg-[#F2EEE8] text-ink text-[13.5px] font-semibold inline-flex items-center gap-2 cursor-pointer shrink-0"
               >
                 <LogOut className="size-4" />
                 <span>Sign out</span>
@@ -871,7 +871,7 @@ function SettingsPageContent() {
         {/* ================= DATA TAB ================= */}
         {tab === "data" && (
           <div className="space-y-4">
-            <section className="rounded-[26px] bg-white divide-y divide-[#F0ECE6] overflow-hidden">
+            <section className="rounded-[26px] bg-surface divide-y divide-[#F0ECE6] overflow-hidden">
               <input
                 ref={fileInputRef}
                 type="file"
@@ -888,10 +888,10 @@ function SettingsPageContent() {
               >
                 <span className="flex items-center gap-3.5 min-w-0">
                   <span className="size-10 rounded-full bg-[var(--pastel-mint)] flex items-center justify-center shrink-0">
-                    <Download className="size-4.5 text-[#1B1917]" />
+                    <Download className="size-4.5 text-ink" />
                   </span>
                   <span className="min-w-0">
-                    <span className="block text-[15px] font-semibold text-[#1B1917] truncate">
+                    <span className="block text-[15px] font-semibold text-ink truncate">
                       {isExporting ? "Encrypting…" : "Export Backup"}
                     </span>
                     <span className="block text-[12px] text-[#57524C] mt-0.5 truncate">
@@ -910,10 +910,10 @@ function SettingsPageContent() {
               >
                 <span className="flex items-center gap-3.5 min-w-0">
                   <span className="size-10 rounded-full bg-[var(--pastel-sky)] flex items-center justify-center shrink-0">
-                    <Upload className="size-4.5 text-[#1B1917]" />
+                    <Upload className="size-4.5 text-ink" />
                   </span>
                   <span className="min-w-0">
-                    <span className="block text-[15px] font-semibold text-[#1B1917] truncate">
+                    <span className="block text-[15px] font-semibold text-ink truncate">
                       {isImporting ? "Restoring…" : "Import Backup"}
                     </span>
                     <span className="block text-[12px] text-[#57524C] mt-0.5 truncate">
@@ -942,10 +942,10 @@ function SettingsPageContent() {
                   >
                     <span className="flex items-center gap-3.5 min-w-0">
                       <span className="size-10 rounded-full bg-[#F2EEE8] flex items-center justify-center shrink-0">
-                        <Icon className="size-4.5 text-[#1B1917]" />
+                        <Icon className="size-4.5 text-ink" />
                       </span>
                       <span className="min-w-0">
-                        <span className="block text-[15px] font-semibold text-[#1B1917] truncate">{item.label}</span>
+                        <span className="block text-[15px] font-semibold text-ink truncate">{item.label}</span>
                         <span className="block text-[12px] text-[#57524C] mt-0.5 truncate">{item.sub}</span>
                       </span>
                     </span>
@@ -955,17 +955,17 @@ function SettingsPageContent() {
               })}
             </section>
 
-            <section className="rounded-[26px] bg-white p-4 sm:p-5 overflow-hidden">
+            <section className="rounded-[26px] bg-surface p-4 sm:p-5 overflow-hidden">
               <DeveloperInfoCard />
             </section>
 
-            <section className="rounded-[26px] bg-white p-5 space-y-3">
-              <p className="text-[15px] font-semibold text-[#1B1917]">Danger Zone</p>
+            <section className="rounded-[26px] bg-surface p-5 space-y-3">
+              <p className="text-[15px] font-semibold text-ink">Danger Zone</p>
               <div className="flex flex-wrap gap-2.5">
                 <button
                   type="button"
                   onClick={handleClearCache}
-                  className="h-10 px-4 rounded-full bg-[#F2EEE8] text-[#1B1917] text-[13.5px] font-semibold inline-flex items-center gap-2 cursor-pointer"
+                  className="h-10 px-4 rounded-full bg-[#F2EEE8] text-ink text-[13.5px] font-semibold inline-flex items-center gap-2 cursor-pointer"
                 >
                   <Eraser className="size-4" />
                   <span>Clear cache</span>
@@ -999,7 +999,7 @@ function SettingsPageContent() {
             {!isGuestAccount ? " and synced cloud account" : ""}. Export a backup first if you might want it later.
           </p>
           <div className="space-y-1.5">
-            <label htmlFor="delete-confirm" className="text-[12.5px] font-semibold text-[#1B1917]">
+            <label htmlFor="delete-confirm" className="text-[12.5px] font-semibold text-ink">
               Type DELETE to confirm
             </label>
             <input
@@ -1008,7 +1008,7 @@ function SettingsPageContent() {
               value={deleteConfirmText}
               onChange={(e) => setDeleteConfirmText(e.target.value)}
               placeholder="DELETE"
-              className="w-full h-11 rounded-[14px] bg-[#F7F4EF] px-4 font-mono text-[14px] text-[#1B1917] outline-none"
+              className="w-full h-11 rounded-[14px] bg-[#F7F4EF] px-4 font-mono text-[14px] text-ink outline-none"
             />
           </div>
           <button

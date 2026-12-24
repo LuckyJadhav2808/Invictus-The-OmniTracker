@@ -131,19 +131,19 @@ function SlidePreviewCards({ stepId }: { stepId: TourStep["id"] }) {
   if (stepId === "habits") {
     return (
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 w-full max-w-[520px]">
-        <div className="rounded-[24px] bg-white dark:bg-[#1B1A18] p-4 space-y-2.5 text-left">
+        <div className="rounded-[24px] bg-surface dark:bg-[#1B1A18] p-4 space-y-2.5 text-left">
           <div className="flex items-center justify-between">
             <span className="inline-flex items-center gap-1.5 text-[12px] font-medium text-[#57524C] dark:text-[#B3ACA2]">
               <Flame className="size-3.5 text-[#D99B26]" />
               <span>Daily rhythm</span>
             </span>
-            <span className="px-2 py-0.5 rounded-full bg-[var(--pastel-gold)]/30 font-mono text-[11px] font-medium text-[#1B1917] dark:text-[#F4EFE6]">
+            <span className="px-2 py-0.5 rounded-full bg-[var(--pastel-gold)]/30 font-mono text-[11px] font-medium text-ink dark:text-[#F4EFE6]">
               12d
             </span>
           </div>
           <div className="space-y-2">
             <div className="flex items-center justify-between p-2.5 rounded-[14px] bg-[#FAF7F2] dark:bg-[#262422]">
-              <span className="inline-flex items-center gap-2 text-[13px] font-semibold text-[#1B1917] dark:text-[#F4EFE6]">
+              <span className="inline-flex items-center gap-2 text-[13px] font-semibold text-ink dark:text-[#F4EFE6]">
                 <span className="size-5 rounded-full bg-[var(--pastel-mint)] text-[#141210] inline-flex items-center justify-center">
                   <Check className="size-3 stroke-[3]" />
                 </span>
@@ -154,8 +154,8 @@ function SlidePreviewCards({ stepId }: { stepId: TourStep["id"] }) {
               </span>
             </div>
             <div className="flex items-center justify-between p-2.5 rounded-[14px] bg-[#FAF7F2] dark:bg-[#262422]">
-              <span className="inline-flex items-center gap-2 text-[13px] font-semibold text-[#1B1917] dark:text-[#F4EFE6]">
-                <span className="size-5 rounded-full bg-white dark:bg-[#1B1A18] border border-[#DDD7CE] dark:border-white/15 inline-flex items-center justify-center" />
+              <span className="inline-flex items-center gap-2 text-[13px] font-semibold text-ink dark:text-[#F4EFE6]">
+                <span className="size-5 rounded-full bg-surface dark:bg-[#1B1A18] border border-[#DDD7CE] dark:border-white/15 inline-flex items-center justify-center" />
                 45m Deep Focus
               </span>
               <span className="font-mono text-[11px] text-[#57524C] dark:text-[#B3ACA2]">
@@ -165,13 +165,13 @@ function SlidePreviewCards({ stepId }: { stepId: TourStep["id"] }) {
           </div>
         </div>
 
-        <div className="rounded-[24px] bg-white dark:bg-[#1B1A18] p-4 flex flex-col justify-between gap-3 text-left sm:rotate-2">
+        <div className="rounded-[24px] bg-surface dark:bg-[#1B1A18] p-4 flex flex-col justify-between gap-3 text-left sm:rotate-2">
           <div className="inline-flex items-center gap-1.5 text-[12px] font-medium text-[#57524C] dark:text-[#B3ACA2]">
             <ShieldCheck className="size-4 text-[#2F855A]" />
             <span>Streak savers</span>
           </div>
           <div>
-            <p className="font-heading text-[36px] text-[#1B1917] dark:text-[#F4EFE6] leading-none tabular-nums">
+            <p className="font-heading text-[36px] text-ink dark:text-[#F4EFE6] leading-none tabular-nums">
               1 / 2
             </p>
             <p className="text-[12.5px] text-[#57524C] dark:text-[#B3ACA2] mt-1">
@@ -190,7 +190,7 @@ function SlidePreviewCards({ stepId }: { stepId: TourStep["id"] }) {
   if (stepId === "tasks") {
     return (
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 w-full max-w-[520px]">
-        <div className="rounded-[24px] bg-white dark:bg-[#1B1A18] p-4 space-y-2.5 text-left sm:-rotate-1">
+        <div className="rounded-[24px] bg-surface dark:bg-[#1B1A18] p-4 space-y-2.5 text-left sm:-rotate-1">
           <div className="flex items-center justify-between">
             <span className="text-[12px] font-medium text-[#57524C] dark:text-[#B3ACA2]">
               Priority Queue
@@ -201,7 +201,7 @@ function SlidePreviewCards({ stepId }: { stepId: TourStep["id"] }) {
           </div>
           <div className="space-y-2">
             <div className="p-2.5 rounded-[14px] bg-[#FAF7F2] dark:bg-[#262422] flex items-center justify-between gap-2">
-              <span className="text-[13px] font-semibold text-[#1B1917] dark:text-[#F4EFE6] truncate">
+              <span className="text-[13px] font-semibold text-ink dark:text-[#F4EFE6] truncate">
                 Ship landing page copy
               </span>
               <span className="font-mono text-[11px] text-[#57524C] dark:text-[#B3ACA2] shrink-0">
@@ -209,7 +209,7 @@ function SlidePreviewCards({ stepId }: { stepId: TourStep["id"] }) {
               </span>
             </div>
             <div className="p-2.5 rounded-[14px] bg-[#FAF7F2] dark:bg-[#262422] flex items-center justify-between gap-2">
-              <span className="text-[13px] font-semibold text-[#1B1917] dark:text-[#F4EFE6] truncate">
+              <span className="text-[13px] font-semibold text-ink dark:text-[#F4EFE6] truncate">
                 Review sprint notes
               </span>
               <span className="font-mono text-[11px] text-[#57524C] dark:text-[#B3ACA2] shrink-0">
@@ -219,7 +219,7 @@ function SlidePreviewCards({ stepId }: { stepId: TourStep["id"] }) {
           </div>
         </div>
 
-        <div className="rounded-[24px] bg-white dark:bg-[#1B1A18] p-4 flex flex-col justify-between gap-3 text-left sm:rotate-2">
+        <div className="rounded-[24px] bg-surface dark:bg-[#1B1A18] p-4 flex flex-col justify-between gap-3 text-left sm:rotate-2">
           <span className="text-[12px] font-medium text-[#57524C] dark:text-[#B3ACA2]">
             Flexible views
           </span>
@@ -227,7 +227,7 @@ function SlidePreviewCards({ stepId }: { stepId: TourStep["id"] }) {
             {["List", "Kanban", "Matrix", "Projects"].map((view) => (
               <div
                 key={view}
-                className="px-3 py-2 rounded-[12px] bg-[#FAF7F2] dark:bg-[#262422] text-[12px] font-semibold text-[#1B1917] dark:text-[#F4EFE6] text-center"
+                className="px-3 py-2 rounded-[12px] bg-[#FAF7F2] dark:bg-[#262422] text-[12px] font-semibold text-ink dark:text-[#F4EFE6] text-center"
               >
                 {view}
               </div>
@@ -244,7 +244,7 @@ function SlidePreviewCards({ stepId }: { stepId: TourStep["id"] }) {
   if (stepId === "money") {
     return (
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 w-full max-w-[520px]">
-        <div className="rounded-[24px] bg-white dark:bg-[#1B1A18] p-4 space-y-2.5 text-left">
+        <div className="rounded-[24px] bg-surface dark:bg-[#1B1A18] p-4 space-y-2.5 text-left">
           <div className="flex items-center justify-between">
             <span className="text-[12px] font-medium text-[#57524C] dark:text-[#B3ACA2]">
               Safe daily pace
@@ -253,12 +253,12 @@ function SlidePreviewCards({ stepId }: { stepId: TourStep["id"] }) {
               ON TRACK
             </span>
           </div>
-          <p className="font-heading text-[36px] text-[#1B1917] dark:text-[#F4EFE6] leading-none tabular-nums">
+          <p className="font-heading text-[36px] text-ink dark:text-[#F4EFE6] leading-none tabular-nums">
             ₹889
           </p>
           <div className="space-y-1.5 text-[12.5px]">
             <div className="flex items-center justify-between px-2.5 py-1.5 rounded-[12px] bg-[#FAF7F2] dark:bg-[#262422]">
-              <span className="text-[#1B1917] dark:text-[#F4EFE6] font-medium">
+              <span className="text-ink dark:text-[#F4EFE6] font-medium">
                 Blue Tokai Coffee
               </span>
               <span className="font-mono text-[#B45353] dark:text-[#F2A79A]">
@@ -266,7 +266,7 @@ function SlidePreviewCards({ stepId }: { stepId: TourStep["id"] }) {
               </span>
             </div>
             <div className="flex items-center justify-between px-2.5 py-1.5 rounded-[12px] bg-[#FAF7F2] dark:bg-[#262422]">
-              <span className="text-[#1B1917] dark:text-[#F4EFE6] font-medium">
+              <span className="text-ink dark:text-[#F4EFE6] font-medium">
                 Metro Smart Card
               </span>
               <span className="font-mono text-[#B45353] dark:text-[#F2A79A]">
@@ -276,13 +276,13 @@ function SlidePreviewCards({ stepId }: { stepId: TourStep["id"] }) {
           </div>
         </div>
 
-        <div className="rounded-[24px] bg-white dark:bg-[#1B1A18] p-4 flex flex-col justify-between gap-3 text-left sm:rotate-2">
+        <div className="rounded-[24px] bg-surface dark:bg-[#1B1A18] p-4 flex flex-col justify-between gap-3 text-left sm:rotate-2">
           <div className="flex items-center gap-2.5">
             <span className="size-10 rounded-[14px] bg-[var(--pastel-lavender)] text-[#141210] inline-flex items-center justify-center shrink-0">
               <Lock className="size-4.5" />
             </span>
             <div>
-              <p className="text-[13.5px] font-bold text-[#1B1917] dark:text-[#F4EFE6]">
+              <p className="text-[13.5px] font-bold text-ink dark:text-[#F4EFE6]">
                 Local Encrypted Vault
               </p>
               <p className="text-[11.5px] text-[#57524C] dark:text-[#B3ACA2]">
@@ -292,7 +292,7 @@ function SlidePreviewCards({ stepId }: { stepId: TourStep["id"] }) {
           </div>
           <div className="grid grid-cols-3 gap-1.5 text-center font-mono text-[10.5px] text-[#57524C] dark:text-[#B3ACA2]">
             <div className="p-2 rounded-[12px] bg-[#FAF7F2] dark:bg-[#262422] flex flex-col items-center gap-1">
-              <WifiOff className="size-3.5 text-[#1B1917] dark:text-[#F4EFE6]" />
+              <WifiOff className="size-3.5 text-ink dark:text-[#F4EFE6]" />
               <span>Offline</span>
             </div>
             <div className="p-2 rounded-[12px] bg-[#FAF7F2] dark:bg-[#262422] flex flex-col items-center gap-1">
@@ -312,12 +312,12 @@ function SlidePreviewCards({ stepId }: { stepId: TourStep["id"] }) {
   // Default: Today 3-up preview
   return (
     <div className="grid grid-cols-3 gap-3 sm:gap-4 w-full max-w-[580px]">
-      <div className="rounded-[24px] bg-white dark:bg-[#1B1A18] p-3.5 sm:p-4 flex flex-col justify-between gap-2.5 sm:-rotate-2 text-left">
+      <div className="rounded-[24px] bg-surface dark:bg-[#1B1A18] p-3.5 sm:p-4 flex flex-col justify-between gap-2.5 sm:-rotate-2 text-left">
         <span className="inline-flex items-center gap-1.5 text-[11px] sm:text-[12px] font-medium text-[#57524C] dark:text-[#B3ACA2]">
           <span className="size-2 rounded-full bg-[var(--pastel-mint)] shrink-0" />
           <span>Safe today</span>
         </span>
-        <p className="font-heading text-[28px] sm:text-[36px] text-[#1B1917] dark:text-[#F4EFE6] tabular-nums leading-none">
+        <p className="font-heading text-[28px] sm:text-[36px] text-ink dark:text-[#F4EFE6] tabular-nums leading-none">
           ₹889
         </p>
         <div className="w-full h-1.5 rounded-full bg-[#EFECE6] dark:bg-white/10 overflow-hidden">
@@ -325,11 +325,11 @@ function SlidePreviewCards({ stepId }: { stepId: TourStep["id"] }) {
         </div>
       </div>
 
-      <div className="rounded-[24px] bg-white dark:bg-[#1B1A18] p-3.5 sm:p-4 flex flex-col justify-between gap-2 text-left">
+      <div className="rounded-[24px] bg-surface dark:bg-[#1B1A18] p-3.5 sm:p-4 flex flex-col justify-between gap-2 text-left">
         <span className="text-[11px] sm:text-[12px] font-medium text-[#57524C] dark:text-[#B3ACA2]">
           Streak
         </span>
-        <p className="font-heading text-[28px] sm:text-[36px] text-[#1B1917] dark:text-[#F4EFE6] tabular-nums leading-none">
+        <p className="font-heading text-[28px] sm:text-[36px] text-ink dark:text-[#F4EFE6] tabular-nums leading-none">
           7d
         </p>
         <span className="text-[11.5px] sm:text-[12.5px] text-[#57524C] dark:text-[#B3ACA2]">
@@ -337,11 +337,11 @@ function SlidePreviewCards({ stepId }: { stepId: TourStep["id"] }) {
         </span>
       </div>
 
-      <div className="rounded-[24px] bg-white dark:bg-[#1B1A18] p-3.5 sm:p-4 flex flex-col justify-between gap-2 sm:rotate-2 text-left">
+      <div className="rounded-[24px] bg-surface dark:bg-[#1B1A18] p-3.5 sm:p-4 flex flex-col justify-between gap-2 sm:rotate-2 text-left">
         <span className="text-[11px] sm:text-[12px] font-medium text-[#57524C] dark:text-[#B3ACA2]">
           Tasks
         </span>
-        <p className="font-heading text-[28px] sm:text-[36px] text-[#1B1917] dark:text-[#F4EFE6] tabular-nums leading-none">
+        <p className="font-heading text-[28px] sm:text-[36px] text-ink dark:text-[#F4EFE6] tabular-nums leading-none">
           3/3
         </p>
         <span className="text-[11.5px] sm:text-[12.5px] text-[#57524C] dark:text-[#B3ACA2]">
@@ -404,7 +404,7 @@ export function OnboardingValueTour({
       {/* ==================== MOBILE LAYOUT ==================== */}
       <div className="flex lg:hidden flex-col justify-between min-h-[100dvh] w-full max-w-[430px] mx-auto px-5 pt-5 pb-8">
         <header className="flex items-center justify-between gap-3">
-          <span className="px-3 py-1.5 rounded-full bg-white text-[#141210] font-mono text-[12px] font-medium tabular-nums">
+          <span className="px-3 py-1.5 rounded-full bg-surface text-[#141210] font-mono text-[12px] font-medium tabular-nums">
             {step.counter}
           </span>
           <button
@@ -413,7 +413,7 @@ export function OnboardingValueTour({
               soundFX.playPop();
               onSkipToLogin();
             }}
-            className="px-3.5 py-1.5 rounded-full bg-white text-[12px] font-medium text-[#57524C] hover:text-[#141210] transition-transform duration-150 active:scale-95 cursor-pointer"
+            className="px-3.5 py-1.5 rounded-full bg-surface text-[12px] font-medium text-[#57524C] hover:text-[#141210] transition-transform duration-150 active:scale-95 cursor-pointer"
           >
             Skip to Sign in
           </button>
@@ -422,7 +422,7 @@ export function OnboardingValueTour({
         <main className="flex-1 flex flex-col items-center justify-center gap-5 py-4 text-center">
           {/* Companion Sticker & Floating Pills */}
           <div className="relative w-full max-w-[300px] flex flex-col items-center justify-center py-2">
-            <div className="self-end -mb-3 mr-2 rotate-3 px-3 py-1.5 rounded-full bg-white flex items-center gap-1.5 z-10">
+            <div className="self-end -mb-3 mr-2 rotate-3 px-3 py-1.5 rounded-full bg-surface flex items-center gap-1.5 z-10">
               <span className={cn("size-2 rounded-full shrink-0", step.topDot)} />
               <span className="font-mono text-[11.5px] font-medium text-[#141210] tabular-nums">
                 {step.topText}
@@ -441,7 +441,7 @@ export function OnboardingValueTour({
               />
             </div>
 
-            <div className="self-start -mt-3 ml-2 -rotate-3 px-3 py-1.5 rounded-full bg-white flex items-center gap-1.5 z-10">
+            <div className="self-start -mt-3 ml-2 -rotate-3 px-3 py-1.5 rounded-full bg-surface flex items-center gap-1.5 z-10">
               <span className={cn("size-2 rounded-full shrink-0", step.bottomDot)} />
               <span className="font-mono text-[11.5px] font-medium text-[#141210] tabular-nums">
                 {step.bottomText}
@@ -450,7 +450,7 @@ export function OnboardingValueTour({
           </div>
 
           <div className="flex flex-col items-center gap-2.5 px-2">
-            <span className="px-3 py-1 rounded-full bg-white font-mono text-[11.5px] font-medium text-[#141210]">
+            <span className="px-3 py-1 rounded-full bg-surface font-mono text-[11.5px] font-medium text-[#141210]">
               {step.id === "today" ? `INVICTUS · ${APP_MAJOR_MINOR}` : step.eyebrow}
             </span>
             <h1 className="font-heading text-[34px] leading-[1.04] tracking-[-0.02em] text-[#141210] text-balance max-w-[310px]">
@@ -486,7 +486,7 @@ export function OnboardingValueTour({
                 onClick={() => goToStep(idx)}
                 className={cn(
                   "h-2 rounded-full transition-all duration-200 cursor-pointer",
-                  idx === currentSlide ? "w-7 bg-[#141210]" : "w-2 bg-white"
+                  idx === currentSlide ? "w-7 bg-[#141210]" : "w-2 bg-surface"
                 )}
               />
             ))}
@@ -497,7 +497,7 @@ export function OnboardingValueTour({
               <button
                 type="button"
                 onClick={handleBack}
-                className="h-14 px-5 rounded-full bg-white text-[#141210] text-[14px] font-semibold transition-transform active:scale-95 cursor-pointer"
+                className="h-14 px-5 rounded-full bg-surface text-[#141210] text-[14px] font-semibold transition-transform active:scale-95 cursor-pointer"
               >
                 Back
               </button>
@@ -519,7 +519,7 @@ export function OnboardingValueTour({
         <aside className="w-[440px] shrink-0 rounded-[24px] bg-[#FAF7F2] dark:bg-[#1B1A18] p-8 flex flex-col justify-between gap-8">
           <div className="flex items-center justify-between gap-3">
             <div className="flex items-center gap-2.5">
-              <span className="size-9 rounded-full bg-white dark:bg-[#262422] flex items-center justify-center shrink-0">
+              <span className="size-9 rounded-full bg-surface dark:bg-[#262422] flex items-center justify-center shrink-0">
                 <StrobiCompanion
                   size={26}
                   gear="none"
@@ -531,7 +531,7 @@ export function OnboardingValueTour({
                   interactive={false}
                 />
               </span>
-              <span className="font-heading text-[22px] tracking-tight text-[#1B1917] dark:text-[#F4EFE6]">
+              <span className="font-heading text-[22px] tracking-tight text-ink dark:text-[#F4EFE6]">
                 INVICTUS
               </span>
               <span className="font-mono text-[12px] font-medium text-[#57524C] dark:text-[#B3ACA2]">
@@ -553,7 +553,7 @@ export function OnboardingValueTour({
 
           <div className="flex flex-col gap-6">
             <div className="flex items-center gap-2.5">
-              <span className="px-3 py-1 rounded-full bg-white dark:bg-[#262422] font-mono text-[12px] font-medium text-[#1B1917] dark:text-[#F4EFE6] tabular-nums">
+              <span className="px-3 py-1 rounded-full bg-surface dark:bg-[#262422] font-mono text-[12px] font-medium text-ink dark:text-[#F4EFE6] tabular-nums">
                 {step.counter}
               </span>
               <span className="font-mono text-[12px] font-medium text-[#57524C] dark:text-[#B3ACA2]">
@@ -562,7 +562,7 @@ export function OnboardingValueTour({
             </div>
 
             <div className="flex flex-col gap-3">
-              <h1 className="font-heading text-[48px] leading-[1.06] tracking-[-0.015em] text-[#1B1917] dark:text-[#F4EFE6] text-balance">
+              <h1 className="font-heading text-[48px] leading-[1.06] tracking-[-0.015em] text-ink dark:text-[#F4EFE6] text-balance">
                 {step.title}
               </h1>
               <p className="text-[15px] leading-[1.5] text-[#57524C] dark:text-[#B3ACA2] text-pretty max-w-prose">
@@ -587,7 +587,7 @@ export function OnboardingValueTour({
                     className={cn(
                       "px-3.5 py-2.5 rounded-[16px] text-left flex items-center gap-2 text-[12.5px] font-medium transition-all active:scale-95 cursor-pointer",
                       isActive
-                        ? "bg-white dark:bg-[#262422] text-[#1B1917] dark:text-[#F4EFE6] font-semibold"
+                        ? "bg-surface dark:bg-[#262422] text-ink dark:text-[#F4EFE6] font-semibold"
                         : "bg-[#EFECE6] dark:bg-white/5 text-[#57524C] dark:text-[#B3ACA2] hover:text-[#1B1917] dark:hover:text-[#F4EFE6]"
                     )}
                   >
@@ -603,7 +603,7 @@ export function OnboardingValueTour({
                 <button
                   type="button"
                   onClick={handleBack}
-                  className="h-12 px-5 rounded-full bg-white dark:bg-[#262422] text-[#1B1917] dark:text-[#F4EFE6] text-[14px] font-semibold transition-transform active:scale-95 cursor-pointer"
+                  className="h-12 px-5 rounded-full bg-surface dark:bg-[#262422] text-ink dark:text-[#F4EFE6] text-[14px] font-semibold transition-transform active:scale-95 cursor-pointer"
                 >
                   Back
                 </button>
@@ -646,7 +646,7 @@ export function OnboardingValueTour({
                   interactive={false}
                 />
               </div>
-              <span className="px-4 py-1.5 rounded-full bg-white text-[13px] font-medium text-[#141210]">
+              <span className="px-4 py-1.5 rounded-full bg-surface text-[13px] font-medium text-[#141210]">
                 {step.note}
               </span>
             </div>

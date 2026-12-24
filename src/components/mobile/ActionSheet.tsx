@@ -255,7 +255,7 @@ export function ActionSheet({
               </div>
 
               <div className="flex-1 min-w-0">
-                <h4 className="font-semibold text-[14.5px] text-[#1B1917] dark:text-[#F4EFE6] truncate">
+                <h4 className="font-semibold text-[14.5px] text-ink dark:text-[#F4EFE6] truncate">
                   {act.label}
                 </h4>
                 {act.sublabel && (

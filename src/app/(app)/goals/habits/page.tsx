@@ -113,14 +113,14 @@ export default function HabitVaultPage() {
   const saversCount = streakFreeze?.tokensAvailable ?? 2;
 
   return (
-    <div className="min-h-[100dvh] w-full bg-[var(--pastel-sky)] text-[#1B1917] select-none pb-28 lg:pb-12 transition-colors">
+    <div className="min-h-[100dvh] w-full bg-[var(--pastel-sky)] text-ink select-none pb-28 lg:pb-12 transition-colors">
       {/* Top Floating Circular Controls */}
       <header className="w-full max-w-[820px] mx-auto px-5 sm:px-8 pt-4 pb-2 flex items-center justify-between gap-3">
         <Link
           href="/goals"
           onClick={() => soundFX.playPop()}
           aria-label="Back to Habits and Health"
-          className="size-10 rounded-full bg-white text-[#1B1917] flex items-center justify-center shrink-0 transition-transform active:scale-95"
+          className="size-10 rounded-full bg-surface text-ink flex items-center justify-center shrink-0 transition-transform active:scale-95"
         >
           <ChevronLeft className="size-5 stroke-[2.2]" />
         </Link>
@@ -132,7 +132,7 @@ export default function HabitVaultPage() {
             soundFX.playPop();
             router.push("/goals/new");
           }}
-          className="size-10 rounded-full bg-white text-[#1B1917] flex items-center justify-center shrink-0 transition-transform active:scale-95 cursor-pointer"
+          className="size-10 rounded-full bg-surface text-ink flex items-center justify-center shrink-0 transition-transform active:scale-95 cursor-pointer"
         >
           <MoreHorizontal className="size-5 stroke-[2.2]" />
         </button>
@@ -143,7 +143,7 @@ export default function HabitVaultPage() {
         {/* Hero Header */}
         <section className="flex items-center justify-between gap-5">
           <div className="flex flex-col items-start gap-2.5 min-w-0">
-            <h1 className="font-heading text-[48px] sm:text-[54px] leading-[1.05] tracking-[-0.02em] text-[#1B1917]">
+            <h1 className="font-heading text-[48px] sm:text-[54px] leading-[1.05] tracking-[-0.02em] text-ink">
               Habit Vault
             </h1>
             <button
@@ -205,7 +205,7 @@ export default function HabitVaultPage() {
             className={cn(
               "pb-3 text-center text-[15.5px] font-semibold border-b-2 transition-colors cursor-pointer",
               activeTab === "roster"
-                ? "text-[#1B1917] border-[#1B1917]"
+                ? "text-ink border-[#1B1917]"
                 : "text-[#1B1917]/60 border-transparent hover:text-[#1B1917]"
             )}
           >
@@ -220,7 +220,7 @@ export default function HabitVaultPage() {
             className={cn(
               "pb-3 text-center text-[15.5px] font-semibold border-b-2 transition-colors cursor-pointer",
               activeTab === "presets"
-                ? "text-[#1B1917] border-[#1B1917]"
+                ? "text-ink border-[#1B1917]"
                 : "text-[#1B1917]/60 border-transparent hover:text-[#1B1917]"
             )}
           >
@@ -232,7 +232,7 @@ export default function HabitVaultPage() {
         {activeTab === "roster" && (
           <div className="flex flex-col gap-6">
             <div className="flex items-center justify-between">
-              <h2 className="text-[17px] font-semibold text-[#1B1917]">
+              <h2 className="text-[17px] font-semibold text-ink">
                 Active roster
               </h2>
               <button
@@ -253,13 +253,13 @@ export default function HabitVaultPage() {
                 soundFX.playPop();
                 router.push("/goals/new");
               }}
-              className="w-full rounded-[24px] bg-white p-5 flex items-center gap-4 text-left transition-transform active:scale-[0.985] cursor-pointer"
+              className="w-full rounded-[24px] bg-surface p-5 flex items-center gap-4 text-left transition-transform active:scale-[0.985] cursor-pointer"
             >
               <span className="size-11 rounded-full bg-[#1B1917] text-[#FAF7F2] flex items-center justify-center shrink-0">
                 <Plus className="size-5 stroke-[2.4]" />
               </span>
               <span className="min-w-0">
-                <span className="block text-[16px] font-semibold text-[#1B1917] leading-snug">
+                <span className="block text-[16px] font-semibold text-ink leading-snug">
                   Create a habit
                 </span>
                 <span className="block text-[13.5px] text-[#57524C]">
@@ -269,8 +269,8 @@ export default function HabitVaultPage() {
             </button>
 
             <section aria-label="Vault stats" className="grid grid-cols-2 gap-4">
-              <div className="rounded-[24px] bg-white p-5 sm:p-6 flex flex-col justify-between gap-2 min-h-[124px]">
-                <p className="font-heading text-[44px] sm:text-[48px] text-[#1B1917] tabular-nums leading-none">
+              <div className="rounded-[24px] bg-surface p-5 sm:p-6 flex flex-col justify-between gap-2 min-h-[124px]">
+                <p className="font-heading text-[44px] sm:text-[48px] text-ink tabular-nums leading-none">
                   {habits.length}
                 </p>
                 <p className="text-[13px] text-[#57524C]">
@@ -278,8 +278,8 @@ export default function HabitVaultPage() {
                   <span className="hidden sm:inline">active habits in roster</span>
                 </p>
               </div>
-              <div className="rounded-[24px] bg-white p-5 sm:p-6 flex flex-col justify-between gap-2 min-h-[124px]">
-                <p className="font-heading text-[44px] sm:text-[48px] text-[#1B1917] tabular-nums leading-none">
+              <div className="rounded-[24px] bg-surface p-5 sm:p-6 flex flex-col justify-between gap-2 min-h-[124px]">
+                <p className="font-heading text-[44px] sm:text-[48px] text-ink tabular-nums leading-none">
                   {saversCount}
                 </p>
                 <p className="text-[13px] text-[#57524C]">streak savers ready</p>
@@ -288,7 +288,7 @@ export default function HabitVaultPage() {
 
             <section className="flex flex-col gap-3.5">
               <div className="flex items-center justify-between">
-                <h3 className="text-[17px] font-semibold text-[#1B1917]">
+                <h3 className="text-[17px] font-semibold text-ink">
                   Each habit
                 </h3>
                 <span className="text-[13px] text-[#1B1917]/75">
@@ -302,7 +302,7 @@ export default function HabitVaultPage() {
                     key={pack.id}
                     type="button"
                     onClick={() => handleAddQuickPack(pack.label, pack.items)}
-                    className="h-11 rounded-full bg-white text-[#1B1917] text-[13px] font-semibold hover:bg-white/90 active:scale-95 transition-all cursor-pointer"
+                    className="h-11 rounded-full bg-surface text-ink text-[13px] font-semibold hover:bg-white/90 active:scale-95 transition-all cursor-pointer"
                   >
                     <span className="sm:hidden">{pack.short}</span>
                     <span className="hidden sm:inline">{pack.label}</span>
@@ -315,10 +315,10 @@ export default function HabitVaultPage() {
                   {habits.map((habit) => (
                     <div
                       key={habit.id}
-                      className="w-full rounded-[20px] bg-white px-4 py-3.5 flex items-center justify-between gap-3"
+                      className="w-full rounded-[20px] bg-surface px-4 py-3.5 flex items-center justify-between gap-3"
                     >
                       <div className="min-w-0">
-                        <p className="text-[15.5px] font-semibold text-[#1B1917] leading-tight truncate">
+                        <p className="text-[15.5px] font-semibold text-ink leading-tight truncate">
                           {habit.title}
                         </p>
                         <p className="text-[12.5px] text-[#57524C] mt-0.5 capitalize truncate">
@@ -350,7 +350,7 @@ export default function HabitVaultPage() {
         {activeTab === "presets" && (
           <div className="flex flex-col gap-6">
             <div className="flex items-center justify-between">
-              <h2 className="text-[17px] font-semibold text-[#1B1917]">
+              <h2 className="text-[17px] font-semibold text-ink">
                 Curated packs
               </h2>
               <span className="text-[13px] text-[#1B1917]/75">
@@ -362,10 +362,10 @@ export default function HabitVaultPage() {
               {HABIT_TEMPLATE_PACKS.map((pack) => (
                 <article
                   key={pack.id}
-                  className="rounded-[24px] bg-white p-5 flex flex-col justify-between gap-4"
+                  className="rounded-[24px] bg-surface p-5 flex flex-col justify-between gap-4"
                 >
                   <div>
-                    <p className="text-[16px] font-semibold text-[#1B1917]">
+                    <p className="text-[16px] font-semibold text-ink">
                       {pack.name}
                     </p>
                     <p className="text-[13px] text-[#57524C] mt-1 leading-relaxed">
@@ -389,17 +389,17 @@ export default function HabitVaultPage() {
             </div>
 
             <div className="space-y-3">
-              <h3 className="text-[17px] font-semibold text-[#1B1917]">
+              <h3 className="text-[17px] font-semibold text-ink">
                 Atomic habits library
               </h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 {ATOMIC_HABITS_VAULT.slice(0, 12).map((preset) => (
                   <div
                     key={preset.id}
-                    className="rounded-[20px] bg-white px-4 py-3.5 flex items-center justify-between gap-3"
+                    className="rounded-[20px] bg-surface px-4 py-3.5 flex items-center justify-between gap-3"
                   >
                     <div className="min-w-0">
-                      <p className="text-[15px] font-semibold text-[#1B1917] truncate">
+                      <p className="text-[15px] font-semibold text-ink truncate">
                         {preset.title}
                       </p>
                       <p className="text-[12.5px] text-[#57524C] truncate mt-0.5">
@@ -420,7 +420,7 @@ export default function HabitVaultPage() {
                         });
                         strobiToast.habits(`Added ${preset.title}`);
                       }}
-                      className="px-3 py-1.5 rounded-full bg-[#EFECE6] hover:bg-[#1B1917] hover:text-[#FAF7F2] text-[12px] font-semibold text-[#1B1917] shrink-0 transition-colors cursor-pointer"
+                      className="px-3 py-1.5 rounded-full bg-[#EFECE6] hover:bg-[#1B1917] hover:text-[#FAF7F2] text-[12px] font-semibold text-ink shrink-0 transition-colors cursor-pointer"
                     >
                       + Add
                     </button>
@@ -441,14 +441,14 @@ export default function HabitVaultPage() {
             value={newTitle}
             onChange={(e) => setNewTitle(e.target.value)}
             placeholder="Habit name (e.g. Read 20 pages)"
-            className="w-full h-12 px-4 rounded-[16px] bg-[#EFECE6] text-[15px] text-[#1B1917] placeholder:text-[#A39D94] focus:outline-none focus:ring-2 focus:ring-[#1B1917]"
+            className="w-full h-12 px-4 rounded-[16px] bg-[#EFECE6] text-[15px] text-ink placeholder:text-[#A39D94] focus:outline-none focus:ring-2 focus:ring-[#1B1917]"
           />
           <input
             type="text"
             value={newTime}
             onChange={(e) => setNewTime(e.target.value)}
             placeholder="Reminder time (optional, e.g. 7:30 AM)"
-            className="w-full h-12 px-4 rounded-[16px] bg-[#EFECE6] text-[15px] text-[#1B1917] placeholder:text-[#A39D94] focus:outline-none focus:ring-2 focus:ring-[#1B1917]"
+            className="w-full h-12 px-4 rounded-[16px] bg-[#EFECE6] text-[15px] text-ink placeholder:text-[#A39D94] focus:outline-none focus:ring-2 focus:ring-[#1B1917]"
           />
           <button
             type="submit"
@@ -466,7 +466,7 @@ export default function HabitVaultPage() {
             value={focusDraft}
             onChange={(e) => setFocusDraft(e.target.value)}
             placeholder="e.g. Consistency over perfection"
-            className="w-full h-12 px-4 rounded-[16px] bg-[#EFECE6] text-[15px] text-[#1B1917] placeholder:text-[#A39D94] focus:outline-none focus:ring-2 focus:ring-[#1B1917]"
+            className="w-full h-12 px-4 rounded-[16px] bg-[#EFECE6] text-[15px] text-ink placeholder:text-[#A39D94] focus:outline-none focus:ring-2 focus:ring-[#1B1917]"
           />
           <button
             type="submit"

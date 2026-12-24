@@ -178,7 +178,7 @@ export function PDFExportModal({
             <span className="text-[12px] font-semibold text-[#6F6A62]">
               {periodLabel.split(" ")[0]} statement
             </span>
-            <span className="px-2.5 py-0.5 rounded-full bg-white text-[#1B1917] font-mono text-[11px] font-semibold tabular-nums">
+            <span className="px-2.5 py-0.5 rounded-full bg-surface text-ink font-mono text-[11px] font-semibold tabular-nums">
               {finalExportTxs.length} records
             </span>
           </div>
@@ -197,7 +197,7 @@ export function PDFExportModal({
             <button
               type="button"
               onClick={handlePrintDirect}
-              className="h-12 w-full rounded-full bg-[var(--pastel-gold)] text-[#1B1917] text-[13.5px] font-semibold inline-flex items-center justify-center gap-2 hover:opacity-90 active:scale-[0.98] transition-all cursor-pointer"
+              className="h-12 w-full rounded-full bg-[var(--pastel-gold)] text-ink text-[13.5px] font-semibold inline-flex items-center justify-center gap-2 hover:opacity-90 active:scale-[0.98] transition-all cursor-pointer"
             >
               <Printer className="size-4" />
               <span>Print direct</span>
@@ -209,7 +209,7 @@ export function PDFExportModal({
               <a
                 href={manualDownloadUrl}
                 download={`Invictus_Ledger_${periodLabel.replace(/[^a-zA-Z0-9_-]/g, "_")}.pdf`}
-                className="text-[12px] font-semibold text-[#1B1917] underline underline-offset-2"
+                className="text-[12px] font-semibold text-ink underline underline-offset-2"
               >
                 Click here if the download didn&apos;t start
               </a>
@@ -225,7 +225,7 @@ export function PDFExportModal({
               soundFX.playPop();
               setShowAdvancedOptions((v) => !v);
             }}
-            className="w-full h-11 px-4 rounded-full bg-[#EFECE6] dark:bg-[#24211E] hover:bg-[#E7E2D9] text-[13px] font-semibold text-[#1B1917] dark:text-[#FAF7F2] flex items-center justify-between transition-colors cursor-pointer"
+            className="w-full h-11 px-4 rounded-full bg-[#EFECE6] dark:bg-[#24211E] hover:bg-[#E7E2D9] text-[13px] font-semibold text-ink dark:text-[#FAF7F2] flex items-center justify-between transition-colors cursor-pointer"
           >
             <span>
               Filter range &amp; cash ·{" "}
@@ -264,10 +264,10 @@ export function PDFExportModal({
                 <div className="flex items-center justify-between gap-3">
                   <div className="flex items-center gap-2.5">
                     <span className="size-9 rounded-full bg-[var(--pastel-mint)] flex items-center justify-center shrink-0">
-                      <Banknote className="size-4 text-[#1B1917]" />
+                      <Banknote className="size-4 text-ink" />
                     </span>
                     <div>
-                      <span className="text-[13.5px] font-semibold text-[#1B1917] dark:text-[#FAF7F2] block leading-tight">
+                      <span className="text-[13.5px] font-semibold text-ink dark:text-[#FAF7F2] block leading-tight">
                         Include cash expenses
                       </span>
                       <span className="text-[11.5px] font-mono text-[#6F6A62]">
@@ -286,7 +286,7 @@ export function PDFExportModal({
                       "h-8 px-3.5 rounded-full text-[12px] font-semibold transition-all cursor-pointer",
                       includeCashExpenses
                         ? "bg-[#1B1917] text-[#FAF7F2]"
-                        : "bg-white text-[#6F6A62]"
+                        : "bg-surface text-[#6F6A62]"
                     )}
                   >
                     {includeCashExpenses ? "Included" : "Hidden"}
@@ -299,7 +299,7 @@ export function PDFExportModal({
                       <button
                         type="button"
                         onClick={() => setIsCashListExpanded((v) => !v)}
-                        className="text-[12px] font-semibold text-[#1B1917] inline-flex items-center gap-1 cursor-pointer"
+                        className="text-[12px] font-semibold text-ink inline-flex items-center gap-1 cursor-pointer"
                       >
                         <span>
                           Pick cash items ({selectedCashTxIds.size}/{cashTxs.length})
@@ -339,7 +339,7 @@ export function PDFExportModal({
                               aria-pressed={isChecked}
                               className={cn(
                                 "w-full text-left px-3 py-2.5 rounded-[16px] flex items-center justify-between gap-2 cursor-pointer transition-all",
-                                isChecked ? "bg-white" : "bg-white/50 opacity-65"
+                                isChecked ? "bg-surface" : "bg-white/50 opacity-65"
                               )}
                             >
                               <div className="flex items-center gap-2.5 min-w-0">
@@ -353,9 +353,9 @@ export function PDFExportModal({
                                 >
                                   {isChecked && <Check className="size-3 stroke-[3]" />}
                                 </span>
-                                <CategoryIcon name={cat?.icon} className="size-4 shrink-0 text-[#1B1917]" />
+                                <CategoryIcon name={cat?.icon} className="size-4 shrink-0 text-ink" />
                                 <div className="min-w-0">
-                                  <span className="text-[13px] font-semibold text-[#1B1917] block truncate leading-tight">
+                                  <span className="text-[13px] font-semibold text-ink block truncate leading-tight">
                                     {tx.note || cat?.name || "Expense"}
                                   </span>
                                   <span className="text-[11px] font-mono text-[#6F6A62] block leading-tight">
@@ -364,7 +364,7 @@ export function PDFExportModal({
                                 </div>
                               </div>
 
-                              <span className="text-[13px] font-mono font-semibold text-[#1B1917] tabular-nums shrink-0">
+                              <span className="text-[13px] font-mono font-semibold text-ink tabular-nums shrink-0">
                                 {currencySymbol}
                                 {Math.round(Number(tx.amount || 0)).toLocaleString()}
                               </span>

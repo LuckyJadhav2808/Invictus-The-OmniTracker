@@ -376,7 +376,7 @@ function GoalsPageContent() {
   const isViewingToday = selectedDate === todayStr;
 
   return (
-    <div className="min-h-[100dvh] w-full bg-[var(--pastel-sky)] text-[#1B1917] select-none pb-28 lg:pb-12 transition-colors">
+    <div className="min-h-[100dvh] w-full bg-[var(--pastel-sky)] text-ink select-none pb-28 lg:pb-12 transition-colors">
       {/* ================= CLEAN STITCH TOP UTILITY BAR ================= */}
       <header className="w-full max-w-[1040px] mx-auto px-5 sm:px-8 pt-4 pb-2 flex items-center justify-between lg:justify-end gap-2.5">
         <HeaderProfileActions />
@@ -388,7 +388,7 @@ function GoalsPageContent() {
               window.dispatchEvent(new CustomEvent("invictus:open-command-palette"));
             }
           }}
-          className="hidden lg:inline-flex items-center gap-2 h-10 px-4 rounded-full bg-white text-[#1B1917] font-mono text-[12px] font-medium hover:opacity-90 active:scale-95 transition-all cursor-pointer"
+          className="hidden lg:inline-flex items-center gap-2 h-10 px-4 rounded-full bg-surface text-ink font-mono text-[12px] font-medium hover:opacity-90 active:scale-95 transition-all cursor-pointer"
         >
           <Search className="size-3.5 text-[#57524C]" />
           <span>⌘K Search</span>
@@ -401,7 +401,7 @@ function GoalsPageContent() {
             soundFX.playPop();
             setIsToolsSheetOpen(true);
           }}
-          className="size-10 rounded-full bg-white text-[#1B1917] flex items-center justify-center shrink-0 active:scale-95 transition-transform cursor-pointer"
+          className="size-10 rounded-full bg-surface text-ink flex items-center justify-center shrink-0 active:scale-95 transition-transform cursor-pointer"
         >
           <MoreHorizontal className="size-5 stroke-[2.2]" />
         </button>
@@ -412,7 +412,7 @@ function GoalsPageContent() {
         {/* Hero Header */}
         <section className="flex items-center justify-between gap-4">
           <div className="flex flex-col gap-2">
-            <h1 className="font-heading text-[44px] sm:text-[54px] leading-[1.05] tracking-[-0.02em] text-[#1B1917]">
+            <h1 className="font-heading text-[44px] sm:text-[54px] leading-[1.05] tracking-[-0.02em] text-ink">
               <span className="lg:hidden">Habits</span>
               <span className="hidden lg:inline">Habits &amp; Health</span>
             </h1>
@@ -443,7 +443,7 @@ function GoalsPageContent() {
                 </button>
               )}
 
-              <span className="px-3 py-0.5 rounded-full bg-white font-mono text-[11.5px] font-medium text-[#1B1917] tabular-nums">
+              <span className="px-3 py-0.5 rounded-full bg-surface font-mono text-[11.5px] font-medium text-ink tabular-nums">
                 LVL {achievements.userLevel} · {achievements.totalXP} XP
               </span>
             </div>
@@ -486,7 +486,7 @@ function GoalsPageContent() {
               </svg>
             </span>
             <div className="pr-7">
-              <p className="text-[16px] font-semibold text-[#1B1917] leading-tight">
+              <p className="text-[16px] font-semibold text-ink leading-tight">
                 <span className="lg:hidden">Rhythm</span>
                 <span className="hidden lg:inline">Today&apos;s rhythm</span>
               </p>
@@ -496,7 +496,7 @@ function GoalsPageContent() {
               </p>
             </div>
             <div className="flex flex-col gap-0.5">
-              <p className="font-heading text-[34px] sm:text-[38px] text-[#1B1917] tabular-nums leading-none">
+              <p className="font-heading text-[34px] sm:text-[38px] text-ink tabular-nums leading-none">
                 {dailyCompletionPercent}%
               </p>
               <span className="text-[12.5px] text-[#1B1917]/70">
@@ -516,7 +516,7 @@ function GoalsPageContent() {
               soundFX.playPop();
               setIsToolsSheetOpen(true);
             }}
-            className="hidden lg:flex relative rounded-[24px] bg-white p-5 text-left flex-col justify-between gap-4 transition-transform duration-150 hover:-translate-y-0.5 active:scale-[0.98] cursor-pointer"
+            className="hidden lg:flex relative rounded-[24px] bg-surface p-5 text-left flex-col justify-between gap-4 transition-transform duration-150 hover:-translate-y-0.5 active:scale-[0.98] cursor-pointer"
           >
             <span className="absolute -top-3.5 -right-1.5 rotate-6 pointer-events-none" aria-hidden="true">
               <svg width="46" height="46" viewBox="0 0 64 64" fill="none">
@@ -539,7 +539,7 @@ function GoalsPageContent() {
               </svg>
             </span>
             <div className="pr-7">
-              <p className="text-[16px] font-semibold text-[#1B1917] leading-tight">
+              <p className="text-[16px] font-semibold text-ink leading-tight">
                 Health &amp; tools
               </p>
               <p className="text-[12.5px] text-[#1B1917]/70 mt-0.5">
@@ -547,7 +547,7 @@ function GoalsPageContent() {
               </p>
             </div>
             <div className="flex flex-col gap-0.5">
-              <p className="font-heading text-[38px] text-[#1B1917] tabular-nums leading-none">9</p>
+              <p className="font-heading text-[38px] text-ink tabular-nums leading-none">9</p>
               <span className="text-[12.5px] text-[#1B1917]/70">modules ready</span>
             </div>
           </button>
@@ -559,7 +559,7 @@ function GoalsPageContent() {
               soundFX.playPop();
               router.push("/goals/streaks");
             }}
-            className="relative rounded-[24px] bg-white lg:bg-[var(--pastel-mint)] p-4 sm:p-5 text-left flex flex-col justify-between gap-4 transition-transform duration-150 hover:-translate-y-0.5 active:scale-[0.98] cursor-pointer"
+            className="relative rounded-[24px] bg-surface lg:bg-[var(--pastel-mint)] p-4 sm:p-5 text-left flex flex-col justify-between gap-4 transition-transform duration-150 hover:-translate-y-0.5 active:scale-[0.98] cursor-pointer"
           >
             <span className="absolute -top-3.5 -right-1.5 rotate-6 pointer-events-none" aria-hidden="true">
               <svg width="46" height="46" viewBox="0 0 64 64" fill="none">
@@ -575,13 +575,13 @@ function GoalsPageContent() {
               </svg>
             </span>
             <div className="pr-7">
-              <p className="text-[16px] font-semibold text-[#1B1917] leading-tight">Streak</p>
+              <p className="text-[16px] font-semibold text-ink leading-tight">Streak</p>
               <p className="text-[12.5px] text-[#1B1917]/70 mt-0.5">
                 {streakFreeze.tokensAvailable}/2 savers · View shields
               </p>
             </div>
             <div className="flex flex-col gap-0.5">
-              <p className="font-heading text-[34px] sm:text-[38px] text-[#1B1917] tabular-nums leading-none">
+              <p className="font-heading text-[34px] sm:text-[38px] text-ink tabular-nums leading-none">
                 {longestStreakValue}d
               </p>
               <span className="text-[12.5px] text-[#1B1917]/70">longest streak</span>
@@ -595,19 +595,19 @@ function GoalsPageContent() {
         ) : habits.length === 0 ? (
           <section className="flex-1 flex flex-col items-center justify-center text-center py-10 sm:py-16 gap-5">
             <div className="flex items-center justify-center gap-1.5">
-              <span className="size-14 rounded-[18px] bg-white ring-[4px] ring-white sticker-cut flex items-center justify-center -rotate-6 translate-y-1">
-                <Sun className="size-6 text-[#1B1917] stroke-[2]" />
+              <span className="size-14 rounded-[18px] bg-surface ring-[4px] ring-white sticker-cut flex items-center justify-center -rotate-6 translate-y-1">
+                <Sun className="size-6 text-ink stroke-[2]" />
               </span>
               <span className="relative z-10 size-16 rounded-[20px] bg-[var(--pastel-coral)] ring-[4px] ring-white sticker-cut flex items-center justify-center -translate-y-1">
-                <Dumbbell className="size-7 text-[#1B1917] stroke-[2]" />
+                <Dumbbell className="size-7 text-ink stroke-[2]" />
               </span>
               <span className="size-14 rounded-[18px] bg-[var(--pastel-gold)] ring-[4px] ring-white sticker-cut flex items-center justify-center rotate-6 translate-y-1">
-                <Droplet className="size-6 text-[#1B1917] stroke-[2]" />
+                <Droplet className="size-6 text-ink stroke-[2]" />
               </span>
             </div>
 
             <div className="space-y-1.5 max-w-sm">
-              <h2 className="font-heading text-[40px] sm:text-[46px] leading-[1.05] tracking-[-0.02em] text-[#1B1917]">
+              <h2 className="font-heading text-[40px] sm:text-[46px] leading-[1.05] tracking-[-0.02em] text-ink">
                 No habits yet.
               </h2>
               <p className="text-[15px] text-[#1B1917]/75">
@@ -633,7 +633,7 @@ function GoalsPageContent() {
                   soundFX.playPop();
                   router.push("/goals/new");
                 }}
-                className="h-13 sm:h-12 px-7 rounded-full bg-white text-[#1B1917] text-[14.5px] font-semibold inline-flex items-center justify-center gap-2 transition-transform active:scale-95 cursor-pointer"
+                className="h-13 sm:h-12 px-7 rounded-full bg-surface text-ink text-[14.5px] font-semibold inline-flex items-center justify-center gap-2 transition-transform active:scale-95 cursor-pointer"
               >
                 <Plus className="size-4.5 stroke-[2.2]" />
                 <span>Create custom habit</span>
@@ -644,7 +644,7 @@ function GoalsPageContent() {
           <div className="space-y-3.5">
             {/* Active Habits Header + Vault & + Habit Pills */}
             <div className="flex items-center justify-between gap-2 flex-wrap">
-              <h2 className="font-heading text-[22px] sm:text-[24px] leading-tight text-[#1B1917]">
+              <h2 className="font-heading text-[22px] sm:text-[24px] leading-tight text-ink">
                 Active habits
               </h2>
               <div className="flex items-center gap-1.5">
@@ -654,7 +654,7 @@ function GoalsPageContent() {
                     soundFX.playPop();
                     router.push("/goals/habits");
                   }}
-                  className="h-9 px-3.5 rounded-full bg-white text-[#1B1917] text-[12.5px] font-semibold inline-flex items-center gap-1 transition-transform active:scale-95 cursor-pointer"
+                  className="h-9 px-3.5 rounded-full bg-surface text-ink text-[12.5px] font-semibold inline-flex items-center gap-1 transition-transform active:scale-95 cursor-pointer"
                 >
                   <Sparkles className="size-3.5" />
                   <span>Vault</span>
@@ -713,7 +713,7 @@ function GoalsPageContent() {
                   type="button"
                   onClick={handleCheckAllDue}
                   title="Check or reset all due habits (Shift+⌘A)"
-                  className="h-8 px-3 rounded-full bg-white/75 hover:bg-white text-[#1B1917] text-[12px] font-semibold inline-flex items-center gap-1.5 active:scale-95 transition-all cursor-pointer"
+                  className="h-8 px-3 rounded-full bg-white/75 hover:bg-white text-ink text-[12px] font-semibold inline-flex items-center gap-1.5 active:scale-95 transition-all cursor-pointer"
                 >
                   <CheckCheck className="size-3.5" />
                   <span>{isAllDueCompleted ? "Reset all" : "Check all"}</span>
@@ -725,7 +725,7 @@ function GoalsPageContent() {
             {displayedHabits.length === 0 ? (
               <div className="rounded-[24px] bg-white/80 p-7 text-center space-y-2">
                 <Target className="size-6 text-[#6F6A62] mx-auto" />
-                <p className="text-[14px] font-medium text-[#1B1917]">
+                <p className="text-[14px] font-medium text-ink">
                   {habitStatusFilter === "pending"
                     ? "All caught up for today."
                     : habitStatusFilter === "completed"
@@ -736,7 +736,7 @@ function GoalsPageContent() {
                   <button
                     type="button"
                     onClick={() => setHabitStatusFilter("all")}
-                    className="text-[12.5px] font-semibold text-[#1B1917] underline underline-offset-2 cursor-pointer"
+                    className="text-[12.5px] font-semibold text-ink underline underline-offset-2 cursor-pointer"
                   >
                     Show all habits
                   </button>
@@ -759,14 +759,14 @@ function GoalsPageContent() {
                     ? "bg-[#EFECE6] text-[#57524C]"
                     : isRest
                     ? "bg-[#EFECE6] text-[#6F6A62]"
-                    : `${badgePalette[idx % badgePalette.length]} text-[#1B1917]`;
+                    : `${badgePalette[idx % badgePalette.length]} text-ink`;
 
                   return (
                     <div
                       key={habit.id}
                       className={cn(
                         "w-full rounded-[20px] px-4 py-3.5 flex items-center justify-between gap-3 transition-all",
-                        isDone ? "bg-white/75" : "bg-white hover:bg-white/95"
+                        isDone ? "bg-white/75" : "bg-surface hover:bg-white/95"
                       )}
                     >
                       <button
@@ -795,7 +795,7 @@ function GoalsPageContent() {
                           <span
                             className={cn(
                               "block text-[15.5px] font-semibold leading-tight truncate",
-                              isDone ? "text-[#57524C] line-through" : "text-[#1B1917]"
+                              isDone ? "text-[#57524C] line-through" : "text-ink"
                             )}
                           >
                             {habit.title}
@@ -831,7 +831,7 @@ function GoalsPageContent() {
                   soundFX.playPop();
                   setShowAllHabits((prev) => !prev);
                 }}
-                className="w-full py-3 rounded-full bg-white/80 text-[13.5px] font-semibold text-[#1B1917] flex items-center justify-center gap-1.5 cursor-pointer"
+                className="w-full py-3 rounded-full bg-white/80 text-[13.5px] font-semibold text-ink flex items-center justify-center gap-1.5 cursor-pointer"
               >
                 {showAllHabits ? (
                   <>
@@ -897,7 +897,7 @@ function GoalsPageContent() {
                 setSelectedDate(todayStr);
                 setIsWeekSheetOpen(false);
               }}
-              className="w-full h-11 rounded-full bg-[#EFECE6] text-[#1B1917] text-[13.5px] font-semibold inline-flex items-center justify-center gap-1.5 cursor-pointer"
+              className="w-full h-11 rounded-full bg-[#EFECE6] text-ink text-[13.5px] font-semibold inline-flex items-center justify-center gap-1.5 cursor-pointer"
             >
               <Calendar className="size-4" />
               <span>Jump back to today</span>
@@ -938,10 +938,10 @@ function GoalsPageContent() {
               >
                 <span className="flex items-center gap-3">
                   <span className={cn("size-10 rounded-full flex items-center justify-center shrink-0", tool.bg)}>
-                    <Icon className="size-4.5 text-[#1B1917] stroke-[2.1]" />
+                    <Icon className="size-4.5 text-ink stroke-[2.1]" />
                   </span>
                   <span>
-                    <span className="block text-[15px] font-semibold text-[#1B1917] leading-tight">
+                    <span className="block text-[15px] font-semibold text-ink leading-tight">
                       {tool.label}
                     </span>
                     <span className="block text-[12.5px] text-[#57524C] mt-0.5">

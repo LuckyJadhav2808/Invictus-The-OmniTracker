@@ -25,7 +25,7 @@ import { cn } from "@/lib/utils";
 
 function MiniStrobiMark() {
   return (
-    <span className="size-9 rounded-full bg-white flex items-center justify-center shrink-0" aria-hidden="true">
+    <span className="size-9 rounded-full bg-surface flex items-center justify-center shrink-0" aria-hidden="true">
       <svg width="24" height="24" viewBox="0 0 32 32" fill="none">
         <circle cx="16" cy="17" r="10.5" fill="#67C7E4" />
         <path d="M16 6.5V3.5" stroke="#1B1917" strokeWidth="2" strokeLinecap="round" />
@@ -109,7 +109,7 @@ function SidebarContent() {
           <div className="flex items-center justify-between px-1">
             <Link href="/today" className="flex items-center gap-2.5 group">
               <MiniStrobiMark />
-              <span className="font-heading text-[21px] tracking-tight text-[#1B1917] dark:text-[#FAF7F2]">
+              <span className="font-heading text-[21px] tracking-tight text-ink dark:text-[#FAF7F2]">
                 INVICTUS
               </span>
             </Link>
@@ -165,7 +165,7 @@ function SidebarContent() {
                   className={cn(
                     "flex items-center justify-between px-3 py-2.5 rounded-full text-[14px] transition-colors cursor-pointer",
                     isActive
-                      ? "bg-white dark:bg-[#2D2925] text-[#1B1917] dark:text-[#FAF7F2] font-semibold"
+                      ? "bg-surface dark:bg-[#2D2925] text-ink dark:text-[#FAF7F2] font-semibold"
                       : "text-[#57524C] dark:text-[#A9A298] font-medium hover:bg-[#EFECE6] dark:hover:bg-[#2D2925]/70 hover:text-[#1B1917] dark:hover:text-[#FAF7F2]"
                   )}
                 >
@@ -206,7 +206,7 @@ function SidebarContent() {
                   className={cn(
                     "flex items-center gap-2.5 px-3 py-2.5 rounded-full text-[14px] transition-colors cursor-pointer",
                     isActive
-                      ? "bg-white dark:bg-[#2D2925] text-[#1B1917] dark:text-[#FAF7F2] font-semibold"
+                      ? "bg-surface dark:bg-[#2D2925] text-ink dark:text-[#FAF7F2] font-semibold"
                       : "text-[#57524C] dark:text-[#A9A298] font-medium hover:bg-[#EFECE6] dark:hover:bg-[#2D2925]/70 hover:text-[#1B1917] dark:hover:text-[#FAF7F2]"
                   )}
                 >
@@ -222,7 +222,7 @@ function SidebarContent() {
                 className={cn(
                   "flex items-center gap-2.5 px-3 py-2.5 rounded-full text-[14px] transition-colors cursor-pointer",
                   pathname.startsWith("/admin")
-                    ? "bg-white dark:bg-[#2D2925] text-[#1B1917] dark:text-[#FAF7F2] font-semibold"
+                    ? "bg-surface dark:bg-[#2D2925] text-ink dark:text-[#FAF7F2] font-semibold"
                     : "text-[#57524C] dark:text-[#A9A298] font-medium hover:bg-[#EFECE6]"
                 )}
               >
@@ -235,7 +235,7 @@ function SidebarContent() {
 
         {/* Compact Footer Row (Profile + Theme Toggle + Sign Out — Stitch Exact) */}
         <div className="pt-4 border-t border-[#F0ECE6] dark:border-[#322E2A] flex flex-col gap-3">
-          <div className="flex items-center justify-between gap-2 p-2 rounded-[20px] bg-white dark:bg-[#2D2925]">
+          <div className="flex items-center justify-between gap-2 p-2 rounded-[20px] bg-surface dark:bg-[#2D2925]">
             <Link href="/profile" className="flex items-center gap-2.5 min-w-0 flex-1">
               <div className="size-8 rounded-full bg-[#1B1917] dark:bg-[#FAF7F2] text-[#FAF7F2] dark:text-[#171513] flex items-center justify-center font-semibold text-[12px] shrink-0">
                 {user?.displayName ? (
@@ -245,7 +245,7 @@ function SidebarContent() {
                 )}
               </div>
               <div className="min-w-0">
-                <p className="text-[12.5px] font-semibold text-[#1B1917] dark:text-[#FAF7F2] truncate leading-tight">
+                <p className="text-[12.5px] font-semibold text-ink dark:text-[#FAF7F2] truncate leading-tight">
                   {user?.displayName || "Invictus User"}
                 </p>
                 <p className="font-mono text-[11px] text-[#57524C] dark:text-[#A9A298] truncate leading-tight mt-0.5">
@@ -258,7 +258,7 @@ function SidebarContent() {
               type="button"
               onClick={(e) => toggleTheme({ x: e.clientX, y: e.clientY })}
               aria-label="Toggle theme mode"
-              className="size-8 rounded-full bg-[#EFECE6] dark:bg-[#221F1C] flex items-center justify-center text-[#1B1917] dark:text-[#FAF7F2] shrink-0 cursor-pointer active:scale-95 transition-transform"
+              className="size-8 rounded-full bg-[#EFECE6] dark:bg-[#221F1C] flex items-center justify-center text-ink dark:text-[#FAF7F2] shrink-0 cursor-pointer active:scale-95 transition-transform"
             >
               {isDark ? (
                 <Moon className="size-4 stroke-[2]" />

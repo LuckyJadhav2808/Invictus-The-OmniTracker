@@ -57,14 +57,14 @@ export function SettingsHeroSummary({
 
           <div className="min-w-0">
             <div className="flex items-center gap-1.5 flex-wrap">
-              <h2 className="font-heading font-black text-base sm:text-lg tracking-tight text-[#161514] dark:text-[#FAF8F5] truncate max-w-[190px] sm:max-w-[260px]">
+              <h2 className="font-heading font-black text-base sm:text-lg tracking-tight text-ink dark:text-[#FAF8F5] truncate max-w-[190px] sm:max-w-[260px]">
                 {displayName || (isGuest ? "Guest Explorer" : "Invictus User")}
               </h2>
               <span
                 className={cn(
                   "text-[10px] font-mono font-bold px-2 py-0.5 rounded-full uppercase tracking-wider shrink-0",
                   isGuest
-                    ? "bg-[#CEF431]/20 text-[#161514] dark:text-[#CEF431] border border-[#CEF431]/40"
+                    ? "bg-[#CEF431]/20 text-ink dark:text-[#CEF431] border border-[#CEF431]/40"
                     : "bg-[#03D26F]/20 text-[#03D26F] border border-[#03D26F]/40"
                 )}
               >
@@ -83,7 +83,7 @@ export function SettingsHeroSummary({
             <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#6B6B6B] dark:text-[#A8A29E]">
               Storage Mode
             </span>
-            <span className="text-xs font-sans font-black text-[#161514] dark:text-[#FAF8F5]">
+            <span className="text-xs font-sans font-black text-ink dark:text-[#FAF8F5]">
               {isGuest ? "Local-First" : "Cloud Synced"}
             </span>
           </div>

@@ -151,11 +151,11 @@ export function TransactionDetailModal({
                 isIncome ? "bg-[var(--pastel-mint)]" : "bg-[var(--pastel-coral)]"
               )}
             >
-              <span className="inline-flex items-center px-3 py-0.5 rounded-full bg-white/85 text-[#1B1917] text-[11.5px] font-semibold">
+              <span className="inline-flex items-center px-3 py-0.5 rounded-full bg-white/85 text-ink text-[11.5px] font-semibold">
                 {isIncome ? "Income" : "Expense"}
               </span>
 
-              <p className="font-heading text-[44px] leading-none text-[#1B1917] tabular-nums">
+              <p className="font-heading text-[44px] leading-none text-ink tabular-nums">
                 {isIncome ? "+" : "-"}
                 {currencySymbol}
                 {Number(transaction.amount).toLocaleString()}
@@ -175,7 +175,7 @@ export function TransactionDetailModal({
                   <Tag className="size-4" />
                   Category
                 </span>
-                <span className="font-semibold text-[#1B1917] dark:text-[#FAF7F2] inline-flex items-center gap-1.5">
+                <span className="font-semibold text-ink dark:text-[#FAF7F2] inline-flex items-center gap-1.5">
                   <CategoryIcon name={category?.icon} className="size-3.5" />
                   {category?.name || "General"}
                 </span>
@@ -186,7 +186,7 @@ export function TransactionDetailModal({
                   <Calendar className="size-4" />
                   Date
                 </span>
-                <span className="font-semibold text-[#1B1917] dark:text-[#FAF7F2]">
+                <span className="font-semibold text-ink dark:text-[#FAF7F2]">
                   {formattedDate}
                 </span>
               </div>
@@ -196,7 +196,7 @@ export function TransactionDetailModal({
                   <CreditCard className="size-4" />
                   Payment
                 </span>
-                <span className="font-semibold uppercase text-[#1B1917] dark:text-[#FAF7F2] inline-flex items-center gap-1.5 font-mono text-[12px]">
+                <span className="font-semibold uppercase text-ink dark:text-[#FAF7F2] inline-flex items-center gap-1.5 font-mono text-[12px]">
                   {transaction.paymentMethod === "cash" ? (
                     <>
                       <Banknote className="size-3.5" />
@@ -225,13 +225,13 @@ export function TransactionDetailModal({
                 <img
                   src={transaction.attachmentUrl}
                   alt="Receipt"
-                  className="w-full max-h-48 object-contain rounded-[14px] bg-white"
+                  className="w-full max-h-48 object-contain rounded-[14px] bg-surface"
                 />
                 <a
                   href={transaction.attachmentUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[12px] font-semibold text-[#1B1917] inline-flex items-center gap-1 underline underline-offset-2"
+                  className="text-[12px] font-semibold text-ink inline-flex items-center gap-1 underline underline-offset-2"
                 >
                   Open full image
                   <ExternalLink className="size-3" />
@@ -245,7 +245,7 @@ export function TransactionDetailModal({
                 type="button"
                 disabled={isDuplicating}
                 onClick={handleDuplicate}
-                className="h-11 rounded-full bg-[var(--pastel-gold)] text-[#1B1917] text-[12.5px] font-semibold inline-flex items-center justify-center gap-1.5 active:scale-95 transition-all cursor-pointer disabled:opacity-50"
+                className="h-11 rounded-full bg-[var(--pastel-gold)] text-ink text-[12.5px] font-semibold inline-flex items-center justify-center gap-1.5 active:scale-95 transition-all cursor-pointer disabled:opacity-50"
               >
                 <Copy className="size-3.5" />
                 <span>{isDuplicating ? "…" : "Copy"}</span>
@@ -254,7 +254,7 @@ export function TransactionDetailModal({
               <button
                 type="button"
                 onClick={handleEdit}
-                className="h-11 rounded-full bg-[#EFECE6] text-[#1B1917] text-[12.5px] font-semibold inline-flex items-center justify-center gap-1.5 active:scale-95 transition-all cursor-pointer"
+                className="h-11 rounded-full bg-[#EFECE6] text-ink text-[12.5px] font-semibold inline-flex items-center justify-center gap-1.5 active:scale-95 transition-all cursor-pointer"
               >
                 <Edit2 className="size-3.5" />
                 <span>Edit</span>

@@ -46,7 +46,7 @@ export function GladiatorPulseBadge({
       radarRing: "bg-[#CEF431]/40",
       badgeBg: "bg-[#CEF431]/15 dark:bg-[#CEF431]/20",
       badgeBorder: "border-[#CEF431]/60",
-      textColor: "text-[#161514] dark:text-[#CEF431]",
+      textColor: "text-ink dark:text-[#CEF431]",
       defaultIcon: Sparkles,
     },
     warning: {

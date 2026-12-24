@@ -46,7 +46,7 @@ function SplitsPageContent() {
   };
 
   return (
-    <div className="min-h-[100dvh] w-full bg-[var(--pastel-mint)] text-[#1B1917] pb-28 lg:pb-12">
+    <div className="min-h-[100dvh] w-full bg-[var(--pastel-mint)] text-ink pb-28 lg:pb-12">
       <div className="mx-auto w-full max-w-[760px] px-5 sm:px-8 pt-4 space-y-6">
         <header className="flex items-center justify-between">
           <button
@@ -56,9 +56,9 @@ function SplitsPageContent() {
               router.push("/money");
             }}
             aria-label="Back to Money"
-            className="size-11 rounded-full bg-white flex items-center justify-center shadow-[0_2px_8px_rgba(23,21,19,0.06)] active:scale-95 transition-transform cursor-pointer"
+            className="size-11 rounded-full bg-surface flex items-center justify-center shadow-[0_2px_8px_rgba(23,21,19,0.06)] active:scale-95 transition-transform cursor-pointer"
           >
-            <ChevronLeft className="size-5 text-[#1B1917] stroke-[2.4]" />
+            <ChevronLeft className="size-5 text-ink stroke-[2.4]" />
           </button>
 
           <button
@@ -75,7 +75,7 @@ function SplitsPageContent() {
         </header>
 
         <section className="space-y-1.5">
-          <h1 className="font-heading text-[52px] sm:text-[60px] leading-[1.05] tracking-[-0.02em] text-[#1B1917]">
+          <h1 className="font-heading text-[52px] sm:text-[60px] leading-[1.05] tracking-[-0.02em] text-ink">
             Splits
           </h1>
           <p className="text-[14px] font-medium text-[#1B1917]/75">
@@ -84,13 +84,13 @@ function SplitsPageContent() {
         </section>
 
         <section className="grid grid-cols-2 gap-3.5">
-          <div className="rounded-[24px] bg-white p-5">
+          <div className="rounded-[24px] bg-surface p-5">
             <div className="font-heading text-[36px] leading-none text-[#167A45] tabular-nums">
               ₹{Math.round(owedToMe).toLocaleString("en-IN")}
             </div>
             <p className="text-[13px] font-medium text-[#57524C] mt-1.5">owed to you</p>
           </div>
-          <div className="rounded-[24px] bg-white p-5">
+          <div className="rounded-[24px] bg-surface p-5">
             <div className="font-heading text-[36px] leading-none text-[#B42318] tabular-nums">
               ₹{Math.round(iOwe).toLocaleString("en-IN")}
             </div>
@@ -113,7 +113,7 @@ function SplitsPageContent() {
               className={cn(
                 "pb-3 text-center text-[15.5px] font-semibold border-b-2 transition-colors cursor-pointer",
                 activeTab === tab.id
-                  ? "text-[#1B1917] border-[#1B1917]"
+                  ? "text-ink border-[#1B1917]"
                   : "text-[#1B1917]/55 border-transparent"
               )}
             >
@@ -124,7 +124,7 @@ function SplitsPageContent() {
 
         <div className="space-y-2.5">
           {visible.length === 0 ? (
-            <div className="rounded-[24px] bg-white p-8 text-center text-[14.5px] text-[#57524C]">
+            <div className="rounded-[24px] bg-surface p-8 text-center text-[14.5px] text-[#57524C]">
               All square here.
             </div>
           ) : (
@@ -132,7 +132,7 @@ function SplitsPageContent() {
               <div
                 key={iou.id}
                 className={cn(
-                  "rounded-[22px] bg-white px-4 py-3.5 flex items-center justify-between gap-3",
+                  "rounded-[22px] bg-surface px-4 py-3.5 flex items-center justify-between gap-3",
                   iou.status === "settled" && "opacity-60"
                 )}
               >
@@ -186,7 +186,7 @@ function SplitsPageContent() {
             value={person}
             onChange={(e) => setPerson(e.target.value)}
             placeholder="Person name"
-            className="w-full h-12 rounded-[16px] bg-[#F7F4EF] px-4 text-[15px] font-medium text-[#1B1917] outline-none"
+            className="w-full h-12 rounded-[16px] bg-[#F7F4EF] px-4 text-[15px] font-medium text-ink outline-none"
             required
           />
           <input
@@ -195,7 +195,7 @@ function SplitsPageContent() {
             value={amount}
             onChange={(e) => setAmount(e.target.value)}
             placeholder="Amount (₹)"
-            className="w-full h-12 rounded-[16px] bg-[#F7F4EF] px-4 text-[15px] font-medium text-[#1B1917] outline-none"
+            className="w-full h-12 rounded-[16px] bg-[#F7F4EF] px-4 text-[15px] font-medium text-ink outline-none"
             required
           />
           <input
@@ -203,7 +203,7 @@ function SplitsPageContent() {
             value={note}
             onChange={(e) => setNote(e.target.value)}
             placeholder="Reason (optional)"
-            className="w-full h-12 rounded-[16px] bg-[#F7F4EF] px-4 text-[15px] font-medium text-[#1B1917] outline-none"
+            className="w-full h-12 rounded-[16px] bg-[#F7F4EF] px-4 text-[15px] font-medium text-ink outline-none"
           />
           <button
             type="submit"

@@ -225,9 +225,9 @@ function TasksPageContent() {
 
   const prioPillClass = (p: TaskItem["priority"], isDone: boolean) => {
     if (isDone) return "bg-[#F0ECE6] text-[#8E877E]";
-    if (p === "p1") return "bg-[#F2A79A] text-[#1B1917]";
-    if (p === "p2") return "bg-[#E6BA62] text-[#1B1917]";
-    if (p === "p3") return "bg-[#67C7E4] text-[#1B1917]";
+    if (p === "p1") return "bg-[#F2A79A] text-ink";
+    if (p === "p2") return "bg-[#E6BA62] text-ink";
+    if (p === "p3") return "bg-[#67C7E4] text-ink";
     return "bg-[#F0ECE6] text-[#57524C]";
   };
 
@@ -238,7 +238,7 @@ function TasksPageContent() {
     : "idle";
 
   return (
-    <div className="min-h-[100dvh] w-full bg-[var(--pastel-coral)] text-[#1B1917] pb-28 lg:pb-12">
+    <div className="min-h-[100dvh] w-full bg-[var(--pastel-coral)] text-ink pb-28 lg:pb-12">
       <div className="mx-auto w-full max-w-[1040px] px-5 sm:px-8 pt-4 flex flex-col gap-6">
         {/* Top Bar */}
         <header className="flex items-center justify-between gap-3">
@@ -252,7 +252,7 @@ function TasksPageContent() {
                 soundFX.playPop();
                 window.dispatchEvent(new CustomEvent("invictus:open-command-palette"));
               }}
-              className="hidden lg:inline-flex items-center gap-2 h-10 px-4 rounded-full bg-white text-[#1B1917] font-mono text-[12px] font-medium hover:opacity-90 active:scale-95 transition-all cursor-pointer"
+              className="hidden lg:inline-flex items-center gap-2 h-10 px-4 rounded-full bg-surface text-ink font-mono text-[12px] font-medium hover:opacity-90 active:scale-95 transition-all cursor-pointer"
             >
               <Search className="size-3.5 text-[#57524C]" />
               <span>⌘K Search</span>
@@ -265,9 +265,9 @@ function TasksPageContent() {
                 soundFX.playPop();
                 setIsBoardsSheetOpen(true);
               }}
-              className="size-10 rounded-full bg-white flex items-center justify-center shadow-[0_2px_8px_rgba(23,21,19,0.06)] active:scale-95 transition-transform cursor-pointer"
+              className="size-10 rounded-full bg-surface flex items-center justify-center shadow-[0_2px_8px_rgba(23,21,19,0.06)] active:scale-95 transition-transform cursor-pointer"
             >
-              <MoreHorizontal className="size-5 text-[#1B1917] stroke-[2.2]" />
+              <MoreHorizontal className="size-5 text-ink stroke-[2.2]" />
             </button>
           </div>
         </header>
@@ -275,7 +275,7 @@ function TasksPageContent() {
         {/* Hero Heading + Live Strobi Sticker */}
         <section className="flex items-start justify-between gap-4">
           <div className="space-y-2 min-w-0">
-            <h1 className="font-heading text-[48px] sm:text-[56px] leading-[1.05] tracking-[-0.02em] text-[#1B1917]">
+            <h1 className="font-heading text-[48px] sm:text-[56px] leading-[1.05] tracking-[-0.02em] text-ink">
               <span className="lg:hidden">Tasks</span>
               <span className="hidden lg:inline">Tasks &amp; Projects</span>
             </h1>
@@ -285,7 +285,7 @@ function TasksPageContent() {
                 {completedTasks} of {totalTasks} completed ·{" "}
                 {p1UrgentTasks === 0 ? "All clear" : `${p1UrgentTasks} urgent`}
               </span>
-              <span className="px-2.5 py-0.5 rounded-full bg-white font-mono text-[11.5px] font-semibold text-[#1B1917]">
+              <span className="px-2.5 py-0.5 rounded-full bg-surface font-mono text-[11.5px] font-semibold text-ink">
                 {totalTasks} Total
               </span>
             </div>
@@ -312,13 +312,13 @@ function TasksPageContent() {
             }}
             className="relative rounded-[24px] bg-[var(--pastel-gold)] p-4 sm:p-5 text-left flex flex-col justify-between gap-4 transition-transform duration-150 hover:-translate-y-0.5 active:scale-[0.98] cursor-pointer"
           >
-            <span className="absolute -top-3 right-2.5 size-10 rounded-full bg-white flex items-center justify-center shadow-[0_2px_8px_rgba(23,21,19,0.1)]">
+            <span className="absolute -top-3 right-2.5 size-10 rounded-full bg-surface flex items-center justify-center shadow-[0_2px_8px_rgba(23,21,19,0.1)]">
               <span className="size-8 rounded-full bg-[var(--pastel-mint)] flex items-center justify-center">
-                <Check className="size-4 text-[#1B1917] stroke-[2.8]" />
+                <Check className="size-4 text-ink stroke-[2.8]" />
               </span>
             </span>
             <div className="pr-8">
-              <p className="text-[16px] font-semibold text-[#1B1917] leading-tight">
+              <p className="text-[16px] font-semibold text-ink leading-tight">
                 <span className="lg:hidden">Resolved</span>
                 <span className="hidden lg:inline">Tasks velocity</span>
               </p>
@@ -327,7 +327,7 @@ function TasksPageContent() {
               </p>
             </div>
             <div>
-              <p className="font-heading text-[36px] sm:text-[40px] leading-none text-[#1B1917] tabular-nums">
+              <p className="font-heading text-[36px] sm:text-[40px] leading-none text-ink tabular-nums">
                 {velocityPct}%
               </p>
               <span className="text-[12.5px] text-[#1B1917]/70">
@@ -343,19 +343,19 @@ function TasksPageContent() {
               soundFX.playPop();
               setIsBoardsSheetOpen(true);
             }}
-            className="hidden lg:flex relative rounded-[24px] bg-white p-5 text-left flex-col justify-between gap-4 transition-transform duration-150 hover:-translate-y-0.5 active:scale-[0.98] cursor-pointer"
+            className="hidden lg:flex relative rounded-[24px] bg-surface p-5 text-left flex-col justify-between gap-4 transition-transform duration-150 hover:-translate-y-0.5 active:scale-[0.98] cursor-pointer"
           >
-            <span className="absolute -top-3 right-2.5 size-10 rounded-full bg-white flex items-center justify-center shadow-[0_2px_8px_rgba(23,21,19,0.1)]">
+            <span className="absolute -top-3 right-2.5 size-10 rounded-full bg-surface flex items-center justify-center shadow-[0_2px_8px_rgba(23,21,19,0.1)]">
               <span className="size-8 rounded-full bg-[var(--pastel-sky)] flex items-center justify-center">
-                <Kanban className="size-4 text-[#1B1917] stroke-[2.2]" />
+                <Kanban className="size-4 text-ink stroke-[2.2]" />
               </span>
             </span>
             <div className="pr-8">
-              <p className="text-[16px] font-semibold text-[#1B1917] leading-tight">Boards &amp; views</p>
+              <p className="text-[16px] font-semibold text-ink leading-tight">Boards &amp; views</p>
               <p className="text-[12.5px] text-[#57524C] mt-0.5">Kanban, Matrix &amp; Projects</p>
             </div>
             <div>
-              <p className="font-heading text-[40px] leading-none text-[#1B1917] tabular-nums">4</p>
+              <p className="font-heading text-[40px] leading-none text-ink tabular-nums">4</p>
               <span className="text-[12.5px] text-[#57524C]">views ready</span>
             </div>
           </button>
@@ -367,21 +367,21 @@ function TasksPageContent() {
               soundFX.playPop();
               router.push("/tasks/matrix");
             }}
-            className="relative rounded-[24px] bg-white lg:bg-[var(--pastel-sky)] p-4 sm:p-5 text-left flex flex-col justify-between gap-4 transition-transform duration-150 hover:-translate-y-0.5 active:scale-[0.98] cursor-pointer"
+            className="relative rounded-[24px] bg-surface lg:bg-[var(--pastel-sky)] p-4 sm:p-5 text-left flex flex-col justify-between gap-4 transition-transform duration-150 hover:-translate-y-0.5 active:scale-[0.98] cursor-pointer"
           >
-            <span className="absolute -top-3 right-2.5 size-10 rounded-full bg-white flex items-center justify-center shadow-[0_2px_8px_rgba(23,21,19,0.1)]">
+            <span className="absolute -top-3 right-2.5 size-10 rounded-full bg-surface flex items-center justify-center shadow-[0_2px_8px_rgba(23,21,19,0.1)]">
               <span className="size-8 rounded-full bg-[var(--pastel-coral)] flex items-center justify-center">
-                <Zap className="size-4 text-[#1B1917] stroke-[2.2]" />
+                <Zap className="size-4 text-ink stroke-[2.2]" />
               </span>
             </span>
             <div className="pr-8">
-              <p className="text-[16px] font-semibold text-[#1B1917] leading-tight">P1 Urgent</p>
+              <p className="text-[16px] font-semibold text-ink leading-tight">P1 Urgent</p>
               <p className="text-[12.5px] text-[#1B1917]/70 mt-0.5">
                 {p1UrgentTasks} tags active
               </p>
             </div>
             <div>
-              <p className="font-heading text-[36px] sm:text-[40px] leading-none text-[#1B1917] tabular-nums">
+              <p className="font-heading text-[36px] sm:text-[40px] leading-none text-ink tabular-nums">
                 {p1UrgentTasks}
               </p>
               <span className="text-[12.5px] text-[#1B1917]/70">prioritize ruthlessly</span>
@@ -395,19 +395,19 @@ function TasksPageContent() {
         ) : tasks.length === 0 ? (
           <section className="flex-1 flex flex-col items-center justify-center text-center py-10 sm:py-16 gap-5">
             <div className="flex items-center justify-center gap-1.5">
-              <span className="size-14 rounded-[18px] bg-white ring-[4px] ring-white sticker-cut flex items-center justify-center -rotate-6 translate-y-1">
-                <ListChecks className="size-6 text-[#1B1917] stroke-[2.1]" />
+              <span className="size-14 rounded-[18px] bg-surface ring-[4px] ring-white sticker-cut flex items-center justify-center -rotate-6 translate-y-1">
+                <ListChecks className="size-6 text-ink stroke-[2.1]" />
               </span>
               <span className="relative z-10 size-16 rounded-[20px] bg-[var(--pastel-gold)] ring-[4px] ring-white sticker-cut flex items-center justify-center -translate-y-1">
-                <Zap className="size-7 text-[#1B1917] stroke-[2.1]" />
+                <Zap className="size-7 text-ink stroke-[2.1]" />
               </span>
               <span className="size-14 rounded-[18px] bg-[var(--pastel-sky)] ring-[4px] ring-white sticker-cut flex items-center justify-center rotate-6 translate-y-1">
-                <FolderKanban className="size-6 text-[#1B1917] stroke-[2.1]" />
+                <FolderKanban className="size-6 text-ink stroke-[2.1]" />
               </span>
             </div>
 
             <div className="space-y-1.5 max-w-sm">
-              <h2 className="font-heading text-[40px] sm:text-[48px] leading-[1.05] tracking-[-0.02em] text-[#1B1917]">
+              <h2 className="font-heading text-[40px] sm:text-[48px] leading-[1.05] tracking-[-0.02em] text-ink">
                 Queue is clear.
               </h2>
               <p className="text-[15px] text-[#1B1917]/75">
@@ -433,7 +433,7 @@ function TasksPageContent() {
                   soundFX.playPop();
                   router.push("/tasks/kanban");
                 }}
-                className="h-13 sm:h-12 px-7 rounded-full bg-white text-[#1B1917] text-[14.5px] font-semibold inline-flex items-center justify-center gap-2 transition-transform active:scale-95 cursor-pointer"
+                className="h-13 sm:h-12 px-7 rounded-full bg-surface text-ink text-[14.5px] font-semibold inline-flex items-center justify-center gap-2 transition-transform active:scale-95 cursor-pointer"
               >
                 <Kanban className="size-4.5 stroke-[2.2]" />
                 <span>Kanban &amp; Matrix</span>
@@ -445,7 +445,7 @@ function TasksPageContent() {
             {/* Quick Capture Dock */}
             <form
               onSubmit={handleQuickTaskSubmit}
-              className="rounded-[24px] bg-white p-3.5 sm:p-4 flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 shadow-[0_2px_10px_rgba(23,21,19,0.04)]"
+              className="rounded-[24px] bg-surface p-3.5 sm:p-4 flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 shadow-[0_2px_10px_rgba(23,21,19,0.04)]"
             >
               <input
                 type="text"
@@ -453,7 +453,7 @@ function TasksPageContent() {
                 value={quickTitle}
                 onChange={(e) => setQuickTitle(e.target.value)}
                 placeholder="What needs to get done next?"
-                className="flex-1 h-11 rounded-full bg-[#F7F4EF] px-4 text-[14.5px] font-medium text-[#1B1917] placeholder:text-[#8E877E] outline-none"
+                className="flex-1 h-11 rounded-full bg-[#F7F4EF] px-4 text-[14.5px] font-medium text-ink placeholder:text-[#8E877E] outline-none"
               />
               <div className="flex items-center justify-between sm:justify-end gap-1.5 shrink-0">
                 <div className="flex items-center gap-1">
@@ -480,7 +480,7 @@ function TasksPageContent() {
                   aria-label="Task tag"
                   value={quickTag}
                   onChange={(e) => setQuickTag(e.target.value)}
-                  className="h-8 px-2.5 rounded-full bg-[#F2EEE8] font-mono text-[11px] font-semibold text-[#1B1917] outline-none cursor-pointer"
+                  className="h-8 px-2.5 rounded-full bg-[#F2EEE8] font-mono text-[11px] font-semibold text-ink outline-none cursor-pointer"
                 >
                   <option value="Dev">#Dev</option>
                   <option value="Study">#Study</option>
@@ -499,21 +499,21 @@ function TasksPageContent() {
 
             {/* Section Header + Pills */}
             <div className="flex items-center justify-between gap-2 flex-wrap">
-              <h2 className="font-heading text-[22px] sm:text-[24px] leading-tight text-[#1B1917]">
+              <h2 className="font-heading text-[22px] sm:text-[24px] leading-tight text-ink">
                 Active queue
               </h2>
               <div className="flex items-center gap-1.5">
                 <button
                   type="button"
                   onClick={() => router.push("/tasks/kanban")}
-                  className="h-9 px-3.5 rounded-full bg-white text-[#1B1917] text-[12.5px] font-semibold cursor-pointer"
+                  className="h-9 px-3.5 rounded-full bg-surface text-ink text-[12.5px] font-semibold cursor-pointer"
                 >
                   Kanban
                 </button>
                 <button
                   type="button"
                   onClick={() => router.push("/tasks/matrix")}
-                  className="h-9 px-3.5 rounded-full bg-white text-[#1B1917] text-[12.5px] font-semibold cursor-pointer hidden sm:inline-flex items-center"
+                  className="h-9 px-3.5 rounded-full bg-surface text-ink text-[12.5px] font-semibold cursor-pointer hidden sm:inline-flex items-center"
                 >
                   Matrix
                 </button>
@@ -569,7 +569,7 @@ function TasksPageContent() {
               <button
                 type="button"
                 onClick={handleCheckAll}
-                className="h-8 px-3 rounded-full bg-white/75 hover:bg-white text-[#1B1917] text-[12px] font-semibold inline-flex items-center gap-1.5 active:scale-95 transition-all cursor-pointer"
+                className="h-8 px-3 rounded-full bg-white/75 hover:bg-white text-ink text-[12px] font-semibold inline-flex items-center gap-1.5 active:scale-95 transition-all cursor-pointer"
               >
                 <CheckCheck className="size-3.5" />
                 <span>{isAllCompleted ? "Reopen all" : "Check all"}</span>
@@ -580,7 +580,7 @@ function TasksPageContent() {
             {sortedTasks.length === 0 ? (
               <div className="rounded-[24px] bg-white/80 p-7 text-center space-y-2">
                 <Target className="size-6 text-[#6F6A62] mx-auto" />
-                <p className="text-[14px] font-medium text-[#1B1917]">
+                <p className="text-[14px] font-medium text-ink">
                   {statusFilter === "pending"
                     ? "All caught up! Nothing left due."
                     : "No completed tasks yet."}
@@ -588,7 +588,7 @@ function TasksPageContent() {
                 <button
                   type="button"
                   onClick={() => setStatusFilter("all")}
-                  className="text-[12.5px] font-semibold text-[#1B1917] underline underline-offset-2 cursor-pointer"
+                  className="text-[12.5px] font-semibold text-ink underline underline-offset-2 cursor-pointer"
                 >
                   Show all tasks
                 </button>
@@ -605,7 +605,7 @@ function TasksPageContent() {
                         "rounded-[22px] px-4 py-3.5 flex items-center justify-between gap-3 transition-all",
                         isDone
                           ? "bg-white/65"
-                          : "bg-white shadow-[0_2px_8px_rgba(23,21,19,0.04)]"
+                          : "bg-surface shadow-[0_2px_8px_rgba(23,21,19,0.04)]"
                       )}
                     >
                       <button
@@ -634,7 +634,7 @@ function TasksPageContent() {
                           <span
                             className={cn(
                               "block text-[15.5px] font-semibold leading-tight truncate",
-                              isDone ? "text-[#57524C] line-through" : "text-[#1B1917]"
+                              isDone ? "text-[#57524C] line-through" : "text-ink"
                             )}
                           >
                             {task.title}
@@ -697,10 +697,10 @@ function TasksPageContent() {
               >
                 <span className="flex items-center gap-3">
                   <span className={cn("size-10 rounded-full flex items-center justify-center shrink-0", item.bg)}>
-                    <Icon className="size-4.5 text-[#1B1917] stroke-[2.2]" />
+                    <Icon className="size-4.5 text-ink stroke-[2.2]" />
                   </span>
                   <span>
-                    <span className="block text-[15px] font-semibold text-[#1B1917]">{item.label}</span>
+                    <span className="block text-[15px] font-semibold text-ink">{item.label}</span>
                     <span className="block text-[12.5px] text-[#57524C] mt-0.5">{item.sub}</span>
                   </span>
                 </span>

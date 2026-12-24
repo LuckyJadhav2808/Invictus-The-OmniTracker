@@ -97,7 +97,7 @@ export function ReportIssueModal({ open, onOpenChange }: ReportIssueModalProps) 
             value={title}
             onChange={(e) => setTitle(e.target.value)}
             placeholder="e.g. PDF statement formatting on mobile"
-            className="w-full h-11 px-4 rounded-[16px] bg-[#FAF7F2] dark:bg-[#262422] text-[14px] text-[#1B1917] dark:text-[#F4EFE6] placeholder:text-[#A39D94] focus:outline-none focus:ring-2 focus:ring-[#1B1917] dark:focus:ring-[var(--pastel-mint)]"
+            className="w-full h-11 px-4 rounded-[16px] bg-[#FAF7F2] dark:bg-[#262422] text-[14px] text-ink dark:text-[#F4EFE6] placeholder:text-[#A39D94] focus:outline-none focus:ring-2 focus:ring-[#1B1917] dark:focus:ring-[var(--pastel-mint)]"
           />
         </label>
 
@@ -160,7 +160,7 @@ export function ReportIssueModal({ open, onOpenChange }: ReportIssueModalProps) 
             value={description}
             onChange={(e) => setDescription(e.target.value)}
             placeholder="Explain what happened or what you'd love to see..."
-            className="w-full p-4 rounded-[16px] bg-[#FAF7F2] dark:bg-[#262422] text-[14px] text-[#1B1917] dark:text-[#F4EFE6] placeholder:text-[#A39D94] focus:outline-none focus:ring-2 focus:ring-[#1B1917] dark:focus:ring-[var(--pastel-mint)] resize-none min-h-[88px]"
+            className="w-full p-4 rounded-[16px] bg-[#FAF7F2] dark:bg-[#262422] text-[14px] text-ink dark:text-[#F4EFE6] placeholder:text-[#A39D94] focus:outline-none focus:ring-2 focus:ring-[#1B1917] dark:focus:ring-[var(--pastel-mint)] resize-none min-h-[88px]"
           />
         </label>
 

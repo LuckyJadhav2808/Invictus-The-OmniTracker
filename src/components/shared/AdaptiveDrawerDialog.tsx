@@ -69,20 +69,20 @@ export function AdaptiveDrawerDialog({
       <DialogContent
         showCloseButton={false}
         className={cn(
-          "w-[94vw] max-h-[88vh] flex flex-col bg-white dark:bg-[#161514] rounded-2xl p-0 border border-[#E8E5DF] dark:border-[#2A2724]",
+          "w-[94vw] max-h-[88vh] flex flex-col bg-surface dark:bg-[#161514] rounded-2xl p-0 border border-[#E8E5DF] dark:border-[#2A2724]",
           "shadow-2xl overflow-hidden transition-colors",
           maxWidth,
           className
         )}
       >
-        <DialogHeader className="shrink-0 px-5 sm:px-6 pt-4 pb-3.5 border-b border-[#E8E5DF] dark:border-[#2A2724] bg-white dark:bg-[#161514] relative flex flex-row items-center justify-between">
+        <DialogHeader className="shrink-0 px-5 sm:px-6 pt-4 pb-3.5 border-b border-[#E8E5DF] dark:border-[#2A2724] bg-surface dark:bg-[#161514] relative flex flex-row items-center justify-between">
           <div className="pr-4 min-w-0 flex-1">
             {typeof title === "string" ? (
-              <DialogTitle className="text-base sm:text-lg font-heading font-bold text-[#161514] dark:text-[#FAF8F5] tracking-tight truncate">
+              <DialogTitle className="text-base sm:text-lg font-heading font-bold text-ink dark:text-[#FAF8F5] tracking-tight truncate">
                 {title}
               </DialogTitle>
             ) : (
-              <DialogTitle className="text-base sm:text-lg font-heading font-bold text-[#161514] dark:text-[#FAF8F5] tracking-tight">
+              <DialogTitle className="text-base sm:text-lg font-heading font-bold text-ink dark:text-[#FAF8F5] tracking-tight">
                 {title}
               </DialogTitle>
             )}

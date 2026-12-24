@@ -29,7 +29,7 @@ export default function MoneyErrorBoundary({ error, reset }: ErrorProps) {
             <div className="text-[10px] font-black uppercase tracking-widest text-rose-600 dark:text-rose-400">
               System Safeguard
             </div>
-            <h2 className="text-xl sm:text-2xl font-black text-[#161514] dark:text-[#F5F2EB] tracking-tight">
+            <h2 className="text-xl sm:text-2xl font-black text-ink dark:text-[#F5F2EB] tracking-tight">
               Vault Interrupted
             </h2>
           </div>
@@ -54,7 +54,7 @@ export default function MoneyErrorBoundary({ error, reset }: ErrorProps) {
 
           <Link
             href="/"
-            className="flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-[#F5F2EB] dark:bg-[#2A2725] hover:bg-[#EAE5DC] dark:hover:bg-[#34302D] text-[#161514] dark:text-[#F5F2EB] font-black text-sm uppercase tracking-wide border border-[#ECE7DF] dark:border-white/10 dark:border-[#3D3A37] shadow-xs dark:shadow-xs hover:translate-x-[1px] hover:translate-y-[1px] active:translate-x-[3px] active:translate-y-[3px] transition-all"
+            className="flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-[#F5F2EB] dark:bg-[#2A2725] hover:bg-[#EAE5DC] dark:hover:bg-[#34302D] text-ink dark:text-[#F5F2EB] font-black text-sm uppercase tracking-wide border border-[#ECE7DF] dark:border-white/10 dark:border-[#3D3A37] shadow-xs dark:shadow-xs hover:translate-x-[1px] hover:translate-y-[1px] active:translate-x-[3px] active:translate-y-[3px] transition-all"
           >
             <Home className="w-4 h-4 stroke-[2.5]" />
             Return Home

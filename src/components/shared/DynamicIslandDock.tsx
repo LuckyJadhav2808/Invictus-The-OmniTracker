@@ -248,7 +248,7 @@ export function DynamicIslandDock({
               ? "bg-[#161514] text-white border-neutral-700"
               : currentMode === "pomodoro"
               ? "bg-[#161514] text-white border-neutral-700"
-              : "bg-[#F1EFEA] dark:bg-[#252321] text-[#161514] dark:text-[#FAF8F5] border-[#E8E5DF] dark:border-[#383531]"
+              : "bg-[#F1EFEA] dark:bg-[#252321] text-ink dark:text-[#FAF8F5] border-[#E8E5DF] dark:border-[#383531]"
           )}
         >
           {/* Gym Rest Pill */}
@@ -313,11 +313,11 @@ export function DynamicIslandDock({
             <>
               <div className="flex items-center gap-1.5">
                 <span className="size-1.5 rounded-full bg-[#03D26F]" />
-                <Wallet className="size-3.5 stroke-[1.75] text-[#161514] dark:text-[#FAF8F5]" />
+                <Wallet className="size-3.5 stroke-[1.75] text-ink dark:text-[#FAF8F5]" />
               </div>
 
               <span className="text-xs font-medium tracking-tight flex items-center gap-1">
-                <span className="font-semibold text-[#161514] dark:text-[#FAF8F5]">
+                <span className="font-semibold text-ink dark:text-[#FAF8F5]">
                   {ambient.currencySymbol}
                   {Math.round(ambient.dailyCashLeft || 0).toLocaleString()}
                 </span>
@@ -327,7 +327,7 @@ export function DynamicIslandDock({
               {ambient.totalHabits > 0 && (
                 <>
                   <span className="text-[#8C8882]/40 dark:text-[#A8A29E]/40 font-bold">•</span>
-                  <div className="flex items-center gap-1 text-xs font-medium text-[#161514] dark:text-[#FAF8F5]">
+                  <div className="flex items-center gap-1 text-xs font-medium text-ink dark:text-[#FAF8F5]">
                     <Flame className="size-3 stroke-[1.75] text-amber-500 fill-amber-400" />
                     <span>
                       {ambient.habitsCompleted}/{ambient.totalHabits}
@@ -361,12 +361,12 @@ export function DynamicIslandDock({
       {isExpanded && (
         <div
           data-slot="dynamic-island-hud"
-          className="absolute top-full mt-2 left-1/2 -translate-x-1/2 w-[390px] max-w-[92vw] sm:max-w-md bg-white dark:bg-[#1C1A18] rounded-2xl border border-[#ECE7DF] dark:border-white/10 shadow-xs dark:shadow-xs p-4 sm:p-5 space-y-3.5 animate-in fade-in-0 zoom-in-95 duration-200 z-50"
+          className="absolute top-full mt-2 left-1/2 -translate-x-1/2 w-[390px] max-w-[92vw] sm:max-w-md bg-surface dark:bg-[#1C1A18] rounded-2xl border border-[#ECE7DF] dark:border-white/10 shadow-xs dark:shadow-xs p-4 sm:p-5 space-y-3.5 animate-in fade-in-0 zoom-in-95 duration-200 z-50"
         >
           {/* Header Bar */}
           <div className="flex items-center justify-between border-b border-[#E8E5DF] dark:border-[#383531] pb-2.5">
             <div className="flex items-center gap-2">
-              <span className="p-1.5 rounded-lg border border-[#E8E5DF] dark:border-[#383531] bg-[#F1EFEA] dark:bg-[#252321] text-[#161514] dark:text-[#FAF8F5] shadow-xs">
+              <span className="p-1.5 rounded-lg border border-[#E8E5DF] dark:border-[#383531] bg-[#F1EFEA] dark:bg-[#252321] text-ink dark:text-[#FAF8F5] shadow-xs">
                 {currentMode === "gym_rest" ? (
                   <Dumbbell className="size-4 stroke-[1.75]" />
                 ) : currentMode === "pomodoro" ? (
@@ -377,7 +377,7 @@ export function DynamicIslandDock({
               </span>
 
               <div>
-                <h4 className="text-xs font-semibold text-[#161514] dark:text-[#FAF8F5] tracking-tight">
+                <h4 className="text-xs font-semibold text-ink dark:text-[#FAF8F5] tracking-tight">
                   {currentMode === "gym_rest"
                     ? "Gym Rest Recovery"
                     : currentMode === "pomodoro"
@@ -400,7 +400,7 @@ export function DynamicIslandDock({
                 soundFX.playPop();
                 setIsExpanded(false);
               }}
-              className="bg-[#F1EFEA] dark:bg-[#252321] hover:bg-[#E8E5DF] dark:hover:bg-[#383531] text-[#161514] dark:text-[#FAF8F5] p-1.5 rounded-lg border border-[#E8E5DF] dark:border-[#383531] shadow-xs transition-colors cursor-pointer"
+              className="bg-[#F1EFEA] dark:bg-[#252321] hover:bg-[#E8E5DF] dark:hover:bg-[#383531] text-ink dark:text-[#FAF8F5] p-1.5 rounded-lg border border-[#E8E5DF] dark:border-[#383531] shadow-xs transition-colors cursor-pointer"
               title="Collapse Dock"
             >
               <ChevronUp className="size-3.5 stroke-[2]" />
@@ -415,7 +415,7 @@ export function DynamicIslandDock({
                   <span
                     className={cn(
                       "font-mono text-4xl sm:text-5xl font-bold tracking-tight",
-                      gymRest.secondsLeft <= 5 ? "text-rose-600 animate-pulse" : "text-[#161514] dark:text-[#FAF8F5]"
+                      gymRest.secondsLeft <= 5 ? "text-rose-600 animate-pulse" : "text-ink dark:text-[#FAF8F5]"
                     )}
                   >
                     {formatTime(gymRest.secondsLeft)}
@@ -448,7 +448,7 @@ export function DynamicIslandDock({
                     soundFX.playPop();
                     addGymRestSeconds(-15);
                   }}
-                  className="bg-white dark:bg-[#252321] hover:bg-[#F1EFEA] dark:hover:bg-[#2A2724] text-[#161514] dark:text-[#FAF8F5] py-2 rounded-lg border border-[#E8E5DF] dark:border-[#383531] font-medium text-xs cursor-pointer shadow-xs transition-colors"
+                  className="bg-surface dark:bg-[#252321] hover:bg-[#F1EFEA] dark:hover:bg-[#2A2724] text-ink dark:text-[#FAF8F5] py-2 rounded-lg border border-[#E8E5DF] dark:border-[#383531] font-medium text-xs cursor-pointer shadow-xs transition-colors"
                 >
                   -15s
                 </button>
@@ -460,7 +460,7 @@ export function DynamicIslandDock({
                     soundFX.playPop();
                     addGymRestSeconds(30);
                   }}
-                  className="bg-[#F1EFEA] dark:bg-[#252321] hover:bg-[#E8E5DF] dark:hover:bg-[#383531] text-[#161514] dark:text-[#FAF8F5] py-2 rounded-lg border border-[#E8E5DF] dark:border-[#383531] font-medium text-xs cursor-pointer shadow-xs transition-colors"
+                  className="bg-[#F1EFEA] dark:bg-[#252321] hover:bg-[#E8E5DF] dark:hover:bg-[#383531] text-ink dark:text-[#FAF8F5] py-2 rounded-lg border border-[#E8E5DF] dark:border-[#383531] font-medium text-xs cursor-pointer shadow-xs transition-colors"
                 >
                   +30s
                 </button>
@@ -472,7 +472,7 @@ export function DynamicIslandDock({
                     soundFX.playPop();
                     togglePauseGymRest();
                   }}
-                  className="bg-white dark:bg-[#252321] hover:bg-[#F1EFEA] dark:hover:bg-[#2A2724] text-[#161514] dark:text-[#FAF8F5] py-2 rounded-lg border border-[#E8E5DF] dark:border-[#383531] font-medium text-xs flex items-center justify-center cursor-pointer shadow-xs transition-colors"
+                  className="bg-surface dark:bg-[#252321] hover:bg-[#F1EFEA] dark:hover:bg-[#2A2724] text-ink dark:text-[#FAF8F5] py-2 rounded-lg border border-[#E8E5DF] dark:border-[#383531] font-medium text-xs flex items-center justify-center cursor-pointer shadow-xs transition-colors"
                 >
                   {gymRest.isPaused ? (
                     <Play className="size-3.5 fill-current" />
@@ -514,7 +514,7 @@ export function DynamicIslandDock({
           {currentMode === "pomodoro" && (
             <div className="space-y-3">
               <div className="bg-[#FAF8F5] dark:bg-[#121110] rounded-xl border border-[#E8E5DF] dark:border-[#383531] p-3 text-center">
-                <span className="font-mono text-4xl sm:text-5xl font-bold tracking-tight text-[#161514] dark:text-[#FAF8F5]">
+                <span className="font-mono text-4xl sm:text-5xl font-bold tracking-tight text-ink dark:text-[#FAF8F5]">
                   {formatTime(pomodoro.secondsLeft)}
                 </span>
 
@@ -541,7 +541,7 @@ export function DynamicIslandDock({
                     soundFX.playPop();
                     togglePausePomodoro();
                   }}
-                  className="bg-white dark:bg-[#252321] hover:bg-[#F1EFEA] dark:hover:bg-[#2A2724] text-[#161514] dark:text-[#FAF8F5] py-2 rounded-lg border border-[#E8E5DF] dark:border-[#383531] font-medium text-xs flex items-center justify-center gap-1 cursor-pointer shadow-xs transition-colors"
+                  className="bg-surface dark:bg-[#252321] hover:bg-[#F1EFEA] dark:hover:bg-[#2A2724] text-ink dark:text-[#FAF8F5] py-2 rounded-lg border border-[#E8E5DF] dark:border-[#383531] font-medium text-xs flex items-center justify-center gap-1 cursor-pointer shadow-xs transition-colors"
                 >
                   {pomodoro.isPaused ? (
                     <>
@@ -562,7 +562,7 @@ export function DynamicIslandDock({
                     soundFX.playPop();
                     addPomodoroMinutes(5);
                   }}
-                  className="bg-[#F1EFEA] dark:bg-[#252321] hover:bg-[#E8E5DF] dark:hover:bg-[#383531] text-[#161514] dark:text-[#FAF8F5] py-2 rounded-lg border border-[#E8E5DF] dark:border-[#383531] font-medium text-xs cursor-pointer shadow-xs transition-colors"
+                  className="bg-[#F1EFEA] dark:bg-[#252321] hover:bg-[#E8E5DF] dark:hover:bg-[#383531] text-ink dark:text-[#FAF8F5] py-2 rounded-lg border border-[#E8E5DF] dark:border-[#383531] font-medium text-xs cursor-pointer shadow-xs transition-colors"
                 >
                   +5 Mins
                 </button>
@@ -615,7 +615,7 @@ export function DynamicIslandDock({
                     </span>
                     <ArrowUpRight className="size-3 opacity-0 group-hover:opacity-100 transition-opacity" />
                   </div>
-                  <span className="text-xl font-heading font-black text-[#161514] dark:text-[#FAF8F5] block">
+                  <span className="text-xl font-heading font-black text-ink dark:text-[#FAF8F5] block">
                     {ambient.currencySymbol}
                     {Math.round(ambient.dailyCashLeft || 0).toLocaleString()}
                   </span>
@@ -641,7 +641,7 @@ export function DynamicIslandDock({
                     </span>
                     <ArrowUpRight className="size-3 opacity-0 group-hover:opacity-100 transition-opacity" />
                   </div>
-                  <span className="text-xl font-heading font-black text-[#161514] dark:text-[#FAF8F5] block">
+                  <span className="text-xl font-heading font-black text-ink dark:text-[#FAF8F5] block">
                     {ambient.habitsCompleted}/{ambient.totalHabits}
                   </span>
                   <span className="text-[10px] text-amber-600 dark:text-amber-400 font-medium flex items-center gap-1 mt-0.5">
@@ -666,7 +666,7 @@ export function DynamicIslandDock({
                         description: "Live activity docked in Dynamic Island.",
                       });
                     }}
-                    className="bg-white dark:bg-[#252321] hover:bg-[#F1EFEA] dark:hover:bg-[#2A2724] text-[#161514] dark:text-[#FAF8F5] font-sans font-black text-xs py-2.5 px-3 rounded-xl border border-[#ECE7DF] dark:border-white/10/20 dark:border-white/20 shadow-xs flex items-center justify-center gap-2 cursor-pointer transition-all active:scale-95"
+                    className="bg-surface dark:bg-[#252321] hover:bg-[#F1EFEA] dark:hover:bg-[#2A2724] text-ink dark:text-[#FAF8F5] font-sans font-black text-xs py-2.5 px-3 rounded-xl border border-[#ECE7DF] dark:border-white/10/20 dark:border-white/20 shadow-xs flex items-center justify-center gap-2 cursor-pointer transition-all active:scale-95"
                   >
                     <Clock className="size-4 text-[#C084FC] stroke-[2]" />
                     <span>25m Focus</span>
@@ -681,7 +681,7 @@ export function DynamicIslandDock({
                         description: "Live recovery timer docked in Dynamic Island.",
                       });
                     }}
-                    className="bg-white dark:bg-[#252321] hover:bg-[#F1EFEA] dark:hover:bg-[#2A2724] text-[#161514] dark:text-[#FAF8F5] font-sans font-black text-xs py-2.5 px-3 rounded-xl border border-[#ECE7DF] dark:border-white/10/20 dark:border-white/20 shadow-xs flex items-center justify-center gap-2 cursor-pointer transition-all active:scale-95"
+                    className="bg-surface dark:bg-[#252321] hover:bg-[#F1EFEA] dark:hover:bg-[#2A2724] text-ink dark:text-[#FAF8F5] font-sans font-black text-xs py-2.5 px-3 rounded-xl border border-[#ECE7DF] dark:border-white/10/20 dark:border-white/20 shadow-xs flex items-center justify-center gap-2 cursor-pointer transition-all active:scale-95"
                   >
                     <Dumbbell className="size-4 text-[#03D26F] stroke-[2]" />
                     <span>60s Rest</span>

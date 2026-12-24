@@ -156,7 +156,7 @@ export function CategoryFormModal({
               className={cn(
                 "py-2 rounded-full text-[12.5px] font-semibold transition-colors cursor-pointer",
                 type === t
-                  ? "bg-white dark:bg-[#1B1A18] text-[#1B1917] dark:text-[#F4EFE6]"
+                  ? "bg-surface dark:bg-[#1B1A18] text-ink dark:text-[#F4EFE6]"
                   : "text-[#57524C] dark:text-[#B3ACA2] hover:text-[#1B1917] dark:hover:text-[#F4EFE6]"
               )}
             >
@@ -177,7 +177,7 @@ export function CategoryFormModal({
             onChange={(e) => setName(e.target.value)}
             placeholder="e.g. Groceries, Rent, Coffee..."
             required
-            className="w-full h-11 px-4 rounded-[16px] bg-[#FAF7F2] dark:bg-[#262422] text-[14.5px] text-[#1B1917] dark:text-[#F4EFE6] placeholder:text-[#A39D94] focus:outline-none focus:ring-2 focus:ring-[#1B1917] dark:focus:ring-[var(--pastel-mint)]"
+            className="w-full h-11 px-4 rounded-[16px] bg-[#FAF7F2] dark:bg-[#262422] text-[14.5px] text-ink dark:text-[#F4EFE6] placeholder:text-[#A39D94] focus:outline-none focus:ring-2 focus:ring-[#1B1917] dark:focus:ring-[var(--pastel-mint)]"
           />
         </label>
 
@@ -194,7 +194,7 @@ export function CategoryFormModal({
               value={monthlyBudget}
               onChange={(e) => setMonthlyBudget(e.target.value)}
               placeholder="0 (no limit)"
-              className="w-full h-11 px-4 rounded-[16px] bg-[#FAF7F2] dark:bg-[#262422] text-[14.5px] font-mono text-[#1B1917] dark:text-[#F4EFE6] placeholder:text-[#A39D94] focus:outline-none focus:ring-2 focus:ring-[#1B1917] dark:focus:ring-[var(--pastel-mint)]"
+              className="w-full h-11 px-4 rounded-[16px] bg-[#FAF7F2] dark:bg-[#262422] text-[14.5px] font-mono text-ink dark:text-[#F4EFE6] placeholder:text-[#A39D94] focus:outline-none focus:ring-2 focus:ring-[#1B1917] dark:focus:ring-[var(--pastel-mint)]"
             />
           </label>
         )}
@@ -217,7 +217,7 @@ export function CategoryFormModal({
                   "h-9 rounded-[12px] flex items-center justify-center transition-all cursor-pointer active:scale-95",
                   icon === presetIcon
                     ? "bg-[var(--pastel-mint)] text-[#141210]"
-                    : "bg-white dark:bg-[#1B1A18] text-[#1B1917] dark:text-[#F4EFE6] hover:bg-[#EFECE6] dark:hover:bg-white/10"
+                    : "bg-surface dark:bg-[#1B1A18] text-ink dark:text-[#F4EFE6] hover:bg-[#EFECE6] dark:hover:bg-white/10"
                 )}
                 title={presetIcon}
               >

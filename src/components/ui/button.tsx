@@ -12,7 +12,7 @@ const buttonVariants = cva(
         default:
           "bg-[var(--btn-primary-bg)] text-[var(--btn-primary-fg)] border-2 border-[var(--btn-primary-border)] shadow-[2.5px_2.5px_0px_0px_var(--btn-primary-shadow)] hover:bg-[var(--btn-primary-hover)] active:translate-x-[1.5px] active:translate-y-[1.5px] active:shadow-none active:bg-[var(--btn-primary-active)]",
         secondary:
-          "bg-[#03D26F] text-[#161514] border border-[#161514]/20 dark:border-transparent hover:bg-[#10E57E]",
+          "bg-[#03D26F] text-ink border border-[#161514]/20 dark:border-transparent hover:bg-[#10E57E]",
         outline:
           "bg-card text-foreground border border-[#161514]/15 dark:border-[#2A2724] hover:bg-secondary",
         ghost:
@@ -20,7 +20,7 @@ const buttonVariants = cva(
         destructive:
           "bg-[#EF4444] text-white border border-[#161514]/20 dark:border-transparent hover:bg-[#DC2626]",
         accent:
-          "bg-[#C084FC] text-[#161514] border border-[#161514]/20 dark:border-transparent hover:bg-[#CC99FD]",
+          "bg-[#C084FC] text-ink border border-[#161514]/20 dark:border-transparent hover:bg-[#CC99FD]",
         link: "text-foreground underline-offset-4 hover:underline border-none shadow-none active:scale-100",
       },
       size: {
