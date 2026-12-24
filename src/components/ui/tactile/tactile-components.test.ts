@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { TactileHoldButton } from "./TactileHoldButton";
-import { GladiatorPulseBadge } from "./GladiatorPulseBadge";
+import { PulseBadge } from "./PulseBadge";
 import { TactileThermalGauge } from "./TactileThermalGauge";
 import { TactileStepper } from "./TactileStepper";
 
@@ -9,8 +9,8 @@ describe("Tactile Component Suite", () => {
     expect(typeof TactileHoldButton).toBe("function");
   });
 
-  it("exports valid GladiatorPulseBadge component function", () => {
-    expect(typeof GladiatorPulseBadge).toBe("function");
+  it("exports valid PulseBadge component function", () => {
+    expect(typeof PulseBadge).toBe("function");
   });
 
   it("exports valid TactileThermalGauge component function", () => {

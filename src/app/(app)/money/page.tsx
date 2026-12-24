@@ -66,8 +66,8 @@ const TransactionFormModal = dynamic(
   () => import("@/components/money/modals/TransactionFormModal").then((m) => m.TransactionFormModal),
   { ssr: false }
 );
-const NeobrutalistCalculator = dynamic(
-  () => import("@/components/shared/NeobrutalistCalculator").then((m) => m.NeobrutalistCalculator),
+const CalculatorModal = dynamic(
+  () => import("@/components/shared/CalculatorModal").then((m) => m.CalculatorModal),
   { ssr: false }
 );
 const BulkExpenseModal = dynamic(
@@ -1198,7 +1198,7 @@ function MoneyPageContent() {
       )}
 
       {isCalcOpen && (
-        <NeobrutalistCalculator
+        <CalculatorModal
           open={isCalcOpen}
           onOpenChange={setIsCalcOpen}
           hideFloatingTrigger={true}

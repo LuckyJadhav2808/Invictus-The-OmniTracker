@@ -10,7 +10,7 @@ import {
   SheetHeader,
   SheetTitle,
 } from "@/components/ui/sheet";
-import { GladiatorCloseoutCard } from "./GladiatorCloseoutCard";
+import { EveningCloseoutCard } from "./EveningCloseoutCard";
 
 export interface EveningCloseoutDrawerProps {
   open: boolean;
@@ -69,7 +69,7 @@ export function EveningCloseoutDrawer({
           </button>
         </div>
 
-        <GladiatorCloseoutCard
+        <EveningCloseoutCard
           metrics={metrics}
           selectedDate={selectedDate}
           isToday={isToday}

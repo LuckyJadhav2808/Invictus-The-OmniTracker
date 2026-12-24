@@ -11,7 +11,7 @@ import {
   useDeleteMerchantRule,
 } from "@/lib/queries/merchant-rules";
 import { Search, Plus, Trash2, Tag, RefreshCw } from "lucide-react";
-import { NeobrutalistSelect } from "@/components/shared/NeobrutalistSelect";
+import { Select } from "@/components/shared/Select";
 
 interface LearnedMerchantDictionaryModalProps {
   open: boolean;
@@ -148,7 +148,7 @@ export function LearnedMerchantDictionaryModal({
               className="flex-1 min-w-[150px] h-10 px-4 text-[13.5px] bg-surface dark:bg-[#1C1A18] rounded-full text-ink dark:text-[#FAF7F2] outline-none"
             />
             <div className="w-40">
-              <NeobrutalistSelect
+              <Select
                 size="sm"
                 value={newCategoryId}
                 onChange={setNewCategoryId}
@@ -227,7 +227,7 @@ export function LearnedMerchantDictionaryModal({
                     {isEditing ? (
                       <>
                         <div className="w-36">
-                          <NeobrutalistSelect
+                          <Select
                             size="sm"
                             value={rule.categoryId}
                             onChange={(val) => handleCategoryChange(rule.merchantPattern, val)}

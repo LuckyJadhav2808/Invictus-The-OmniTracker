@@ -13,7 +13,7 @@ import {
 } from "@/lib/queries/goals";
 import { useUserAchievements } from "@/lib/queries/achievements";
 import { BottomSheet } from "@/components/mobile/BottomSheet";
-import { HabitsCockpitSkeleton, HabitsListSkeleton } from "@/components/shared/NeobrutalistSkeleton";
+import { HabitsCockpitSkeleton, HabitsListSkeleton } from "@/components/shared/Skeleton";
 import { HeaderProfileActions } from "@/components/shared/HeaderProfileActions";
 import { StrobiCompanion, type StrobiState } from "@/components/mascot/StrobiCompanion";
 import { soundFX } from "@/components/shared/SoundFX";

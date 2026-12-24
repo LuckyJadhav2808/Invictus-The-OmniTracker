@@ -4,13 +4,13 @@ import { useMemo } from "react";
 import { ChevronUp, ChevronDown, Clock, Sparkles } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-interface NeobrutalistTimeInputProps {
+interface TimeInputProps {
   value: string; // "HH:MM" 24h format e.g. "20:00" or "08:30"
   onChange: (val: string) => void;
   label?: string;
 }
 
-export function NeobrutalistTimeInput({ value, onChange, label }: NeobrutalistTimeInputProps) {
+export function TimeInput({ value, onChange, label }: TimeInputProps) {
   // Parse "HH:MM" into 12h format (hour12, minute, period AM/PM)
   const { hour12, minute, period } = useMemo(() => {
     if (!value || !value.includes(":")) {

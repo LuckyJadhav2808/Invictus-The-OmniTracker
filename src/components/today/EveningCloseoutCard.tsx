@@ -26,7 +26,7 @@ import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 import { confettiBurst } from "@/lib/ui/confetti-burst";
 
-interface GladiatorCloseoutCardProps {
+interface EveningCloseoutCardProps {
   metrics: DailyConquestMetrics;
   selectedDate: string;
   isToday: boolean;
@@ -50,7 +50,7 @@ const MOOD_OPTIONS = [
   { id: "tired", label: "Tired", Icon: Moon },
 ];
 
-export function GladiatorCloseoutCard({
+export function EveningCloseoutCard({
   metrics,
   selectedDate,
   isToday,
@@ -64,7 +64,7 @@ export function GladiatorCloseoutCard({
   onSaveMood,
   isSavingMood = false,
   className,
-}: GladiatorCloseoutCardProps) {
+}: EveningCloseoutCardProps) {
   const [sealStatus, setSealStatus] = useState<DaySealRecord>({ isSealed: false });
 
   // Sync seal status when selectedDate changes

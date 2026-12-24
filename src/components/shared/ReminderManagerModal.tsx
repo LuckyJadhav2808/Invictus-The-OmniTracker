@@ -12,7 +12,7 @@ import { requestNotificationPermission, sendNativeNotification } from "@/lib/uti
 import { Bell, Wallet, CheckSquare, Volume2, VolumeX, CheckCircle2 } from "lucide-react";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
-import { NeobrutalistTimeInput } from "@/components/shared/NeobrutalistTimeInput";
+import { TimeInput } from "@/components/shared/TimeInput";
 
 import { enableWebPushNotifications, triggerTestPushNotification } from "@/lib/utils/push-client";
 import { useAuth } from "@/components/shared/AuthProvider";
@@ -186,7 +186,7 @@ export function ReminderManagerModal({
 
           {config.moneyEnabled && (
             <div className="pt-2 border-t border-[#E8E5DF] dark:border-[#2A2724]">
-              <NeobrutalistTimeInput
+              <TimeInput
                 value={config.moneyTime}
                 onChange={(val) => setConfig({ ...config, moneyTime: val })}
               />
@@ -215,7 +215,7 @@ export function ReminderManagerModal({
 
           {config.habitsEnabled && (
             <div className="pt-2 border-t border-[#E8E5DF] dark:border-[#2A2724]">
-              <NeobrutalistTimeInput
+              <TimeInput
                 value={config.habitsTime}
                 onChange={(val) => setConfig({ ...config, habitsTime: val })}
               />

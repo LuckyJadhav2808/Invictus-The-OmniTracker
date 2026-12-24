@@ -3,7 +3,7 @@
 import { useState, useMemo } from "react";
 import { CreditCard, Plus, Trash2, Clock, Zap, Sparkles, BellRing } from "lucide-react";
 import { ResponsiveFormContainer } from "@/components/shared/ResponsiveFormContainer";
-import { NeobrutalistSelect } from "@/components/shared/NeobrutalistSelect";
+import { Select } from "@/components/shared/Select";
 import { TemplateSelectionModal, TemplatePack } from "@/components/shared/TemplateSelectionModal";
 import { SUBSCRIPTION_TEMPLATE_PACKS } from "@/lib/templates-data";
 import { DeleteConfirmationModal } from "@/components/shared/DeleteConfirmationModal";

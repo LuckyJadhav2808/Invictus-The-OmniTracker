@@ -13,7 +13,7 @@ export interface NeobrutalistOption {
   disabled?: boolean;
 }
 
-interface NeobrutalistSelectProps {
+interface SelectProps {
   value: string;
   onChange: (value: string) => void;
   options: NeobrutalistOption[];
@@ -52,7 +52,7 @@ function OptionIcon({
   return null;
 }
 
-export function NeobrutalistSelect({
+export function Select({
   value,
   onChange,
   options,
@@ -62,7 +62,7 @@ export function NeobrutalistSelect({
   searchable,
   searchPlaceholder = "Filter options...",
   disabled = false,
-}: NeobrutalistSelectProps) {
+}: SelectProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [highlightedIndex, setHighlightedIndex] = useState<number>(-1);

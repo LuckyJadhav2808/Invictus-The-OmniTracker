@@ -16,7 +16,7 @@ import { categorizeMerchants } from "@/lib/sms/constrained-categorizer";
 import { toast } from "sonner";
 import { format } from "date-fns";
 
-export function OmniWidgetSync() {
+export function WidgetSync() {
   const { user } = useAuth();
   const { syncToWidget } = useWidgetSync();
   const todayStr = useMemo(() => format(new Date(), "yyyy-MM-dd"), []);
@@ -256,7 +256,7 @@ export function OmniWidgetSync() {
           toast.info("Month SMS checked · up to date");
         }
       } catch (err) {
-        console.warn("[OmniWidgetSync]: Resume SMS scan skipped:", err);
+        console.warn("[WidgetSync]: Resume SMS scan skipped:", err);
       }
     };
 

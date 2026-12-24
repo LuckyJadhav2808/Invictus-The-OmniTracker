@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { parseSmartIntent, parseTaskIntent } from "./smart-intent-parser";
+import { parseSmartIntent, parseTaskIntent } from "./intent-parser";
 
 describe("Smart Intent Parser (compromise + chrono-node)", () => {
   describe("Money Expense Intent", () => {
@@ -110,7 +110,7 @@ describe("parseTaskIntent (NLP-powered task auto-fill)", () => {
   });
 
   it("splits multi-intent natural language into separate expense and task actions", async () => {
-    const { parseMultiSmartIntent } = await import("./smart-intent-parser");
+    const { parseMultiSmartIntent } = await import("./intent-parser");
     const intents = parseMultiSmartIntent("spent 120 on chai and push code at 9pm");
 
     expect(intents.length).toBe(2);
@@ -124,7 +124,7 @@ describe("parseTaskIntent (NLP-powered task auto-fill)", () => {
   });
 
   it("keeps single-phrase conjunctions like 'bread and butter 80' as one expense", async () => {
-    const { parseMultiSmartIntent } = await import("./smart-intent-parser");
+    const { parseMultiSmartIntent } = await import("./intent-parser");
     const intents = parseMultiSmartIntent("bread and butter 80");
 
     expect(intents.length).toBe(1);

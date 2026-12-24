@@ -7,7 +7,7 @@ import { Shield, Sparkles, Flame, Droplet, LucideIcon } from "lucide-react";
 
 export type GladiatorStatus = "active" | "conquered" | "warning" | "shielded" | "neutral";
 
-export interface GladiatorPulseBadgeProps {
+export interface PulseBadgeProps {
   status?: GladiatorStatus;
   label: string;
   subtext?: string;
@@ -17,7 +17,7 @@ export interface GladiatorPulseBadgeProps {
   className?: string;
 }
 
-export function GladiatorPulseBadge({
+export function PulseBadge({
   status = "active",
   label,
   subtext,
@@ -25,7 +25,7 @@ export function GladiatorPulseBadge({
   pulse = true,
   onClick,
   className,
-}: GladiatorPulseBadgeProps) {
+}: PulseBadgeProps) {
   const handleClick = () => {
     soundFX.playPop();
     soundFX.vibrate(10);

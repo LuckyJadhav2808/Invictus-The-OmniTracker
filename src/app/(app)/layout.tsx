@@ -9,7 +9,7 @@ import { BottomNav } from "@/components/shared/BottomNav";
 import { DesktopDiagonalFlowerMenu } from "@/components/shared/DesktopDiagonalFlowerMenu";
 import { GlobalAnnouncementBanner } from "@/components/shared/GlobalAnnouncementBanner";
 import { QuickActionModal } from "@/components/shared/QuickActionModal";
-import { OmniWidgetSync } from "@/components/shared/OmniWidgetSync";
+import { WidgetSync } from "@/components/shared/WidgetSync";
 
 const LazyCommandPalette = dynamic(
   () => import("@/components/shared/CommandPalette").then((m) => m.CommandPalette),
@@ -212,7 +212,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
       <Suspense fallback={null}>
         <QuickActionModal />
         {commandPaletteLoaded && <LazyCommandPalette initialOpen={true} />}
-        <OmniWidgetSync />
+        <WidgetSync />
       </Suspense>
 
       {/* Mobile 5-Tab Persistent Navigation */}

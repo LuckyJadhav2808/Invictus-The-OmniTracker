@@ -6,9 +6,9 @@ import {
   SheetContent,
   SheetTitle,
 } from "@/components/ui/sheet";
-import { NeobrutalistSelect } from "@/components/shared/NeobrutalistSelect";
-import { NeobrutalistDateTimePickerModal } from "@/components/shared/NeobrutalistDateTimePickerModal";
-import { NeobrutalistCalculator } from "@/components/shared/NeobrutalistCalculator";
+import { Select } from "@/components/shared/Select";
+import { DateTimePickerModal } from "@/components/shared/DateTimePickerModal";
+import { CalculatorModal } from "@/components/shared/CalculatorModal";
 import { InlineMathInput } from "@/components/ui/InlineMathInput";
 import { soundFX } from "@/components/shared/SoundFX";
 import { cn } from "@/lib/utils";
@@ -34,7 +34,7 @@ import {
 import { CategoryIcon } from "@/components/money/MoneyQuickActionsAndCards";
 
 import { categorizeTransaction } from "@/lib/finance/categorize-transaction";
-import { parseSmartIntent } from "@/lib/nlp/smart-intent-parser";
+import { parseSmartIntent } from "@/lib/nlp/intent-parser";
 import { MerchantCategoryCache } from "@/lib/sms/merchant-cache";
 import { useSaveMerchantRule } from "@/lib/queries/merchant-rules";
 import { computeFrequentExpenses } from "@/lib/utils/frequent-expenses";
@@ -580,7 +580,7 @@ export function TransactionFormModal({
                     )}
                   </div>
                 ) : (
-                  <NeobrutalistSelect
+                  <Select
                     value={categoryId}
                     onChange={(id) => {
                       setCategoryId(id);
@@ -703,7 +703,7 @@ export function TransactionFormModal({
       </Sheet>
 
       {/* Date Picker Modal */}
-      <NeobrutalistDateTimePickerModal
+      <DateTimePickerModal
         open={isDatePickerOpen}
         onOpenChange={setIsDatePickerOpen}
         dateValue={date}
@@ -712,7 +712,7 @@ export function TransactionFormModal({
       />
 
       {/* Instant Calculator Modal */}
-      <NeobrutalistCalculator
+      <CalculatorModal
         open={isCalcOpen}
         onOpenChange={setIsCalcOpen}
         hideFloatingTrigger={true}

@@ -20,7 +20,7 @@ import { ChevronLeft, ChevronRight, Calendar, Clock, X, Check } from "lucide-rea
 import { soundFX } from "@/components/shared/SoundFX";
 import { cn } from "@/lib/utils";
 
-interface NeobrutalistDateTimePickerModalProps {
+interface DateTimePickerModalProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   dateValue: string; // "YYYY-MM-DD"
@@ -30,7 +30,7 @@ interface NeobrutalistDateTimePickerModalProps {
   title?: string;
 }
 
-export function NeobrutalistDateTimePickerModal({
+export function DateTimePickerModal({
   open,
   onOpenChange,
   dateValue,
@@ -38,7 +38,7 @@ export function NeobrutalistDateTimePickerModal({
   onSave,
   showTime = false,
   title = "Select Date & Time",
-}: NeobrutalistDateTimePickerModalProps) {
+}: DateTimePickerModalProps) {
   // Local state for interactive navigation & selection
   const [selectedDate, setSelectedDate] = useState<Date>(() => {
     try {

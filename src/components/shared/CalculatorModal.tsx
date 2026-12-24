@@ -29,17 +29,17 @@ import {
 import { soundFX } from "@/components/shared/SoundFX";
 import { triggerHaptic } from "@/lib/native/haptics";
 
-export interface NeobrutalistCalculatorProps {
+export interface CalculatorModalProps {
   open?: boolean;
   onOpenChange?: (open: boolean) => void;
   hideFloatingTrigger?: boolean;
 }
 
-export function NeobrutalistCalculator({
+export function CalculatorModal({
   open: controlledOpen,
   onOpenChange,
   hideFloatingTrigger = false,
-}: NeobrutalistCalculatorProps = {}) {
+}: CalculatorModalProps = {}) {
   const [internalOpen, setInternalOpen] = useState(false);
   const isControlled = typeof controlledOpen === "boolean";
   const isOpen = isControlled ? controlledOpen : internalOpen;

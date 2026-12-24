@@ -25,7 +25,7 @@ import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { useTasks, useCreateTask } from "@/lib/queries/tasks";
 import { useHabits, useAddHabit } from "@/lib/queries/goals";
 import { useTransactions, useAddTransaction, useCategories } from "@/lib/queries/money";
-import { parseMultiSmartIntent, type ParsedSmartIntent } from "@/lib/nlp/smart-intent-parser";
+import { parseMultiSmartIntent, type ParsedSmartIntent } from "@/lib/nlp/intent-parser";
 import { detectCategoryFromNote } from "@/lib/utils/merchant-categorizer";
 import { format } from "date-fns";
 import { toast } from "sonner";

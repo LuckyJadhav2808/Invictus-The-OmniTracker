@@ -5,7 +5,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { X, ChevronDown, Check, Plus, Trash2, Sparkles } from "lucide-react";
 import { strobiToast } from "@/lib/utils/toasts";
 import { useCreateTask } from "@/lib/queries/tasks";
-import { parseTaskIntent } from "@/lib/nlp/smart-intent-parser";
+import { parseTaskIntent } from "@/lib/nlp/intent-parser";
 import { BottomSheet } from "@/components/mobile/BottomSheet";
 import { soundFX } from "@/components/shared/SoundFX";
 import { cn } from "@/lib/utils";

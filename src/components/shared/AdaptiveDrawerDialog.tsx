@@ -10,7 +10,7 @@ import {
 } from "@/components/ui/dialog";
 import { BottomSheet } from "@/components/mobile/BottomSheet";
 import { useMediaQuery } from "@/hooks/use-media-query";
-import { NeobrutalistCloseButton } from "@/components/shared/NeobrutalistCloseButton";
+import { CloseButton } from "@/components/shared/CloseButton";
 import { soundFX } from "@/components/shared/SoundFX";
 import { cn } from "@/lib/utils";
 
@@ -93,7 +93,7 @@ export function AdaptiveDrawerDialog({
             )}
           </div>
 
-          <NeobrutalistCloseButton onClose={handleClose} size="sm" />
+          <CloseButton onClose={handleClose} size="sm" />
         </DialogHeader>
 
         <div className="flex-1 overflow-y-auto px-5 sm:px-6 py-4 scrollbar-thin">

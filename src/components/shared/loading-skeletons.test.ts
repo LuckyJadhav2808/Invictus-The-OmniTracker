@@ -15,7 +15,7 @@ import {
   ProfileSkeleton,
   HabitsListSkeleton,
   SubjectsGridSkeleton,
-} from "./NeobrutalistSkeleton";
+} from "./Skeleton";
 
 describe("Loading States Architecture: Spinner vs. Skeletons", () => {
   describe("InvictusLoadingScreen (Unknown Layout Gate)", () => {

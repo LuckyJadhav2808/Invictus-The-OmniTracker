@@ -1,4 +1,4 @@
 export * from "./TactileHoldButton";
-export * from "./GladiatorPulseBadge";
+export * from "./PulseBadge";
 export * from "./TactileThermalGauge";
 export * from "./TactileStepper";

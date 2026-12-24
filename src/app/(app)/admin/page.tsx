@@ -43,7 +43,7 @@ import {
 } from "lucide-react";
 import { InAppCicdPanel } from "@/components/admin/InAppCicdPanel";
 import { ResponsiveFormContainer } from "@/components/shared/ResponsiveFormContainer";
-import { NeobrutalistSelect } from "@/components/shared/NeobrutalistSelect";
+import { Select } from "@/components/shared/Select";
 import { DeleteConfirmationModal } from "@/components/shared/DeleteConfirmationModal";
 import { StrobiCompanion } from "@/components/mascot/StrobiCompanion";
 import { soundFX } from "@/components/shared/SoundFX";
@@ -951,7 +951,7 @@ export default function AdminDashboardPage() {
             placeholder="Details…"
           />
           <div className="grid grid-cols-2 gap-3">
-            <NeobrutalistSelect
+            <Select
               value={issueCategory}
               onChange={(val) => setIssueCategory(val as IssueReport["category"])}
               options={[
@@ -961,7 +961,7 @@ export default function AdminDashboardPage() {
                 { value: "other", label: "Other" },
               ]}
             />
-            <NeobrutalistSelect
+            <Select
               value={issueSeverity}
               onChange={(val) => setIssueSeverity(val as IssueReport["severity"])}
               options={[

@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import { ResponsiveFormContainer } from "@/components/shared/ResponsiveFormContainer";
-import { NeobrutalistSelect } from "@/components/shared/NeobrutalistSelect";
+import { Select } from "@/components/shared/Select";
 import { type Category } from "@/types";
 import { ArrowRightLeft, ArrowDownUp, RefreshCw } from "lucide-react";
 import { soundFX } from "@/components/shared/SoundFX";
@@ -117,7 +117,7 @@ export function MoveMoneyModal({
             <label className="text-[12px] font-semibold text-[#6F6A62] block">
               From envelope
             </label>
-            <NeobrutalistSelect
+            <Select
               value={fromCatId}
               onChange={setFromCatId}
               options={selectOptions}
@@ -141,7 +141,7 @@ export function MoveMoneyModal({
             <label className="text-[12px] font-semibold text-[#6F6A62] block">
               To envelope
             </label>
-            <NeobrutalistSelect
+            <Select
               value={toCatId}
               onChange={setToCatId}
               options={selectOptions}

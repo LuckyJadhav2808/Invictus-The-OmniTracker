@@ -4,18 +4,18 @@ import React from "react";
 import { X } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-interface NeobrutalistCloseButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
+interface CloseButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   onClose?: () => void;
   className?: string;
   size?: "sm" | "md" | "lg";
 }
 
-export function NeobrutalistCloseButton({
+export function CloseButton({
   onClose,
   className,
   size = "md",
   ...props
-}: NeobrutalistCloseButtonProps) {
+}: CloseButtonProps) {
   return (
     <button
       type="button"

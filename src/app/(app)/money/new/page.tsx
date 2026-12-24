@@ -6,7 +6,7 @@ import { X, ChevronDown, Check, Sparkles } from "lucide-react";
 import { strobiToast } from "@/lib/utils/toasts";
 import { useCategories, useAddTransaction } from "@/lib/queries/money";
 import { categorizeTransaction } from "@/lib/finance/categorize-transaction";
-import { parseSmartIntent } from "@/lib/nlp/smart-intent-parser";
+import { parseSmartIntent } from "@/lib/nlp/intent-parser";
 import { BottomSheet } from "@/components/mobile/BottomSheet";
 import { soundFX } from "@/components/shared/SoundFX";
 import { cn } from "@/lib/utils";
