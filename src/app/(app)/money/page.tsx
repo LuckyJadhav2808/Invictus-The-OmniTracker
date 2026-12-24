@@ -99,16 +99,16 @@ function MoneyLoadingSkeleton() {
       {[0, 1, 2, 3].map((i) => (
         <div
           key={i}
-          className="h-[72px] rounded-[22px] bg-white/75 px-4 flex items-center justify-between gap-3 animate-pulse"
+          className="h-[72px] rounded-[22px] bg-surface/75 px-4 flex items-center justify-between gap-3 animate-pulse"
         >
           <div className="flex items-center gap-3 flex-1 min-w-0">
-            <span className="size-10 rounded-full bg-[#EFECE6] shrink-0" />
+            <span className="size-10 rounded-full bg-surface-recessed shrink-0" />
             <div className="flex-1 space-y-2">
-              <div className="h-3.5 w-2/5 rounded-full bg-[#EFECE6]" />
+              <div className="h-3.5 w-2/5 rounded-full bg-surface-recessed" />
               <div className="h-2.5 w-1/4 rounded-full bg-[#F5F2EC]" />
             </div>
           </div>
-          <span className="h-4 w-16 rounded-full bg-[#EFECE6] shrink-0" />
+          <span className="h-4 w-16 rounded-full bg-surface-recessed shrink-0" />
         </div>
       ))}
     </div>
@@ -615,7 +615,7 @@ function MoneyPageContent() {
                       setHideBalances((v) => !v);
                     }
                   }}
-                  className="size-8 rounded-full bg-white/55 hover:bg-surface-hover flex items-center justify-center shrink-0 cursor-pointer"
+                  className="size-8 rounded-full bg-surface/55 hover:bg-surface-hover flex items-center justify-center shrink-0 cursor-pointer"
                 >
                   {hideBalances ? (
                     <EyeOff className="size-4 text-ink" />
@@ -812,7 +812,7 @@ function MoneyPageContent() {
                       "h-9 px-3 rounded-full text-[12px] font-medium cursor-pointer transition-colors shrink-0",
                       selectedCatId === cat.id
                         ? "bg-[#1B1917] text-white"
-                        : "bg-white/75 text-ink"
+                        : "bg-surface/75 text-ink"
                     )}
                   >
                     {cat.name}
@@ -906,7 +906,7 @@ function MoneyPageContent() {
               type="button"
               aria-label="Previous month"
               onClick={() => handleSelectMonth(format(subMonths(activeMonthDate, 1), "yyyy-MM"))}
-              className="size-11 rounded-full bg-[#F2EEE8] flex items-center justify-center cursor-pointer active:scale-95 transition-transform"
+              className="size-11 rounded-full bg-surface-recessed flex items-center justify-center cursor-pointer active:scale-95 transition-transform"
             >
               <ChevronLeft className="size-5" />
             </button>
@@ -917,7 +917,7 @@ function MoneyPageContent() {
               type="button"
               aria-label="Next month"
               onClick={() => handleSelectMonth(format(addMonths(activeMonthDate, 1), "yyyy-MM"))}
-              className="size-11 rounded-full bg-[#F2EEE8] flex items-center justify-center cursor-pointer active:scale-95 transition-transform"
+              className="size-11 rounded-full bg-surface-recessed flex items-center justify-center cursor-pointer active:scale-95 transition-transform"
             >
               <ChevronRight className="size-5" />
             </button>
@@ -935,7 +935,7 @@ function MoneyPageContent() {
                 "h-10 rounded-full text-[13px] font-semibold cursor-pointer",
                 selectedMonth === currentCalMonthKey
                   ? "bg-[#1B1917] text-[#FAF7F2]"
-                  : "bg-[#EFECE6] text-ink"
+                  : "bg-surface-recessed text-ink"
               )}
             >
               This month
@@ -951,7 +951,7 @@ function MoneyPageContent() {
                 "h-10 rounded-full text-[13px] font-semibold cursor-pointer",
                 selectedMonth === "all"
                   ? "bg-[#1B1917] text-[#FAF7F2]"
-                  : "bg-[#EFECE6] text-ink"
+                  : "bg-surface-recessed text-ink"
               )}
             >
               All time
@@ -974,7 +974,7 @@ function MoneyPageContent() {
             { label: "Merchant auto-rules", sub: "Smart category dictionary", icon: Sparkles, bg: "bg-[var(--pastel-lavender)]", action: () => setIsMerchantRulesOpen(true) },
             { label: "Allowance settings", sub: "UPI & cash limits", icon: Settings, bg: "bg-[var(--pastel-butter)]", action: () => router.push("/money/allowance") },
             { label: "Calculator", sub: "Quick split & expense math", icon: Calculator, bg: "bg-[var(--pastel-gold)]", action: () => setIsCalcOpen(true) },
-            { label: "Export PDF statement", sub: monthLabel, icon: FileDown, bg: "bg-[#F2EEE8]", action: () => setIsExportOpen(true) },
+            { label: "Export PDF statement", sub: monthLabel, icon: FileDown, bg: "bg-surface-recessed", action: () => setIsExportOpen(true) },
           ].map((tool) => {
             const Icon = tool.icon;
             return (

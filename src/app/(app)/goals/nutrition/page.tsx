@@ -519,7 +519,7 @@ interface MealPlanEntry {
             value={mealName}
             onChange={(e) => setMealName(e.target.value)}
             placeholder="Meal name (e.g. Paneer Bhurji)"
-            className="w-full h-12 px-4 rounded-[16px] bg-[#EFECE6] text-[15px] text-ink placeholder:text-[#A39D94] focus:outline-none focus:ring-2 focus:ring-[#1B1917]"
+            className="w-full h-12 px-4 rounded-[16px] bg-surface-recessed text-[15px] text-ink placeholder:text-[#A39D94] focus:outline-none focus:ring-2 focus:ring-[#1B1917]"
           />
           <div className="grid grid-cols-2 gap-2.5">
             <input
@@ -529,7 +529,7 @@ interface MealPlanEntry {
               value={mealCals}
               onChange={(e) => setMealCals(e.target.value)}
               placeholder="Calories (kcal)"
-              className="w-full h-12 px-4 rounded-[16px] bg-[#EFECE6] text-[15px] text-ink placeholder:text-[#A39D94] focus:outline-none focus:ring-2 focus:ring-[#1B1917]"
+              className="w-full h-12 px-4 rounded-[16px] bg-surface-recessed text-[15px] text-ink placeholder:text-[#A39D94] focus:outline-none focus:ring-2 focus:ring-[#1B1917]"
             />
             <input
               type="number"
@@ -537,7 +537,7 @@ interface MealPlanEntry {
               value={mealProtein}
               onChange={(e) => setMealProtein(e.target.value)}
               placeholder="Protein (g)"
-              className="w-full h-12 px-4 rounded-[16px] bg-[#EFECE6] text-[15px] text-ink placeholder:text-[#A39D94] focus:outline-none focus:ring-2 focus:ring-[#1B1917]"
+              className="w-full h-12 px-4 rounded-[16px] bg-surface-recessed text-[15px] text-ink placeholder:text-[#A39D94] focus:outline-none focus:ring-2 focus:ring-[#1B1917]"
             />
             <input
               type="number"
@@ -545,7 +545,7 @@ interface MealPlanEntry {
               value={mealCarbs}
               onChange={(e) => setMealCarbs(e.target.value)}
               placeholder="Carbs (g)"
-              className="w-full h-12 px-4 rounded-[16px] bg-[#EFECE6] text-[15px] text-ink placeholder:text-[#A39D94] focus:outline-none focus:ring-2 focus:ring-[#1B1917]"
+              className="w-full h-12 px-4 rounded-[16px] bg-surface-recessed text-[15px] text-ink placeholder:text-[#A39D94] focus:outline-none focus:ring-2 focus:ring-[#1B1917]"
             />
             <input
               type="number"
@@ -553,7 +553,7 @@ interface MealPlanEntry {
               value={mealFat}
               onChange={(e) => setMealFat(e.target.value)}
               placeholder="Fat (g)"
-              className="w-full h-12 px-4 rounded-[16px] bg-[#EFECE6] text-[15px] text-ink placeholder:text-[#A39D94] focus:outline-none focus:ring-2 focus:ring-[#1B1917]"
+              className="w-full h-12 px-4 rounded-[16px] bg-surface-recessed text-[15px] text-ink placeholder:text-[#A39D94] focus:outline-none focus:ring-2 focus:ring-[#1B1917]"
             />
           </div>
           <button
@@ -577,7 +577,7 @@ interface MealPlanEntry {
                 key={p}
                 type="button"
                 onClick={() => handleApplyPreset(p)}
-                className="h-10 rounded-full bg-[#EFECE6] hover:bg-[#E4E0D8] text-[13px] font-semibold capitalize text-ink cursor-pointer"
+                className="h-10 rounded-full bg-surface-recessed hover:bg-[#E4E0D8] text-[13px] font-semibold capitalize text-ink cursor-pointer"
               >
                 {p}
               </button>
@@ -590,7 +590,7 @@ interface MealPlanEntry {
                 type="number"
                 value={inputCals}
                 onChange={(e) => setInputCals(e.target.value)}
-                className="w-full h-12 px-4 rounded-[16px] bg-[#EFECE6] text-[15px] text-ink focus:outline-none focus:ring-2 focus:ring-[#1B1917]"
+                className="w-full h-12 px-4 rounded-[16px] bg-surface-recessed text-[15px] text-ink focus:outline-none focus:ring-2 focus:ring-[#1B1917]"
               />
             </label>
             <label className="space-y-1">
@@ -599,7 +599,7 @@ interface MealPlanEntry {
                 type="number"
                 value={inputProtein}
                 onChange={(e) => setInputProtein(e.target.value)}
-                className="w-full h-12 px-4 rounded-[16px] bg-[#EFECE6] text-[15px] text-ink focus:outline-none focus:ring-2 focus:ring-[#1B1917]"
+                className="w-full h-12 px-4 rounded-[16px] bg-surface-recessed text-[15px] text-ink focus:outline-none focus:ring-2 focus:ring-[#1B1917]"
               />
             </label>
             <label className="space-y-1">
@@ -608,7 +608,7 @@ interface MealPlanEntry {
                 type="number"
                 value={inputCarbs}
                 onChange={(e) => setInputCarbs(e.target.value)}
-                className="w-full h-12 px-4 rounded-[16px] bg-[#EFECE6] text-[15px] text-ink focus:outline-none focus:ring-2 focus:ring-[#1B1917]"
+                className="w-full h-12 px-4 rounded-[16px] bg-surface-recessed text-[15px] text-ink focus:outline-none focus:ring-2 focus:ring-[#1B1917]"
               />
             </label>
             <label className="space-y-1">
@@ -617,7 +617,7 @@ interface MealPlanEntry {
                 type="number"
                 value={inputFat}
                 onChange={(e) => setInputFat(e.target.value)}
-                className="w-full h-12 px-4 rounded-[16px] bg-[#EFECE6] text-[15px] text-ink focus:outline-none focus:ring-2 focus:ring-[#1B1917]"
+                className="w-full h-12 px-4 rounded-[16px] bg-surface-recessed text-[15px] text-ink focus:outline-none focus:ring-2 focus:ring-[#1B1917]"
               />
             </label>
           </div>

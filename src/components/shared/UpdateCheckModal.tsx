@@ -288,7 +288,7 @@ export function UpdateCheckModal({
               </span>
               <span className="font-mono text-[var(--pastel-mint)]">{progress}%</span>
             </div>
-            <div className="w-full h-2 bg-white/15 rounded-full overflow-hidden">
+            <div className="w-full h-2 bg-surface/15 rounded-full overflow-hidden">
               <div
                 className="h-full bg-[var(--pastel-mint)] rounded-full transition-all duration-200"
                 style={{ width: `${Math.max(5, progress)}%` }}

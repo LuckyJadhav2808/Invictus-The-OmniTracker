@@ -362,7 +362,7 @@ function WaterPageContent() {
                 type="button"
                 disabled={amount <= 0 || logWaterMutation.isPending}
                 onClick={() => handleAdd(-100)}
-                className="h-10 px-3.5 rounded-full bg-[#F2EEE8] text-ink text-[13px] font-semibold inline-flex items-center gap-1 disabled:opacity-40 cursor-pointer active:scale-95 transition-transform"
+                className="h-10 px-3.5 rounded-full bg-surface-recessed text-ink text-[13px] font-semibold inline-flex items-center gap-1 disabled:opacity-40 cursor-pointer active:scale-95 transition-transform"
               >
                 <Minus className="size-3.5 stroke-[2.5]" />
                 <span>100</span>
@@ -420,7 +420,7 @@ function WaterPageContent() {
                       "px-4 py-2 rounded-full text-[13.5px] font-semibold inline-flex items-center gap-1.5 cursor-pointer transition-colors",
                       active
                         ? "bg-[#1B1917] text-white"
-                        : "bg-[#F2EEE8] text-ink hover:bg-[#E7E1D8]"
+                        : "bg-surface-recessed text-ink hover:bg-[#E7E1D8]"
                     )}
                   >
                     {active && <Check className="size-3.5 stroke-[2.5]" />}

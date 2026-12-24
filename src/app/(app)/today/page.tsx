@@ -898,7 +898,7 @@ export default function TodayPage() {
                         }}
                         className={cn(
                           "w-full rounded-[20px] px-4 py-3.5 flex items-center justify-between gap-3 text-left transition-all active:scale-[0.99] cursor-pointer",
-                          isDone ? "bg-white/75" : "bg-surface hover:bg-surface-hover"
+                          isDone ? "bg-surface/75" : "bg-surface hover:bg-surface-hover"
                         )}
                       >
                         <span className="flex items-center gap-3 min-w-0">
@@ -933,7 +933,7 @@ export default function TodayPage() {
                           className={cn(
                             "px-2.5 py-0.5 rounded-full text-[12px] font-semibold shrink-0",
                             isDone
-                              ? "bg-[#EFECE6] text-[#57524C]"
+                              ? "bg-surface-recessed text-[#57524C]"
                               : pLabel === "P1"
                               ? "bg-[var(--pastel-coral)] text-ink"
                               : "bg-[var(--pastel-butter)] text-ink"
@@ -968,7 +968,7 @@ export default function TodayPage() {
                       }}
                       className={cn(
                         "w-full rounded-[20px] px-4 py-3.5 flex items-center justify-between gap-3 text-left transition-all active:scale-[0.99] cursor-pointer",
-                        isDone ? "bg-white/75" : "bg-surface hover:bg-surface-hover"
+                        isDone ? "bg-surface/75" : "bg-surface hover:bg-surface-hover"
                       )}
                     >
                       <span className="flex items-center gap-3 min-w-0">
@@ -1003,7 +1003,7 @@ export default function TodayPage() {
                         className={cn(
                           "px-2.5 py-0.5 rounded-full font-mono text-[12px] font-medium tabular-nums shrink-0",
                           isDone
-                            ? "bg-[#EFECE6] text-[#57524C]"
+                            ? "bg-surface-recessed text-[#57524C]"
                             : `${badgeTone} text-ink`
                         )}
                       >

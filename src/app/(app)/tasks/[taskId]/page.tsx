@@ -208,7 +208,7 @@ function TaskDetailPageContent() {
             className="w-full px-5 py-4 flex items-center justify-between cursor-pointer hover:bg-surface-hover transition-colors"
           >
             <span className="text-[15.5px] font-medium text-ink">Stage</span>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F2EEE8] px-3.5 py-1.5 text-[13.5px] font-semibold text-ink">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-surface-recessed px-3.5 py-1.5 text-[13.5px] font-semibold text-ink">
               <span>{activeStage.label}</span>
               <ChevronDown className="size-3.5 stroke-[2.4]" />
             </span>
@@ -223,7 +223,7 @@ function TaskDetailPageContent() {
             className="w-full px-5 py-4 flex items-center justify-between cursor-pointer hover:bg-surface-hover transition-colors"
           >
             <span className="text-[15.5px] font-medium text-ink">Priority</span>
-            <span className="inline-flex items-center gap-2 rounded-full bg-[#F2EEE8] px-3.5 py-1.5 text-[13.5px] font-semibold text-ink">
+            <span className="inline-flex items-center gap-2 rounded-full bg-surface-recessed px-3.5 py-1.5 text-[13.5px] font-semibold text-ink">
               <span className={cn("size-2 rounded-full", activePrio.dot)} />
               <span>{activePrio.label}</span>
               <ChevronDown className="size-3.5 stroke-[2.4]" />
@@ -239,7 +239,7 @@ function TaskDetailPageContent() {
             className="w-full px-5 py-4 flex items-center justify-between cursor-pointer hover:bg-surface-hover transition-colors"
           >
             <span className="text-[15.5px] font-medium text-ink">Due</span>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F2EEE8] px-3.5 py-1.5 text-[13.5px] font-semibold text-ink">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-surface-recessed px-3.5 py-1.5 text-[13.5px] font-semibold text-ink">
               <span>{dueLabel}</span>
               <ChevronDown className="size-3.5 stroke-[2.4]" />
             </span>
@@ -254,7 +254,7 @@ function TaskDetailPageContent() {
             className="w-full px-5 py-4 flex items-center justify-between cursor-pointer hover:bg-surface-hover transition-colors"
           >
             <span className="text-[15.5px] font-medium text-ink">Stream</span>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F2EEE8] px-3.5 py-1.5 text-[13.5px] font-semibold text-ink">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-surface-recessed px-3.5 py-1.5 text-[13.5px] font-semibold text-ink">
               <span>#{projectTag}</span>
               <ChevronDown className="size-3.5 stroke-[2.4]" />
             </span>
@@ -401,7 +401,7 @@ function TaskDetailPageContent() {
               }}
               className={cn(
                 "h-11 rounded-full text-[14px] font-semibold cursor-pointer",
-                dueDate === todayStr ? "bg-[#1B1917] text-white" : "bg-[#F2EEE8] text-ink"
+                dueDate === todayStr ? "bg-[#1B1917] text-white" : "bg-surface-recessed text-ink"
               )}
             >
               Today
@@ -413,7 +413,7 @@ function TaskDetailPageContent() {
                 setDueDate(tom);
                 setOpenSheet(null);
               }}
-              className="h-11 rounded-full bg-[#F2EEE8] text-ink text-[14px] font-semibold cursor-pointer"
+              className="h-11 rounded-full bg-surface-recessed text-ink text-[14px] font-semibold cursor-pointer"
             >
               Tomorrow
             </button>

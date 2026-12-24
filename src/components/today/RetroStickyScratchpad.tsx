@@ -456,12 +456,12 @@ export function RetroStickyScratchpad({
               </span>
             )}
             {targetParsed.categoryName && (
-              <span className="px-2.5 py-0.5 rounded-full bg-white/80 text-ink text-[11.5px] font-medium">
+              <span className="px-2.5 py-0.5 rounded-full bg-surface/80 text-ink text-[11.5px] font-medium">
                 {targetParsed.categoryName}
               </span>
             )}
             {targetParsed.dueDateLabel && (
-              <span className="px-2.5 py-0.5 rounded-full bg-white/80 text-ink text-[11.5px] font-medium">
+              <span className="px-2.5 py-0.5 rounded-full bg-surface/80 text-ink text-[11.5px] font-medium">
                 {targetParsed.dueDateLabel}
               </span>
             )}
@@ -472,7 +472,7 @@ export function RetroStickyScratchpad({
                   targetParsed.priority === "p1"
                     ? "bg-[var(--pastel-coral)]"
                     : targetParsed.priority === "p2"
-                    ? "bg-white/80"
+                    ? "bg-surface/80"
                     : "bg-[var(--pastel-sky)]"
                 )}
               >

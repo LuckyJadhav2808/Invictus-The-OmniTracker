@@ -149,7 +149,7 @@ function NewHabitPageContent() {
               "h-11 px-5 rounded-full text-[14.5px] font-semibold transition-all cursor-pointer",
               canSave
                 ? "bg-[#1B1917] text-white active:scale-95"
-                : "bg-white/60 text-[#1B1917]/40 cursor-not-allowed"
+                : "bg-surface/60 text-[#1B1917]/40 cursor-not-allowed"
             )}
           >
             {addHabitMutation.isPending ? "Saving…" : "Save"}
@@ -165,7 +165,7 @@ function NewHabitPageContent() {
               setIsEmojiOpen(true);
             }}
             aria-label="Choose a sticker"
-            className="size-[76px] rounded-[22px] border-2 border-dashed border-[#1B1917]/35 bg-white/55 hover:bg-surface-hover flex items-center justify-center shrink-0 transition-colors cursor-pointer"
+            className="size-[76px] rounded-[22px] border-2 border-dashed border-[#1B1917]/35 bg-surface/55 hover:bg-surface-hover flex items-center justify-center shrink-0 transition-colors cursor-pointer"
           >
             <span className="text-[38px] leading-none drop-shadow-[0_2px_4px_rgba(23,21,19,0.12)] select-none">
               {emoji}
@@ -211,7 +211,7 @@ function NewHabitPageContent() {
             className="w-full px-5 py-4 flex items-center justify-between cursor-pointer hover:bg-surface-hover transition-colors"
           >
             <span className="text-[15.5px] font-medium text-ink">Repeat</span>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F2EEE8] px-3.5 py-1.5 text-[13.5px] font-semibold text-ink">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-surface-recessed px-3.5 py-1.5 text-[13.5px] font-semibold text-ink">
               <span>{repeatSummary}</span>
               <ChevronDown className="size-3.5 stroke-[2.4]" />
             </span>
@@ -226,7 +226,7 @@ function NewHabitPageContent() {
             className="w-full px-5 py-4 flex items-center justify-between cursor-pointer hover:bg-surface-hover transition-colors"
           >
             <span className="text-[15.5px] font-medium text-ink">Reminder</span>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F2EEE8] px-3.5 py-1.5 text-[13.5px] font-semibold text-ink">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-surface-recessed px-3.5 py-1.5 text-[13.5px] font-semibold text-ink">
               <span>{reminderTime || "Off"}</span>
               <ChevronDown className="size-3.5 stroke-[2.4]" />
             </span>
@@ -303,7 +303,7 @@ function NewHabitPageContent() {
             "w-full h-14 rounded-full text-[16px] font-semibold flex items-center justify-center gap-2 transition-all cursor-pointer",
             canSave
               ? "bg-[#1B1917] text-white active:scale-[0.98]"
-              : "bg-white/60 text-[#1B1917]/40 cursor-not-allowed"
+              : "bg-surface/60 text-[#1B1917]/40 cursor-not-allowed"
           )}
         >
           <Plus className="size-5 stroke-[2.5]" />
@@ -355,7 +355,7 @@ function NewHabitPageContent() {
                 }}
                 className={cn(
                   "h-12 rounded-full text-[14px] font-semibold cursor-pointer",
-                  repeatType === type ? "bg-[#1B1917] text-white" : "bg-[#F2EEE8] text-ink"
+                  repeatType === type ? "bg-[#1B1917] text-white" : "bg-surface-recessed text-ink"
                 )}
               >
                 {type === "daily" ? "Every day" : "Custom days"}
@@ -374,7 +374,7 @@ function NewHabitPageContent() {
                     onClick={() => toggleDay(d.value)}
                     className={cn(
                       "aspect-square rounded-full text-[13.5px] font-semibold cursor-pointer",
-                      active ? "bg-[#1B1917] text-white" : "bg-[#F2EEE8] text-[#57524C]"
+                      active ? "bg-[#1B1917] text-white" : "bg-surface-recessed text-[#57524C]"
                     )}
                   >
                     {d.label}

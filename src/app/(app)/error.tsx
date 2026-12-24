@@ -51,7 +51,7 @@ export default function AppRouteErrorBoundary({
 
           <Link
             href="/today"
-            className="w-full sm:flex-1 h-12 px-5 rounded-full bg-[#F2EEE8] text-ink text-[14px] font-semibold inline-flex items-center justify-center gap-2"
+            className="w-full sm:flex-1 h-12 px-5 rounded-full bg-surface-recessed text-ink text-[14px] font-semibold inline-flex items-center justify-center gap-2"
           >
             <Home className="size-4" />
             <span>Back to Today</span>

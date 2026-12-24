@@ -248,7 +248,7 @@ function BudgetsPageContent() {
                                   ? "bg-[var(--pastel-lavender)]/55"
                                   : cat.color === "pink"
                                   ? "bg-[var(--pastel-rose)]/55"
-                                  : "bg-[#F2EEE8]"
+                                  : "bg-surface-recessed"
                               )}
                             >
                               <CategoryIcon name={cat.icon || "Wallet"} className="size-4 text-ink" />

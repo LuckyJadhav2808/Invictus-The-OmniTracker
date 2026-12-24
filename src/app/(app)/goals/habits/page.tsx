@@ -334,7 +334,7 @@ export default function HabitVaultPage() {
                           deleteHabitMutation.mutate(habit.id);
                           strobiToast.habits(`Removed "${habit.title}"`);
                         }}
-                        className="size-8 rounded-full bg-[#EFECE6] hover:bg-[#FEE8E8] text-[#57524C] hover:text-[var(--danger)] flex items-center justify-center shrink-0 transition-colors cursor-pointer"
+                        className="size-8 rounded-full bg-surface-recessed hover:bg-[#FEE8E8] text-[#57524C] hover:text-[var(--danger)] flex items-center justify-center shrink-0 transition-colors cursor-pointer"
                       >
                         <X className="size-4 stroke-[2.2]" />
                       </button>
@@ -420,7 +420,7 @@ export default function HabitVaultPage() {
                         });
                         strobiToast.habits(`Added ${preset.title}`);
                       }}
-                      className="px-3 py-1.5 rounded-full bg-[#EFECE6] hover:bg-[#1B1917] hover:text-[#FAF7F2] text-[12px] font-semibold text-ink shrink-0 transition-colors cursor-pointer"
+                      className="px-3 py-1.5 rounded-full bg-surface-recessed hover:bg-[#1B1917] hover:text-[#FAF7F2] text-[12px] font-semibold text-ink shrink-0 transition-colors cursor-pointer"
                     >
                       + Add
                     </button>
@@ -441,14 +441,14 @@ export default function HabitVaultPage() {
             value={newTitle}
             onChange={(e) => setNewTitle(e.target.value)}
             placeholder="Habit name (e.g. Read 20 pages)"
-            className="w-full h-12 px-4 rounded-[16px] bg-[#EFECE6] text-[15px] text-ink placeholder:text-[#A39D94] focus:outline-none focus:ring-2 focus:ring-[#1B1917]"
+            className="w-full h-12 px-4 rounded-[16px] bg-surface-recessed text-[15px] text-ink placeholder:text-[#A39D94] focus:outline-none focus:ring-2 focus:ring-[#1B1917]"
           />
           <input
             type="text"
             value={newTime}
             onChange={(e) => setNewTime(e.target.value)}
             placeholder="Reminder time (optional, e.g. 7:30 AM)"
-            className="w-full h-12 px-4 rounded-[16px] bg-[#EFECE6] text-[15px] text-ink placeholder:text-[#A39D94] focus:outline-none focus:ring-2 focus:ring-[#1B1917]"
+            className="w-full h-12 px-4 rounded-[16px] bg-surface-recessed text-[15px] text-ink placeholder:text-[#A39D94] focus:outline-none focus:ring-2 focus:ring-[#1B1917]"
           />
           <button
             type="submit"
@@ -466,7 +466,7 @@ export default function HabitVaultPage() {
             value={focusDraft}
             onChange={(e) => setFocusDraft(e.target.value)}
             placeholder="e.g. Consistency over perfection"
-            className="w-full h-12 px-4 rounded-[16px] bg-[#EFECE6] text-[15px] text-ink placeholder:text-[#A39D94] focus:outline-none focus:ring-2 focus:ring-[#1B1917]"
+            className="w-full h-12 px-4 rounded-[16px] bg-surface-recessed text-[15px] text-ink placeholder:text-[#A39D94] focus:outline-none focus:ring-2 focus:ring-[#1B1917]"
           />
           <button
             type="submit"

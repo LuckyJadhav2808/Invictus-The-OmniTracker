@@ -678,7 +678,7 @@ function GoalsPageContent() {
 
             {/* Filter Pills (All / Due / Done) + Bulk Check All */}
             <div className="flex items-center justify-between gap-2 flex-wrap">
-              <div className="inline-flex items-center gap-1 p-1 rounded-full bg-white/55">
+              <div className="inline-flex items-center gap-1 p-1 rounded-full bg-surface/55">
                 {(
                   [
                     { id: "all", label: "All", count: habits.length },
@@ -716,7 +716,7 @@ function GoalsPageContent() {
                   type="button"
                   onClick={handleCheckAllDue}
                   title="Check or reset all due habits (Shift+⌘A)"
-                  className="h-8 px-3 rounded-full bg-white/75 hover:bg-surface-hover text-ink text-[12px] font-semibold inline-flex items-center gap-1.5 active:scale-95 transition-all cursor-pointer"
+                  className="h-8 px-3 rounded-full bg-surface/75 hover:bg-surface-hover text-ink text-[12px] font-semibold inline-flex items-center gap-1.5 active:scale-95 transition-all cursor-pointer"
                 >
                   <CheckCheck className="size-3.5" />
                   <span>{isAllDueCompleted ? "Reset all" : "Check all"}</span>
@@ -726,7 +726,7 @@ function GoalsPageContent() {
 
             {/* Filtered Empty State */}
             {displayedHabits.length === 0 ? (
-              <div className="rounded-[24px] bg-white/80 p-7 text-center space-y-2">
+              <div className="rounded-[24px] bg-surface/80 p-7 text-center space-y-2">
                 <Target className="size-6 text-[#6F6A62] mx-auto" />
                 <p className="text-[14px] font-medium text-ink">
                   {habitStatusFilter === "pending"
@@ -760,9 +760,9 @@ function GoalsPageContent() {
                   ];
                   const habitTint = getPastelBadgeStyle(habit.color);
                   const pillBg = isDone
-                    ? "bg-[#EFECE6] text-[#57524C]"
+                    ? "bg-surface-recessed text-[#57524C]"
                     : isRest
-                    ? "bg-[#EFECE6] text-[#6F6A62]"
+                    ? "bg-surface-recessed text-[#6F6A62]"
                     : `${badgePalette[idx % badgePalette.length]} text-ink`;
 
                   return (
@@ -838,7 +838,7 @@ function GoalsPageContent() {
                   soundFX.playPop();
                   setShowAllHabits((prev) => !prev);
                 }}
-                className="w-full py-3 rounded-full bg-white/80 text-[13.5px] font-semibold text-ink flex items-center justify-center gap-1.5 cursor-pointer"
+                className="w-full py-3 rounded-full bg-surface/80 text-[13.5px] font-semibold text-ink flex items-center justify-center gap-1.5 cursor-pointer"
               >
                 {showAllHabits ? (
                   <>
@@ -904,7 +904,7 @@ function GoalsPageContent() {
                 setSelectedDate(todayStr);
                 setIsWeekSheetOpen(false);
               }}
-              className="w-full h-11 rounded-full bg-[#EFECE6] text-ink text-[13.5px] font-semibold inline-flex items-center justify-center gap-1.5 cursor-pointer"
+              className="w-full h-11 rounded-full bg-surface-recessed text-ink text-[13.5px] font-semibold inline-flex items-center justify-center gap-1.5 cursor-pointer"
             >
               <Calendar className="size-4" />
               <span>Jump back to today</span>

@@ -45,14 +45,14 @@ function TasksLoadingSkeleton() {
       {[0, 1, 2, 3].map((i) => (
         <div
           key={i}
-          className="h-[72px] rounded-[22px] bg-white/75 px-4 flex items-center gap-3 animate-pulse"
+          className="h-[72px] rounded-[22px] bg-surface/75 px-4 flex items-center gap-3 animate-pulse"
         >
-          <span className="size-6 rounded-full bg-[#EFECE6] shrink-0" />
+          <span className="size-6 rounded-full bg-surface-recessed shrink-0" />
           <div className="flex-1 space-y-2">
-            <div className="h-3.5 w-3/5 rounded-full bg-[#EFECE6]" />
+            <div className="h-3.5 w-3/5 rounded-full bg-surface-recessed" />
             <div className="h-2.5 w-2/5 rounded-full bg-[#F5F2EC]" />
           </div>
-          <span className="h-5 w-9 rounded-full bg-[#EFECE6] shrink-0" />
+          <span className="h-5 w-9 rounded-full bg-surface-recessed shrink-0" />
         </div>
       ))}
     </div>
@@ -477,7 +477,7 @@ function TasksPageContent() {
                         "h-8 px-2.5 rounded-full font-mono text-[11px] font-semibold uppercase cursor-pointer transition-colors",
                         quickPriority === p
                           ? "bg-[#1B1917] text-white"
-                          : "bg-[#F2EEE8] text-[#57524C] hover:bg-[#E7E1D8]"
+                          : "bg-surface-recessed text-[#57524C] hover:bg-[#E7E1D8]"
                       )}
                     >
                       {p}
@@ -488,7 +488,7 @@ function TasksPageContent() {
                   aria-label="Task tag"
                   value={quickTag}
                   onChange={(e) => setQuickTag(e.target.value)}
-                  className="h-8 px-2.5 rounded-full bg-[#F2EEE8] font-mono text-[11px] font-semibold text-ink outline-none cursor-pointer"
+                  className="h-8 px-2.5 rounded-full bg-surface-recessed font-mono text-[11px] font-semibold text-ink outline-none cursor-pointer"
                 >
                   <option value="Dev">#Dev</option>
                   <option value="Study">#Study</option>
@@ -541,7 +541,7 @@ function TasksPageContent() {
 
             {/* Filter Pills (All / Due / Done) + Bulk Check All */}
             <div className="flex items-center justify-between gap-2 flex-wrap">
-              <div className="inline-flex items-center gap-1 p-1 rounded-full bg-white/55">
+              <div className="inline-flex items-center gap-1 p-1 rounded-full bg-surface/55">
                 {(
                   [
                     { id: "all", label: "All", count: totalTasks },
@@ -577,7 +577,7 @@ function TasksPageContent() {
               <button
                 type="button"
                 onClick={handleCheckAll}
-                className="h-8 px-3 rounded-full bg-white/75 hover:bg-surface-hover text-ink text-[12px] font-semibold inline-flex items-center gap-1.5 active:scale-95 transition-all cursor-pointer"
+                className="h-8 px-3 rounded-full bg-surface/75 hover:bg-surface-hover text-ink text-[12px] font-semibold inline-flex items-center gap-1.5 active:scale-95 transition-all cursor-pointer"
               >
                 <CheckCheck className="size-3.5" />
                 <span>{isAllCompleted ? "Reopen all" : "Check all"}</span>
@@ -586,7 +586,7 @@ function TasksPageContent() {
 
             {/* Filtered Empty State */}
             {sortedTasks.length === 0 ? (
-              <div className="rounded-[24px] bg-white/80 p-7 text-center space-y-2">
+              <div className="rounded-[24px] bg-surface/80 p-7 text-center space-y-2">
                 <Target className="size-6 text-[#6F6A62] mx-auto" />
                 <p className="text-[14px] font-medium text-ink">
                   {statusFilter === "pending"
@@ -612,7 +612,7 @@ function TasksPageContent() {
                       className={cn(
                         "rounded-[22px] px-4 py-3.5 flex items-center justify-between gap-3 transition-all",
                         isDone
-                          ? "bg-white/65"
+                          ? "bg-surface/65"
                           : "bg-surface shadow-[0_2px_8px_rgba(23,21,19,0.04)]"
                       )}
                     >

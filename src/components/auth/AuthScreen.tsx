@@ -396,7 +396,7 @@ export function AuthScreen({
             Offline-first personal workspace. Zero trackers.
           </p>
           {isFromOnboarding && (
-            <span className="px-3 py-1 rounded-full bg-white/90 text-[12px] font-medium text-[#141210]">
+            <span className="px-3 py-1 rounded-full bg-surface/90 text-[12px] font-medium text-[#141210]">
               Preferences saved — ready when you are
             </span>
           )}
@@ -407,7 +407,7 @@ export function AuthScreen({
         </div>
 
         <div className="flex justify-center pb-1">
-          <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/90 font-mono text-[12px] text-[#141210]">
+          <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-surface/90 font-mono text-[12px] text-[#141210]">
             <ShieldCheck className="size-3.5 text-[#2E7D4F]" />
             <span>100% On-Device &amp; Encrypted</span>
           </span>
@@ -477,14 +477,14 @@ export function AuthScreen({
             </div>
 
             {isFromOnboarding && (
-              <span className="w-fit px-3.5 py-1.5 rounded-full bg-white/90 text-[12.5px] font-medium text-[#141210]">
+              <span className="w-fit px-3.5 py-1.5 rounded-full bg-surface/90 text-[12.5px] font-medium text-[#141210]">
                 Preferences saved — ready when you are
               </span>
             )}
           </div>
 
           <div className="flex items-center gap-3">
-            <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/90 font-mono text-[12px] text-[#141210]">
+            <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-surface/90 font-mono text-[12px] text-[#141210]">
               <ShieldCheck className="size-3.5 text-[#2E7D4F]" />
               <span>100% On-Device &amp; Encrypted</span>
             </span>

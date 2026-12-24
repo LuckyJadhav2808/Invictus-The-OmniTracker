@@ -113,7 +113,7 @@ function ArchivePageContent() {
                     type="button"
                     aria-label="Restore task"
                     onClick={() => handleRestore(t.id, t.title)}
-                    className="size-9 rounded-full bg-[#F2EEE8] hover:bg-[#E7E1D8] flex items-center justify-center cursor-pointer"
+                    className="size-9 rounded-full bg-surface-recessed hover:bg-[#E7E1D8] flex items-center justify-center cursor-pointer"
                   >
                     <RotateCcw className="size-4 text-ink" />
                   </button>

@@ -132,7 +132,7 @@ function RemindersPageContent() {
                   <span
                     className={cn(
                       "inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[12.5px] font-semibold shrink-0",
-                      h.reminderTime ? "bg-[#1B1917] text-white" : "bg-[#F2EEE8] text-[#57524C]"
+                      h.reminderTime ? "bg-[#1B1917] text-white" : "bg-surface-recessed text-[#57524C]"
                     )}
                   >
                     <Clock className="size-3.5" />
@@ -178,7 +178,7 @@ function RemindersPageContent() {
                     <span
                       className={cn(
                         "inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[12.5px] font-semibold shrink-0",
-                        reminderTime ? "bg-[#1B1917] text-white" : "bg-[#F2EEE8] text-[#57524C]"
+                        reminderTime ? "bg-[#1B1917] text-white" : "bg-surface-recessed text-[#57524C]"
                       )}
                     >
                       <Clock className="size-3.5" />

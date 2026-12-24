@@ -70,7 +70,7 @@ export function TopAppBarSkeleton({ title }: { title?: string }) {
         <div className="absolute left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2 flex items-center justify-center">
           <div className="h-7 w-28 sm:w-36 rounded-full bg-[#161514] dark:bg-black border border-white/20 shadow-sm flex items-center justify-between px-3 animate-pulse">
             <span className="size-2 rounded-full bg-[#03D26F]" />
-            <SkeletonBox className="h-2 w-14 sm:w-18 bg-white/25 rounded-full" />
+            <SkeletonBox className="h-2 w-14 sm:w-18 bg-surface/25 rounded-full" />
             <span className="size-2 rounded-full bg-[#CEF431]" />
           </div>
         </div>
@@ -280,9 +280,9 @@ export function TodayCockpitSkeleton() {
       <div className="h-8 rounded-xl bg-[#161514] dark:bg-black border-2 border-[#161514] flex items-center justify-between px-3 text-white text-[10px] font-mono animate-pulse">
         <div className="flex items-center gap-2">
           <span className="size-2 rounded-full bg-[#CEF431]" />
-          <SkeletonBox className="h-3 w-48 bg-white/20 rounded" />
+          <SkeletonBox className="h-3 w-48 bg-surface/20 rounded" />
         </div>
-        <SkeletonBox className="h-3 w-20 bg-white/20 rounded" />
+        <SkeletonBox className="h-3 w-20 bg-surface/20 rounded" />
       </div>
 
       {/* Primary Checklist Feed */}
@@ -497,27 +497,27 @@ export function MoneyCockpitSkeleton() {
         <div className="relative w-full rounded-2xl sm:rounded-3xl bg-[#161514] dark:bg-[#0D0C0B] border-2 border-[#161514] dark:border-[#2A2724] p-5 sm:p-6 text-white overflow-hidden min-h-[200px] sm:min-h-[220px] flex flex-col justify-between shadow-[3px_3px_0px_0px_#CEF431] dark:shadow-none">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2.5">
-              <div className="size-9 rounded-xl bg-white/10 border border-white/10 animate-pulse" />
+              <div className="size-9 rounded-xl bg-surface/10 border border-white/10 animate-pulse" />
               <div className="space-y-1">
-                <div className="h-3.5 w-24 bg-white/20 rounded animate-pulse" />
-                <div className="h-2.5 w-32 bg-white/10 rounded animate-pulse" />
+                <div className="h-3.5 w-24 bg-surface/20 rounded animate-pulse" />
+                <div className="h-2.5 w-32 bg-surface/10 rounded animate-pulse" />
               </div>
             </div>
             <div className="h-5 w-16 rounded-full bg-[#03D26F]/20 border border-[#03D26F]/30 animate-pulse" />
           </div>
 
           <div className="space-y-1 my-2">
-            <div className="h-8 sm:h-9 w-44 sm:w-52 bg-white/25 rounded-xl animate-pulse" />
-            <div className="h-2.5 w-36 bg-white/10 rounded animate-pulse" />
+            <div className="h-8 sm:h-9 w-44 sm:w-52 bg-surface/25 rounded-xl animate-pulse" />
+            <div className="h-2.5 w-36 bg-surface/10 rounded animate-pulse" />
           </div>
 
           <div className="grid grid-cols-2 gap-4 pt-2.5 border-t border-white/10">
             <div className="space-y-1">
-              <div className="h-2 w-20 bg-white/10 rounded animate-pulse" />
+              <div className="h-2 w-20 bg-surface/10 rounded animate-pulse" />
               <div className="h-3.5 w-16 bg-[#03D26F]/25 rounded animate-pulse" />
             </div>
             <div className="space-y-1">
-              <div className="h-2 w-20 bg-white/10 rounded animate-pulse" />
+              <div className="h-2 w-20 bg-surface/10 rounded animate-pulse" />
               <div className="h-3.5 w-16 bg-rose-500/25 rounded animate-pulse" />
             </div>
           </div>

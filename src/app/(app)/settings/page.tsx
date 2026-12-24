@@ -654,7 +654,7 @@ function SettingsPageContent() {
             {/* Permission Row */}
             <section className="rounded-[26px] bg-surface p-5 flex items-center justify-between gap-4">
               <div className="flex items-center gap-3.5 min-w-0">
-                <span className="size-10 rounded-full bg-[#F2EEE8] flex items-center justify-center shrink-0">
+                <span className="size-10 rounded-full bg-surface-recessed flex items-center justify-center shrink-0">
                   <Bell className="size-4.5 text-ink" />
                 </span>
                 <div className="min-w-0">
@@ -790,7 +790,7 @@ function SettingsPageContent() {
               <button
                 type="button"
                 onClick={() => router.push("/goals/reminders")}
-                className="h-9 px-4 rounded-full bg-[#F2EEE8] text-ink text-[13px] font-semibold inline-flex items-center gap-1 cursor-pointer shrink-0"
+                className="h-9 px-4 rounded-full bg-surface-recessed text-ink text-[13px] font-semibold inline-flex items-center gap-1 cursor-pointer shrink-0"
               >
                 <span>Open</span>
                 <ChevronRight className="size-3.5" />
@@ -808,7 +808,7 @@ function SettingsPageContent() {
           <div className="space-y-4">
             <section className="rounded-[26px] bg-surface p-5 sm:p-6 space-y-4">
               <div className="flex items-center gap-3">
-                <span className="size-10 rounded-full bg-[#F2EEE8] flex items-center justify-center shrink-0">
+                <span className="size-10 rounded-full bg-surface-recessed flex items-center justify-center shrink-0">
                   <KeyRound className="size-4.5 text-ink" />
                 </span>
                 <div className="min-w-0">
@@ -859,7 +859,7 @@ function SettingsPageContent() {
                   await signOut();
                   router.push("/login");
                 }}
-                className="h-10 px-5 rounded-full bg-[#F2EEE8] text-ink text-[13.5px] font-semibold inline-flex items-center gap-2 cursor-pointer shrink-0"
+                className="h-10 px-5 rounded-full bg-surface-recessed text-ink text-[13.5px] font-semibold inline-flex items-center gap-2 cursor-pointer shrink-0"
               >
                 <LogOut className="size-4" />
                 <span>Sign out</span>
@@ -941,7 +941,7 @@ function SettingsPageContent() {
                     className="w-full px-5 py-4 flex items-center justify-between gap-3 text-left hover:bg-surface-hover cursor-pointer"
                   >
                     <span className="flex items-center gap-3.5 min-w-0">
-                      <span className="size-10 rounded-full bg-[#F2EEE8] flex items-center justify-center shrink-0">
+                      <span className="size-10 rounded-full bg-surface-recessed flex items-center justify-center shrink-0">
                         <Icon className="size-4.5 text-ink" />
                       </span>
                       <span className="min-w-0">
@@ -965,7 +965,7 @@ function SettingsPageContent() {
                 <button
                   type="button"
                   onClick={handleClearCache}
-                  className="h-10 px-4 rounded-full bg-[#F2EEE8] text-ink text-[13.5px] font-semibold inline-flex items-center gap-2 cursor-pointer"
+                  className="h-10 px-4 rounded-full bg-surface-recessed text-ink text-[13.5px] font-semibold inline-flex items-center gap-2 cursor-pointer"
                 >
                   <Eraser className="size-4" />
                   <span>Clear cache</span>

@@ -133,7 +133,7 @@ function NewTaskPageContent() {
               "h-11 px-5 rounded-full text-[14.5px] font-semibold transition-all cursor-pointer",
               canSave
                 ? "bg-[#1B1917] text-white active:scale-95"
-                : "bg-white/60 text-[#1B1917]/40 cursor-not-allowed"
+                : "bg-surface/60 text-[#1B1917]/40 cursor-not-allowed"
             )}
           >
             {createTaskMutation.isPending ? "Saving…" : "Save"}
@@ -151,7 +151,7 @@ function NewTaskPageContent() {
             className="w-full bg-transparent font-heading text-[48px] sm:text-[54px] leading-none tracking-[-0.02em] text-ink placeholder:text-[#1B1917]/35 outline-none"
           />
           {nlpSnippet && (
-            <p className="inline-flex items-center gap-1.5 rounded-full bg-white/85 px-3 py-1 text-[12px] font-medium text-ink">
+            <p className="inline-flex items-center gap-1.5 rounded-full bg-surface/85 px-3 py-1 text-[12px] font-medium text-ink">
               <Sparkles className="size-3.5 text-[#D97706]" />
               <span>{nlpSnippet}</span>
             </p>
@@ -184,7 +184,7 @@ function NewTaskPageContent() {
             className="w-full px-5 py-4 flex items-center justify-between cursor-pointer hover:bg-surface-hover transition-colors"
           >
             <span className="text-[15.5px] font-medium text-ink">Priority</span>
-            <span className="inline-flex items-center gap-2 rounded-full bg-[#F2EEE8] px-3.5 py-1.5 text-[13.5px] font-semibold text-ink">
+            <span className="inline-flex items-center gap-2 rounded-full bg-surface-recessed px-3.5 py-1.5 text-[13.5px] font-semibold text-ink">
               <span className={cn("size-2 rounded-full", activePrio.dot)} />
               <span>{activePrio.label}</span>
               <ChevronDown className="size-3.5 stroke-[2.4]" />
@@ -200,7 +200,7 @@ function NewTaskPageContent() {
             className="w-full px-5 py-4 flex items-center justify-between cursor-pointer hover:bg-surface-hover transition-colors"
           >
             <span className="text-[15.5px] font-medium text-ink">Due</span>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F2EEE8] px-3.5 py-1.5 text-[13.5px] font-semibold text-ink">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-surface-recessed px-3.5 py-1.5 text-[13.5px] font-semibold text-ink">
               <span>{dueLabel}</span>
               <ChevronDown className="size-3.5 stroke-[2.4]" />
             </span>
@@ -215,7 +215,7 @@ function NewTaskPageContent() {
             className="w-full px-5 py-4 flex items-center justify-between cursor-pointer hover:bg-surface-hover transition-colors"
           >
             <span className="text-[15.5px] font-medium text-ink">Stream</span>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F2EEE8] px-3.5 py-1.5 text-[13.5px] font-semibold text-ink">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-surface-recessed px-3.5 py-1.5 text-[13.5px] font-semibold text-ink">
               <span>#{projectTag}</span>
               <ChevronDown className="size-3.5 stroke-[2.4]" />
             </span>
@@ -320,7 +320,7 @@ function NewTaskPageContent() {
               }}
               className={cn(
                 "h-11 rounded-full text-[14px] font-semibold cursor-pointer",
-                dueDate === todayStr ? "bg-[#1B1917] text-white" : "bg-[#F2EEE8] text-ink"
+                dueDate === todayStr ? "bg-[#1B1917] text-white" : "bg-surface-recessed text-ink"
               )}
             >
               Today
@@ -332,7 +332,7 @@ function NewTaskPageContent() {
                 setDueDate(tom);
                 setOpenSheet(null);
               }}
-              className="h-11 rounded-full bg-[#F2EEE8] text-ink text-[14px] font-semibold cursor-pointer"
+              className="h-11 rounded-full bg-surface-recessed text-ink text-[14px] font-semibold cursor-pointer"
             >
               Tomorrow
             </button>

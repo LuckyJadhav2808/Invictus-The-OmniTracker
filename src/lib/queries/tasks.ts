@@ -152,6 +152,40 @@ export function useUpdateTask() {
 
       return updatedTask;
     },
+    onMutate: async (payload) => {
+      const userId = getActiveUserId(user);
+      await queryClient.cancelQueries({ queryKey: ["tasks"] });
+      const prevByUser = queryClient.getQueryData<TaskItem[]>(["tasks", userId]);
+      const prevGlobal = queryClient.getQueryData<TaskItem[]>(["tasks"]);
+
+      const applyPatch = (old: TaskItem[] | undefined) => {
+        if (!Array.isArray(old)) return old;
+        return old.map((t) =>
+          t.id === payload.id
+            ? {
+                ...t,
+                ...payload.updates,
+                updatedAt: new Date().toISOString(),
+                ...(payload.updates.status === "completed" && !t.completedAt
+                  ? { completedAt: new Date().toISOString() }
+                  : {}),
+              }
+            : t
+        );
+      };
+
+      queryClient.setQueryData<TaskItem[]>(["tasks", userId], applyPatch);
+      queryClient.setQueryData<TaskItem[]>(["tasks"], applyPatch);
+      return { prevByUser, prevGlobal, userId };
+    },
+    onError: (_err, _payload, context) => {
+      if (context?.prevByUser) {
+        queryClient.setQueryData(["tasks", context.userId], context.prevByUser);
+      }
+      if (context?.prevGlobal) {
+        queryClient.setQueryData(["tasks"], context.prevGlobal);
+      }
+    },
     onSuccess: (updatedTask) => {
       const userId = getActiveUserId(user);
       queryClient.setQueryData<TaskItem[]>(["tasks", userId], (old = []) =>

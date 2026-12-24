@@ -147,7 +147,7 @@ function NewMoneyEntryContent() {
               "h-11 px-5 rounded-full text-[14.5px] font-semibold transition-all cursor-pointer",
               canSave
                 ? "bg-[#1B1917] text-white active:scale-95"
-                : "bg-white/60 text-[#1B1917]/40 cursor-not-allowed"
+                : "bg-surface/60 text-[#1B1917]/40 cursor-not-allowed"
             )}
           >
             {addTx.isPending ? "Saving…" : "Save"}
@@ -155,7 +155,7 @@ function NewMoneyEntryContent() {
         </header>
 
         {/* Expense / Income Pill Toggle */}
-        <div className="grid grid-cols-2 rounded-full bg-white/65 p-1">
+        <div className="grid grid-cols-2 rounded-full bg-surface/65 p-1">
           {(["expense", "income"] as const).map((t) => (
             <button
               key={t}
@@ -219,7 +219,7 @@ function NewMoneyEntryContent() {
             className="w-full px-5 py-4 flex items-center justify-between cursor-pointer hover:bg-surface-hover"
           >
             <span className="text-[15.5px] font-medium text-ink">Category</span>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F2EEE8] px-3.5 py-1.5 text-[13.5px] font-semibold text-ink">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-surface-recessed px-3.5 py-1.5 text-[13.5px] font-semibold text-ink">
               {autoMatchedLabel && !manualCategoryPicked && (
                 <Sparkles className="size-3.5 text-[#2F855A] shrink-0" aria-label="Auto-categorized" />
               )}
@@ -237,7 +237,7 @@ function NewMoneyEntryContent() {
             className="w-full px-5 py-4 flex items-center justify-between cursor-pointer hover:bg-surface-hover"
           >
             <span className="text-[15.5px] font-medium text-ink">Date</span>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F2EEE8] px-3.5 py-1.5 text-[13.5px] font-semibold text-ink">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-surface-recessed px-3.5 py-1.5 text-[13.5px] font-semibold text-ink">
               <span>{dateLabel}</span>
               <ChevronDown className="size-3.5 stroke-[2.4]" />
             </span>
@@ -252,7 +252,7 @@ function NewMoneyEntryContent() {
             className="w-full px-5 py-4 flex items-center justify-between cursor-pointer hover:bg-surface-hover"
           >
             <span className="text-[15.5px] font-medium text-ink">Method</span>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F2EEE8] px-3.5 py-1.5 text-[13.5px] font-semibold text-ink">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-surface-recessed px-3.5 py-1.5 text-[13.5px] font-semibold text-ink">
               <span>{method}</span>
               <ChevronDown className="size-3.5 stroke-[2.4]" />
             </span>
@@ -292,7 +292,7 @@ function NewMoneyEntryContent() {
               setDate(todayStr);
               setOpenSheet(null);
             }}
-            className="w-full h-11 rounded-full bg-[#F2EEE8] text-ink text-[14px] font-semibold cursor-pointer"
+            className="w-full h-11 rounded-full bg-surface-recessed text-ink text-[14px] font-semibold cursor-pointer"
           >
             Today
           </button>

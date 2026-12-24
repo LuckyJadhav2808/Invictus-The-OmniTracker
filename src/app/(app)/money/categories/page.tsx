@@ -240,7 +240,7 @@ function CategoriesPageContent() {
                             }}
                             className="flex items-center gap-3 min-w-0 text-left cursor-pointer flex-1"
                           >
-                            <span className="size-10 rounded-full bg-[#F2EEE8] flex items-center justify-center shrink-0">
+                            <span className="size-10 rounded-full bg-surface-recessed flex items-center justify-center shrink-0">
                               <Tag className="size-4 text-ink" />
                             </span>
                             <div className="min-w-0">
@@ -290,7 +290,7 @@ function CategoriesPageContent() {
                   <p className="text-[13px] text-[#57524C]">{pack.tagline}</p>
                   <div className="flex flex-wrap gap-1.5 pt-1">
                     {pack.items.map((item) => (
-                      <span key={item.id} className="px-2.5 py-1 rounded-full bg-[#F2EEE8] text-[11.5px] font-medium text-ink">
+                      <span key={item.id} className="px-2.5 py-1 rounded-full bg-surface-recessed text-[11.5px] font-medium text-ink">
                         {item.title}
                       </span>
                     ))}

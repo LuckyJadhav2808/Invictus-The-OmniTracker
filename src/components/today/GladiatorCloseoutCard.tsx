@@ -246,7 +246,7 @@ export function GladiatorCloseoutCard({
                   <span className="font-sans font-black text-xs uppercase tracking-wider text-[var(--pastel-gold)]">
                     Day Sealed & Archived
                   </span>
-                  <span className="bg-white/20 text-white font-mono text-[10px] px-1.5 py-0.5 rounded">
+                  <span className="bg-surface/20 text-white font-mono text-[10px] px-1.5 py-0.5 rounded">
                     {sealStatus.sealedAt ? `SEALED AT ${sealStatus.sealedAt}` : "LOCKED"}
                   </span>
                 </div>

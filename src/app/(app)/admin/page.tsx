@@ -584,7 +584,7 @@ export default function AdminDashboardPage() {
                               disabled={isSelf}
                               className={cn(
                                 "px-2.5 py-1 rounded-full text-[11.5px] font-semibold inline-flex items-center gap-1 cursor-pointer disabled:opacity-60",
-                                u.role === "admin" ? "bg-[var(--pastel-gold)] text-ink" : "bg-[#EFECE6] text-ink"
+                                u.role === "admin" ? "bg-[var(--pastel-gold)] text-ink" : "bg-surface-recessed text-ink"
                               )}
                             >
                               <Shield className="size-3" />
@@ -620,7 +620,7 @@ export default function AdminDashboardPage() {
                                   setEditPassword("");
                                 }}
                                 aria-label={`Edit ${u.displayName}`}
-                                className="size-8 rounded-full bg-[#EFECE6] hover:bg-[#E5E0D7] text-ink flex items-center justify-center cursor-pointer"
+                                className="size-8 rounded-full bg-surface-recessed hover:bg-[#E5E0D7] text-ink flex items-center justify-center cursor-pointer"
                               >
                                 <Edit3 className="size-3.5" />
                               </button>
@@ -666,7 +666,7 @@ export default function AdminDashboardPage() {
                       >
                         {issue.severity}
                       </span>
-                      <span className="px-2.5 py-0.5 rounded-full bg-[#EFECE6] text-ink text-[11px] font-medium capitalize">
+                      <span className="px-2.5 py-0.5 rounded-full bg-surface-recessed text-ink text-[11px] font-medium capitalize">
                         {issue.category}
                       </span>
                     </div>
@@ -775,7 +775,7 @@ export default function AdminDashboardPage() {
                         onClick={() => setAnnouncementType(st)}
                         className={cn(
                           "h-8 px-3 rounded-full text-[12px] font-semibold capitalize cursor-pointer",
-                          announcementType === st ? "bg-[#1B1917] text-white" : "bg-[#EFECE6] text-[#57524C]"
+                          announcementType === st ? "bg-[#1B1917] text-white" : "bg-surface-recessed text-[#57524C]"
                         )}
                       >
                         {st}

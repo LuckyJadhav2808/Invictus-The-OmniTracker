@@ -507,7 +507,7 @@ export default function GymPage() {
             {/* Jars Section (Signature Reference Metaphor) */}
             <section className="space-y-3">
               <h3 className="text-[17px] font-semibold text-ink">Jars</h3>
-              <div className="rounded-[24px] bg-white/65 p-5 flex items-center gap-6">
+              <div className="rounded-[24px] bg-surface/65 p-5 flex items-center gap-6">
                 <ProgressJar
                   filled={workouts.length}
                   goal={12}
@@ -553,7 +553,7 @@ export default function GymPage() {
             value={whyDraft}
             onChange={(e) => setWhyDraft(e.target.value)}
             placeholder="Feel stronger and sleep better"
-            className="w-full h-12 px-4 rounded-[16px] bg-[#EFECE6] text-[15px] text-ink placeholder:text-[#A39D94] focus:outline-none focus:ring-2 focus:ring-[#1B1917]"
+            className="w-full h-12 px-4 rounded-[16px] bg-surface-recessed text-[15px] text-ink placeholder:text-[#A39D94] focus:outline-none focus:ring-2 focus:ring-[#1B1917]"
           />
           <button
             type="submit"
@@ -590,7 +590,7 @@ export default function GymPage() {
                     "h-11 rounded-full text-[13.5px] font-semibold transition-all cursor-pointer",
                     restSeconds === sec
                       ? "bg-[#1B1917] text-[#FAF7F2]"
-                      : "bg-[#EFECE6] text-ink"
+                      : "bg-surface-recessed text-ink"
                   )}
                 >
                   {sec}s
@@ -606,7 +606,7 @@ export default function GymPage() {
               setIsOptionsOpen(false);
               setShowTracker(true);
             }}
-            className="w-full h-12 rounded-full bg-[#EFECE6] text-ink text-[14.5px] font-semibold cursor-pointer"
+            className="w-full h-12 rounded-full bg-surface-recessed text-ink text-[14.5px] font-semibold cursor-pointer"
           >
             Open full routine builder
           </button>

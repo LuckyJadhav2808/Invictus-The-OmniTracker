@@ -170,12 +170,35 @@ export function PendingSmsTransactionsBanner({
 
   const handleDismiss = async (item: PendingSmsTransaction) => {
     soundFX.play("pop");
-    await removePendingSmsTransaction(item.dedupSignature, item.id);
+    const displayName = cleanMerchantDisplayName(item.merchant);
+    let undone = false;
+
     setPendingList((prev) =>
       prev.filter((p) => p.id !== item.id && p.dedupSignature !== item.dedupSignature)
     );
-    strobiToast.money("Payment alert dismissed", {
-      description: `₹${item.amount} to ${item.merchant} was skipped.`,
+
+    const commitTimer = setTimeout(() => {
+      if (!undone) {
+        void removePendingSmsTransaction(item.dedupSignature, item.id);
+      }
+    }, 5200);
+
+    strobiToast.money("Alert dismissed", {
+      description: `₹${item.amount.toLocaleString()} · ${displayName}`,
+      action: {
+        label: "Undo",
+        onClick: () => {
+          undone = true;
+          clearTimeout(commitTimer);
+          setPendingList((prev) => {
+            if (prev.some((p) => p.id === item.id || p.dedupSignature === item.dedupSignature)) {
+              return prev;
+            }
+            return [item, ...prev];
+          });
+          soundFX.play("pop");
+        },
+      },
     });
   };
 

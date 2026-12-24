@@ -181,7 +181,7 @@ export function MoveMoneyModal({
                 key={amt}
                 type="button"
                 onClick={() => handleAddAmount(amt)}
-                className="h-8 px-3 rounded-full bg-[#EFECE6] hover:bg-[var(--pastel-mint)] text-ink font-mono text-[12px] font-semibold active:scale-95 transition-all cursor-pointer"
+                className="h-8 px-3 rounded-full bg-surface-recessed hover:bg-[var(--pastel-mint)] text-ink font-mono text-[12px] font-semibold active:scale-95 transition-all cursor-pointer"
               >
                 +{currencySymbol}
                 {amt.toLocaleString()}

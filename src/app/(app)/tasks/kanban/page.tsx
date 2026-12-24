@@ -252,7 +252,7 @@ function KanbanPageContent() {
                   key={s.title}
                   type="button"
                   onClick={() => addStarter(s.title, s.tag)}
-                  className="h-9 px-3 rounded-full border border-dashed border-[#1B1917]/30 bg-white/45 text-[12px] font-medium text-[#1B1917]/85 hover:bg-surface-hover hover:text-[#1B1917] active:scale-95 transition-all cursor-pointer truncate"
+                  className="h-9 px-3 rounded-full border border-dashed border-[#1B1917]/30 bg-surface/45 text-[12px] font-medium text-[#1B1917]/85 hover:bg-surface-hover hover:text-[#1B1917] active:scale-95 transition-all cursor-pointer truncate"
                 >
                   <span className="lg:hidden">+ {s.short}</span>
                   <span className="hidden lg:inline">+ {s.title}</span>
@@ -340,7 +340,7 @@ function KanbanPageContent() {
                         <button
                           type="button"
                           onClick={() => moveStage(t, -1)}
-                          className="size-8 rounded-full bg-[#F2EEE8] flex items-center justify-center cursor-pointer"
+                          className="size-8 rounded-full bg-surface-recessed flex items-center justify-center cursor-pointer"
                         >
                           <ArrowLeft className="size-4" />
                         </button>
@@ -365,12 +365,12 @@ function KanbanPageContent() {
               </div>
             ) : (
               completedTasks.map((t) => (
-                <div key={t.id} className="rounded-[22px] bg-white/85 px-4 py-3.5 flex items-center justify-between gap-3">
+                <div key={t.id} className="rounded-[22px] bg-surface/85 px-4 py-3.5 flex items-center justify-between gap-3">
                   <span className="text-[15px] font-semibold text-[#57524C] line-through truncate">{t.title}</span>
                   <button
                     type="button"
                     onClick={() => updateTaskMutation.mutate({ id: t.id, updates: { status: "todo", completedAt: undefined } })}
-                    className="h-8 px-3 rounded-full bg-[#F2EEE8] text-ink text-[12px] font-semibold inline-flex items-center gap-1 cursor-pointer shrink-0"
+                    className="h-8 px-3 rounded-full bg-surface-recessed text-ink text-[12px] font-semibold inline-flex items-center gap-1 cursor-pointer shrink-0"
                   >
                     <RotateCcw className="size-3.5" />
                     <span>Restore</span>

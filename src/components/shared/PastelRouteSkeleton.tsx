@@ -31,7 +31,7 @@ function Shimmer({ className }: { className?: string }) {
 
 function WhiteCard({ className, children }: { className?: string; children?: React.ReactNode }) {
   return (
-    <div className={cn("rounded-[24px] bg-white/90 p-5", className)}>
+    <div className={cn("rounded-[24px] bg-surface/90 p-5", className)}>
       {children}
     </div>
   );
@@ -90,11 +90,11 @@ export function PastelRouteSkeleton({ variant }: { variant?: PastelSkeletonVaria
       <div className={cn("min-h-[100dvh] w-full pb-28 lg:pb-12", bg)} aria-busy="true" aria-label="Loading">
         <div className="mx-auto w-full max-w-[1040px] px-5 sm:px-8 pt-4 flex flex-col gap-6">
           <div className="flex items-center justify-between">
-            <div className="size-11 rounded-full bg-white/85 lg:hidden animate-pulse" />
+            <div className="size-11 rounded-full bg-surface/85 lg:hidden animate-pulse" />
             <div className="hidden lg:block" />
             <div className="flex items-center gap-2">
-              <div className="hidden lg:block h-11 w-28 rounded-full bg-white/85 animate-pulse" />
-              <div className="size-11 rounded-full bg-white/85 animate-pulse" />
+              <div className="hidden lg:block h-11 w-28 rounded-full bg-surface/85 animate-pulse" />
+              <div className="size-11 rounded-full bg-surface/85 animate-pulse" />
             </div>
           </div>
 
@@ -103,11 +103,11 @@ export function PastelRouteSkeleton({ variant }: { variant?: PastelSkeletonVaria
               <Shimmer className="h-12 w-52 sm:w-72 rounded-[14px]" />
               <Shimmer className="h-4 w-44" />
             </div>
-            <div className="size-14 sm:size-16 rounded-full bg-white/80 animate-pulse shrink-0" />
+            <div className="size-14 sm:size-16 rounded-full bg-surface/80 animate-pulse shrink-0" />
           </div>
 
           <div className="grid grid-cols-2 lg:grid-cols-3 gap-3.5">
-            <WhiteCard className="h-32 sm:h-36 flex flex-col justify-between bg-white/75">
+            <WhiteCard className="h-32 sm:h-36 flex flex-col justify-between bg-surface/75">
               <Shimmer className="h-4 w-24" />
               <Shimmer className="h-9 w-20 rounded-[10px]" />
             </WhiteCard>
@@ -145,13 +145,13 @@ export function PastelRouteSkeleton({ variant }: { variant?: PastelSkeletonVaria
     return (
       <div className={cn("min-h-[100dvh] w-full pb-28 lg:pb-12", bg)} aria-busy="true" aria-label="Loading analytics">
         <div className="mx-auto w-full max-w-[1040px] px-5 sm:px-8 pt-4 flex flex-col gap-6">
-          <div className="h-10 w-44 rounded-full bg-white/85 animate-pulse" />
+          <div className="h-10 w-44 rounded-full bg-surface/85 animate-pulse" />
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
             <div className="space-y-2.5">
               <Shimmer className="h-12 w-64 rounded-[14px]" />
               <Shimmer className="h-4 w-40" />
             </div>
-            <div className="h-11 w-full lg:w-[280px] rounded-full bg-white/85 animate-pulse" />
+            <div className="h-11 w-full lg:w-[280px] rounded-full bg-surface/85 animate-pulse" />
           </div>
           <div className="grid grid-cols-3 gap-3">
             {Array.from({ length: 3 }).map((_, i) => (
@@ -173,10 +173,10 @@ export function PastelRouteSkeleton({ variant }: { variant?: PastelSkeletonVaria
       <div className={cn("min-h-[100dvh] w-full pb-28 lg:pb-12", bg)} aria-busy="true" aria-label="Loading profile">
         <div className="mx-auto w-full max-w-[1040px] px-5 sm:px-8 pt-4 flex flex-col gap-6">
           <div className="flex items-center justify-between">
-            <div className="h-10 w-40 rounded-full bg-white/85 animate-pulse" />
+            <div className="h-10 w-40 rounded-full bg-surface/85 animate-pulse" />
             <div className="flex gap-2">
-              <div className="h-10 w-24 rounded-full bg-white/85 animate-pulse" />
-              <div className="h-10 w-20 rounded-full bg-white/85 animate-pulse" />
+              <div className="h-10 w-24 rounded-full bg-surface/85 animate-pulse" />
+              <div className="h-10 w-20 rounded-full bg-surface/85 animate-pulse" />
             </div>
           </div>
           <div className="flex items-center gap-3.5">
@@ -206,10 +206,10 @@ export function PastelRouteSkeleton({ variant }: { variant?: PastelSkeletonVaria
       <div className={cn("min-h-[100dvh] w-full pb-28 lg:pb-12", bg)} aria-busy="true" aria-label="Loading settings">
         <div className="mx-auto w-full max-w-[960px] px-5 sm:px-8 pt-4 flex flex-col gap-6">
           <div className="flex items-center gap-3">
-            <div className="size-10 rounded-full bg-white/85 animate-pulse" />
+            <div className="size-10 rounded-full bg-surface/85 animate-pulse" />
             <Shimmer className="h-11 w-40 rounded-[12px]" />
           </div>
-          <div className="h-11 w-full sm:w-[360px] rounded-full bg-white/85 animate-pulse" />
+          <div className="h-11 w-full sm:w-[360px] rounded-full bg-surface/85 animate-pulse" />
           <WhiteCard className="h-72 space-y-4">
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
               <div className="h-11 rounded-[14px] bg-[#1B1917]/8 animate-pulse" />
@@ -233,7 +233,7 @@ export function PastelRouteSkeleton({ variant }: { variant?: PastelSkeletonVaria
     return (
       <div className={cn("min-h-[100dvh] w-full pb-28 lg:pb-12", bg)} aria-busy="true" aria-label="Loading kanban">
         <div className="mx-auto w-full max-w-[960px] px-5 sm:px-8 pt-4 space-y-6">
-          <div className="size-11 rounded-full bg-white/85 animate-pulse" />
+          <div className="size-11 rounded-full bg-surface/85 animate-pulse" />
           <div className="space-y-2.5">
             <Shimmer className="h-12 w-40 rounded-[14px]" />
             <Shimmer className="h-7 w-36" />
@@ -259,15 +259,15 @@ export function PastelRouteSkeleton({ variant }: { variant?: PastelSkeletonVaria
     <div className={cn("min-h-[100dvh] w-full pb-28 lg:pb-12", bg)} aria-busy="true" aria-label="Loading">
       <div className="mx-auto w-full max-w-[760px] px-5 sm:px-8 pt-4 space-y-6">
         <div className="flex items-center justify-between">
-          <div className="size-11 rounded-full bg-white/85 animate-pulse" />
-          <div className="size-11 rounded-full bg-white/85 animate-pulse" />
+          <div className="size-11 rounded-full bg-surface/85 animate-pulse" />
+          <div className="size-11 rounded-full bg-surface/85 animate-pulse" />
         </div>
         <div className="flex items-start justify-between gap-4">
           <div className="space-y-2.5">
             <Shimmer className="h-12 w-44 rounded-[14px]" />
             <Shimmer className="h-7 w-32" />
           </div>
-          <div className="size-18 rounded-[22px] bg-white/75 animate-pulse shrink-0" />
+          <div className="size-18 rounded-[22px] bg-surface/75 animate-pulse shrink-0" />
         </div>
         <div className="h-10 border-b border-[#1B1917]/15" />
         <WhiteCard className="h-20" />

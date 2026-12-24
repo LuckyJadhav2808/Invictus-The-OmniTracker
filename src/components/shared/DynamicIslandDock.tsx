@@ -272,7 +272,7 @@ export function DynamicIslandDock({
               </div>
 
               {/* Mini progress bar inside pill */}
-              <div className="w-8 h-1 bg-white/20 rounded-full overflow-hidden hidden xs:block">
+              <div className="w-8 h-1 bg-surface/20 rounded-full overflow-hidden hidden xs:block">
                 <div
                   className="h-full bg-[#03D26F] transition-all duration-500"
                   style={{

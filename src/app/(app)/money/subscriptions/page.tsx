@@ -194,7 +194,7 @@ function SubscriptionsPageContent() {
                   {typedSubscriptions.map((sub) => (
                     <div key={sub.id} className="rounded-[22px] bg-surface p-4 flex items-center justify-between gap-3">
                       <div className="flex items-center gap-3 min-w-0">
-                        <span className="size-10 rounded-full bg-[#F2EEE8] flex items-center justify-center shrink-0">
+                        <span className="size-10 rounded-full bg-surface-recessed flex items-center justify-center shrink-0">
                           <Repeat className="size-4 text-ink" />
                         </span>
                         <div className="min-w-0">

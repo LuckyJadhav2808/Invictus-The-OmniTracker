@@ -301,19 +301,19 @@ export default function LiquidSlider({
                 <>
                   <span
                     className={cn(
-                      "pointer-events-none absolute bottom-3 left-4 size-1.5 rounded-full bg-white/55 transition-opacity duration-300 motion-reduce:hidden",
+                      "pointer-events-none absolute bottom-3 left-4 size-1.5 rounded-full bg-surface/55 transition-opacity duration-300 motion-reduce:hidden",
                       isActiveMotion || dragging ? "opacity-80 animate-bounce" : "opacity-0"
                     )}
                   />
                   <span
                     className={cn(
-                      "pointer-events-none absolute bottom-6 left-12 size-2 rounded-full bg-white/45 transition-opacity duration-300 motion-reduce:hidden",
+                      "pointer-events-none absolute bottom-6 left-12 size-2 rounded-full bg-surface/45 transition-opacity duration-300 motion-reduce:hidden",
                       isActiveMotion || dragging ? "opacity-75 animate-pulse" : "opacity-0"
                     )}
                   />
                   <span
                     className={cn(
-                      "pointer-events-none absolute bottom-2 right-5 size-1 rounded-full bg-white/65 transition-opacity duration-300 motion-reduce:hidden",
+                      "pointer-events-none absolute bottom-2 right-5 size-1 rounded-full bg-surface/65 transition-opacity duration-300 motion-reduce:hidden",
                       isActiveMotion || dragging ? "opacity-85 animate-bounce" : "opacity-0"
                     )}
                   />
