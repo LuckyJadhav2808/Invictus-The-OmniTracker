@@ -57,6 +57,8 @@ import { getCurrencySymbol as resolveCurrencySymbol } from "@/lib/utils/currency
 import { strobiToast, toast } from "@/lib/utils/toasts";
 import { cn } from "@/lib/utils";
 import { isCashTransaction } from "@/lib/utils/budget-rollover";
+import { CategoryIcon } from "@/components/money/MoneyQuickActionsAndCards";
+import { getPastelBadgeStyle, formatLedgerDateShort } from "@/lib/ui/category-colors";
 import type { Transaction } from "@/types";
 
 const TransactionFormModal = dynamic(
@@ -835,10 +837,20 @@ function MoneyPageContent() {
             <div className="space-y-2.5">
               {filteredTx.map((tx) => {
                 const isIncome = tx.type === "income";
+                const cat = categories.find((c) => c.id === tx.categoryId);
+                const catName = cat?.name || categoryName(tx.categoryId);
+                const badge = getPastelBadgeStyle(cat?.color || (isIncome ? "mint" : "coral"));
+                const methodLabel =
+                  tx.paymentMethod?.toLowerCase() === "cash"
+                    ? "Cash"
+                    : (tx.paymentMethod || "UPI").toUpperCase();
+                const shortDate = formatLedgerDateShort(tx.date);
+
                 return (
                   <button
                     key={tx.id}
                     type="button"
+                    aria-label={`${tx.note || catName}, ${catName}, ${methodLabel}, ${shortDate}`}
                     onClick={() => {
                       soundFX.playPop();
                       setDetailTx(tx);
@@ -847,23 +859,18 @@ function MoneyPageContent() {
                   >
                     <span className="flex items-center gap-3 min-w-0 flex-1">
                       <span
-                        className={cn(
-                          "size-10 rounded-full flex items-center justify-center shrink-0",
-                          isIncome ? "bg-[#E5F7EB] text-[#167A45]" : "bg-[#FDECEC] text-[#B42318]"
-                        )}
+                        className="size-10 rounded-full flex items-center justify-center shrink-0"
+                        style={{ backgroundColor: badge.bg, color: badge.ink }}
                       >
-                        {isIncome ? (
-                          <ArrowDownLeft className="size-4.5" />
-                        ) : (
-                          <ArrowUpRight className="size-4.5" />
-                        )}
+                        <CategoryIcon name={cat?.icon} className="size-4.5" />
                       </span>
                       <span className="min-w-0">
                         <span className="block text-[15px] font-semibold text-ink truncate">
-                          {tx.note || categoryName(tx.categoryId)}
+                          {tx.note || catName}
                         </span>
-                        <span className="block text-[12.5px] text-[#57524C] mt-0.5 truncate">
-                          {categoryName(tx.categoryId)} · {tx.date?.slice(0, 10)}
+                        <span className="block text-[12.5px] text-[#57524C] dark:text-[#C4BDB3] mt-0.5 truncate">
+                          {methodLabel}
+                          {shortDate ? ` · ${shortDate}` : ""}
                         </span>
                       </span>
                     </span>

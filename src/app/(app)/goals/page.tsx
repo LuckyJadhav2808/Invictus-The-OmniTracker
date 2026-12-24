@@ -43,6 +43,7 @@ import { format, getDay, startOfWeek, addDays, subDays, parseISO } from "date-fn
 import { toast, strobiToast } from "@/lib/utils/toasts";
 import { useUIStore } from "@/store/ui-store";
 import { cn } from "@/lib/utils";
+import { getPastelBadgeStyle } from "@/lib/ui/category-colors";
 import { useSearchParams, useRouter } from "next/navigation";
 import type { Habit } from "@/types";
 
@@ -757,6 +758,7 @@ function GoalsPageContent() {
                     "bg-[var(--pastel-mint)]",
                     "bg-[var(--pastel-coral)]",
                   ];
+                  const habitTint = getPastelBadgeStyle(habit.color);
                   const pillBg = isDone
                     ? "bg-[#EFECE6] text-[#57524C]"
                     : isRest
@@ -768,18 +770,21 @@ function GoalsPageContent() {
                       key={habit.id}
                       className={cn(
                         "w-full rounded-[20px] px-4 py-3.5 flex items-center justify-between gap-3 transition-all",
-                        isDone ? "bg-white/75" : "bg-surface hover:bg-surface-hover"
+                        isDone ? "bg-surface/75" : "bg-surface hover:bg-surface-hover"
                       )}
                     >
                       <button
                         type="button"
                         onClick={() => handleToggleLog(habit.id, !isDone)}
                         aria-label={isDone ? `Uncheck ${habit.title}` : `Complete ${habit.title}`}
+                        style={
+                          isDone
+                            ? { backgroundColor: habitTint.bg, color: habitTint.ink }
+                            : { borderColor: habitTint.bg }
+                        }
                         className={cn(
                           "size-7 rounded-full flex items-center justify-center shrink-0 transition-all active:scale-90 cursor-pointer",
-                          isDone
-                            ? "bg-[#1B1917] text-[#FAF7F2]"
-                            : "border-2 border-[#1B1917]/30 bg-transparent hover:border-[#1B1917]"
+                          isDone ? "" : "border-[2.5px] bg-transparent"
                         )}
                       >
                         {isDone && <Check className="size-3.5 stroke-[2.8]" />}
@@ -802,9 +807,9 @@ function GoalsPageContent() {
                           >
                             {habit.title}
                           </span>
-                          <span className="block text-[12.5px] text-[#57524C] leading-tight mt-0.5 truncate">
-                            {habit.reminderTime || "Anytime"} ·{" "}
-                            {isDone ? "Done" : isRest ? "Rest day" : "Daily"}
+                          <span className="block text-[12.5px] text-[#57524C] dark:text-[#C4BDB3] leading-tight mt-0.5 truncate">
+                            {habit.reminderTime || "Anytime"}
+                            {isDone ? " · Done" : isRest ? " · Rest day" : ""}
                           </span>
                         </span>
 
