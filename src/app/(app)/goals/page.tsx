@@ -540,15 +540,17 @@ function GoalsPageContent() {
             </span>
             <div className="pr-7">
               <p className="text-[16px] font-semibold text-ink leading-tight">
-                Health &amp; tools
+                Hydration
               </p>
-              <p className="text-[12.5px] text-[#1B1917]/70 mt-0.5">
-                Gym, Diet, Water &amp; Recovery
+              <p className="text-[12.5px] text-[#1B1917]/70 mt-0.5 tabular-nums">
+                {waterLogged} / {waterTarget} ml today
               </p>
             </div>
             <div className="flex flex-col gap-0.5">
-              <p className="font-heading text-[38px] text-ink tabular-nums leading-none">9</p>
-              <span className="text-[12.5px] text-[#1B1917]/70">modules ready</span>
+              <p className="font-heading text-[38px] text-ink tabular-nums leading-none">
+                {Math.min(100, Math.round((waterLogged / Math.max(1, waterTarget)) * 100))}%
+              </p>
+              <span className="text-[12.5px] text-[#1B1917]/70">water · Tap for tools</span>
             </div>
           </button>
 

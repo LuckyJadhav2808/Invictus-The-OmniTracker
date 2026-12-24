@@ -56,6 +56,7 @@ import { soundFX } from "@/components/shared/SoundFX";
 import { getCurrencySymbol as resolveCurrencySymbol } from "@/lib/utils/currency";
 import { strobiToast, toast } from "@/lib/utils/toasts";
 import { cn } from "@/lib/utils";
+import { isCashTransaction } from "@/lib/utils/budget-rollover";
 import type { Transaction } from "@/types";
 
 const TransactionFormModal = dynamic(
@@ -429,6 +430,26 @@ function MoneyPageContent() {
 
   const baseAllowance = baseUpiBudget + baseCashBudget;
   const available = Math.max(0, baseAllowance + incomeTotal - expenseTotal);
+  const { cashAvailable, upiAvailable } = useMemo(() => {
+    let cashIn = 0;
+    let cashOut = 0;
+    let upiIn = 0;
+    let upiOut = 0;
+    for (const t of monthTransactions) {
+      const amt = Number(t.amount || 0);
+      if (isCashTransaction(t.paymentMethod)) {
+        if (t.type === "income") cashIn += amt;
+        else cashOut += amt;
+      } else {
+        if (t.type === "income") upiIn += amt;
+        else upiOut += amt;
+      }
+    }
+    return {
+      cashAvailable: Math.max(0, baseCashBudget + cashIn - cashOut),
+      upiAvailable: Math.max(0, baseUpiBudget + upiIn - upiOut),
+    };
+  }, [monthTransactions, baseCashBudget, baseUpiBudget]);
   const safeToday = Math.round((dailyStats.dailyBudgetTarget || monthlyStats.dailySafeToSpend) - spentToday);
   const todayEntries = transactions.filter((t) => t.date?.startsWith(todayStr)).length;
 
@@ -562,8 +583,8 @@ function MoneyPageContent() {
             </span>
             <div className="pr-8">
               <p className="text-[16px] font-semibold text-ink leading-tight">
-                <span className="lg:hidden">Main UPI</span>
-                <span className="hidden lg:inline">Main Account · UPI</span>
+                <span className="lg:hidden">Available</span>
+                <span className="hidden lg:inline">Total balance</span>
               </p>
               <p className="text-[12.5px] text-[#1B1917]/70 mt-0.5">
                 {hideBalances
@@ -621,15 +642,19 @@ function MoneyPageContent() {
             </span>
             <div className="pr-8">
               <p className="text-[16px] font-semibold text-ink leading-tight">
-                Envelopes &amp; tools
+                UPI &amp; Cash
               </p>
-              <p className="text-[12.5px] text-[#57524C] mt-0.5">
-                Budgets, OCR, Transfers &amp; PDF
+              <p className="text-[12.5px] text-[#57524C] mt-0.5 tabular-nums">
+                {hideBalances
+                  ? "Hidden"
+                  : `Cash ${currencySymbol}${Math.round(cashAvailable).toLocaleString("en-IN")}`}
               </p>
             </div>
             <div>
-              <p className="font-heading text-[40px] leading-none text-ink tabular-nums">10</p>
-              <span className="text-[12.5px] text-[#57524C]">money tools ready</span>
+              <p className="font-heading text-[34px] leading-none text-ink tabular-nums">
+                {mask(`${currencySymbol}${Math.round(upiAvailable).toLocaleString("en-IN")}`)}
+              </p>
+              <span className="text-[12.5px] text-[#57524C]">UPI left · Tap for tools</span>
             </div>
           </button>
 

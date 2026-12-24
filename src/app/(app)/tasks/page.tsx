@@ -2,6 +2,7 @@
 
 import { useState, useMemo, useEffect, useCallback, Suspense } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
+import { format } from "date-fns";
 import {
   useTasks,
   useCreateTask,
@@ -162,6 +163,9 @@ function TasksPageContent() {
   const inProgressTasks = tasks.filter((t) => t.status === "in_progress").length;
   const completedTasks = tasks.filter((t) => t.status === "completed").length;
   const pendingTasks = tasks.filter((t) => t.status !== "completed");
+  const todayKey = format(new Date(), "yyyy-MM-dd");
+  const dueTodayCount = pendingTasks.filter((t) => t.dueDate && t.dueDate.startsWith(todayKey)).length;
+  const overdueCount = pendingTasks.filter((t) => t.dueDate && t.dueDate.slice(0, 10) < todayKey).length;
   const p1UrgentTasks = tasks.filter(
     (t) => t.priority === "p1" && t.status !== "completed"
   ).length;
@@ -351,12 +355,16 @@ function TasksPageContent() {
               </span>
             </span>
             <div className="pr-8">
-              <p className="text-[16px] font-semibold text-ink leading-tight">Boards &amp; views</p>
-              <p className="text-[12.5px] text-[#57524C] mt-0.5">Kanban, Matrix &amp; Projects</p>
+              <p className="text-[16px] font-semibold text-ink leading-tight">Due today</p>
+              <p className="text-[12.5px] text-[#57524C] mt-0.5">
+                {overdueCount > 0 ? `${overdueCount} overdue · Tap for boards` : "No overdue · Tap for boards"}
+              </p>
             </div>
             <div>
-              <p className="font-heading text-[40px] leading-none text-ink tabular-nums">4</p>
-              <span className="text-[12.5px] text-[#57524C]">views ready</span>
+              <p className="font-heading text-[40px] leading-none text-ink tabular-nums">{dueTodayCount}</p>
+              <span className="text-[12.5px] text-[#57524C]">
+                {dueTodayCount === 0 ? "all caught up" : dueTodayCount === 1 ? "task due today" : "tasks due today"}
+              </span>
             </div>
           </button>
 
