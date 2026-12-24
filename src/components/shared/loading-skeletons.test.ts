@@ -19,17 +19,15 @@ import {
 
 describe("Loading States Architecture: Spinner vs. Skeletons", () => {
   describe("InvictusLoadingScreen (Unknown Layout Gate)", () => {
-    it("renders clean sovereign icon splash screen without terminal bootloader text", () => {
+    it("renders Strobi splash matching native Android day/night launch (no legacy lime monolith)", () => {
       const html = renderToStaticMarkup(React.createElement(InvictusLoadingScreen));
-      // Bootloader terminal clutter is cleanly removed
       expect(html).not.toContain("INITIALIZING INVICTUS OS");
-      expect(html).not.toContain("Loading encrypted offline state…");
-      // Contains the Sovereign Monolith vector SVG mark
+      expect(html).not.toContain("#CEF431");
+      expect(html).not.toContain("bg-[#161514]");
       expect(html).toContain("<svg viewBox=\"0 0 512 512\"");
-      // Contains native-style squircle splash styling & obsidian/lime tokens
-      expect(html).toContain("rounded-[26px]");
-      expect(html).toContain("bg-[#161514]");
-      expect(html).toContain("#CEF431");
+      expect(html).toContain("bg-[#FAF7F2]");
+      expect(html).toContain("#67C7E4");
+      expect(html).toContain("INVICTUS");
     });
 
     it("renders custom message and submessage accurately", () => {
