@@ -12,7 +12,8 @@ import {
 } from "@/lib/sms/sms-sync-service";
 import { type Category } from "@/types";
 import { useAddTransaction } from "@/lib/queries/money";
-import { detectCategoryFromNote } from "@/lib/utils/merchant-categorizer";
+import { categorizeTransaction } from "@/lib/finance/categorize-transaction";
+import { cleanMerchantDisplayName } from "@/lib/sms/merchant-display";
 
 interface PendingSmsTransactionsBannerProps {
   categories: Category[];
@@ -78,21 +79,49 @@ export function PendingSmsTransactionsBanner({
     return null;
   }
 
+  const resolveFallbackCategory = () => {
+    const expenseCats = categories.filter((c) => !c.archived && c.type === "expense");
+    return (
+      expenseCats.find((c) => /^(general|other|miscellaneous)$/i.test(c.name.trim())) ||
+      expenseCats[0] || { id: "cat-general", name: "General" }
+    );
+  };
+
+  const resolveMerchantMeta = (rawMerchant: string) => {
+    const displayName = cleanMerchantDisplayName(rawMerchant);
+    const matched =
+      categorizeTransaction(displayName, categories, "expense") ||
+      categorizeTransaction(rawMerchant, categories, "expense");
+    if (matched) {
+      return {
+        displayName,
+        categoryId: matched.categoryId,
+        categoryName: matched.categoryName,
+        source: matched.source,
+      };
+    }
+    const fallback = resolveFallbackCategory();
+    return {
+      displayName,
+      categoryId: fallback.id,
+      categoryName: fallback.name,
+      source: "fallback" as const,
+    };
+  };
+
   const handleQuickRegister = async (item: PendingSmsTransaction) => {
     setIsProcessing(item.id);
     soundFX.play("pop");
 
     try {
-      const matched = detectCategoryFromNote(item.merchant, categories);
-      const categoryId = matched?.categoryId || "cat-food";
-      const categoryName = matched?.categoryName || "Food & Dining";
+      const { displayName, categoryId, categoryName } = resolveMerchantMeta(item.merchant);
 
       await addTransactionMutation.mutateAsync({
         amount: item.amount,
         type: "expense",
         categoryId,
         date: item.date || new Date().toISOString().split("T")[0],
-        note: item.merchant,
+        note: displayName,
         paymentMethod: "UPI",
         source: "bank_sms",
         dedupSignature: item.dedupSignature,
@@ -110,9 +139,9 @@ export function PendingSmsTransactionsBanner({
 
       soundFX.play("celebrate");
       strobiToast.money(
-        `Registered ₹${item.amount.toLocaleString()} to ${categoryName}`,
+        `Logged ₹${item.amount.toLocaleString()} · ${categoryName}`,
         {
-          description: `Paid to ${item.merchant} (${item.bankName}).`,
+          description: `${displayName} (${item.bankName})`,
           expression: "celebrate",
         }
       );
@@ -127,13 +156,13 @@ export function PendingSmsTransactionsBanner({
 
   const handleEditAndRegister = (item: PendingSmsTransaction) => {
     soundFX.play("click");
-    const matched = detectCategoryFromNote(item.merchant, categories);
+    const { displayName, categoryId } = resolveMerchantMeta(item.merchant);
     onOpenEditModal({
       amount: item.amount,
-      merchant: item.merchant,
+      merchant: displayName,
       date: item.date,
       paymentMethod: "UPI",
-      categoryId: matched?.categoryId || "cat-food",
+      categoryId,
       dedupSignature: item.dedupSignature,
       pendingId: item.id,
     });
@@ -161,9 +190,9 @@ export function PendingSmsTransactionsBanner({
     <div className="mb-4 space-y-2.5 animate-in fade-in slide-in-from-top-3 duration-200">
       <div className="flex items-center justify-between px-1">
         <div className="flex items-center gap-2">
-          <span className="size-2 rounded-full bg-[var(--pastel-mint)] animate-pulse" />
+          <span className="size-2 rounded-full bg-[var(--pastel-mint)]" />
           <h3 className="text-[11.5px] font-mono font-semibold uppercase tracking-wider text-ink dark:text-[#F4EFE6]">
-            Detected Bank Payments ({pendingList.length})
+            Bank alerts ({pendingList.length})
           </h3>
         </div>
         {pendingList.length > 1 && (
@@ -179,8 +208,7 @@ export function PendingSmsTransactionsBanner({
 
       <div className="space-y-2.5">
         {pendingList.map((item) => {
-          const matchedCategory = detectCategoryFromNote(item.merchant, categories);
-          const suggestedCategory = matchedCategory?.categoryName || "Food & Dining";
+          const { displayName, categoryName: suggestedCategory, source } = resolveMerchantMeta(item.merchant);
 
           return (
             <div
@@ -191,33 +219,29 @@ export function PendingSmsTransactionsBanner({
                 <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[var(--pastel-mint)]/30 text-ink dark:text-[#F4EFE6]">
                   <Zap className="size-3 text-[#2F855A] dark:text-[#8AD4A0]" />
                   <span className="text-[10.5px] font-mono font-semibold">
-                    Bank SMS Alert
-                  </span>
-                </div>
-
-                <div className="flex items-center gap-2">
-                  <span className="text-[10.5px] font-mono text-[#57524C] dark:text-[#B3ACA2]">
                     {item.bankName}
                     {item.accountLast4 ? ` · XX${item.accountLast4}` : ""}
                   </span>
-                  <button
-                    type="button"
-                    onClick={() => handleDismiss(item)}
-                    aria-label="Dismiss alert"
-                    className="size-7 rounded-full bg-[#FAF7F2] dark:bg-[#262422] text-[#57524C] dark:text-[#B3ACA2] hover:text-[#1B1917] dark:hover:text-[#F4EFE6] flex items-center justify-center transition-colors cursor-pointer"
-                  >
-                    <X className="size-3.5" />
-                  </button>
                 </div>
+
+                <button
+                  type="button"
+                  onClick={() => handleDismiss(item)}
+                  aria-label="Dismiss alert"
+                  className="size-7 rounded-full bg-[#FAF7F2] dark:bg-[#262422] text-[#57524C] dark:text-[#B3ACA2] hover:text-[#1B1917] dark:hover:text-[#F4EFE6] flex items-center justify-center transition-colors cursor-pointer"
+                >
+                  <X className="size-3.5" />
+                </button>
               </div>
 
               <div className="flex items-baseline justify-between gap-3">
                 <div className="min-w-0 flex-1">
                   <div className="text-[15.5px] font-semibold text-ink dark:text-[#F4EFE6] leading-snug break-words line-clamp-2">
-                    {item.merchant}
+                    {displayName}
                   </div>
                   <div className="text-[12px] text-[#57524C] dark:text-[#B3ACA2] mt-0.5 font-mono">
-                    Suggested: {suggestedCategory}
+                    {suggestedCategory}
+                    {source === "learned" ? " · Learned" : ""}
                   </div>
                 </div>
 

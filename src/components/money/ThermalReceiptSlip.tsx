@@ -23,6 +23,7 @@ import { splitBill } from "@/lib/finance/money-math";
 import { useWhoOwesWhoStore } from "@/store/who-owes-who-store";
 import { generateReceiptPngBlob } from "@/lib/money/receipt-image";
 import { getReceiptPatch, parseReceiptAmount } from "@/lib/money/receipt-edit";
+import { MerchantCategoryCache } from "@/lib/sms/merchant-cache";
 
 export type ReceiptQuickUpdates = Partial<
   Pick<Transaction, "categoryId" | "paymentMethod" | "amount" | "type" | "date" | "note">
@@ -243,8 +244,17 @@ export function ThermalReceiptSlip({
     try {
       soundFX.playPop();
       await onQuickUpdate({ categoryId });
+      // Teach the local merchant brain so future entries & SMS alerts auto-match
+      const merchantHint = (draftNote || transaction.note || "").trim();
+      if (merchantHint.length >= 3 && !/^(expense|income|general|upi payment)$/i.test(merchantHint)) {
+        try {
+          MerchantCategoryCache.set(merchantHint, categoryId, name, true);
+        } catch {}
+      }
       setIsCategoryPickerOpen(false);
-      strobiToast.money(`Moved to ${name}`);
+      strobiToast.money(`Moved to ${name}`, {
+        description: merchantHint.length >= 3 ? `Remembered for "${merchantHint}"` : undefined,
+      });
     } catch {
       strobiToast.error("Couldn't update category");
     } finally {

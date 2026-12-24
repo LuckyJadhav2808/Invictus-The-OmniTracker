@@ -64,7 +64,7 @@ const PRESEEDED_MERCHANTS: Record<string, { categoryId: string; categoryName: st
   "irctc": { categoryId: "cat-transport", categoryName: "Transport & Commute" },
   "bpcl": { categoryId: "cat-transport", categoryName: "Transport & Commute" },
   "hpcl": { categoryId: "cat-transport", categoryName: "Transport & Commute" },
-  "iocil": { categoryId: "cat-transport", categoryName: "Transport & Commute" },
+  "iocl": { categoryId: "cat-transport", categoryName: "Transport & Commute" },
   "fastag": { categoryId: "cat-transport", categoryName: "Transport & Commute" },
 
   // Health, Chemist & Fitness
