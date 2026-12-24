@@ -160,10 +160,10 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
       {/* Desktop Persistent Sidebar */}
       <Sidebar />
 
-      {/* Main Content Viewport */}
+      {/* Main Content Viewport (with mobile top & bottom safe area clearance) */}
       <main
         id="main-scroll-container"
-        className="flex-1 min-h-screen lg:min-h-0 lg:h-[100dvh] relative overflow-y-visible lg:overflow-y-auto flex flex-col w-full max-w-full overflow-x-hidden"
+        className="flex-1 min-h-screen lg:min-h-0 lg:h-[100dvh] relative overflow-y-visible lg:overflow-y-auto flex flex-col w-full max-w-full overflow-x-hidden pt-[var(--safe-area-top)] lg:pt-0 pb-[var(--safe-area-bottom)] lg:pb-0"
       >
         {/* Proactive Auto-Update Notification Banner */}
         <AutoUpdateBanner />

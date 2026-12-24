@@ -1,12 +1,13 @@
 "use client";
 
 import { useState, useMemo, Suspense } from "react";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { ArrowLeft, BarChart2, Flame, ArrowRight, Loader2 } from "lucide-react";
 import { useHabits, useStreaks } from "@/lib/queries/goals";
 import { useCategories, useTransactions } from "@/lib/queries/money";
 import { useAuth } from "@/components/shared/AuthProvider";
 import { getCurrencySymbol } from "@/lib/utils/currency";
+import { resolveAnalyticsTab, type AnalyticsTab } from "@/lib/navigation/analytics-tab";
 import { StrobiCompanion } from "@/components/mascot/StrobiCompanion";
 import { useMascotStore } from "@/store/mascot-store";
 import { YearlyActivityMatrix } from "@/components/profile/YearlyActivityMatrix";
@@ -28,6 +29,7 @@ const PIE_COLORS = ["#67C7E4", "#F2A79A", "#E6BA62", "#8FD1A2", "#C5B4E3", "#EFA
 
 function AnalyticsHubContent() {
   const router = useRouter();
+  const searchParams = useSearchParams();
   const { user } = useAuth();
   const currencySymbol = getCurrencySymbol(user?.currency || "INR");
   const storeColor = useMascotStore((s) => s.colorTheme);
@@ -38,7 +40,9 @@ function AnalyticsHubContent() {
   const { data: categories = [] } = useCategories();
   const { data: transactions = [] } = useTransactions();
 
-  const [activeTab, setActiveTab] = useState<"goals" | "money" | "matrix">("goals");
+  const [activeTab, setActiveTab] = useState<AnalyticsTab>(() =>
+    resolveAnalyticsTab(searchParams.get("tab"))
+  );
 
   const streakValues = Object.values(streaks);
   const activeStreak = streakValues.reduce((m, s) => Math.max(m, s?.currentStreak || 0), 0);

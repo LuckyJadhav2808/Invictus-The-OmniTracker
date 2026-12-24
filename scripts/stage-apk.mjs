@@ -113,7 +113,7 @@ async function main() {
         const client = new MongoClient(mongoUri);
         await client.connect();
         const db = client.db();
-        const releases = db.collection("appreleases");
+        const releases = db.collection("app_releases");
 
         await releases.updateOne(
           { version },

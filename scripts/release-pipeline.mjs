@@ -318,12 +318,10 @@ async function main() {
       updatedAt: new Date(),
     };
 
-    // Update both app_releases and legacy appreleases
-    for (const collName of ["app_releases", "appreleases"]) {
-      const coll = db.collection(collName);
-      await coll.updateMany({ isActive: true }, { $set: { isActive: false } });
-      await coll.updateOne({ version }, { $set: releasePayload, $setOnInsert: { createdAt: new Date() } }, { upsert: true });
-    }
+    // Sync authoritative app_releases collection (matches src/models/AppRelease.ts)
+    const coll = db.collection("app_releases");
+    await coll.updateMany({ isActive: true }, { $set: { isActive: false } });
+    await coll.updateOne({ version }, { $set: releasePayload, $setOnInsert: { createdAt: new Date() } }, { upsert: true });
     await client.close();
     console.log("  ✓ MongoDB synced across collections.");
   }

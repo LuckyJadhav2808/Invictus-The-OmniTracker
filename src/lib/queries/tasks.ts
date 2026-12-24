@@ -4,26 +4,17 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { TaskItem } from "@/types";
 import { toast, strobiToast } from "@/lib/utils/toasts";
 import { useAuth } from "@/components/shared/AuthProvider";
-import { getCustomSession } from "@/lib/custom-auth";
 import { generateKeyBetween } from "@/lib/utils/lexorank";
 import { persistToIDB, getSyncFromCacheOrLocal } from "@/lib/offline/idb-storage";
+import {
+  isGuestMode,
+  getActiveUserId as resolveActiveUserId,
+} from "@/lib/queries/session-context";
 
 const TASKS_STORAGE_KEY = "invictus_tasks_db";
 
-const isGuestMode = (user?: any) => {
-  if (user?.uid && user.uid !== "guest-user") return false;
-  if (typeof window === "undefined") return false;
-  return localStorage.getItem("invictus_guest_mode") === "true";
-};
-
-const getActiveUserId = (user: any) => {
-  if (user?.uid) return user.uid;
-  if (typeof window !== "undefined") {
-    const session = getCustomSession();
-    if (session?.uid) return session.uid;
-  }
-  return "user_1kapw9sad_1784744868999";
-};
+const getActiveUserId = (user: any) =>
+  resolveActiveUserId(user, "user_1kapw9sad_1784744868999");
 
 // Helper to get local tasks with fast cache & IndexedDB sync
 export function getLocalTasks(): TaskItem[] {

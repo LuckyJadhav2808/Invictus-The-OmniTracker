@@ -58,6 +58,7 @@ import {
 import { useQueryState, parseAsString } from "nuqs";
 
 import { BottomSheet } from "@/components/mobile/BottomSheet";
+import { HeaderProfileActions } from "@/components/shared/HeaderProfileActions";
 import { StrobiCompanion, type StrobiState } from "@/components/mascot/StrobiCompanion";
 import { computeDailyConquestScore } from "@/components/today/useTodayCockpitViewModel";
 import { useSyncNativeQuickLogs } from "@/lib/native/useSyncNativeQuickLogs";
@@ -574,24 +575,7 @@ export default function TodayPage() {
       {/* ================= CLEAN STITCH TOP UTILITY BAR ================= */}
       <header className="w-full max-w-[1040px] mx-auto px-5 sm:px-8 pt-4 pb-2 flex items-center justify-between lg:justify-end gap-2.5">
         {/* Mobile left Strobi pill */}
-        <button
-          type="button"
-          onClick={() => {
-            soundFX.playPop();
-            router.push("/profile");
-          }}
-          aria-label="Open profile"
-          className="lg:hidden size-10 rounded-full bg-white flex items-center justify-center shrink-0 active:scale-95 transition-transform cursor-pointer overflow-hidden"
-        >
-          <StrobiCompanion
-            size={28}
-            state={strobiState}
-            streakDays={streakDays}
-            gear="gladiator"
-            variant="minimal"
-            interactive={false}
-          />
-        </button>
+        <HeaderProfileActions />
 
         {/* Desktop Search Pill */}
         <button

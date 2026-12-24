@@ -14,6 +14,7 @@ import {
 import { useUserAchievements } from "@/lib/queries/achievements";
 import { BottomSheet } from "@/components/mobile/BottomSheet";
 import { HabitsCockpitSkeleton, HabitsListSkeleton } from "@/components/shared/NeobrutalistSkeleton";
+import { HeaderProfileActions } from "@/components/shared/HeaderProfileActions";
 import { StrobiCompanion, type StrobiState } from "@/components/mascot/StrobiCompanion";
 import { soundFX } from "@/components/shared/SoundFX";
 import {
@@ -378,24 +379,7 @@ function GoalsPageContent() {
     <div className="min-h-[100dvh] w-full bg-[var(--pastel-sky)] text-[#1B1917] select-none pb-28 lg:pb-12 transition-colors">
       {/* ================= CLEAN STITCH TOP UTILITY BAR ================= */}
       <header className="w-full max-w-[1040px] mx-auto px-5 sm:px-8 pt-4 pb-2 flex items-center justify-between lg:justify-end gap-2.5">
-        <button
-          type="button"
-          onClick={() => {
-            soundFX.playPop();
-            router.push("/profile");
-          }}
-          aria-label="Open profile"
-          className="lg:hidden size-10 rounded-full bg-white flex items-center justify-center shrink-0 active:scale-95 transition-transform cursor-pointer overflow-hidden"
-        >
-          <StrobiCompanion
-            size={28}
-            state={strobiState}
-            streakDays={longestStreakValue}
-            gear="fitness"
-            variant="minimal"
-            interactive={false}
-          />
-        </button>
+        <HeaderProfileActions />
 
         <button
           type="button"

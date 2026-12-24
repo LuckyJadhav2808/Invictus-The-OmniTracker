@@ -13,10 +13,6 @@ import { OfflineStatusBanner } from "@/components/shared/OfflineStatusBanner";
 
 import { useRouter } from "next/navigation";
 import { initNativeNotificationBridge, isNativeApp } from "@/lib/native/native-notifications";
-import {
-  hydrateQueryCacheFromIndexedDB,
-  attachQueryCachePersister,
-} from "@/lib/offline/query-cache-persister";
 import { NuqsAdapter } from "nuqs/adapters/next/app";
 import { StrobiCompanion } from "@/components/mascot/StrobiCompanion";
 
@@ -46,11 +42,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
   );
 
   useEffect(() => {
-    // 1. Instant 0ms Cache Hydration from native IndexedDB
-    hydrateQueryCacheFromIndexedDB(queryClient).catch(() => {});
-    const detachPersister = attachQueryCachePersister(queryClient);
-
-    // 2. Self-healing purge for stale service worker caches (e.g. invictus-static-v1.8.0)
+    // Self-healing purge for stale service worker caches (e.g. invictus-static-v1.8.0)
     if (typeof window !== "undefined" && "caches" in window) {
       caches.keys().then((keys) => {
         keys.forEach((key) => {
@@ -99,9 +91,6 @@ export function Providers({ children }: { children: React.ReactNode }) {
       }
     });
 
-    return () => {
-      detachPersister();
-    };
   }, [queryClient, router]);
 
   return (

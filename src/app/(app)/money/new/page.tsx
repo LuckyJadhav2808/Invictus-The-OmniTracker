@@ -5,7 +5,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { X, ChevronDown, Check, Sparkles } from "lucide-react";
 import { strobiToast } from "@/lib/utils/toasts";
 import { useCategories, useAddTransaction } from "@/lib/queries/money";
-import { detectCategoryFromNote } from "@/lib/utils/merchant-categorizer";
+import { categorizeTransaction } from "@/lib/finance/categorize-transaction";
 import { parseSmartIntent } from "@/lib/nlp/smart-intent-parser";
 import { BottomSheet } from "@/components/mobile/BottomSheet";
 import { soundFX } from "@/components/shared/SoundFX";
@@ -60,20 +60,15 @@ function NewMoneyEntryContent() {
           }
         }
 
-        // Auto-categorize unless user manually picked a category
+        // Auto-categorize via unified pipeline unless user manually picked a category
         if (!manualCategoryPicked && categories.length > 0) {
-          const sameTypeMatch = detectCategoryFromNote(
-            clean,
-            categories.filter((c) => c.type === type)
-          );
-          const anyMatch = sameTypeMatch || detectCategoryFromNote(clean, categories);
-          if (anyMatch) {
-            setCategoryId(anyMatch.categoryId);
-            const matchedCat = categories.find((c) => c.id === anyMatch.categoryId);
-            if (matchedCat && matchedCat.type !== type && (matchedCat.type === "income" || matchedCat.type === "expense")) {
-              setType(matchedCat.type);
+          const match = categorizeTransaction(clean, categories, type);
+          if (match) {
+            setCategoryId(match.categoryId);
+            if (match.type !== type) {
+              setType(match.type);
             }
-            setAutoMatchedLabel(anyMatch.categoryName);
+            setAutoMatchedLabel(match.categoryName);
           } else {
             setAutoMatchedLabel(null);
           }

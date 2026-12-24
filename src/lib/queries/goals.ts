@@ -5,6 +5,7 @@ import { calculateStreak, evaluateAutonomousStreakFreeze, isHabitScheduledOnDate
 import { format } from "date-fns";
 import { executeOfflineMutation } from "@/lib/offline/offline-mutation";
 import { persistToIDB, getSyncFromCacheOrLocal } from "@/lib/offline/idb-storage";
+import { isGuestMode } from "@/lib/queries/session-context";
 
 // Helpers for non-blocking IndexedDB & memory cache habit persistence
 const getLocalHabits = (): Habit[] => {
@@ -13,12 +14,6 @@ const getLocalHabits = (): Habit[] => {
 
 const saveLocalHabits = (habits: Habit[]) => {
   persistToIDB("invictus_habits", habits).catch(() => {});
-};
-
-const isGuestMode = (user?: any) => {
-  if (user?.uid && user.uid !== "guest-user") return false;
-  if (typeof window === "undefined") return false;
-  return localStorage.getItem("invictus_guest_mode") === "true";
 };
 
 // 1. Fetch Habits (MongoDB Atlas Connected)

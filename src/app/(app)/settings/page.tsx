@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect, useRef, Suspense } from "react";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import dynamic from "next/dynamic";
 import {
   ArrowLeft,
@@ -17,18 +17,29 @@ import {
   KeyRound,
   LogOut,
   Eraser,
+  Bell,
 } from "lucide-react";
 import { useQueryClient } from "@tanstack/react-query";
 import { useAuth } from "@/components/shared/AuthProvider";
 import { customUpdateUser, customUpdatePassword } from "@/lib/custom-auth";
 import { useUIStore } from "@/store/ui-store";
 import { BankSmsSettingsSection } from "@/components/settings/BankSmsSettingsSection";
-import { ThemeColorSelector } from "@/components/settings/ThemeColorSelector";
 import { ThemeToggle } from "@/components/shared/ThemeToggle";
 import { DeveloperInfoCard } from "@/components/settings/DeveloperInfoCard";
 import { BottomSheet } from "@/components/mobile/BottomSheet";
 import { StrobiCompanion } from "@/components/mascot/StrobiCompanion";
 import { playCompletionSound, type SoundEffectType } from "@/lib/utils/completion-sound";
+import {
+  getReminderConfig,
+  saveReminderConfig,
+  type ReminderConfig,
+} from "@/lib/utils/reminder-scheduler";
+import {
+  isNativeApp,
+  getNativeNotificationPermissionStatus,
+  requestNativeNotificationPermissions,
+  scheduleAllNativeAlarms,
+} from "@/lib/native/native-notifications";
 import { encryptVaultPayload, decryptVaultPayload } from "@/lib/vault/vault-crypto";
 import { soundFX } from "@/components/shared/SoundFX";
 import { strobiToast, toast } from "@/lib/utils/toasts";
@@ -83,6 +94,7 @@ function getInvictusCacheKeys(): string[] {
 
 function SettingsPageContent() {
   const router = useRouter();
+  const searchParams = useSearchParams();
   const queryClient = useQueryClient();
   const { user, signOut, refreshUser, isGuest } = useAuth();
   const playfulToastsEnabled = useUIStore((s) => s.playfulToastsEnabled);
@@ -93,13 +105,21 @@ function SettingsPageContent() {
     user?.uid === "guest-user" ||
     (typeof window !== "undefined" && localStorage.getItem("invictus_guest_mode") === "true");
 
-  const [tab, setTab] = useState<SettingsTab>("general");
+  const [tab, setTab] = useState<SettingsTab>(() => {
+    const t = searchParams.get("tab");
+    if (t === "alerts" || t === "security" || t === "data" || t === "general") return t;
+    return "general";
+  });
   const [displayName, setDisplayName] = useState("Alex Vance");
   const [timezone, setTimezone] = useState("Asia/Kolkata");
   const [currency, setCurrency] = useState("INR");
   const [weekStartsOn, setWeekStartsOn] = useState<0 | 1>(1);
   const [completionSound, setCompletionSound] = useState<SoundEffectType>("tap");
   const [isSaving, setIsSaving] = useState(false);
+
+  // Alerts tab state (single source of truth for daily schedules)
+  const [reminderConfig, setReminderConfig] = useState<ReminderConfig>(() => getReminderConfig());
+  const [notifPerm, setNotifPerm] = useState<"granted" | "denied" | "default">("default");
 
   // Security tab state
   const [newPassword, setNewPassword] = useState("");
@@ -147,8 +167,48 @@ function SettingsPageContent() {
       if (savedSound === "tap" || savedSound === "chime" || savedSound === "haptic" || savedSound === "off") {
         setCompletionSound(savedSound);
       }
+
+      setReminderConfig(getReminderConfig());
+      if (isNativeApp()) {
+        getNativeNotificationPermissionStatus().then((status) => {
+          setNotifPerm(status === "prompt" ? "default" : status);
+        });
+      } else if (typeof window !== "undefined" && "Notification" in window) {
+        setNotifPerm(Notification.permission);
+      }
     } catch {}
   }, [user, isGuestAccount]);
+
+  const updateDailyReminders = async (patch: Partial<ReminderConfig>) => {
+    const next = { ...reminderConfig, ...patch };
+    setReminderConfig(next);
+    saveReminderConfig(next);
+    if (isNativeApp() && notifPerm === "granted") {
+      try {
+        await scheduleAllNativeAlarms(next, { silent: true });
+      } catch {}
+    }
+  };
+
+  const handleEnableNotifications = async () => {
+    soundFX.playPop();
+    if (isNativeApp()) {
+      const ok = await requestNativeNotificationPermissions();
+      setNotifPerm(ok ? "granted" : "denied");
+      if (ok) {
+        strobiToast.success("Notifications on");
+        await scheduleAllNativeAlarms(reminderConfig, { silent: true }).catch(() => {});
+      }
+      return;
+    }
+    if (typeof window === "undefined" || !("Notification" in window)) {
+      strobiToast.today("Notifications aren't supported on this browser.");
+      return;
+    }
+    const res = await Notification.requestPermission();
+    setNotifPerm(res);
+    if (res === "granted") strobiToast.success("Notifications on");
+  };
 
   const handleSave = async () => {
     setIsSaving(true);
@@ -585,24 +645,155 @@ function SettingsPageContent() {
                 </button>
               </div>
             </section>
-
-            <section className="rounded-[26px] bg-white p-5 sm:p-6">
-              <ThemeColorSelector />
-            </section>
           </div>
         )}
 
         {/* ================= ALERTS TAB ================= */}
         {tab === "alerts" && (
           <div className="space-y-4">
+            {/* Permission Row */}
             <section className="rounded-[26px] bg-white p-5 flex items-center justify-between gap-4">
-              <p className="text-[15px] font-semibold text-[#1B1917]">Habit Reminders</p>
+              <div className="flex items-center gap-3.5 min-w-0">
+                <span className="size-10 rounded-full bg-[#F2EEE8] flex items-center justify-center shrink-0">
+                  <Bell className="size-4.5 text-[#1B1917]" />
+                </span>
+                <div className="min-w-0">
+                  <p className="text-[15px] font-semibold text-[#1B1917]">Notifications</p>
+                  <p className="text-[12.5px] text-[#57524C]">
+                    {notifPerm === "granted"
+                      ? "On"
+                      : notifPerm === "denied"
+                      ? "Blocked in device settings"
+                      : "Off"}
+                  </p>
+                </div>
+              </div>
+              {notifPerm !== "granted" && (
+                <button
+                  type="button"
+                  onClick={handleEnableNotifications}
+                  className="h-9 px-4 rounded-full bg-[#1B1917] text-white text-[13px] font-semibold cursor-pointer shrink-0"
+                >
+                  Enable
+                </button>
+              )}
+            </section>
+
+            {/* Daily Schedule Controls (User-Controlled Times) */}
+            <section className="rounded-[26px] bg-white divide-y divide-[#F0ECE6] overflow-hidden">
+              {(
+                [
+                  {
+                    id: "summary",
+                    title: "Daily summary",
+                    sub: "Tasks and habits left today",
+                    enabled: reminderConfig.dailySummaryEnabled,
+                    time: reminderConfig.dailySummaryTime,
+                    onToggle: () =>
+                      updateDailyReminders({
+                        dailySummaryEnabled: !reminderConfig.dailySummaryEnabled,
+                      }),
+                    onTime: (val: string) => updateDailyReminders({ dailySummaryTime: val }),
+                  },
+                  {
+                    id: "habits",
+                    title: "Daily habit reminder",
+                    sub: "Check off your routines",
+                    enabled: reminderConfig.habitsEnabled,
+                    time: reminderConfig.habitsTime,
+                    onToggle: () =>
+                      updateDailyReminders({ habitsEnabled: !reminderConfig.habitsEnabled }),
+                    onTime: (val: string) => updateDailyReminders({ habitsTime: val }),
+                  },
+                  {
+                    id: "money",
+                    title: "Daily money reminder",
+                    sub: "Log today's spending",
+                    enabled: reminderConfig.moneyEnabled,
+                    time: reminderConfig.moneyTime,
+                    onToggle: () =>
+                      updateDailyReminders({ moneyEnabled: !reminderConfig.moneyEnabled }),
+                    onTime: (val: string) => updateDailyReminders({ moneyTime: val }),
+                  },
+                ] as const
+              ).map((item) => (
+                <div key={item.id} className="px-5 py-4 space-y-3">
+                  <div className="flex items-center justify-between gap-4">
+                    <div className="min-w-0">
+                      <p className="text-[15px] font-semibold text-[#1B1917]">{item.title}</p>
+                      <p className="text-[12.5px] text-[#57524C]">{item.sub}</p>
+                    </div>
+                    <button
+                      type="button"
+                      aria-label={`Toggle ${item.title}`}
+                      onClick={() => {
+                        soundFX.playPop();
+                        item.onToggle();
+                      }}
+                      className={cn(
+                        "w-12 h-7 rounded-full p-0.5 transition-colors flex items-center cursor-pointer shrink-0",
+                        item.enabled ? "bg-[#1B1917] justify-end" : "bg-[#E7E1D8] justify-start"
+                      )}
+                    >
+                      <span className="size-6 rounded-full bg-white shadow-xs" />
+                    </button>
+                  </div>
+
+                  {item.enabled && (
+                    <div className="flex items-center justify-between gap-3 pt-1">
+                      <label
+                        htmlFor={`rem-${item.id}-time`}
+                        className="text-[13px] font-medium text-[#57524C]"
+                      >
+                        Send at
+                      </label>
+                      <input
+                        id={`rem-${item.id}-time`}
+                        type="time"
+                        value={item.time}
+                        onChange={(e) => item.onTime(e.target.value)}
+                        className="h-10 rounded-[12px] bg-[#F7F4EF] px-3 font-sans text-[14px] font-semibold text-[#1B1917] outline-none"
+                      />
+                    </div>
+                  )}
+                </div>
+              ))}
+
+              {/* Sound toggle */}
+              <div className="px-5 py-4 flex items-center justify-between gap-4">
+                <p className="text-[15px] font-semibold text-[#1B1917]">Notification sound</p>
+                <button
+                  type="button"
+                  aria-label="Toggle notification sound"
+                  onClick={() => {
+                    soundFX.playPop();
+                    updateDailyReminders({ soundEnabled: !reminderConfig.soundEnabled });
+                  }}
+                  className={cn(
+                    "w-12 h-7 rounded-full p-0.5 transition-colors flex items-center cursor-pointer shrink-0",
+                    reminderConfig.soundEnabled
+                      ? "bg-[#1B1917] justify-end"
+                      : "bg-[#E7E1D8] justify-start"
+                  )}
+                >
+                  <span className="size-6 rounded-full bg-white shadow-xs" />
+                </button>
+              </div>
+            </section>
+
+            {/* Per-Habit & Per-Task Reminder Times */}
+            <section className="rounded-[26px] bg-white p-5 flex items-center justify-between gap-4">
+              <div className="min-w-0">
+                <p className="text-[15px] font-semibold text-[#1B1917]">Per-habit &amp; task times</p>
+                <p className="text-[12.5px] text-[#57524C]">Set custom times for individual items</p>
+              </div>
               <button
                 type="button"
                 onClick={() => router.push("/goals/reminders")}
-                className="h-10 px-5 rounded-full bg-[#1B1917] text-white text-[13.5px] font-semibold cursor-pointer shrink-0"
+                className="h-9 px-4 rounded-full bg-[#F2EEE8] text-[#1B1917] text-[13px] font-semibold inline-flex items-center gap-1 cursor-pointer shrink-0"
               >
-                Manage
+                <span>Open</span>
+                <ChevronRight className="size-3.5" />
               </button>
             </section>
 

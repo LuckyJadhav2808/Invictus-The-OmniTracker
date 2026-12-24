@@ -25,6 +25,7 @@ import {
   Target,
 } from "lucide-react";
 import { BottomSheet } from "@/components/mobile/BottomSheet";
+import { HeaderProfileActions } from "@/components/shared/HeaderProfileActions";
 import { StrobiCompanion, type StrobiState } from "@/components/mascot/StrobiCompanion";
 import { soundFX } from "@/components/shared/SoundFX";
 import { strobiToast, toast } from "@/lib/utils/toasts";
@@ -241,23 +242,7 @@ function TasksPageContent() {
       <div className="mx-auto w-full max-w-[1040px] px-5 sm:px-8 pt-4 flex flex-col gap-6">
         {/* Top Bar */}
         <header className="flex items-center justify-between gap-3">
-          <button
-            type="button"
-            onClick={() => {
-              soundFX.playPop();
-              router.push("/profile");
-            }}
-            aria-label="Open profile"
-            className="flex lg:hidden size-10 rounded-full bg-white items-center justify-center shadow-[0_2px_8px_rgba(23,21,19,0.06)] active:scale-95 transition-transform cursor-pointer overflow-hidden"
-          >
-            <StrobiCompanion
-              size={28}
-              state={strobiState}
-              gear="tasks"
-              variant="minimal"
-              interactive={false}
-            />
-          </button>
+          <HeaderProfileActions />
           <div className="hidden lg:block" />
 
           <div className="flex items-center gap-2">

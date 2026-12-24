@@ -318,14 +318,14 @@
   background-color: #201E1B;
 }
 
-/* Primary solid espresso buttons -> Crisp warm alabaster pills */
+/* Primary solid espresso buttons -> Crisp warm alabaster pills with guaranteed dark ink */
 .dark [class*="bg-[#1B1917]"] {
   background-color: #F7F4EE;
 }
 .dark button[class*="bg-[#1B1917]"],
-.dark a[class*="bg-[#1B1917]"] {
-  color: #141210;
-}
+.dark a[class*="bg-[#1B1917]"],
+.dark button[class*="bg-[#1B1917]"] span,
+.dark a[class*="bg-[#1B1917]"] span,
 .dark button[class*="bg-[#1B1917]"] svg,
 .dark a[class*="bg-[#1B1917]"] svg {
   color: #141210;
@@ -338,7 +338,7 @@
 .dark [class*="text-[#1B1917]/85"],
 .dark [class*="text-[#1B1917]/80"],
 .dark [class*="text-[#1B1917]/75"] {
-  color: rgba(247, 244, 238, 0.82);
+  color: rgba(247, 244, 238, 0.88);
 }
 .dark [class*="text-[#1B1917]/70"],
 .dark [class*="text-[#1B1917]/65"],
@@ -347,55 +347,64 @@
 .dark [class*="text-[#1B1917]/50"],
 .dark [class*="text-[#57524C]"],
 .dark [class*="text-[#6F6A62]"] {
-  color: #B0A99F;
+  color: #C4BDB3;
 }
 .dark [class*="text-[#8E877E]"],
 .dark [class*="text-[#A39D94]"] {
-  color: #827B72;
+  color: #9E968B;
 }
 
 /* Luminous Jewel-Pastel Card 3 on Desktop (overrides mobile bg-white) */
 @media (min-width: 1024px) {
   .dark [class*="lg:bg-[var(--pastel-sky)]"] {
-    background-color: var(--pastel-sky);
+    background-color: var(--pastel-sky) !important;
   }
   .dark [class*="lg:bg-[var(--pastel-mint)]"] {
-    background-color: var(--pastel-mint);
+    background-color: var(--pastel-mint) !important;
   }
   .dark [class*="lg:bg-[var(--pastel-gold)]"] {
-    background-color: var(--pastel-gold);
+    background-color: var(--pastel-gold) !important;
   }
   .dark [class*="lg:bg-[var(--pastel-coral)]"] {
-    background-color: var(--pastel-coral);
+    background-color: var(--pastel-coral) !important;
   }
   .dark [class*="lg:bg-[var(--pastel-lavender)]"] {
-    background-color: var(--pastel-lavender);
+    background-color: var(--pastel-lavender) !important;
+  }
+  .dark [class*="lg:bg-[var(--pastel-"] [class*="text-[#1B1917]"],
+  .dark [class*="lg:bg-[var(--pastel-"] [class*="text-[#57524C]"],
+  .dark [class*="lg:bg-[var(--pastel-"] [class*="text-[#6F6A62]"],
+  .dark [class*="lg:bg-[var(--pastel-"] svg {
+    color: #141210 !important;
   }
 }
 
 /* Keep crisp dark espresso ink ON luminous jewel-pastel cards & sticker badges! */
 .dark [class*="bg-[var(--pastel-"]:not([class*="min-h-"]) [class*="text-[#1B1917]"],
 .dark [class*="bg-[var(--pastel-"]:not([class*="min-h-"])[class*="text-[#1B1917]"],
+.dark [class*="bg-[var(--pastel-"]:not([class*="min-h-"]) [class*="text-[#57524C]"],
+.dark [class*="bg-[var(--pastel-"]:not([class*="min-h-"]) [class*="text-[#6F6A62]"],
 .dark [class*="bg-[#F2A79A]"],
 .dark [class*="bg-[#E6BA62]"],
 .dark [class*="bg-[#67C7E4]"],
 .dark [class*="bg-[#8FD1A2]"] {
-  color: #141210;
+  color: #141210 !important;
 }
 .dark [class*="bg-[var(--pastel-"]:not([class*="min-h-"]) [class*="text-[#1B1917]/70"],
 .dark [class*="bg-[var(--pastel-"]:not([class*="min-h-"]) [class*="text-[#1B1917]/75"],
 .dark [class*="bg-[var(--pastel-"]:not([class*="min-h-"]) [class*="text-[#1B1917]/80"] {
-  color: rgba(20, 18, 16, 0.72);
+  color: rgba(20, 18, 16, 0.78) !important;
 }
 .dark [class*="bg-[var(--pastel-"]:not([class*="min-h-"]) svg {
-  color: #141210;
+  color: #141210 !important;
 }
 
-/* Restore crisp dark outer edge highlight on floating neutral dark cards */
-.dark main section > button.bg-white,
-.dark main section > div.bg-white,
+/* Restore crisp dark outer edge highlight on ALL floating neutral dark cards (incl. 2nd card in bento grids) */
+.dark main section [class~="bg-white"]:not(button[class*="rounded-full"]):not(a[class*="rounded-full"]),
+.dark main section > button[class~="bg-white"],
+.dark main section > div[class~="bg-white"],
 .dark aside {
-  box-shadow: inset 0 0 0 1px rgba(247, 244, 238, 0.08), 0 8px 24px rgba(0, 0, 0, 0.28);
+  box-shadow: inset 0 0 0 1px rgba(247, 244, 238, 0.10), 0 8px 24px rgba(0, 0, 0, 0.30);
 }
 
 .dark [class*="divide-[#F0ECE6]"] > :not(:last-child),

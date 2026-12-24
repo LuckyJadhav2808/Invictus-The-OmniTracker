@@ -224,11 +224,9 @@ async function main() {
         updatedAt: new Date(),
       };
 
-      for (const collName of ["app_releases", "appreleases"]) {
-        const coll = db.collection(collName);
-        await coll.updateMany({ isActive: true }, { $set: { isActive: false } });
-        await coll.updateOne({ version }, { $set: payload, $setOnInsert: { createdAt: new Date() } }, { upsert: true });
-      }
+      const coll = db.collection("app_releases");
+      await coll.updateMany({ isActive: true }, { $set: { isActive: false } });
+      await coll.updateOne({ version }, { $set: payload, $setOnInsert: { createdAt: new Date() } }, { upsert: true });
 
       await client.close();
       console.log(`Updated MongoDB for ${tag}!`);
