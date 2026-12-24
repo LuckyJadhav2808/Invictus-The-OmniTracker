@@ -33,7 +33,7 @@ import {
 } from "lucide-react";
 import { CategoryIcon } from "@/components/money/MoneyQuickActionsAndCards";
 
-import { detectCategoryFromNote } from "@/lib/utils/merchant-categorizer";
+import { categorizeTransaction } from "@/lib/finance/categorize-transaction";
 import { parseSmartIntent } from "@/lib/nlp/smart-intent-parser";
 import { MerchantCategoryCache } from "@/lib/sms/merchant-cache";
 import { useSaveMerchantRule } from "@/lib/queries/merchant-rules";
@@ -174,35 +174,17 @@ export function TransactionFormModal({
     }
 
     let categoryMatched = false;
-    const hit = MerchantCategoryCache.get(val);
-    if (hit) {
-      const targetCat = filteredCategories.find(
-        (c) => c.id === hit.categoryId || c.name.toLowerCase() === hit.categoryName.toLowerCase()
-      );
-      if (targetCat) {
-        if (categoryId !== targetCat.id) {
-          soundFX.playPop();
-          soundFX.vibrate(15);
-          setCategoryId(targetCat.id);
-          setMatchedCategoryName(targetCat.name);
-        }
-        categoryMatched = true;
+    const match = categorizeTransaction(val, filteredCategories, type);
+    if (match) {
+      if (categoryId !== match.categoryId) {
+        soundFX.playPop();
+        soundFX.vibrate(15);
+        setCategoryId(match.categoryId);
+        setMatchedCategoryName(match.categoryName);
       }
-    }
-
-    if (!categoryMatched) {
-      const match = detectCategoryFromNote(val, filteredCategories);
-      if (match) {
-        if (categoryId !== match.categoryId) {
-          soundFX.playPop();
-          soundFX.vibrate(15);
-          setCategoryId(match.categoryId);
-          setMatchedCategoryName(match.categoryName);
-        }
-        categoryMatched = true;
-      } else {
-        setMatchedCategoryName(null);
-      }
+      categoryMatched = true;
+    } else {
+      setMatchedCategoryName(null);
     }
 
     const parsed = parseSmartIntent(val);
