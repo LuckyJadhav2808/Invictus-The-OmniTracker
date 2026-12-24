@@ -4,6 +4,11 @@ import { useState, useDeferredValue, useEffect } from "react";
 import { Search, Plus, X, ChevronDown, ArrowLeft, Layers } from "lucide-react";
 import { AdaptiveDrawerDialog } from "@/components/shared/AdaptiveDrawerDialog";
 import { MEAL_TEMPLATE_PACKS } from "@/lib/templates-data";
+import {
+  getRecentPicks,
+  recordRecentPick,
+  RECENT_DISHES_KEY,
+} from "@/lib/utils/recent-picks";
 import { TemplatePack } from "@/components/shared/TemplateSelectionModal";
 import { useNutritionLibrary } from "@/lib/queries/nutrition";
 import { NeobrutalistSelect } from "@/components/shared/NeobrutalistSelect";
@@ -50,12 +55,14 @@ export function NutritionChoiceModal({
   onApplyPresetPack,
   isPending = false,
 }: NutritionChoiceModalProps) {
-  const [view, setView] = useState<ModalView>("menu");
+  const [view, setView] = useState<ModalView>("vault");
+  const [recentDishes, setRecentDishes] = useState<string[]>([]);
 
-  // Reset to menu when opened
+  // Open straight into searchable 1,000+ dish vault & hydrate recents
   useEffect(() => {
     if (open) {
-      setView("menu");
+      setView("vault");
+      setRecentDishes(getRecentPicks(RECENT_DISHES_KEY));
     }
   }, [open]);
 
@@ -82,6 +89,7 @@ export function NutritionChoiceModal({
     e.preventDefault();
     if (!customName.trim()) return;
 
+    setRecentDishes(recordRecentPick(RECENT_DISHES_KEY, customName.trim()));
     onAddCustomMeal({
       name: customName.trim(),
       mealType: customMealType,
@@ -102,6 +110,7 @@ export function NutritionChoiceModal({
   };
 
   const handleSelectVaultDish = (dish: any) => {
+    setRecentDishes(recordRecentPick(RECENT_DISHES_KEY, dish.name));
     onSelectDishFromLibrary(dish);
     soundFX.playPop();
     soundFX.vibrate(20);
@@ -133,25 +142,36 @@ export function NutritionChoiceModal({
       }
     >
       <div className="space-y-4 pt-1">
-        {/* Navigation Bar when inside sub-screens */}
-        {view !== "menu" && (
-          <div className="flex items-center justify-between pb-2 border-b border-[#E8E5DF] dark:border-[#2A2724]">
+        {/* Direct 3-Pill Switcher: Library (default) · Presets · Custom */}
+        <div className="grid grid-cols-3 p-1 rounded-full bg-[#F7F4EF] dark:bg-[#262421] gap-1">
+          {(
+            [
+              { id: "vault" as const, label: "Library" },
+              { id: "presets" as const, label: "Plans" },
+              { id: "custom" as const, label: "Custom" },
+            ] as const
+          ).map((tab) => (
             <button
+              key={tab.id}
               type="button"
               onClick={() => {
-                setView("menu");
+                if (tab.id === "custom" && !customName.trim() && dishQuery.trim()) {
+                  setCustomName(dishQuery.trim());
+                }
+                setView(tab.id);
                 soundFX.playPop();
               }}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white dark:bg-[#1C1A18] hover:bg-[#FAF8F5] dark:hover:bg-[#252321] text-[#161514] dark:text-stone-200 font-sans font-black text-xs border border-[#E8E5DF] dark:border-[#2A2724] shadow-xs cursor-pointer transition-all active:translate-y-0"
+              className={cn(
+                "h-9 rounded-full text-[13px] font-semibold cursor-pointer transition-colors",
+                view === tab.id
+                  ? "bg-[#1B1917] text-white dark:bg-[#F7F4EE] dark:text-[#141210]"
+                  : "text-[#57524C] dark:text-[#C4BDB3] hover:text-[#1B1917]"
+              )}
             >
-              <ArrowLeft className="size-3.5 stroke-[2.2]" />
-              <span>Back to Options</span>
+              {tab.label}
             </button>
-            <span className="text-[11px] font-mono font-bold text-[#6B6B6B] dark:text-[#A8A29E] uppercase">
-              {view === "vault" ? "Dishes Database" : view === "custom" ? "Custom Recipe" : "Presets"}
-            </span>
-          </div>
-        )}
+          ))}
+        </div>
 
         {/* 1. SELECTION STAGE (3 Clean Hairline Cards) */}
         {view === "menu" && (
@@ -261,8 +281,19 @@ export function NutritionChoiceModal({
               )}
             </div>
 
-            {/* Quick Filter Tags */}
+            {/* Quick Filter Tags (Recents pinned first) */}
             <div className="flex flex-wrap gap-1.5 pt-0.5">
+              {recentDishes.slice(0, 4).map((name) => (
+                <button
+                  key={`recent-${name}`}
+                  type="button"
+                  onClick={() => setDishQuery(name)}
+                  className="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-[var(--pastel-mint)] text-[#1B1917] cursor-pointer transition-opacity hover:opacity-90"
+                  title="Recently logged"
+                >
+                  {name}
+                </button>
+              ))}
               {["All", "Paneer", "Dal", "Rice", "Roti", "Egg", "Chai", "Shake", "Chicken", "Oats"].map((tag) => (
                 <button
                   key={tag}

@@ -14,6 +14,11 @@ import {
   extractMuscleHighlights,
 } from "@/lib/search/exercise-search-index";
 import { GYM_TEMPLATE_PACKS } from "@/lib/templates-data";
+import {
+  getRecentPicks,
+  recordRecentPick,
+  RECENT_EXERCISES_KEY,
+} from "@/lib/utils/recent-picks";
 import { TemplatePack } from "@/components/shared/TemplateSelectionModal";
 import { useExerciseLibrary } from "@/lib/queries/exercises";
 import { soundFX } from "@/components/shared/SoundFX";
@@ -48,12 +53,14 @@ export function GymChoiceModal({
   onViewGuide,
   isPending = false,
 }: GymChoiceModalProps) {
-  const [view, setView] = useState<ModalView>("menu");
+  const [view, setView] = useState<ModalView>("vault");
+  const [recentExercises, setRecentExercises] = useState<string[]>([]);
 
-  // Reset to menu when opened
+  // Open straight into searchable 4,300+ exercise vault & hydrate recents
   useEffect(() => {
     if (open) {
-      setView("menu");
+      setView("vault");
+      setRecentExercises(getRecentPicks(RECENT_EXERCISES_KEY));
     }
   }, [open]);
 
@@ -117,6 +124,7 @@ export function GymChoiceModal({
     e.preventDefault();
     if (!customName.trim()) return;
 
+    setRecentExercises(recordRecentPick(RECENT_EXERCISES_KEY, customName.trim()));
     onAddCustomExercise({
       name: customName.trim(),
       machineName: customMachine.trim() || "Free Weights",
@@ -170,25 +178,36 @@ export function GymChoiceModal({
       }
     >
       <div className="space-y-4 pt-1">
-        {/* Navigation Bar when inside sub-screens */}
-        {view !== "menu" && (
-          <div className="flex items-center justify-between pb-2 border-b-2 border-[#161514]">
+        {/* Direct 3-Pill Switcher: Library (default) · Presets · Custom */}
+        <div className="grid grid-cols-3 p-1 rounded-full bg-[#F7F4EF] dark:bg-[#262421] gap-1">
+          {(
+            [
+              { id: "vault" as const, label: "Library" },
+              { id: "presets" as const, label: "Splits" },
+              { id: "custom" as const, label: "Custom" },
+            ] as const
+          ).map((tab) => (
             <button
+              key={tab.id}
               type="button"
               onClick={() => {
-                setView("menu");
+                if (tab.id === "custom" && !customName.trim() && libQuery.trim()) {
+                  setCustomName(libQuery.trim());
+                }
+                setView(tab.id);
                 soundFX.playPop();
               }}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white dark:bg-[#23201D] hover:bg-[#FAF8F5] text-[#161514] dark:text-white font-medium text-xs border border-[#E8E5DF] dark:border-[#2A2724] shadow-xs cursor-pointer transition-all active:scale-95"
+              className={cn(
+                "h-9 rounded-full text-[13px] font-semibold cursor-pointer transition-colors",
+                view === tab.id
+                  ? "bg-[#1B1917] text-white dark:bg-[#F7F4EE] dark:text-[#141210]"
+                  : "text-[#57524C] dark:text-[#C4BDB3] hover:text-[#1B1917]"
+              )}
             >
-              <ArrowLeft className="size-3.5 stroke-[2]" />
-              <span>Back to Options</span>
+              {tab.label}
             </button>
-            <span className="text-xs font-mono text-[#6E6B65] dark:text-[#9E9A90]">
-              {view === "vault" ? "Database Search" : view === "custom" ? "Custom Entry" : "Presets"}
-            </span>
-          </div>
-        )}
+          ))}
+        </div>
 
         {/* 1. SELECTION STAGE (3 Clean Linear-Grade Cards) */}
         {view === "menu" && (
@@ -298,6 +317,36 @@ export function GymChoiceModal({
               )}
             </div>
 
+            {/* 1-Tap Recent + Popular Quick Chips */}
+            <div className="flex flex-wrap gap-1.5">
+              {recentExercises.slice(0, 4).map((name) => (
+                <button
+                  key={`recent-${name}`}
+                  type="button"
+                  onClick={() => setLibQuery(name)}
+                  className="h-7 px-2.5 rounded-full text-[11.5px] font-semibold bg-[var(--pastel-gold)] text-[#1B1917] cursor-pointer transition-opacity hover:opacity-90"
+                  title="Recently used"
+                >
+                  {name}
+                </button>
+              ))}
+              {["All", "Bench Press", "Squat", "Deadlift", "Pull-Up", "Lat Pulldown", "Shoulder Press", "Curl"].map((chip) => (
+                <button
+                  key={chip}
+                  type="button"
+                  onClick={() => setLibQuery(chip === "All" ? "" : chip)}
+                  className={cn(
+                    "h-7 px-2.5 rounded-full text-[11.5px] font-semibold cursor-pointer transition-colors",
+                    (chip === "All" && !libQuery) || libQuery.toLowerCase() === chip.toLowerCase()
+                      ? "bg-[#1B1917] text-white dark:bg-[#F7F4EE] dark:text-[#141210]"
+                      : "bg-[#F2EEE8] text-[#57524C] dark:bg-[#262421] dark:text-[#C4BDB3]"
+                  )}
+                >
+                  {chip}
+                </button>
+              ))}
+            </div>
+
             {/* Muscle Filter Categories & Body Map Toggle */}
             <div className="flex items-center justify-between gap-2 pt-0.5">
               <span className="text-xs font-medium text-[#6E6B65] dark:text-[#9E9A90]">
@@ -405,7 +454,10 @@ export function GymChoiceModal({
                         >
                           <button
                             type="button"
-                            onClick={() => onSelectExerciseFromLibrary(item)}
+                            onClick={() => {
+                              setRecentExercises(recordRecentPick(RECENT_EXERCISES_KEY, item.title));
+                              onSelectExerciseFromLibrary(item);
+                            }}
                             className="flex items-center gap-2.5 min-w-0 flex-1 text-left cursor-pointer rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#161514] dark:focus-visible:ring-[var(--pastel-gold)]"
                           >
                             {thumbUrl ? (
@@ -461,6 +513,7 @@ export function GymChoiceModal({
                               disabled={isPending}
                               onClick={(e) => {
                                 e.stopPropagation();
+                                setRecentExercises(recordRecentPick(RECENT_EXERCISES_KEY, item.title));
                                 onSelectExerciseFromLibrary(item);
                               }}
                               className="text-[9px] font-black bg-[#03D26F] hover:bg-[#02b861] active:translate-y-0.5 text-[#161514] px-2.5 py-1 rounded-lg border border-[#03D26F] shadow-xs flex items-center gap-1 cursor-pointer transition-all"
