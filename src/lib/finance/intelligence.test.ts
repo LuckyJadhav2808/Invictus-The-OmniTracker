@@ -1,5 +1,9 @@
 import { describe, it, expect } from "vitest";
-import { computeSmartBurnForecast, detectSilentRecurringMerchants } from "./intelligence";
+import {
+  computeSmartBurnForecast,
+  detectSilentRecurringMerchants,
+  detectDuplicateTransactions,
+} from "./intelligence";
 import { type Transaction } from "@/types";
 
 describe("Finance Intelligence Engine", () => {
@@ -70,6 +74,24 @@ describe("Finance Intelligence Engine", () => {
       const shake = detected.find((d) => d.merchantKey.includes("protein"));
       expect(shake).toBeDefined();
       expect(shake?.cadence).toBe("weekly");
+    });
+  });
+
+  describe("detectDuplicateTransactions", () => {
+    it("flags matching amount + merchant within 1 day and ignores distinct entries", () => {
+      const txs: Transaction[] = [
+        { id: "d1", amount: 280, type: "expense", categoryId: "cat-food", date: "2026-12-20", note: "SWIGGY*ORDER 123" },
+        { id: "d2", amount: 280, type: "expense", categoryId: "cat-food", date: "2026-12-20", note: "Swiggy" },
+        { id: "d3", amount: 280, type: "expense", categoryId: "cat-food", date: "2026-12-25", note: "Swiggy" },
+        { id: "d4", amount: 450, type: "expense", categoryId: "cat-food", date: "2026-12-20", note: "Zomato" },
+      ];
+
+      const dupes = detectDuplicateTransactions(txs);
+      expect(dupes).toHaveLength(1);
+      expect(dupes[0].primaryId).toBe("d1");
+      expect(dupes[0].duplicateId).toBe("d2");
+      expect(dupes[0].amount).toBe(280);
+      expect(dupes[0].merchant).toBe("Swiggy");
     });
   });
 });

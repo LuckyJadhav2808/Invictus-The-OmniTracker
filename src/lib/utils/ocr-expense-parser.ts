@@ -9,6 +9,9 @@ import * as chrono from "chrono-node";
 import nlp from "compromise";
 import Fuse from "fuse.js";
 import currency from "currency.js";
+import { categorizeTransaction } from "@/lib/finance/categorize-transaction";
+import { cleanMerchantDisplayName } from "@/lib/sms/merchant-display";
+import type { Category } from "@/types";
 
 export interface ParsedExpenseItem {
   id: string;
@@ -127,6 +130,17 @@ export function matchCategory(
 
   if (!note || note.trim().length === 0) {
     return { categoryId: fallback.id, categoryName: fallback.name };
+  }
+
+  const cleanMerchant = cleanMerchantDisplayName(note);
+  const unifiedMatch =
+    categorizeTransaction(cleanMerchant, categories as Category[], "expense") ||
+    categorizeTransaction(note, categories as Category[], "expense");
+  if (unifiedMatch) {
+    return {
+      categoryId: unifiedMatch.categoryId,
+      categoryName: unifiedMatch.categoryName,
+    };
   }
 
   const cleanNote = note.toLowerCase();

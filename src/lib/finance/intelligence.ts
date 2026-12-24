@@ -8,6 +8,7 @@ import {
   subDays,
 } from "date-fns";
 import { type Transaction } from "@/types";
+import { cleanMerchantDisplayName } from "@/lib/sms/merchant-display";
 import { type MonthlyBudgetStats } from "@/lib/utils/budget-rollover";
 import { normalizeMerchantKey } from "@/lib/sms/merchant-cache";
 
@@ -296,4 +297,68 @@ export function detectSilentRecurringMerchants({
   }
 
   return detected.sort((a, b) => Math.abs(a.daysUntilNext) - Math.abs(b.daysUntilNext));
+}
+
+export interface DuplicateTransactionPair {
+  primaryId: string;
+  duplicateId: string;
+  merchant: string;
+  amount: number;
+  date: string;
+}
+
+/**
+ * Flags likely duplicate entries (e.g. an SMS alert logged alongside a manual entry):
+ * same type, exact rounded amount, same humanized merchant, within 1 calendar day.
+ */
+export function detectDuplicateTransactions(
+  transactions: Transaction[]
+): DuplicateTransactionPair[] {
+  const pairs: DuplicateTransactionPair[] = [];
+  const seenDuplicates = new Set<string>();
+
+  const normalized = transactions
+    .filter((tx) => tx.id && tx.date && Number(tx.amount) > 0)
+    .map((tx) => {
+      const dateStr = tx.date.slice(0, 10);
+      const parsedDate = parseISO(dateStr);
+      const merchant = cleanMerchantDisplayName(tx.note || "");
+      return {
+        id: tx.id,
+        type: tx.type,
+        amount: Math.round(Number(tx.amount) * 100) / 100,
+        dateStr,
+        parsedDate,
+        merchant,
+        merchantKey: merchant.toLowerCase(),
+      };
+    })
+    .filter((tx) => !Number.isNaN(tx.parsedDate.getTime()) && tx.merchantKey !== "upi payment");
+
+  for (let i = 0; i < normalized.length; i++) {
+    const a = normalized[i];
+    if (seenDuplicates.has(a.id)) continue;
+
+    for (let j = i + 1; j < normalized.length; j++) {
+      const b = normalized[j];
+      if (seenDuplicates.has(b.id)) continue;
+      if (a.type !== b.type) continue;
+      if (a.amount !== b.amount) continue;
+      if (a.merchantKey !== b.merchantKey) continue;
+
+      const dayDiff = Math.abs(differenceInCalendarDays(a.parsedDate, b.parsedDate));
+      if (dayDiff <= 1) {
+        pairs.push({
+          primaryId: a.id,
+          duplicateId: b.id,
+          merchant: a.merchant,
+          amount: a.amount,
+          date: a.dateStr,
+        });
+        seenDuplicates.add(b.id);
+      }
+    }
+  }
+
+  return pairs;
 }

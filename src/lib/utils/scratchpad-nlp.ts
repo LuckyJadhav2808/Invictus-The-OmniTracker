@@ -1,7 +1,7 @@
 import { type Category, type Habit } from "@/types";
 import { format, addDays, isToday, isTomorrow, differenceInCalendarDays } from "date-fns";
 import * as chrono from "chrono-node";
-import { detectCategoryFromNote } from "./merchant-categorizer";
+import { categorizeTransaction } from "@/lib/finance/categorize-transaction";
 import { evaluateExpression } from "./calculator-engine";
 
 export type ThoughtPriority = "p1" | "p2" | "p3";
@@ -322,11 +322,12 @@ export function parseThoughtLine(
   let categoryIcon: string | undefined;
 
   if (categories && categories.length > 0) {
-    const match = detectCategoryFromNote(cleanTitle, categories);
+    const match = categorizeTransaction(cleanTitle, categories, "expense");
     if (match) {
       categoryId = match.categoryId;
       categoryName = match.categoryName;
-      categoryIcon = (match.category as any)?.icon || "🏷️";
+      const matchedCat = categories.find((c) => c.id === match.categoryId);
+      categoryIcon = (matchedCat as { icon?: string } | undefined)?.icon || "🏷️";
     }
   }
 

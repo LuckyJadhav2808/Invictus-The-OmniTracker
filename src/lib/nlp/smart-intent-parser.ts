@@ -1,5 +1,6 @@
 import nlp from "compromise";
 import * as chrono from "chrono-node";
+import { cleanMerchantDisplayName } from "@/lib/sms/merchant-display";
 
 export type ParsedIntentDomain = "MONEY_EXPENSE" | "HABIT_ROUTINE" | "TASK";
 
@@ -165,7 +166,7 @@ export function parseSmartIntent(input: string): ParsedSmartIntent {
       expense: {
         amount: extractedAmount,
         currency: lower.includes("$") ? "USD" : lower.includes("€") ? "EUR" : "INR",
-        merchant: merchantOrPerson || undefined,
+        merchant: merchantOrPerson ? cleanMerchantDisplayName(merchantOrPerson) : undefined,
         category: matchedCategory,
         date: parsedDate ? parsedDate.toISOString().split("T")[0] : new Date().toISOString().split("T")[0],
         note: cleanNote || text,
