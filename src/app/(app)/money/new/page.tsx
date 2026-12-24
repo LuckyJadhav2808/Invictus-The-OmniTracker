@@ -24,13 +24,23 @@ function NewMoneyEntryContent() {
   const [type, setType] = useState<"expense" | "income">(
     searchParams.get("type") === "income" ? "income" : "expense"
   );
-  const [amount, setAmount] = useState("");
-  const [note, setNote] = useState("");
-  const [categoryId, setCategoryId] = useState("");
-  const [manualCategoryPicked, setManualCategoryPicked] = useState(false);
+  const [amount, setAmount] = useState(() => {
+    const raw = searchParams.get("amount");
+    return raw && Number(raw) > 0 ? raw : "";
+  });
+  const [note, setNote] = useState(() => searchParams.get("note") || "");
+  const [categoryId, setCategoryId] = useState(() => searchParams.get("categoryId") || "");
+  const [manualCategoryPicked, setManualCategoryPicked] = useState(() =>
+    Boolean(searchParams.get("categoryId"))
+  );
   const [autoMatchedLabel, setAutoMatchedLabel] = useState<string | null>(null);
-  const [date, setDate] = useState(todayStr);
-  const [method, setMethod] = useState("UPI");
+  const [date, setDate] = useState(() => searchParams.get("date") || todayStr);
+  const [method, setMethod] = useState(() => {
+    const raw = (searchParams.get("method") || "").toLowerCase();
+    if (raw === "cash") return "Cash";
+    if (raw === "card") return "Card";
+    return "UPI";
+  });
   const [openSheet, setOpenSheet] = useState<"category" | "date" | "method" | null>(null);
   const nlpTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 

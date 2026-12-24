@@ -21,22 +21,11 @@ import { BottomSheet } from "@/components/mobile/BottomSheet";
 import { soundFX } from "@/components/shared/SoundFX";
 import { cn } from "@/lib/utils";
 import type { TaskItem } from "@/types";
-
-const PRIORITIES: { id: TaskItem["priority"]; label: string; dot: string }[] = [
-  { id: "p1", label: "P1 · Urgent", dot: "bg-[#F2A79A]" },
-  { id: "p2", label: "P2 · High", dot: "bg-[#E6BA62]" },
-  { id: "p3", label: "P3 · Medium", dot: "bg-[#F3D87B]" },
-  { id: "p4", label: "P4 · Low", dot: "bg-[#67C7E4]" },
-];
-
-const STAGES: { id: TaskItem["status"]; label: string }[] = [
-  { id: "todo", label: "To Do" },
-  { id: "in_progress", label: "Doing" },
-  { id: "review", label: "Review" },
-  { id: "completed", label: "Done" },
-];
-
-const TAGS = ["Dev", "Work", "Study", "Personal", "Health", "Life"];
+import {
+  TASK_PRIORITIES as PRIORITIES,
+  TASK_STAGES as STAGES,
+  TASK_TAGS as TAGS,
+} from "@/lib/tasks/task-meta";
 
 function TaskDetailPageContent() {
   const params = useParams<{ taskId: string }>();

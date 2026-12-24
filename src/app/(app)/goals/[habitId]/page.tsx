@@ -52,6 +52,24 @@ const ACCENT_HEX_BY_COLOR: Record<string, string> = {
   lavender: "#C5B4E3",
 };
 
+const HABIT_COLOR_CHOICES = [
+  { id: "amber", label: "Gold", hex: "#E6BA62" },
+  { id: "sky", label: "Sky", hex: "#67C7E4" },
+  { id: "rose", label: "Coral", hex: "#F2A79A" },
+  { id: "emerald", label: "Mint", hex: "#8FD1A2" },
+  { id: "purple", label: "Lavender", hex: "#C5B4E3" },
+] as const;
+
+const WEEKDAY_PILLS = [
+  { idx: 0, label: "S" },
+  { idx: 1, label: "M" },
+  { idx: 2, label: "T" },
+  { idx: 3, label: "W" },
+  { idx: 4, label: "T" },
+  { idx: 5, label: "F" },
+  { idx: 6, label: "S" },
+] as const;
+
 function HabitDetailContent({ habitId }: { habitId: string }) {
   const router = useRouter();
   const [whyText, setWhyText] = useState("");
@@ -61,6 +79,9 @@ function HabitDetailContent({ habitId }: { habitId: string }) {
   const [isDeleteOpen, setIsDeleteOpen] = useState(false);
   const [editTitle, setEditTitle] = useState("");
   const [editReminder, setEditReminder] = useState("");
+  const [editColor, setEditColor] = useState<string>("amber");
+  const [editFreqType, setEditFreqType] = useState<"daily" | "customDays">("daily");
+  const [editDays, setEditDays] = useState<number[]>([0, 1, 2, 3, 4, 5, 6]);
 
   const { data: habits = [], isLoading } = useHabits();
   const { data: streaks = {} } = useStreaks();
@@ -167,6 +188,14 @@ function HabitDetailContent({ habitId }: { habitId: string }) {
     if (!habit) return;
     setEditTitle(habit.title || "");
     setEditReminder(habit.reminderTime || "");
+    setEditColor(habit.color || "amber");
+    const isCustom = habit.frequency?.type === "customDays";
+    setEditFreqType(isCustom ? "customDays" : "daily");
+    setEditDays(
+      isCustom && Array.isArray(habit.frequency?.daysOfWeek) && habit.frequency.daysOfWeek.length > 0
+        ? habit.frequency.daysOfWeek
+        : [0, 1, 2, 3, 4, 5, 6]
+    );
     setIsOptionsOpen(false);
     setIsEditOpen(true);
   };
@@ -174,11 +203,18 @@ function HabitDetailContent({ habitId }: { habitId: string }) {
   const handleSaveEdit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!habit || !editTitle.trim()) return;
+    const targetPerDay = habit.frequency?.targetPerDay || 1;
+    const nextFreq =
+      editFreqType === "customDays" && editDays.length > 0 && editDays.length < 7
+        ? { type: "customDays" as const, targetPerDay, daysOfWeek: [...editDays].sort((a, b) => a - b) }
+        : { type: "daily" as const, targetPerDay, daysOfWeek: [0, 1, 2, 3, 4, 5, 6] };
     try {
       await updateHabitMutation.mutateAsync({
         id: habit.id,
         title: editTitle.trim(),
         reminderTime: editReminder.trim() || undefined,
+        color: editColor as typeof habit.color,
+        frequency: nextFreq,
       });
       setIsEditOpen(false);
       strobiToast.habits("Habit updated");
@@ -420,6 +456,100 @@ function HabitDetailContent({ habitId }: { habitId: string }) {
               className="w-full h-12 rounded-[16px] bg-[#EFECE6] dark:bg-[#262421] px-4 text-[15px] font-medium text-ink outline-none"
             />
           </div>
+          <div className="space-y-1.5">
+            <label className="text-[12.5px] font-semibold text-[#57524C] dark:text-[#C4BDB3]">
+              Color
+            </label>
+            <div className="flex items-center gap-2.5">
+              {HABIT_COLOR_CHOICES.map((c) => {
+                const active = editColor === c.id;
+                return (
+                  <button
+                    key={c.id}
+                    type="button"
+                    aria-label={c.label}
+                    aria-pressed={active}
+                    onClick={() => {
+                      soundFX.playPop();
+                      setEditColor(c.id);
+                    }}
+                    style={{ backgroundColor: c.hex }}
+                    className={cn(
+                      "size-9 rounded-full cursor-pointer transition-transform active:scale-90 flex items-center justify-center",
+                      active && "ring-2 ring-offset-2 ring-[#1B1917] dark:ring-[#F7F4EE] dark:ring-offset-[#1B1A18]"
+                    )}
+                  >
+                    {active && <Check className="size-4 text-[#141210] stroke-[2.8]" />}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="space-y-2">
+            <label className="text-[12.5px] font-semibold text-[#57524C] dark:text-[#C4BDB3]">
+              Schedule
+            </label>
+            <div className="grid grid-cols-2 p-1 rounded-full bg-[#EFECE6] dark:bg-[#262421] gap-1">
+              {(
+                [
+                  { id: "daily" as const, label: "Every day" },
+                  { id: "customDays" as const, label: "Custom days" },
+                ] as const
+              ).map((opt) => (
+                <button
+                  key={opt.id}
+                  type="button"
+                  onClick={() => {
+                    soundFX.playPop();
+                    setEditFreqType(opt.id);
+                  }}
+                  className={cn(
+                    "h-9 rounded-full text-[13px] font-semibold transition-colors cursor-pointer",
+                    editFreqType === opt.id
+                      ? "bg-[#1B1917] text-[#FAF7F2] dark:bg-[#F7F4EE] dark:text-[#141210]"
+                      : "text-[#57524C] dark:text-[#C4BDB3]"
+                  )}
+                >
+                  {opt.label}
+                </button>
+              ))}
+            </div>
+
+            {editFreqType === "customDays" && (
+              <div className="grid grid-cols-7 gap-1.5 pt-1">
+                {WEEKDAY_PILLS.map((d) => {
+                  const selected = editDays.includes(d.idx);
+                  return (
+                    <button
+                      key={d.idx}
+                      type="button"
+                      aria-pressed={selected}
+                      onClick={() => {
+                        soundFX.playPop();
+                        setEditDays((prev) =>
+                          prev.includes(d.idx)
+                            ? prev.length > 1
+                              ? prev.filter((x) => x !== d.idx)
+                              : prev
+                            : [...prev, d.idx]
+                        );
+                      }}
+                      className={cn(
+                        "h-9 rounded-full text-[12.5px] font-semibold transition-colors cursor-pointer",
+                        selected
+                          ? "bg-[#1B1917] text-[#FAF7F2] dark:bg-[#F7F4EE] dark:text-[#141210]"
+                          : "bg-[#EFECE6] dark:bg-[#262421] text-[#57524C] dark:text-[#C4BDB3]"
+                      )}
+                    >
+                      {d.label}
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+          </div>
+
           <button
             type="submit"
             disabled={!editTitle.trim() || updateHabitMutation.isPending}
