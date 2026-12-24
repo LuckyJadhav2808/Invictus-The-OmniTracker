@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useMemo } from "react";
 import { type Transaction, type Category } from "@/types";
 import { format, parseISO } from "date-fns";
 import {
@@ -12,18 +12,24 @@ import {
   Users,
   MessageCircle,
   ExternalLink,
+  ChevronDown,
+  ArrowRight,
 } from "lucide-react";
 import { soundFX } from "@/components/shared/SoundFX";
 import { strobiToast, toast } from "@/lib/utils/toasts";
 import { cn } from "@/lib/utils";
 import { CategoryIcon } from "@/components/money/MoneyQuickActionsAndCards";
 import { splitBill } from "@/lib/finance/money-math";
+import { useWhoOwesWhoStore } from "@/store/who-owes-who-store";
+import { generateReceiptPngBlob } from "@/lib/money/receipt-image";
 
 interface ThermalReceiptSlipProps {
   transaction: Transaction;
   category?: Category | null;
+  categories?: Category[];
   currencySymbol: string;
   onEdit: (tx: Transaction) => void;
+  onQuickUpdate?: (updates: Partial<Pick<Transaction, "categoryId" | "paymentMethod">>) => Promise<void>;
   onDuplicate: (tx: Transaction) => Promise<void>;
   onDelete: (id: string) => Promise<void>;
   onClose?: () => void;
@@ -77,16 +83,29 @@ export function formatReceiptShareText(
 export function ThermalReceiptSlip({
   transaction,
   category,
+  categories = [],
   currencySymbol,
   onEdit,
+  onQuickUpdate,
   onDuplicate,
   onDelete,
   onClose,
 }: ThermalReceiptSlipProps) {
   const [splitCount, setSplitCount] = useState<number>(1);
   const [copiedShare, setCopiedShare] = useState(false);
+  const [isSharing, setIsSharing] = useState(false);
   const [isDuplicating, setIsDuplicating] = useState(false);
   const [isDeleting, setIsDeleting] = useState(false);
+  const [isCategoryPickerOpen, setIsCategoryPickerOpen] = useState(false);
+  const [isUpdating, setIsUpdating] = useState(false);
+
+  const ious = useWhoOwesWhoStore((s) => s.ious);
+  const addIOU = useWhoOwesWhoStore((s) => s.addIOU);
+
+  const alreadySplit = useMemo(
+    () => ious.some((iou) => iou.linkedTransactionId === transaction.id),
+    [ious, transaction.id]
+  );
 
   const isIncome = transaction.type === "income";
 
@@ -119,6 +138,11 @@ export function ThermalReceiptSlip({
       ? "Cash"
       : transaction.paymentMethod?.toUpperCase() || "UPI";
 
+  const filteredCategories = useMemo(
+    () => categories.filter((c) => !c.type || c.type === transaction.type),
+    [categories, transaction.type]
+  );
+
   const billBreakdown = formatReceiptShareText(
     transaction,
     categoryName,
@@ -127,37 +151,125 @@ export function ThermalReceiptSlip({
     splitCount
   );
 
-  const handleNativeShare = async () => {
+  const handleQuickPaymentToggle = async () => {
+    if (!onQuickUpdate || isUpdating) return;
+    const nextMethod = transaction.paymentMethod === "cash" ? "upi" : "cash";
+    setIsUpdating(true);
+    try {
+      soundFX.playPop();
+      await onQuickUpdate({ paymentMethod: nextMethod });
+      strobiToast.money(`Marked as ${nextMethod.toUpperCase()}`);
+    } catch {
+      strobiToast.error("Couldn't update payment mode");
+    } finally {
+      setIsUpdating(false);
+    }
+  };
+
+  const handleQuickCategorySelect = async (categoryId: string, name: string) => {
+    if (!onQuickUpdate || isUpdating || categoryId === transaction.categoryId) {
+      setIsCategoryPickerOpen(false);
+      return;
+    }
+    setIsUpdating(true);
+    try {
+      soundFX.playPop();
+      await onQuickUpdate({ categoryId });
+      setIsCategoryPickerOpen(false);
+      strobiToast.money(`Moved to ${name}`);
+    } catch {
+      strobiToast.error("Couldn't update category");
+    } finally {
+      setIsUpdating(false);
+    }
+  };
+
+  const handleAddSplitToLedger = () => {
+    if (alreadySplit || splitCount <= 1 || isIncome) return;
+    soundFX.playCompleteChime();
+    const shares = splitBill(totalAmount, splitCount);
+    const owedShares = shares.slice(1); // Index 0 is the payer's own share
+    owedShares.forEach((amount, idx) => {
+      addIOU({
+        personName: `Friend ${idx + 1}`,
+        amount,
+        type: "lent",
+        description: transaction.note || categoryName,
+        linkedTransactionId: transaction.id,
+      });
+    });
+    strobiToast.money(`Added ${owedShares.length} split ${owedShares.length === 1 ? "entry" : "entries"}`, {
+      description: "Rename friends in Money → Splits anytime",
+    });
+  };
+
+  const handleShareImageOrText = async () => {
+    if (isSharing) return;
+    setIsSharing(true);
     soundFX.playCashRegister();
     soundFX.vibrate([20, 40]);
 
-    if (typeof navigator !== "undefined" && navigator.share) {
-      try {
-        await navigator.share({
-          title: `Invictus Receipt: ${categoryName}`,
-          text: billBreakdown,
-        });
-        strobiToast.money("Receipt shared");
-        return;
-      } catch (err) {
-        if (err instanceof Error && err.name === "AbortError") return;
-      }
-    }
-
     try {
+      const isDark =
+        typeof document !== "undefined" && document.documentElement.classList.contains("dark");
+      const blob = await generateReceiptPngBlob({
+        id: transaction.id,
+        amount: totalAmount,
+        type: isIncome ? "income" : "expense",
+        dateLabel: formattedDate,
+        timeLabel: formattedTime,
+        categoryName,
+        paymentLabel,
+        currencySymbol,
+        note: transaction.note,
+        splitCount,
+        isDark,
+      });
+
+      if (blob) {
+        const fileName = `invictus-receipt-${transaction.id.slice(-6)}.png`;
+        const file = new File([blob], fileName, { type: "image/png" });
+
+        if (
+          typeof navigator !== "undefined" &&
+          typeof navigator.canShare === "function" &&
+          navigator.canShare({ files: [file] })
+        ) {
+          await navigator.share({
+            files: [file],
+            title: `Invictus Receipt: ${categoryName}`,
+            text: billBreakdown,
+          });
+          strobiToast.money("Receipt PNG shared");
+          return;
+        }
+
+        // Desktop fallback: download crisp PNG
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = fileName;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        setCopiedShare(true);
+        strobiToast.money("Receipt PNG saved", {
+          description: "Ready to drop into WhatsApp or chat",
+        });
+        setTimeout(() => setCopiedShare(false), 2600);
+        return;
+      }
+
       if (typeof navigator !== "undefined" && navigator.clipboard) {
         await navigator.clipboard.writeText(billBreakdown);
         setCopiedShare(true);
-        strobiToast.money("Receipt copied", {
-          description:
-            splitCount > 1
-              ? `Split ${splitCount} ways (${currencySymbol}${perPersonShare}/each)`
-              : "Ready to paste in WhatsApp or chat",
-        });
+        strobiToast.money("Receipt copied");
         setTimeout(() => setCopiedShare(false), 2600);
       }
-    } catch {
-      toast.error("Could not copy receipt");
+    } catch (err) {
+      if (err instanceof Error && err.name === "AbortError") return;
+      toast.error("Could not share receipt");
+    } finally {
+      setIsSharing(false);
     }
   };
 
@@ -195,58 +307,111 @@ export function ThermalReceiptSlip({
 
   return (
     <div className="space-y-4">
-      {/* Paper Receipt Card — inline light colors prevent dark-mode globals.css from mutating inner chips */}
-      <div className="relative mx-auto max-w-sm drop-shadow-[0_12px_26px_rgba(27,25,23,0.12)] select-text">
+      {/* Adaptive Paper Receipt Card (light #FFFDF8 / dark matte slate #22201D) */}
+      <div className="relative mx-auto max-w-sm drop-shadow-[0_12px_26px_rgba(27,25,23,0.12)] dark:drop-shadow-[0_14px_30px_rgba(0,0,0,0.45)] select-text">
         <svg
           className="w-full h-2.5 block"
           viewBox="0 0 300 10"
           preserveAspectRatio="none"
           aria-hidden="true"
-          style={{ color: "#FFFDF8", fill: "currentColor" }}
+          style={{ color: "var(--receipt-paper)", fill: "currentColor" }}
         >
           <path d="M0,10 L6,2 L12,10 L18,2 L24,10 L30,2 L36,10 L42,2 L48,10 L54,2 L60,10 L66,2 L72,10 L78,2 L84,10 L90,2 L96,10 L102,2 L108,10 L114,2 L120,10 L126,2 L132,10 L138,2 L144,10 L150,2 L156,10 L162,2 L168,10 L174,2 L180,10 L186,2 L192,10 L198,2 L204,10 L210,2 L216,10 L222,2 L228,10 L234,2 L240,10 L246,2 L252,10 L258,2 L264,10 L270,2 L276,10 L282,2 L288,10 L294,2 L300,10 Z" />
         </svg>
 
         <div
           className="px-5 py-4 space-y-3.5"
-          style={{ backgroundColor: "#FFFDF8", color: "#1B1917" }}
+          style={{ backgroundColor: "var(--receipt-paper)", color: "var(--receipt-ink)" }}
         >
-          {/* Meta Header */}
+          {/* Meta Header: Tappable inline Category & Payment pills */}
           <div className="flex items-center justify-between gap-2">
-            <span
-              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[12px] font-semibold"
-              style={{ backgroundColor: "#F2EEE8", color: "#1B1917" }}
+            <button
+              type="button"
+              disabled={!onQuickUpdate || filteredCategories.length === 0 || isUpdating}
+              onClick={() => {
+                if (!onQuickUpdate || filteredCategories.length === 0) return;
+                soundFX.playPop();
+                setIsCategoryPickerOpen((prev) => !prev);
+              }}
+              title={onQuickUpdate ? "Tap to change category" : undefined}
+              className={cn(
+                "inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[12px] font-semibold transition-transform",
+                onQuickUpdate && filteredCategories.length > 0 && "cursor-pointer active:scale-95"
+              )}
+              style={{ backgroundColor: "var(--receipt-chip)", color: "var(--receipt-ink)" }}
             >
               <CategoryIcon name={category?.icon} className="size-3.5" />
-              <span className="truncate max-w-[140px]">{categoryName}</span>
-            </span>
+              <span className="truncate max-w-[130px]">{categoryName}</span>
+              {onQuickUpdate && filteredCategories.length > 0 && (
+                <ChevronDown
+                  className={cn(
+                    "size-3 opacity-60 transition-transform",
+                    isCategoryPickerOpen && "rotate-180"
+                  )}
+                />
+              )}
+            </button>
 
-            <span
-              className="px-2.5 py-1 rounded-full font-mono text-[11px] font-semibold uppercase"
+            <button
+              type="button"
+              disabled={!onQuickUpdate || isUpdating}
+              onClick={handleQuickPaymentToggle}
+              title={onQuickUpdate ? "Tap to switch UPI / Cash" : undefined}
+              className={cn(
+                "px-2.5 py-1 rounded-full font-mono text-[11px] font-semibold uppercase transition-transform",
+                onQuickUpdate && "cursor-pointer active:scale-95"
+              )}
               style={{
                 backgroundColor: transaction.paymentMethod === "cash" ? "#8FD1A2" : "#67C7E4",
                 color: "#141210",
               }}
             >
               {paymentLabel}
-            </span>
+            </button>
           </div>
+
+          {/* Inline Category Picker Tray */}
+          {isCategoryPickerOpen && filteredCategories.length > 0 && (
+            <div className="flex flex-wrap gap-1.5 pt-0.5">
+              {filteredCategories.map((cat) => {
+                const active = cat.id === transaction.categoryId;
+                return (
+                  <button
+                    key={cat.id}
+                    type="button"
+                    disabled={isUpdating}
+                    onClick={() => handleQuickCategorySelect(cat.id, cat.name)}
+                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11.5px] font-semibold cursor-pointer active:scale-95 transition-transform"
+                    style={{
+                      backgroundColor: active ? "var(--receipt-ink)" : "var(--receipt-chip)",
+                      color: active ? "var(--receipt-paper)" : "var(--receipt-ink)",
+                    }}
+                  >
+                    <CategoryIcon name={cat.icon} className="size-3" />
+                    <span>{cat.name}</span>
+                  </button>
+                );
+              })}
+            </div>
+          )}
 
           {/* Hero Total */}
           <div
             className="border-y border-dashed py-4 text-center space-y-1"
-            style={{ borderColor: "rgba(27,25,23,0.14)" }}
+            style={{ borderColor: "var(--receipt-border)" }}
           >
             <p
               className="font-mono text-[10.5px] uppercase tracking-[0.08em]"
-              style={{ color: "#6F6A62" }}
+              style={{ color: "var(--receipt-muted)" }}
             >
               {isIncome ? "Received" : "Paid"} · {formattedDate}
               {formattedTime ? ` · ${formattedTime}` : ""}
             </p>
             <p
               className="font-heading text-[42px] leading-none tabular-nums"
-              style={{ color: isIncome ? "#167A45" : "#1B1917" }}
+              style={{
+                color: isIncome ? "#4E9F69" : "var(--receipt-ink)",
+              }}
             >
               {isIncome ? "+" : "-"}
               {currencySymbol}
@@ -256,7 +421,10 @@ export function ThermalReceiptSlip({
               })}
             </p>
             {transaction.note && (
-              <p className="text-[13.5px] font-medium pt-1" style={{ color: "#4A4640" }}>
+              <p
+                className="text-[13.5px] font-medium pt-1"
+                style={{ color: "var(--receipt-muted)" }}
+              >
                 &ldquo;{transaction.note}&rdquo;
               </p>
             )}
@@ -268,7 +436,7 @@ export function ThermalReceiptSlip({
               <div className="flex items-center justify-between gap-2">
                 <span
                   className="inline-flex items-center gap-1.5 text-[12px] font-semibold"
-                  style={{ color: "#1B1917" }}
+                  style={{ color: "var(--receipt-ink)" }}
                 >
                   <Users className="size-3.5" />
                   Split
@@ -286,14 +454,12 @@ export function ThermalReceiptSlip({
                           setSplitCount(count);
                         }}
                         style={{
-                          backgroundColor: active ? "#1B1917" : "#F2EEE8",
-                          color: active ? "#FAF7F2" : "#1B1917",
+                          backgroundColor: active ? "var(--receipt-ink)" : "var(--receipt-chip)",
+                          color: active ? "var(--receipt-paper)" : "var(--receipt-ink)",
                         }}
-                        className={cn(
-                          "h-7 min-w-7 px-2 rounded-full font-mono text-[11.5px] font-semibold transition-transform active:scale-95 cursor-pointer"
-                        )}
+                        className="h-7 min-w-7 px-2 rounded-full font-mono text-[11.5px] font-semibold transition-transform active:scale-95 cursor-pointer"
                       >
-                        {count === 1 ? "1" : count}
+                        {count}
                       </button>
                     );
                   })}
@@ -301,18 +467,45 @@ export function ThermalReceiptSlip({
               </div>
 
               {splitCount > 1 && (
-                <div
-                  className="rounded-full px-3 py-1.5 flex items-center justify-between text-[12px]"
-                  style={{ backgroundColor: "#F2EEE8", color: "#1B1917" }}
-                >
-                  <span style={{ color: "#6F6A62" }}>Each ({splitCount} ways)</span>
-                  <span
-                    className="font-mono font-semibold tabular-nums"
-                    style={{ color: "#1B1917" }}
+                <div className="space-y-2">
+                  <div
+                    className="rounded-full px-3 py-1.5 flex items-center justify-between text-[12px]"
+                    style={{ backgroundColor: "var(--receipt-chip)", color: "var(--receipt-ink)" }}
                   >
-                    {currencySymbol}
-                    {perPersonShare.toLocaleString()}
-                  </span>
+                    <span style={{ color: "var(--receipt-muted)" }}>
+                      Each ({splitCount} ways)
+                    </span>
+                    <span
+                      className="font-mono font-semibold tabular-nums"
+                      style={{ color: "var(--receipt-ink)" }}
+                    >
+                      {currencySymbol}
+                      {perPersonShare.toLocaleString()}
+                    </span>
+                  </div>
+
+                  <button
+                    type="button"
+                    disabled={alreadySplit}
+                    onClick={handleAddSplitToLedger}
+                    className="w-full h-9 rounded-full text-[12px] font-semibold inline-flex items-center justify-center gap-1.5 cursor-pointer active:scale-[0.98] transition-transform disabled:opacity-65 disabled:cursor-default"
+                    style={{
+                      backgroundColor: alreadySplit ? "#8FD1A2" : "var(--receipt-ink)",
+                      color: alreadySplit ? "#141210" : "var(--receipt-paper)",
+                    }}
+                  >
+                    {alreadySplit ? (
+                      <>
+                        <Check className="size-3.5" />
+                        <span>Added to Splits</span>
+                      </>
+                    ) : (
+                      <>
+                        <span>Add {splitCount - 1} to Splits</span>
+                        <ArrowRight className="size-3.5" />
+                      </>
+                    )}
+                  </button>
                 </div>
               )}
             </div>
@@ -325,14 +518,14 @@ export function ThermalReceiptSlip({
                 src={transaction.attachmentUrl}
                 alt="Receipt proof"
                 className="w-full max-h-40 object-contain rounded-[12px]"
-                style={{ backgroundColor: "#F7F4EF" }}
+                style={{ backgroundColor: "var(--receipt-chip)" }}
               />
               <a
                 href={transaction.attachmentUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-[11.5px] font-semibold inline-flex items-center gap-1 underline underline-offset-2"
-                style={{ color: "#1B1917" }}
+                style={{ color: "var(--receipt-ink)" }}
               >
                 Open full image
                 <ExternalLink className="size-3" />
@@ -343,7 +536,7 @@ export function ThermalReceiptSlip({
           {/* Compact Reference ID */}
           <p
             className="text-center font-mono text-[10px] tracking-[0.14em] uppercase pt-0.5"
-            style={{ color: "#8E877E" }}
+            style={{ color: "var(--receipt-muted)" }}
           >
             REF · INV-{transaction.id.slice(-8).toUpperCase()}
           </p>
@@ -354,29 +547,30 @@ export function ThermalReceiptSlip({
           viewBox="0 0 300 10"
           preserveAspectRatio="none"
           aria-hidden="true"
-          style={{ color: "#FFFDF8", fill: "currentColor" }}
+          style={{ color: "var(--receipt-paper)", fill: "currentColor" }}
         >
           <path d="M0,0 L6,8 L12,0 L18,8 L24,0 L30,8 L36,0 L42,8 L48,0 L54,8 L60,0 L66,8 L72,0 L78,8 L84,0 L90,8 L96,0 L102,8 L108,0 L114,8 L120,0 L126,8 L132,0 L138,8 L144,0 L150,8 L156,0 L162,8 L168,0 L174,8 L180,0 L186,8 L192,0 L198,8 L204,0 L210,8 L216,0 L222,8 L228,0 L234,8 L240,0 L246,8 L252,0 L258,8 L264,0 L270,8 L276,0 L282,8 L288,0 L294,8 L300,0 Z" />
         </svg>
       </div>
 
-      {/* Action Dock: Primary (Share + Edit), Secondary (Copy + WhatsApp + Delete) */}
+      {/* Action Dock: Primary (Share PNG + Edit), Secondary (Duplicate + WhatsApp + Delete with Undo) */}
       <div className="max-w-sm mx-auto space-y-2">
         <div className="grid grid-cols-2 gap-2">
           <button
             type="button"
-            onClick={handleNativeShare}
-            className="h-11 rounded-full bg-[#1B1917] text-[#FAF7F2] dark:bg-[#F7F4EE] dark:text-[#141210] text-[13px] font-semibold inline-flex items-center justify-center gap-1.5 hover:opacity-90 active:scale-[0.98] transition-all cursor-pointer"
+            disabled={isSharing}
+            onClick={handleShareImageOrText}
+            className="h-11 rounded-full bg-[#1B1917] text-[#FAF7F2] dark:bg-[#F7F4EE] dark:text-[#141210] text-[13px] font-semibold inline-flex items-center justify-center gap-1.5 hover:opacity-90 active:scale-[0.98] transition-all cursor-pointer disabled:opacity-60"
           >
             {copiedShare ? (
               <>
                 <Check className="size-4" />
-                <span>Copied</span>
+                <span>Saved</span>
               </>
             ) : (
               <>
                 <Share2 className="size-4" />
-                <span>{splitCount > 1 ? `Share (${splitCount})` : "Share"}</span>
+                <span>{splitCount > 1 ? `Share PNG (${splitCount})` : "Share PNG"}</span>
               </>
             )}
           </button>

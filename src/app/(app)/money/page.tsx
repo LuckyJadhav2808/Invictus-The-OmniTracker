@@ -1030,7 +1030,13 @@ function MoneyPageContent() {
           onOpenChange={(o) => !o && setDetailTx(null)}
           transaction={detailTx}
           category={categories.find((c) => c.id === detailTx.categoryId) || null}
+          categories={categories}
           currencySymbol={currencySymbol}
+          onQuickUpdate={async (updates) => {
+            const nextTx = { ...detailTx, ...updates };
+            setDetailTx(nextTx);
+            await updateTxMutation.mutateAsync({ id: detailTx.id, ...updates });
+          }}
           onEdit={(tx) => {
             setDetailTx(null);
             setEditingTx(tx);

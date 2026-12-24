@@ -184,6 +184,13 @@
   --theme-accent-border: transparent;
   --theme-badge-bg: #EFECE6;
   --theme-badge-fg: #1B1917;
+
+  /* Adaptive Thermal Receipt Slip Tokens */
+  --receipt-paper: #FFFDF8;
+  --receipt-chip: #F2EEE8;
+  --receipt-ink: #1B1917;
+  --receipt-muted: #6F6A62;
+  --receipt-border: rgba(27, 25, 23, 0.14);
 }
 
 .dark {
@@ -251,6 +258,13 @@
   --btn-primary-border: transparent;
   --btn-primary-shadow: transparent;
   --theme-accent-border: transparent;
+
+  /* Adaptive Dark Thermal Receipt Slip Tokens */
+  --receipt-paper: #22201D;
+  --receipt-chip: #2E2B27;
+  --receipt-ink: #F7F4EE;
+  --receipt-muted: #B0A99F;
+  --receipt-border: rgba(247, 244, 238, 0.14);
 }
 
 /* Full-bleed page wrappers -> Deep velvet obsidian with subtle luminous domain aura */
